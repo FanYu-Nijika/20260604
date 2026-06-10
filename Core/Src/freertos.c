@@ -42,7 +42,20 @@
 
 /* Private macro -------------------------------------------------------------*/
 /* USER CODE BEGIN PM */
-
+    // PID_Inc pid = {
+    //     .Kp = 2.0f,
+    //     .Ki = 0.1f,
+    //     .Kd = 0.5f,
+    //     .setpoint = g_sp
+    // };
+struct PID_Inc {
+    float Kp;
+    float Ki;
+    float Kd;
+    float setpoint;
+    float integral;
+    float last_error;
+};
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
@@ -154,30 +167,41 @@ void MX_FREERTOS_Init(void) {
 void StartDefaultTask(void *argument)
 {
   /* USER CODE BEGIN StartDefaultTask */
-  int   dir = 0;
-  float spd = 0;
-
-  HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_4);
-  __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, 1500);   // 上电居中
-
-  uint32_t tick = osKernelGetTickCount();
-  for(;;)
-  {
-    // K1: 切换方向   K2: 加速   K3: 减速   K4: 停止/复位
-    if (HAL_GPIO_ReadPin(K1_GPIO_Port, K1_Pin)==GPIO_PIN_RESET) { dir = dir > 0 ? -1 : 1; }
-    if (HAL_GPIO_ReadPin(K2_GPIO_Port, K2_Pin)==GPIO_PIN_RESET) { spd += 0.1f; if (spd > 1) spd = 1; }
-    if (HAL_GPIO_ReadPin(K3_GPIO_Port, K3_Pin)==GPIO_PIN_RESET) { spd -= 0.1f; if (spd < -1) spd = -1; }
-    if (HAL_GPIO_ReadPin(K4_GPIO_Port, K4_Pin)==GPIO_PIN_RESET) { dir = 0; spd = 0; }
-    uint32_t flags = osThreadFlagsWait(0x0F, osFlagsWaitAny, 0);
-    if (flags & 0x01) { dir = dir > 0 ? -1 : 1; }
-    if (flags & 0x02) { spd += 0.1f; if (spd > 1) spd = 1; }
-    if (flags & 0x04) { spd -= 0.1f; if (spd < 0) spd = 0; }
-    if (flags & 0x08) { dir = 0; spd = 0; }
-    Servo_SetSpeed(dir, spd);
-
-    tick += 50;
-    osDelayUntil(tick);   // 每 50ms 扫描一次
-  }
+  /* Infinite loop */
+    int dir = 1; float spd = 0;
+    HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_4);
+    __HAL_TIM_SetCompare(&htim1, TIM_CHANNEL_4, 1500);
+    
+    int mpuok = MPU_init();
+    while (!mpuok && osKernelGetTickCount() < 3000)
+    {
+        osDelay(500);
+        mpuok = MPU_init();
+    }
+    
+    PID_Inc pid = {
+        .Kp = 2.0f,
+        .Ki = 0.1f,
+        .Kd = 0.5f,
+        .setpoint = g_sp
+    };
+    uint32_t tick = osKernelGetTickCount();
+    while (1) {
+        if (mpuok)
+        {
+            MPU_getdata();                                                // 1 数据读取
+            printf("%.1f, %.1f\n", g_sp, fAZ);
+        }
+        float angle = fAZ;
+        float out = PID_Inc_Calc(&pid, angle);                            // 2 PID计算输出
+        float pw = 1500 + out;
+        if (pw > 2000) pw = 2000;
+        if (pw < 1000) pw = 1000;
+        TIM1->CCR4 = (uint16_t)(pw);                                      // 3 控制执行
+        
+        tick += 10;
+        osDelayUntil(tick);                                               // 4 延时等待姿态变化
+    }
   /* USER CODE END StartDefaultTask */
 }
 
@@ -214,22 +238,21 @@ void StartKeyTask(void *argument)
       // }
       // last_stable_keys = stable_keys;
 
-      // uint8_t key_state = 0;
-      // if ((key_state & 0x03) == 0x01) { // 检测到按键按下事件
-      //     if (key_state & 0x01) { // K1: 切换方向
-      //         // 这里可以发送事件或设置标志位，通知 defaultTask 更新舵机状态
-      //         osThreadFlagsSet(defaultTaskHandle, 0x01);
-      //     }
-      //     else if (key_state & 0x02) { // K2: 加速
-      //         osThreadFlagsSet(defaultTaskHandle, 0x02);
-      //     }
-      //     else if (key_state & 0x04) { // K3: 减速
-      //         osThreadFlagsSet(defaultTaskHandle, 0x04);
-      //     }
-      //     else if (key_state & 0x08) { // K4: 停止/复位
-      //         osThreadFlagsSet(defaultTaskHandle, 0x08);
-      //     }
-      // }
+      uint8_t key_state = 0;
+      if ((key_state & 0x03) == 0x01) {
+          if (key_state & 0x01) { // K1: 正向调速/增加预设角
+              osThreadFlagsSet(defaultTaskHandle, 0x01);
+          }
+          else if (key_state & 0x02) { // K2: 加速
+              osThreadFlagsSet(defaultTaskHandle, 0x02);
+          }
+          else if (key_state & 0x04) { // K3: 切换闭环角度控制
+              osThreadFlagsSet(defaultTaskHandle, 0x04);
+          }
+          else if (key_state & 0x08) { // K4: 反向调速/减小预设角
+              osThreadFlagsSet(defaultTaskHandle, 0x08);
+          }
+      }
     osDelay(1);
   }
   /* USER CODE END StartKeyTask */
