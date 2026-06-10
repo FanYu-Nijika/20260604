@@ -1,0 +1,4586 @@
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"inv_mpu.c"
+  16              		.text
+  17              		.section	.text.get_accel_prod_shift,"ax",%progbits
+  18              		.align	1
+  19              		.syntax unified
+  20              		.thumb
+  21              		.thumb_func
+  23              	get_accel_prod_shift:
+  24              		@ args = 0, pretend = 0, frame = 8
+  25              		@ frame_needed = 0, uses_anonymous_args = 0
+  26 0000 10B5     		push	{r4, lr}
+  27 0002 82B0     		sub	sp, sp, #8
+  28 0004 0446     		mov	r4, r0
+  29 0006 2E4B     		ldr	r3, .L12
+  30 0008 5868     		ldr	r0, [r3, #4]
+  31 000a 01AB     		add	r3, sp, #4
+  32 000c 0422     		movs	r2, #4
+  33 000e 0D21     		movs	r1, #13
+  34 0010 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+  35 0012 FFF7FEFF 		bl	i2cread
+  36 0016 0028     		cmp	r0, #0
+  37 0018 4FD1     		bne	.L9
+  38 001a 9DF80420 		ldrb	r2, [sp, #4]	@ zero_extendqisi2
+  39 001e D210     		asrs	r2, r2, #3
+  40 0020 02F01C02 		and	r2, r2, #28
+  41 0024 9DF80730 		ldrb	r3, [sp, #7]	@ zero_extendqisi2
+  42 0028 C3F30111 		ubfx	r1, r3, #4, #2
+  43 002c 0A43     		orrs	r2, r2, r1
+  44 002e 8DF80020 		strb	r2, [sp]
+  45 0032 9DF80520 		ldrb	r2, [sp, #5]	@ zero_extendqisi2
+  46 0036 D210     		asrs	r2, r2, #3
+  47 0038 02F01C02 		and	r2, r2, #28
+  48 003c C3F38101 		ubfx	r1, r3, #2, #2
+  49 0040 0A43     		orrs	r2, r2, r1
+  50 0042 8DF80120 		strb	r2, [sp, #1]
+  51 0046 9DF80620 		ldrb	r2, [sp, #6]	@ zero_extendqisi2
+  52 004a D210     		asrs	r2, r2, #3
+  53 004c 02F01C02 		and	r2, r2, #28
+  54 0050 03F00303 		and	r3, r3, #3
+  55 0054 1343     		orrs	r3, r3, r2
+  56 0056 8DF80230 		strb	r3, [sp, #2]
+  57 005a 0146     		mov	r1, r0
+  58 005c 1BE0     		b	.L3
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 2
+
+
+  59              	.L4:
+  60 005e 04EB810C 		add	ip, r4, r1, lsl #2
+  61 0062 184B     		ldr	r3, .L12+4
+  62 0064 CCF80030 		str	r3, [ip]	@ float
+  63 0068 07E0     		b	.L6
+  64              	.L7:
+  65 006a DCED007A 		vldr.32	s15, [ip]
+  66 006e 9FED167A 		vldr.32	s14, .L12+8
+  67 0072 67EE877A 		vmul.f32	s15, s15, s14
+  68 0076 CCED007A 		vstr.32	s15, [ip]
+  69              	.L6:
+  70 007a 00F10803 		add	r3, r0, #8
+  71 007e 0DEB0302 		add	r2, sp, r3
+  72 0082 12F8083C 		ldrb	r3, [r2, #-8]	@ zero_extendqisi2
+  73 0086 013B     		subs	r3, r3, #1
+  74 0088 DBB2     		uxtb	r3, r3
+  75 008a 02F8083C 		strb	r3, [r2, #-8]
+  76 008e 002B     		cmp	r3, #0
+  77 0090 EBD1     		bne	.L7
+  78              	.L5:
+  79 0092 0131     		adds	r1, r1, #1
+  80 0094 C9B2     		uxtb	r1, r1
+  81              	.L3:
+  82 0096 0229     		cmp	r1, #2
+  83 0098 0CD8     		bhi	.L11
+  84 009a 0846     		mov	r0, r1
+  85 009c 01F10803 		add	r3, r1, #8
+  86 00a0 6B44     		add	r3, sp, r3
+  87 00a2 13F8083C 		ldrb	r3, [r3, #-8]	@ zero_extendqisi2
+  88 00a6 002B     		cmp	r3, #0
+  89 00a8 D9D1     		bne	.L4
+  90 00aa 04EB8103 		add	r3, r4, r1, lsl #2
+  91 00ae 0022     		movs	r2, #0
+  92 00b0 1A60     		str	r2, [r3]	@ float
+  93 00b2 EEE7     		b	.L5
+  94              	.L11:
+  95 00b4 0020     		movs	r0, #0
+  96              	.L1:
+  97 00b6 02B0     		add	sp, sp, #8
+  98              		@ sp needed
+  99 00b8 10BD     		pop	{r4, pc}
+ 100              	.L9:
+ 101 00ba 0720     		movs	r0, #7
+ 102 00bc FBE7     		b	.L1
+ 103              	.L13:
+ 104 00be 00BF     		.align	2
+ 105              	.L12:
+ 106 00c0 00000000 		.word	st
+ 107 00c4 7B14AE3E 		.word	1051595899
+ 108 00c8 1D5A843F 		.word	1065638429
+ 110              		.section	.text.accel_self_test,"ax",%progbits
+ 111              		.align	1
+ 112              		.syntax unified
+ 113              		.thumb
+ 114              		.thumb_func
+ 116              	accel_self_test:
+ 117              		@ args = 0, pretend = 0, frame = 16
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 3
+
+
+ 118              		@ frame_needed = 0, uses_anonymous_args = 0
+ 119 0000 30B5     		push	{r4, r5, lr}
+ 120 0002 85B0     		sub	sp, sp, #20
+ 121 0004 0546     		mov	r5, r0
+ 122 0006 0C46     		mov	r4, r1
+ 123 0008 01A8     		add	r0, sp, #4
+ 124 000a FFF7FEFF 		bl	get_accel_prod_shift
+ 125 000e 0020     		movs	r0, #0
+ 126 0010 0246     		mov	r2, r0
+ 127 0012 11E0     		b	.L15
+ 128              	.L16:
+ 129 0014 9FED217A 		vldr.32	s14, .L25
+ 130 0018 F4EEC77A 		vcmpe.f32	s15, s14
+ 131 001c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 132 0020 06D4     		bmi	.L19
+ 133 0022 9FED1F7A 		vldr.32	s14, .L25+4
+ 134 0026 F4EEC77A 		vcmpe.f32	s15, s14
+ 135 002a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 136 002e 02DD     		ble	.L17
+ 137              	.L19:
+ 138 0030 0123     		movs	r3, #1
+ 139 0032 9340     		lsls	r3, r3, r2
+ 140 0034 1843     		orrs	r0, r0, r3
+ 141              	.L17:
+ 142 0036 0132     		adds	r2, r2, #1
+ 143              	.L15:
+ 144 0038 022A     		cmp	r2, #2
+ 145 003a 2CDC     		bgt	.L24
+ 146 003c 55F82230 		ldr	r3, [r5, r2, lsl #2]
+ 147 0040 54F82210 		ldr	r1, [r4, r2, lsl #2]
+ 148 0044 5B1A     		subs	r3, r3, r1
+ 149 0046 002B     		cmp	r3, #0
+ 150 0048 B8BF     		it	lt
+ 151 004a 5B42     		rsblt	r3, r3, #0
+ 152 004c 07EE903A 		vmov	s15, r3	@ int
+ 153 0050 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 154 0054 9FED137A 		vldr.32	s14, .L25+8
+ 155 0058 67EE877A 		vmul.f32	s15, s15, s14
+ 156 005c 04AB     		add	r3, sp, #16
+ 157 005e 03EB8203 		add	r3, r3, r2, lsl #2
+ 158 0062 53ED036A 		vldr.32	s13, [r3, #-12]
+ 159 0066 F5EE406A 		vcmp.f32	s13, #0
+ 160 006a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 161 006e D1D0     		beq	.L16
+ 162 0070 87EEA67A 		vdiv.f32	s14, s15, s13
+ 163 0074 F7EE007A 		vmov.f32	s15, #1.0e+0
+ 164 0078 77EE677A 		vsub.f32	s15, s14, s15
+ 165 007c F0EEE77A 		vabs.f32	s15, s15
+ 166 0080 9FED097A 		vldr.32	s14, .L25+12
+ 167 0084 F4EEC77A 		vcmpe.f32	s15, s14
+ 168 0088 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 169 008c D3DD     		ble	.L17
+ 170 008e 0123     		movs	r3, #1
+ 171 0090 9340     		lsls	r3, r3, r2
+ 172 0092 1843     		orrs	r0, r0, r3
+ 173 0094 CFE7     		b	.L17
+ 174              	.L24:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 4
+
+
+ 175 0096 05B0     		add	sp, sp, #20
+ 176              		@ sp needed
+ 177 0098 30BD     		pop	{r4, r5, pc}
+ 178              	.L26:
+ 179 009a 00BF     		.align	2
+ 180              	.L25:
+ 181 009c 9A99993E 		.word	1050253722
+ 182 00a0 3333733F 		.word	1064514355
+ 183 00a4 00008037 		.word	931135488
+ 184 00a8 295C0F3E 		.word	1041194025
+ 186              		.section	.text.gyro_self_test,"ax",%progbits
+ 187              		.align	1
+ 188              		.syntax unified
+ 189              		.thumb
+ 190              		.thumb_func
+ 192              	gyro_self_test:
+ 193              		@ args = 0, pretend = 0, frame = 8
+ 194              		@ frame_needed = 0, uses_anonymous_args = 0
+ 195 0000 30B5     		push	{r4, r5, lr}
+ 196 0002 83B0     		sub	sp, sp, #12
+ 197 0004 0446     		mov	r4, r0
+ 198 0006 0D46     		mov	r5, r1
+ 199 0008 394B     		ldr	r3, .L44
+ 200 000a 5868     		ldr	r0, [r3, #4]
+ 201 000c 01AB     		add	r3, sp, #4
+ 202 000e 0322     		movs	r2, #3
+ 203 0010 0D21     		movs	r1, #13
+ 204 0012 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 205 0014 FFF7FEFF 		bl	i2cread
+ 206 0018 0028     		cmp	r0, #0
+ 207 001a 65D1     		bne	.L38
+ 208 001c 9DF80430 		ldrb	r3, [sp, #4]	@ zero_extendqisi2
+ 209 0020 03F01F03 		and	r3, r3, #31
+ 210 0024 8DF80430 		strb	r3, [sp, #4]
+ 211 0028 9DF80530 		ldrb	r3, [sp, #5]	@ zero_extendqisi2
+ 212 002c 03F01F03 		and	r3, r3, #31
+ 213 0030 8DF80530 		strb	r3, [sp, #5]
+ 214 0034 9DF80630 		ldrb	r3, [sp, #6]	@ zero_extendqisi2
+ 215 0038 03F01F03 		and	r3, r3, #31
+ 216 003c 8DF80630 		strb	r3, [sp, #6]
+ 217 0040 0246     		mov	r2, r0
+ 218 0042 29E0     		b	.L29
+ 219              	.L32:
+ 220 0044 DFED2B6A 		vldr.32	s13, .L44+4
+ 221 0048 27EE267A 		vmul.f32	s14, s14, s13
+ 222              	.L30:
+ 223 004c 02F10803 		add	r3, r2, #8
+ 224 0050 0DEB0301 		add	r1, sp, r3
+ 225 0054 11F8043C 		ldrb	r3, [r1, #-4]	@ zero_extendqisi2
+ 226 0058 013B     		subs	r3, r3, #1
+ 227 005a DBB2     		uxtb	r3, r3
+ 228 005c 01F8043C 		strb	r3, [r1, #-4]
+ 229 0060 002B     		cmp	r3, #0
+ 230 0062 EFD1     		bne	.L32
+ 231 0064 C7EE876A 		vdiv.f32	s13, s15, s14
+ 232 0068 F7EE007A 		vmov.f32	s15, #1.0e+0
+ 233 006c 76EEE77A 		vsub.f32	s15, s13, s15
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 5
+
+
+ 234 0070 F0EEE77A 		vabs.f32	s15, s15
+ 235 0074 9FED207A 		vldr.32	s14, .L44+8
+ 236 0078 F4EEC77A 		vcmpe.f32	s15, s14
+ 237 007c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 238 0080 09DD     		ble	.L33
+ 239 0082 0123     		movs	r3, #1
+ 240 0084 9340     		lsls	r3, r3, r2
+ 241 0086 1843     		orrs	r0, r0, r3
+ 242 0088 05E0     		b	.L33
+ 243              	.L43:
+ 244 008a B3EE097A 		vmov.f32	s14, #2.5e+1
+ 245 008e DDE7     		b	.L30
+ 246              	.L35:
+ 247 0090 0123     		movs	r3, #1
+ 248 0092 9340     		lsls	r3, r3, r2
+ 249 0094 1843     		orrs	r0, r0, r3
+ 250              	.L33:
+ 251 0096 0132     		adds	r2, r2, #1
+ 252              	.L29:
+ 253 0098 022A     		cmp	r2, #2
+ 254 009a 26DC     		bgt	.L27
+ 255 009c 54F82230 		ldr	r3, [r4, r2, lsl #2]
+ 256 00a0 55F82210 		ldr	r1, [r5, r2, lsl #2]
+ 257 00a4 5B1A     		subs	r3, r3, r1
+ 258 00a6 002B     		cmp	r3, #0
+ 259 00a8 B8BF     		it	lt
+ 260 00aa 5B42     		rsblt	r3, r3, #0
+ 261 00ac 07EE903A 		vmov	s15, r3	@ int
+ 262 00b0 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 263 00b4 9FED117A 		vldr.32	s14, .L44+12
+ 264 00b8 67EE877A 		vmul.f32	s15, s15, s14
+ 265 00bc 02F10803 		add	r3, r2, #8
+ 266 00c0 6B44     		add	r3, sp, r3
+ 267 00c2 13F8043C 		ldrb	r3, [r3, #-4]	@ zero_extendqisi2
+ 268 00c6 002B     		cmp	r3, #0
+ 269 00c8 DFD1     		bne	.L43
+ 270 00ca B2EE047A 		vmov.f32	s14, #1.0e+1
+ 271 00ce F4EEC77A 		vcmpe.f32	s15, s14
+ 272 00d2 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 273 00d6 DBD4     		bmi	.L35
+ 274 00d8 9FED097A 		vldr.32	s14, .L44+16
+ 275 00dc F4EEC77A 		vcmpe.f32	s15, s14
+ 276 00e0 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 277 00e4 D7DD     		ble	.L33
+ 278 00e6 D3E7     		b	.L35
+ 279              	.L38:
+ 280 00e8 0720     		movs	r0, #7
+ 281              	.L27:
+ 282 00ea 03B0     		add	sp, sp, #12
+ 283              		@ sp needed
+ 284 00ec 30BD     		pop	{r4, r5, pc}
+ 285              	.L45:
+ 286 00ee 00BF     		.align	2
+ 287              	.L44:
+ 288 00f0 00000000 		.word	st
+ 289 00f4 54E3853F 		.word	1065739092
+ 290 00f8 295C0F3E 		.word	1041194025
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 6
+
+
+ 291 00fc 00008037 		.word	931135488
+ 292 0100 0000D242 		.word	1121058816
+ 294              		.section	.text.set_int_enable,"ax",%progbits
+ 295              		.align	1
+ 296              		.syntax unified
+ 297              		.thumb
+ 298              		.thumb_func
+ 300              	set_int_enable:
+ 301              		@ args = 0, pretend = 0, frame = 8
+ 302              		@ frame_needed = 0, uses_anonymous_args = 0
+ 303 0000 00B5     		push	{lr}
+ 304 0002 83B0     		sub	sp, sp, #12
+ 305 0004 214B     		ldr	r3, .L58
+ 306 0006 93F82430 		ldrb	r3, [r3, #36]	@ zero_extendqisi2
+ 307 000a BBB1     		cbz	r3, .L47
+ 308 000c 98B1     		cbz	r0, .L48
+ 309 000e 0223     		movs	r3, #2
+ 310 0010 8DF80730 		strb	r3, [sp, #7]
+ 311              	.L49:
+ 312 0014 1D4B     		ldr	r3, .L58
+ 313 0016 5868     		ldr	r0, [r3, #4]
+ 314 0018 1968     		ldr	r1, [r3]
+ 315 001a 0DF10703 		add	r3, sp, #7
+ 316 001e 0122     		movs	r2, #1
+ 317 0020 C97B     		ldrb	r1, [r1, #15]	@ zero_extendqisi2
+ 318 0022 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 319 0024 FFF7FEFF 		bl	i2cwrite
+ 320 0028 28BB     		cbnz	r0, .L53
+ 321 002a 9DF80720 		ldrb	r2, [sp, #7]	@ zero_extendqisi2
+ 322 002e 174B     		ldr	r3, .L58
+ 323 0030 5A74     		strb	r2, [r3, #17]
+ 324              	.L46:
+ 325 0032 03B0     		add	sp, sp, #12
+ 326              		@ sp needed
+ 327 0034 00BD     		pop	{pc}
+ 328              	.L48:
+ 329 0036 8DF80700 		strb	r0, [sp, #7]
+ 330 003a EBE7     		b	.L49
+ 331              	.L47:
+ 332 003c 134B     		ldr	r3, .L58
+ 333 003e 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 334 0040 E3B1     		cbz	r3, .L54
+ 335 0042 30B1     		cbz	r0, .L51
+ 336 0044 114B     		ldr	r3, .L58
+ 337 0046 5B7C     		ldrb	r3, [r3, #17]	@ zero_extendqisi2
+ 338 0048 DBB9     		cbnz	r3, .L55
+ 339 004a 0123     		movs	r3, #1
+ 340 004c 8DF80730 		strb	r3, [sp, #7]
+ 341 0050 01E0     		b	.L52
+ 342              	.L51:
+ 343 0052 8DF80700 		strb	r0, [sp, #7]
+ 344              	.L52:
+ 345 0056 0D4B     		ldr	r3, .L58
+ 346 0058 5868     		ldr	r0, [r3, #4]
+ 347 005a 1968     		ldr	r1, [r3]
+ 348 005c 0DF10703 		add	r3, sp, #7
+ 349 0060 0122     		movs	r2, #1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 7
+
+
+ 350 0062 C97B     		ldrb	r1, [r1, #15]	@ zero_extendqisi2
+ 351 0064 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 352 0066 FFF7FEFF 		bl	i2cwrite
+ 353 006a 60B9     		cbnz	r0, .L56
+ 354 006c 9DF80720 		ldrb	r2, [sp, #7]	@ zero_extendqisi2
+ 355 0070 064B     		ldr	r3, .L58
+ 356 0072 5A74     		strb	r2, [r3, #17]
+ 357 0074 DDE7     		b	.L46
+ 358              	.L53:
+ 359 0076 4FF0FF30 		mov	r0, #-1
+ 360 007a DAE7     		b	.L46
+ 361              	.L54:
+ 362 007c 4FF0FF30 		mov	r0, #-1
+ 363 0080 D7E7     		b	.L46
+ 364              	.L55:
+ 365 0082 0020     		movs	r0, #0
+ 366 0084 D5E7     		b	.L46
+ 367              	.L56:
+ 368 0086 4FF0FF30 		mov	r0, #-1
+ 369 008a D2E7     		b	.L46
+ 370              	.L59:
+ 371              		.align	2
+ 372              	.L58:
+ 373 008c 00000000 		.word	st
+ 375              		.section	.text.get_ms,"ax",%progbits
+ 376              		.align	1
+ 377              		.global	get_ms
+ 378              		.syntax unified
+ 379              		.thumb
+ 380              		.thumb_func
+ 382              	get_ms:
+ 383              		@ args = 0, pretend = 0, frame = 0
+ 384              		@ frame_needed = 0, uses_anonymous_args = 0
+ 385 0000 10B5     		push	{r4, lr}
+ 386 0002 0446     		mov	r4, r0
+ 387 0004 FFF7FEFF 		bl	HAL_GetTick
+ 388 0008 2060     		str	r0, [r4]
+ 389 000a 10BD     		pop	{r4, pc}
+ 391              		.section	.text.delay_us,"ax",%progbits
+ 392              		.align	1
+ 393              		.global	delay_us
+ 394              		.syntax unified
+ 395              		.thumb
+ 396              		.thumb_func
+ 398              	delay_us:
+ 399              		@ args = 0, pretend = 0, frame = 0
+ 400              		@ frame_needed = 0, uses_anonymous_args = 0
+ 401              		@ link register save eliminated.
+ 402 0000 03E0     		b	.L63
+ 403              	.L64:
+ 404 0002 0133     		adds	r3, r3, #1
+ 405 0004 DBB2     		uxtb	r3, r3
+ 406              	.L65:
+ 407 0006 092B     		cmp	r3, #9
+ 408 0008 FBD9     		bls	.L64
+ 409              	.L63:
+ 410 000a 0138     		subs	r0, r0, #1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 8
+
+
+ 411 000c B0F1FF3F 		cmp	r0, #-1
+ 412 0010 01D0     		beq	.L67
+ 413 0012 0023     		movs	r3, #0
+ 414 0014 F7E7     		b	.L65
+ 415              	.L67:
+ 416 0016 7047     		bx	lr
+ 418              		.section	.text.delay_ms,"ax",%progbits
+ 419              		.align	1
+ 420              		.global	delay_ms
+ 421              		.syntax unified
+ 422              		.thumb
+ 423              		.thumb_func
+ 425              	delay_ms:
+ 426              		@ args = 0, pretend = 0, frame = 0
+ 427              		@ frame_needed = 0, uses_anonymous_args = 0
+ 428 0000 08B5     		push	{r3, lr}
+ 429 0002 FFF7FEFF 		bl	HAL_Delay
+ 430 0006 08BD     		pop	{r3, pc}
+ 432              		.section	.text.get_st_biases,"ax",%progbits
+ 433              		.align	1
+ 434              		.syntax unified
+ 435              		.thumb
+ 436              		.thumb_func
+ 438              	get_st_biases:
+ 439              		@ args = 0, pretend = 0, frame = 32
+ 440              		@ frame_needed = 0, uses_anonymous_args = 0
+ 441 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 442 0004 88B0     		sub	sp, sp, #32
+ 443 0006 0546     		mov	r5, r0
+ 444 0008 0C46     		mov	r4, r1
+ 445 000a 1646     		mov	r6, r2
+ 446 000c 0123     		movs	r3, #1
+ 447 000e 8DF81430 		strb	r3, [sp, #20]
+ 448 0012 0023     		movs	r3, #0
+ 449 0014 8DF81530 		strb	r3, [sp, #21]
+ 450 0018 854B     		ldr	r3, .L105
+ 451 001a 5868     		ldr	r0, [r3, #4]
+ 452 001c 1968     		ldr	r1, [r3]
+ 453 001e 05AB     		add	r3, sp, #20
+ 454 0020 0222     		movs	r2, #2
+ 455 0022 897C     		ldrb	r1, [r1, #18]	@ zero_extendqisi2
+ 456 0024 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 457 0026 FFF7FEFF 		bl	i2cwrite
+ 458 002a 0028     		cmp	r0, #0
+ 459 002c 40F0D281 		bne	.L84
+ 460 0030 C820     		movs	r0, #200
+ 461 0032 FFF7FEFF 		bl	delay_ms
+ 462 0036 0023     		movs	r3, #0
+ 463 0038 8DF81430 		strb	r3, [sp, #20]
+ 464 003c 7C4B     		ldr	r3, .L105
+ 465 003e 5868     		ldr	r0, [r3, #4]
+ 466 0040 1968     		ldr	r1, [r3]
+ 467 0042 05AB     		add	r3, sp, #20
+ 468 0044 0122     		movs	r2, #1
+ 469 0046 C97B     		ldrb	r1, [r1, #15]	@ zero_extendqisi2
+ 470 0048 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 471 004a FFF7FEFF 		bl	i2cwrite
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 9
+
+
+ 472 004e 0028     		cmp	r0, #0
+ 473 0050 40F0C381 		bne	.L85
+ 474 0054 764B     		ldr	r3, .L105
+ 475 0056 5868     		ldr	r0, [r3, #4]
+ 476 0058 1968     		ldr	r1, [r3]
+ 477 005a 05AB     		add	r3, sp, #20
+ 478 005c 0122     		movs	r2, #1
+ 479 005e 4979     		ldrb	r1, [r1, #5]	@ zero_extendqisi2
+ 480 0060 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 481 0062 FFF7FEFF 		bl	i2cwrite
+ 482 0066 0028     		cmp	r0, #0
+ 483 0068 40F0BA81 		bne	.L86
+ 484 006c 704B     		ldr	r3, .L105
+ 485 006e 5868     		ldr	r0, [r3, #4]
+ 486 0070 1968     		ldr	r1, [r3]
+ 487 0072 05AB     		add	r3, sp, #20
+ 488 0074 0122     		movs	r2, #1
+ 489 0076 897C     		ldrb	r1, [r1, #18]	@ zero_extendqisi2
+ 490 0078 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 491 007a FFF7FEFF 		bl	i2cwrite
+ 492 007e 0028     		cmp	r0, #0
+ 493 0080 40F0B181 		bne	.L87
+ 494 0084 6A4B     		ldr	r3, .L105
+ 495 0086 5868     		ldr	r0, [r3, #4]
+ 496 0088 1968     		ldr	r1, [r3]
+ 497 008a 05AB     		add	r3, sp, #20
+ 498 008c 0122     		movs	r2, #1
+ 499 008e C97D     		ldrb	r1, [r1, #23]	@ zero_extendqisi2
+ 500 0090 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 501 0092 FFF7FEFF 		bl	i2cwrite
+ 502 0096 0028     		cmp	r0, #0
+ 503 0098 40F0A881 		bne	.L88
+ 504 009c 644B     		ldr	r3, .L105
+ 505 009e 5868     		ldr	r0, [r3, #4]
+ 506 00a0 1968     		ldr	r1, [r3]
+ 507 00a2 05AB     		add	r3, sp, #20
+ 508 00a4 0122     		movs	r2, #1
+ 509 00a6 0979     		ldrb	r1, [r1, #4]	@ zero_extendqisi2
+ 510 00a8 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 511 00aa FFF7FEFF 		bl	i2cwrite
+ 512 00ae 0028     		cmp	r0, #0
+ 513 00b0 40F09F81 		bne	.L89
+ 514 00b4 0C23     		movs	r3, #12
+ 515 00b6 8DF81430 		strb	r3, [sp, #20]
+ 516 00ba 5D4B     		ldr	r3, .L105
+ 517 00bc 5868     		ldr	r0, [r3, #4]
+ 518 00be 1968     		ldr	r1, [r3]
+ 519 00c0 05AB     		add	r3, sp, #20
+ 520 00c2 0122     		movs	r2, #1
+ 521 00c4 0979     		ldrb	r1, [r1, #4]	@ zero_extendqisi2
+ 522 00c6 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 523 00c8 FFF7FEFF 		bl	i2cwrite
+ 524 00cc 0028     		cmp	r0, #0
+ 525 00ce 40F09381 		bne	.L90
+ 526 00d2 0F20     		movs	r0, #15
+ 527 00d4 FFF7FEFF 		bl	delay_ms
+ 528 00d8 554B     		ldr	r3, .L105
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 10
+
+
+ 529 00da 9A6A     		ldr	r2, [r3, #40]
+ 530 00dc 527A     		ldrb	r2, [r2, #9]	@ zero_extendqisi2
+ 531 00de 8DF81420 		strb	r2, [sp, #20]
+ 532 00e2 5868     		ldr	r0, [r3, #4]
+ 533 00e4 1968     		ldr	r1, [r3]
+ 534 00e6 05AB     		add	r3, sp, #20
+ 535 00e8 0122     		movs	r2, #1
+ 536 00ea 8978     		ldrb	r1, [r1, #2]	@ zero_extendqisi2
+ 537 00ec 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 538 00ee FFF7FEFF 		bl	i2cwrite
+ 539 00f2 0028     		cmp	r0, #0
+ 540 00f4 40F08381 		bne	.L91
+ 541 00f8 4D4B     		ldr	r3, .L105
+ 542 00fa 9A6A     		ldr	r2, [r3, #40]
+ 543 00fc 127A     		ldrb	r2, [r2, #8]	@ zero_extendqisi2
+ 544 00fe 8DF81420 		strb	r2, [sp, #20]
+ 545 0102 5868     		ldr	r0, [r3, #4]
+ 546 0104 1968     		ldr	r1, [r3]
+ 547 0106 05AB     		add	r3, sp, #20
+ 548 0108 0122     		movs	r2, #1
+ 549 010a 4978     		ldrb	r1, [r1, #1]	@ zero_extendqisi2
+ 550 010c 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 551 010e FFF7FEFF 		bl	i2cwrite
+ 552 0112 0028     		cmp	r0, #0
+ 553 0114 40F07681 		bne	.L92
+ 554 0118 002E     		cmp	r6, #0
+ 555 011a 7AD0     		beq	.L72
+ 556 011c 444B     		ldr	r3, .L105
+ 557 011e 9B6A     		ldr	r3, [r3, #40]
+ 558 0120 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 559 0122 63F01F03 		orn	r3, r3, #31
+ 560 0126 8DF81430 		strb	r3, [sp, #20]
+ 561              	.L73:
+ 562 012a 414B     		ldr	r3, .L105
+ 563 012c 5868     		ldr	r0, [r3, #4]
+ 564 012e 1968     		ldr	r1, [r3]
+ 565 0130 05AB     		add	r3, sp, #20
+ 566 0132 0122     		movs	r2, #1
+ 567 0134 8979     		ldrb	r1, [r1, #6]	@ zero_extendqisi2
+ 568 0136 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 569 0138 FFF7FEFF 		bl	i2cwrite
+ 570 013c 0028     		cmp	r0, #0
+ 571 013e 40F06481 		bne	.L93
+ 572 0142 002E     		cmp	r6, #0
+ 573 0144 6BD0     		beq	.L74
+ 574 0146 3A4B     		ldr	r3, .L105
+ 575 0148 9B6A     		ldr	r3, [r3, #40]
+ 576 014a DB7A     		ldrb	r3, [r3, #11]	@ zero_extendqisi2
+ 577 014c 63F01F03 		orn	r3, r3, #31
+ 578 0150 8DF81430 		strb	r3, [sp, #20]
+ 579              	.L75:
+ 580 0154 364B     		ldr	r3, .L105
+ 581 0156 5868     		ldr	r0, [r3, #4]
+ 582 0158 1968     		ldr	r1, [r3]
+ 583 015a 05AB     		add	r3, sp, #20
+ 584 015c 0122     		movs	r2, #1
+ 585 015e C979     		ldrb	r1, [r1, #7]	@ zero_extendqisi2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 11
+
+
+ 586 0160 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 587 0162 FFF7FEFF 		bl	i2cwrite
+ 588 0166 0028     		cmp	r0, #0
+ 589 0168 40F05281 		bne	.L94
+ 590 016c 002E     		cmp	r6, #0
+ 591 016e 5AD1     		bne	.L100
+ 592              	.L76:
+ 593 0170 4023     		movs	r3, #64
+ 594 0172 8DF81430 		strb	r3, [sp, #20]
+ 595 0176 2E4B     		ldr	r3, .L105
+ 596 0178 5868     		ldr	r0, [r3, #4]
+ 597 017a 1968     		ldr	r1, [r3]
+ 598 017c 05AB     		add	r3, sp, #20
+ 599 017e 0122     		movs	r2, #1
+ 600 0180 0979     		ldrb	r1, [r1, #4]	@ zero_extendqisi2
+ 601 0182 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 602 0184 FFF7FEFF 		bl	i2cwrite
+ 603 0188 0028     		cmp	r0, #0
+ 604 018a 40F04481 		bne	.L95
+ 605 018e 7823     		movs	r3, #120
+ 606 0190 8DF81430 		strb	r3, [sp, #20]
+ 607 0194 264B     		ldr	r3, .L105
+ 608 0196 5868     		ldr	r0, [r3, #4]
+ 609 0198 1968     		ldr	r1, [r3]
+ 610 019a 05AB     		add	r3, sp, #20
+ 611 019c 0122     		movs	r2, #1
+ 612 019e 4979     		ldrb	r1, [r1, #5]	@ zero_extendqisi2
+ 613 01a0 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 614 01a2 FFF7FEFF 		bl	i2cwrite
+ 615 01a6 0028     		cmp	r0, #0
+ 616 01a8 40F03881 		bne	.L96
+ 617 01ac 3220     		movs	r0, #50
+ 618 01ae FFF7FEFF 		bl	delay_ms
+ 619 01b2 0023     		movs	r3, #0
+ 620 01b4 8DF81430 		strb	r3, [sp, #20]
+ 621 01b8 1D4B     		ldr	r3, .L105
+ 622 01ba 5868     		ldr	r0, [r3, #4]
+ 623 01bc 1968     		ldr	r1, [r3]
+ 624 01be 05AB     		add	r3, sp, #20
+ 625 01c0 0122     		movs	r2, #1
+ 626 01c2 4979     		ldrb	r1, [r1, #5]	@ zero_extendqisi2
+ 627 01c4 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 628 01c6 FFF7FEFF 		bl	i2cwrite
+ 629 01ca 0028     		cmp	r0, #0
+ 630 01cc 40F02981 		bne	.L97
+ 631 01d0 174B     		ldr	r3, .L105
+ 632 01d2 5868     		ldr	r0, [r3, #4]
+ 633 01d4 1968     		ldr	r1, [r3]
+ 634 01d6 05AB     		add	r3, sp, #20
+ 635 01d8 0222     		movs	r2, #2
+ 636 01da 897A     		ldrb	r1, [r1, #10]	@ zero_extendqisi2
+ 637 01dc 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 638 01de FFF7FEFF 		bl	i2cread
+ 639 01e2 0028     		cmp	r0, #0
+ 640 01e4 40F02081 		bne	.L98
+ 641 01e8 9DF81430 		ldrb	r3, [sp, #20]	@ zero_extendqisi2
+ 642 01ec 9DF81570 		ldrb	r7, [sp, #21]	@ zero_extendqisi2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 12
+
+
+ 643 01f0 47EA0327 		orr	r7, r7, r3, lsl #8
+ 644 01f4 0F4B     		ldr	r3, .L105+4
+ 645 01f6 A3FB0737 		umull	r3, r7, r3, r7
+ 646 01fa FB08     		lsrs	r3, r7, #3
+ 647 01fc 9846     		mov	r8, r3
+ 648 01fe C7F3C707 		ubfx	r7, r7, #3, #8
+ 649 0202 0646     		mov	r6, r0
+ 650 0204 A860     		str	r0, [r5, #8]
+ 651 0206 6860     		str	r0, [r5, #4]
+ 652 0208 2860     		str	r0, [r5]
+ 653 020a A060     		str	r0, [r4, #8]
+ 654 020c 6060     		str	r0, [r4, #4]
+ 655 020e 2060     		str	r0, [r4]
+ 656 0210 5CE0     		b	.L77
+ 657              	.L72:
+ 658 0212 074B     		ldr	r3, .L105
+ 659 0214 9B6A     		ldr	r3, [r3, #40]
+ 660 0216 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 661 0218 8DF81430 		strb	r3, [sp, #20]
+ 662 021c 85E7     		b	.L73
+ 663              	.L74:
+ 664 021e 1823     		movs	r3, #24
+ 665 0220 8DF81430 		strb	r3, [sp, #20]
+ 666 0224 96E7     		b	.L75
+ 667              	.L100:
+ 668 0226 C820     		movs	r0, #200
+ 669 0228 FFF7FEFF 		bl	delay_ms
+ 670 022c A0E7     		b	.L76
+ 671              	.L106:
+ 672 022e 00BF     		.align	2
+ 673              	.L105:
+ 674 0230 00000000 		.word	st
+ 675 0234 ABAAAAAA 		.word	-1431655765
+ 676              	.L78:
+ 677 0238 9DF81430 		ldrb	r3, [sp, #20]	@ zero_extendqisi2
+ 678 023c 9DF81510 		ldrb	r1, [sp, #21]	@ zero_extendqisi2
+ 679 0240 41EA0321 		orr	r1, r1, r3, lsl #8
+ 680 0244 09B2     		sxth	r1, r1
+ 681 0246 ADF80410 		strh	r1, [sp, #4]	@ movhi
+ 682 024a 9DF81630 		ldrb	r3, [sp, #22]	@ zero_extendqisi2
+ 683 024e 9DF81720 		ldrb	r2, [sp, #23]	@ zero_extendqisi2
+ 684 0252 42EA0322 		orr	r2, r2, r3, lsl #8
+ 685 0256 12B2     		sxth	r2, r2
+ 686 0258 ADF80620 		strh	r2, [sp, #6]	@ movhi
+ 687 025c 9DF81800 		ldrb	r0, [sp, #24]	@ zero_extendqisi2
+ 688 0260 9DF81930 		ldrb	r3, [sp, #25]	@ zero_extendqisi2
+ 689 0264 43EA0023 		orr	r3, r3, r0, lsl #8
+ 690 0268 1BB2     		sxth	r3, r3
+ 691 026a ADF80830 		strh	r3, [sp, #8]	@ movhi
+ 692 026e 2068     		ldr	r0, [r4]
+ 693 0270 0844     		add	r0, r0, r1
+ 694 0272 2060     		str	r0, [r4]
+ 695 0274 6168     		ldr	r1, [r4, #4]
+ 696 0276 1144     		add	r1, r1, r2
+ 697 0278 6160     		str	r1, [r4, #4]
+ 698 027a A268     		ldr	r2, [r4, #8]
+ 699 027c 1A44     		add	r2, r2, r3
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 13
+
+
+ 700 027e A260     		str	r2, [r4, #8]
+ 701 0280 9DF81A30 		ldrb	r3, [sp, #26]	@ zero_extendqisi2
+ 702 0284 9DF81B10 		ldrb	r1, [sp, #27]	@ zero_extendqisi2
+ 703 0288 41EA0321 		orr	r1, r1, r3, lsl #8
+ 704 028c 09B2     		sxth	r1, r1
+ 705 028e ADF80C10 		strh	r1, [sp, #12]	@ movhi
+ 706 0292 9DF81C30 		ldrb	r3, [sp, #28]	@ zero_extendqisi2
+ 707 0296 9DF81D20 		ldrb	r2, [sp, #29]	@ zero_extendqisi2
+ 708 029a 42EA0322 		orr	r2, r2, r3, lsl #8
+ 709 029e 12B2     		sxth	r2, r2
+ 710 02a0 ADF80E20 		strh	r2, [sp, #14]	@ movhi
+ 711 02a4 9DF81E00 		ldrb	r0, [sp, #30]	@ zero_extendqisi2
+ 712 02a8 9DF81F30 		ldrb	r3, [sp, #31]	@ zero_extendqisi2
+ 713 02ac 43EA0023 		orr	r3, r3, r0, lsl #8
+ 714 02b0 1BB2     		sxth	r3, r3
+ 715 02b2 ADF81030 		strh	r3, [sp, #16]	@ movhi
+ 716 02b6 2868     		ldr	r0, [r5]
+ 717 02b8 0844     		add	r0, r0, r1
+ 718 02ba 2860     		str	r0, [r5]
+ 719 02bc 6968     		ldr	r1, [r5, #4]
+ 720 02be 1144     		add	r1, r1, r2
+ 721 02c0 6960     		str	r1, [r5, #4]
+ 722 02c2 AA68     		ldr	r2, [r5, #8]
+ 723 02c4 1A44     		add	r2, r2, r3
+ 724 02c6 AA60     		str	r2, [r5, #8]
+ 725 02c8 0136     		adds	r6, r6, #1
+ 726 02ca F6B2     		uxtb	r6, r6
+ 727              	.L77:
+ 728 02cc BE42     		cmp	r6, r7
+ 729 02ce 0FD2     		bcs	.L101
+ 730 02d0 574B     		ldr	r3, .L107
+ 731 02d2 5868     		ldr	r0, [r3, #4]
+ 732 02d4 1968     		ldr	r1, [r3]
+ 733 02d6 05AB     		add	r3, sp, #20
+ 734 02d8 0C22     		movs	r2, #12
+ 735 02da C97A     		ldrb	r1, [r1, #11]	@ zero_extendqisi2
+ 736 02dc 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 737 02de FFF7FEFF 		bl	i2cread
+ 738 02e2 0028     		cmp	r0, #0
+ 739 02e4 A8D0     		beq	.L78
+ 740 02e6 4FF0FF30 		mov	r0, #-1
+ 741              	.L70:
+ 742 02ea 08B0     		add	sp, sp, #32
+ 743              		@ sp needed
+ 744 02ec BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 745              	.L101:
+ 746 02f0 2968     		ldr	r1, [r5]
+ 747 02f2 8322     		movs	r2, #131
+ 748 02f4 0023     		movs	r3, #0
+ 749 02f6 0804     		lsls	r0, r1, #16
+ 750 02f8 0914     		asrs	r1, r1, #16
+ 751 02fa FFF7FEFF 		bl	__aeabi_ldivmod
+ 752 02fe 5FFA88F7 		uxtb	r7, r8
+ 753 0302 0026     		movs	r6, #0
+ 754 0304 3A46     		mov	r2, r7
+ 755 0306 3346     		mov	r3, r6
+ 756 0308 FFF7FEFF 		bl	__aeabi_ldivmod
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 14
+
+
+ 757 030c 2860     		str	r0, [r5]
+ 758 030e 6968     		ldr	r1, [r5, #4]
+ 759 0310 8322     		movs	r2, #131
+ 760 0312 0023     		movs	r3, #0
+ 761 0314 0804     		lsls	r0, r1, #16
+ 762 0316 0914     		asrs	r1, r1, #16
+ 763 0318 FFF7FEFF 		bl	__aeabi_ldivmod
+ 764 031c 3A46     		mov	r2, r7
+ 765 031e 3346     		mov	r3, r6
+ 766 0320 FFF7FEFF 		bl	__aeabi_ldivmod
+ 767 0324 6860     		str	r0, [r5, #4]
+ 768 0326 A968     		ldr	r1, [r5, #8]
+ 769 0328 8322     		movs	r2, #131
+ 770 032a 0023     		movs	r3, #0
+ 771 032c 0804     		lsls	r0, r1, #16
+ 772 032e 0914     		asrs	r1, r1, #16
+ 773 0330 FFF7FEFF 		bl	__aeabi_ldivmod
+ 774 0334 3A46     		mov	r2, r7
+ 775 0336 3346     		mov	r3, r6
+ 776 0338 FFF7FEFF 		bl	__aeabi_ldivmod
+ 777 033c A860     		str	r0, [r5, #8]
+ 778 033e 2068     		ldr	r0, [r4]
+ 779 0340 0314     		asrs	r3, r0, #16
+ 780 0342 0004     		lsls	r0, r0, #16
+ 781 0344 1946     		mov	r1, r3
+ 782 0346 B342     		cmp	r3, r6
+ 783 0348 2DDB     		blt	.L102
+ 784              	.L80:
+ 785 034a C00A     		lsrs	r0, r0, #11
+ 786 034c 3A46     		mov	r2, r7
+ 787 034e 3346     		mov	r3, r6
+ 788 0350 40EA4150 		orr	r0, r0, r1, lsl #21
+ 789 0354 C912     		asrs	r1, r1, #11
+ 790 0356 FFF7FEFF 		bl	__aeabi_ldivmod
+ 791 035a 2060     		str	r0, [r4]
+ 792 035c 6068     		ldr	r0, [r4, #4]
+ 793 035e 0314     		asrs	r3, r0, #16
+ 794 0360 0004     		lsls	r0, r0, #16
+ 795 0362 1946     		mov	r1, r3
+ 796 0364 002B     		cmp	r3, #0
+ 797 0366 24DB     		blt	.L103
+ 798              	.L81:
+ 799 0368 C00A     		lsrs	r0, r0, #11
+ 800 036a 3A46     		mov	r2, r7
+ 801 036c 3346     		mov	r3, r6
+ 802 036e 40EA4150 		orr	r0, r0, r1, lsl #21
+ 803 0372 C912     		asrs	r1, r1, #11
+ 804 0374 FFF7FEFF 		bl	__aeabi_ldivmod
+ 805 0378 6060     		str	r0, [r4, #4]
+ 806 037a A068     		ldr	r0, [r4, #8]
+ 807 037c 0314     		asrs	r3, r0, #16
+ 808 037e 0004     		lsls	r0, r0, #16
+ 809 0380 1946     		mov	r1, r3
+ 810 0382 002B     		cmp	r3, #0
+ 811 0384 1BDB     		blt	.L104
+ 812              	.L82:
+ 813 0386 C00A     		lsrs	r0, r0, #11
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 15
+
+
+ 814 0388 3A46     		mov	r2, r7
+ 815 038a 3346     		mov	r3, r6
+ 816 038c 40EA4150 		orr	r0, r0, r1, lsl #21
+ 817 0390 C912     		asrs	r1, r1, #11
+ 818 0392 FFF7FEFF 		bl	__aeabi_ldivmod
+ 819 0396 A060     		str	r0, [r4, #8]
+ 820 0398 0028     		cmp	r0, #0
+ 821 039a 16DD     		ble	.L83
+ 822 039c A0F58030 		sub	r0, r0, #65536
+ 823 03a0 A060     		str	r0, [r4, #8]
+ 824 03a2 0020     		movs	r0, #0
+ 825 03a4 A1E7     		b	.L70
+ 826              	.L102:
+ 827 03a6 40F2FF72 		movw	r2, #2047
+ 828 03aa 8018     		adds	r0, r0, r2
+ 829 03ac 43F10001 		adc	r1, r3, #0
+ 830 03b0 CBE7     		b	.L80
+ 831              	.L103:
+ 832 03b2 40F2FF72 		movw	r2, #2047
+ 833 03b6 8018     		adds	r0, r0, r2
+ 834 03b8 43F10001 		adc	r1, r3, #0
+ 835 03bc D4E7     		b	.L81
+ 836              	.L104:
+ 837 03be 40F2FF72 		movw	r2, #2047
+ 838 03c2 8018     		adds	r0, r0, r2
+ 839 03c4 43F10001 		adc	r1, r3, #0
+ 840 03c8 DDE7     		b	.L82
+ 841              	.L83:
+ 842 03ca 00F58030 		add	r0, r0, #65536
+ 843 03ce A060     		str	r0, [r4, #8]
+ 844 03d0 0020     		movs	r0, #0
+ 845 03d2 8AE7     		b	.L70
+ 846              	.L84:
+ 847 03d4 4FF0FF30 		mov	r0, #-1
+ 848 03d8 87E7     		b	.L70
+ 849              	.L85:
+ 850 03da 4FF0FF30 		mov	r0, #-1
+ 851 03de 84E7     		b	.L70
+ 852              	.L86:
+ 853 03e0 4FF0FF30 		mov	r0, #-1
+ 854 03e4 81E7     		b	.L70
+ 855              	.L87:
+ 856 03e6 4FF0FF30 		mov	r0, #-1
+ 857 03ea 7EE7     		b	.L70
+ 858              	.L88:
+ 859 03ec 4FF0FF30 		mov	r0, #-1
+ 860 03f0 7BE7     		b	.L70
+ 861              	.L89:
+ 862 03f2 4FF0FF30 		mov	r0, #-1
+ 863 03f6 78E7     		b	.L70
+ 864              	.L90:
+ 865 03f8 4FF0FF30 		mov	r0, #-1
+ 866 03fc 75E7     		b	.L70
+ 867              	.L91:
+ 868 03fe 4FF0FF30 		mov	r0, #-1
+ 869 0402 72E7     		b	.L70
+ 870              	.L92:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 16
+
+
+ 871 0404 4FF0FF30 		mov	r0, #-1
+ 872 0408 6FE7     		b	.L70
+ 873              	.L93:
+ 874 040a 4FF0FF30 		mov	r0, #-1
+ 875 040e 6CE7     		b	.L70
+ 876              	.L94:
+ 877 0410 4FF0FF30 		mov	r0, #-1
+ 878 0414 69E7     		b	.L70
+ 879              	.L95:
+ 880 0416 4FF0FF30 		mov	r0, #-1
+ 881 041a 66E7     		b	.L70
+ 882              	.L96:
+ 883 041c 4FF0FF30 		mov	r0, #-1
+ 884 0420 63E7     		b	.L70
+ 885              	.L97:
+ 886 0422 4FF0FF30 		mov	r0, #-1
+ 887 0426 60E7     		b	.L70
+ 888              	.L98:
+ 889 0428 4FF0FF30 		mov	r0, #-1
+ 890 042c 5DE7     		b	.L70
+ 891              	.L108:
+ 892 042e 00BF     		.align	2
+ 893              	.L107:
+ 894 0430 00000000 		.word	st
+ 896              		.section	.text.mpu_reg_dump,"ax",%progbits
+ 897              		.align	1
+ 898              		.global	mpu_reg_dump
+ 899              		.syntax unified
+ 900              		.thumb
+ 901              		.thumb_func
+ 903              	mpu_reg_dump:
+ 904              		@ args = 0, pretend = 0, frame = 8
+ 905              		@ frame_needed = 0, uses_anonymous_args = 0
+ 906 0000 10B5     		push	{r4, lr}
+ 907 0002 82B0     		sub	sp, sp, #8
+ 908 0004 0024     		movs	r4, #0
+ 909 0006 01E0     		b	.L110
+ 910              	.L111:
+ 911 0008 0134     		adds	r4, r4, #1
+ 912 000a E4B2     		uxtb	r4, r4
+ 913              	.L110:
+ 914 000c 0D4B     		ldr	r3, .L117
+ 915 000e 5868     		ldr	r0, [r3, #4]
+ 916 0010 0379     		ldrb	r3, [r0, #4]	@ zero_extendqisi2
+ 917 0012 A342     		cmp	r3, r4
+ 918 0014 13D9     		bls	.L116
+ 919 0016 0B4B     		ldr	r3, .L117
+ 920 0018 1B68     		ldr	r3, [r3]
+ 921 001a DA7A     		ldrb	r2, [r3, #11]	@ zero_extendqisi2
+ 922 001c A242     		cmp	r2, r4
+ 923 001e F3D0     		beq	.L111
+ 924 0020 5B7D     		ldrb	r3, [r3, #21]	@ zero_extendqisi2
+ 925 0022 A342     		cmp	r3, r4
+ 926 0024 F0D0     		beq	.L111
+ 927 0026 0DF10703 		add	r3, sp, #7
+ 928 002a 0122     		movs	r2, #1
+ 929 002c 2146     		mov	r1, r4
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 17
+
+
+ 930 002e 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 931 0030 FFF7FEFF 		bl	i2cread
+ 932 0034 0028     		cmp	r0, #0
+ 933 0036 E7D0     		beq	.L111
+ 934 0038 4FF0FF30 		mov	r0, #-1
+ 935 003c 00E0     		b	.L109
+ 936              	.L116:
+ 937 003e 0020     		movs	r0, #0
+ 938              	.L109:
+ 939 0040 02B0     		add	sp, sp, #8
+ 940              		@ sp needed
+ 941 0042 10BD     		pop	{r4, pc}
+ 942              	.L118:
+ 943              		.align	2
+ 944              	.L117:
+ 945 0044 00000000 		.word	st
+ 947              		.section	.text.mpu_read_reg,"ax",%progbits
+ 948              		.align	1
+ 949              		.global	mpu_read_reg
+ 950              		.syntax unified
+ 951              		.thumb
+ 952              		.thumb_func
+ 954              	mpu_read_reg:
+ 955              		@ args = 0, pretend = 0, frame = 0
+ 956              		@ frame_needed = 0, uses_anonymous_args = 0
+ 957 0000 08B5     		push	{r3, lr}
+ 958 0002 0B46     		mov	r3, r1
+ 959 0004 0F4A     		ldr	r2, .L125
+ 960 0006 1268     		ldr	r2, [r2]
+ 961 0008 D17A     		ldrb	r1, [r2, #11]	@ zero_extendqisi2
+ 962 000a 8142     		cmp	r1, r0
+ 963 000c 10D0     		beq	.L121
+ 964 000e 527D     		ldrb	r2, [r2, #21]	@ zero_extendqisi2
+ 965 0010 8242     		cmp	r2, r0
+ 966 0012 10D0     		beq	.L122
+ 967 0014 0B4A     		ldr	r2, .L125
+ 968 0016 D2F804C0 		ldr	ip, [r2, #4]
+ 969 001a 9CF80420 		ldrb	r2, [ip, #4]	@ zero_extendqisi2
+ 970 001e 8242     		cmp	r2, r0
+ 971 0020 0CD9     		bls	.L123
+ 972 0022 0122     		movs	r2, #1
+ 973 0024 0146     		mov	r1, r0
+ 974 0026 9CF80000 		ldrb	r0, [ip]	@ zero_extendqisi2
+ 975 002a FFF7FEFF 		bl	i2cread
+ 976              	.L119:
+ 977 002e 08BD     		pop	{r3, pc}
+ 978              	.L121:
+ 979 0030 4FF0FF30 		mov	r0, #-1
+ 980 0034 FBE7     		b	.L119
+ 981              	.L122:
+ 982 0036 4FF0FF30 		mov	r0, #-1
+ 983 003a F8E7     		b	.L119
+ 984              	.L123:
+ 985 003c 4FF0FF30 		mov	r0, #-1
+ 986 0040 F5E7     		b	.L119
+ 987              	.L126:
+ 988 0042 00BF     		.align	2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 18
+
+
+ 989              	.L125:
+ 990 0044 00000000 		.word	st
+ 992              		.section	.text.mpu_get_gyro_reg,"ax",%progbits
+ 993              		.align	1
+ 994              		.global	mpu_get_gyro_reg
+ 995              		.syntax unified
+ 996              		.thumb
+ 997              		.thumb_func
+ 999              	mpu_get_gyro_reg:
+ 1000              		@ args = 0, pretend = 0, frame = 8
+ 1001              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1002 0000 1A4B     		ldr	r3, .L136
+ 1003 0002 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 1004 0004 13F0700F 		tst	r3, #112
+ 1005 0008 29D0     		beq	.L129
+ 1006 000a 30B5     		push	{r4, r5, lr}
+ 1007 000c 83B0     		sub	sp, sp, #12
+ 1008 000e 0446     		mov	r4, r0
+ 1009 0010 0D46     		mov	r5, r1
+ 1010 0012 164B     		ldr	r3, .L136
+ 1011 0014 5868     		ldr	r0, [r3, #4]
+ 1012 0016 1968     		ldr	r1, [r3]
+ 1013 0018 6B46     		mov	r3, sp
+ 1014 001a 0622     		movs	r2, #6
+ 1015 001c 097B     		ldrb	r1, [r1, #12]	@ zero_extendqisi2
+ 1016 001e 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1017 0020 FFF7FEFF 		bl	i2cread
+ 1018 0024 F0B9     		cbnz	r0, .L130
+ 1019 0026 9DF80020 		ldrb	r2, [sp]	@ zero_extendqisi2
+ 1020 002a 9DF80130 		ldrb	r3, [sp, #1]	@ zero_extendqisi2
+ 1021 002e 43EA0223 		orr	r3, r3, r2, lsl #8
+ 1022 0032 2380     		strh	r3, [r4]	@ movhi
+ 1023 0034 9DF80220 		ldrb	r2, [sp, #2]	@ zero_extendqisi2
+ 1024 0038 9DF80330 		ldrb	r3, [sp, #3]	@ zero_extendqisi2
+ 1025 003c 43EA0223 		orr	r3, r3, r2, lsl #8
+ 1026 0040 6380     		strh	r3, [r4, #2]	@ movhi
+ 1027 0042 9DF80420 		ldrb	r2, [sp, #4]	@ zero_extendqisi2
+ 1028 0046 9DF80530 		ldrb	r3, [sp, #5]	@ zero_extendqisi2
+ 1029 004a 43EA0223 		orr	r3, r3, r2, lsl #8
+ 1030 004e A380     		strh	r3, [r4, #4]	@ movhi
+ 1031 0050 2846     		mov	r0, r5
+ 1032 0052 15B1     		cbz	r5, .L127
+ 1033 0054 FFF7FEFF 		bl	get_ms
+ 1034 0058 0020     		movs	r0, #0
+ 1035              	.L127:
+ 1036 005a 03B0     		add	sp, sp, #12
+ 1037              		@ sp needed
+ 1038 005c 30BD     		pop	{r4, r5, pc}
+ 1039              	.L129:
+ 1040 005e 4FF0FF30 		mov	r0, #-1
+ 1041 0062 7047     		bx	lr
+ 1042              	.L130:
+ 1043 0064 4FF0FF30 		mov	r0, #-1
+ 1044 0068 F7E7     		b	.L127
+ 1045              	.L137:
+ 1046 006a 00BF     		.align	2
+ 1047              	.L136:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 19
+
+
+ 1048 006c 00000000 		.word	st
+ 1050              		.section	.text.mpu_get_accel_reg,"ax",%progbits
+ 1051              		.align	1
+ 1052              		.global	mpu_get_accel_reg
+ 1053              		.syntax unified
+ 1054              		.thumb
+ 1055              		.thumb_func
+ 1057              	mpu_get_accel_reg:
+ 1058              		@ args = 0, pretend = 0, frame = 8
+ 1059              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1060 0000 1A4B     		ldr	r3, .L147
+ 1061 0002 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 1062 0004 13F0080F 		tst	r3, #8
+ 1063 0008 29D0     		beq	.L140
+ 1064 000a 30B5     		push	{r4, r5, lr}
+ 1065 000c 83B0     		sub	sp, sp, #12
+ 1066 000e 0446     		mov	r4, r0
+ 1067 0010 0D46     		mov	r5, r1
+ 1068 0012 164B     		ldr	r3, .L147
+ 1069 0014 5868     		ldr	r0, [r3, #4]
+ 1070 0016 1968     		ldr	r1, [r3]
+ 1071 0018 6B46     		mov	r3, sp
+ 1072 001a 0622     		movs	r2, #6
+ 1073 001c 497B     		ldrb	r1, [r1, #13]	@ zero_extendqisi2
+ 1074 001e 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1075 0020 FFF7FEFF 		bl	i2cread
+ 1076 0024 F0B9     		cbnz	r0, .L141
+ 1077 0026 9DF80020 		ldrb	r2, [sp]	@ zero_extendqisi2
+ 1078 002a 9DF80130 		ldrb	r3, [sp, #1]	@ zero_extendqisi2
+ 1079 002e 43EA0223 		orr	r3, r3, r2, lsl #8
+ 1080 0032 2380     		strh	r3, [r4]	@ movhi
+ 1081 0034 9DF80220 		ldrb	r2, [sp, #2]	@ zero_extendqisi2
+ 1082 0038 9DF80330 		ldrb	r3, [sp, #3]	@ zero_extendqisi2
+ 1083 003c 43EA0223 		orr	r3, r3, r2, lsl #8
+ 1084 0040 6380     		strh	r3, [r4, #2]	@ movhi
+ 1085 0042 9DF80420 		ldrb	r2, [sp, #4]	@ zero_extendqisi2
+ 1086 0046 9DF80530 		ldrb	r3, [sp, #5]	@ zero_extendqisi2
+ 1087 004a 43EA0223 		orr	r3, r3, r2, lsl #8
+ 1088 004e A380     		strh	r3, [r4, #4]	@ movhi
+ 1089 0050 2846     		mov	r0, r5
+ 1090 0052 15B1     		cbz	r5, .L138
+ 1091 0054 FFF7FEFF 		bl	get_ms
+ 1092 0058 0020     		movs	r0, #0
+ 1093              	.L138:
+ 1094 005a 03B0     		add	sp, sp, #12
+ 1095              		@ sp needed
+ 1096 005c 30BD     		pop	{r4, r5, pc}
+ 1097              	.L140:
+ 1098 005e 4FF0FF30 		mov	r0, #-1
+ 1099 0062 7047     		bx	lr
+ 1100              	.L141:
+ 1101 0064 4FF0FF30 		mov	r0, #-1
+ 1102 0068 F7E7     		b	.L138
+ 1103              	.L148:
+ 1104 006a 00BF     		.align	2
+ 1105              	.L147:
+ 1106 006c 00000000 		.word	st
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 20
+
+
+ 1108              		.section	.text.mpu_get_temperature,"ax",%progbits
+ 1109              		.align	1
+ 1110              		.global	mpu_get_temperature
+ 1111              		.syntax unified
+ 1112              		.thumb
+ 1113              		.thumb_func
+ 1115              	mpu_get_temperature:
+ 1116              		@ args = 0, pretend = 0, frame = 8
+ 1117              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1118 0000 214B     		ldr	r3, .L158
+ 1119 0002 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 1120 0004 002B     		cmp	r3, #0
+ 1121 0006 39D0     		beq	.L152
+ 1122 0008 70B5     		push	{r4, r5, r6, lr}
+ 1123 000a 82B0     		sub	sp, sp, #8
+ 1124 000c 0546     		mov	r5, r0
+ 1125 000e 0C46     		mov	r4, r1
+ 1126 0010 1D4B     		ldr	r3, .L158
+ 1127 0012 5868     		ldr	r0, [r3, #4]
+ 1128 0014 1968     		ldr	r1, [r3]
+ 1129 0016 01AB     		add	r3, sp, #4
+ 1130 0018 0222     		movs	r2, #2
+ 1131 001a 897B     		ldrb	r1, [r1, #14]	@ zero_extendqisi2
+ 1132 001c 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1133 001e FFF7FEFF 		bl	i2cread
+ 1134 0022 70BB     		cbnz	r0, .L153
+ 1135 0024 9DF80430 		ldrb	r3, [sp, #4]	@ zero_extendqisi2
+ 1136 0028 1B02     		lsls	r3, r3, #8
+ 1137 002a 1BB2     		sxth	r3, r3
+ 1138 002c 9DF80520 		ldrb	r2, [sp, #5]	@ zero_extendqisi2
+ 1139 0030 1A43     		orrs	r2, r2, r3
+ 1140 0032 1646     		mov	r6, r2
+ 1141 0034 14B1     		cbz	r4, .L151
+ 1142 0036 2046     		mov	r0, r4
+ 1143 0038 FFF7FEFF 		bl	get_ms
+ 1144              	.L151:
+ 1145 003c 124B     		ldr	r3, .L158
+ 1146 003e 5B68     		ldr	r3, [r3, #4]
+ 1147 0040 B3F90820 		ldrsh	r2, [r3, #8]
+ 1148 0044 07EE102A 		vmov	s14, r2	@ int
+ 1149 0048 B8EEC77A 		vcvt.f32.s32	s14, s14
+ 1150 004c 07EE906A 		vmov	s15, r6	@ int
+ 1151 0050 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 1152 0054 77EEC77A 		vsub.f32	s15, s15, s14
+ 1153 0058 DB88     		ldrh	r3, [r3, #6]
+ 1154 005a 06EE903A 		vmov	s13, r3	@ int
+ 1155 005e F8EEE66A 		vcvt.f32.s32	s13, s13
+ 1156 0062 87EEA67A 		vdiv.f32	s14, s15, s13
+ 1157 0066 DFED097A 		vldr.32	s15, .L158+4
+ 1158 006a 77EE277A 		vadd.f32	s15, s14, s15
+ 1159 006e FEEEC87A 		vcvt.s32.f32	s15, s15, #16
+ 1160 0072 C5ED007A 		vstr.32	s15, [r5]	@ int
+ 1161 0076 0020     		movs	r0, #0
+ 1162              	.L149:
+ 1163 0078 02B0     		add	sp, sp, #8
+ 1164              		@ sp needed
+ 1165 007a 70BD     		pop	{r4, r5, r6, pc}
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 21
+
+
+ 1166              	.L152:
+ 1167 007c 4FF0FF30 		mov	r0, #-1
+ 1168 0080 7047     		bx	lr
+ 1169              	.L153:
+ 1170 0082 4FF0FF30 		mov	r0, #-1
+ 1171 0086 F7E7     		b	.L149
+ 1172              	.L159:
+ 1173              		.align	2
+ 1174              	.L158:
+ 1175 0088 00000000 		.word	st
+ 1176 008c 00000C42 		.word	1108082688
+ 1178              		.section	.text.mpu_get_temp_reg,"ax",%progbits
+ 1179              		.align	1
+ 1180              		.global	mpu_get_temp_reg
+ 1181              		.syntax unified
+ 1182              		.thumb
+ 1183              		.thumb_func
+ 1185              	mpu_get_temp_reg:
+ 1186              		@ args = 0, pretend = 0, frame = 8
+ 1187              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1188 0000 124B     		ldr	r3, .L169
+ 1189 0002 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 1190 0004 E3B1     		cbz	r3, .L163
+ 1191 0006 70B5     		push	{r4, r5, r6, lr}
+ 1192 0008 82B0     		sub	sp, sp, #8
+ 1193 000a 0646     		mov	r6, r0
+ 1194 000c 0D46     		mov	r5, r1
+ 1195 000e 0F4B     		ldr	r3, .L169
+ 1196 0010 5868     		ldr	r0, [r3, #4]
+ 1197 0012 1968     		ldr	r1, [r3]
+ 1198 0014 01AB     		add	r3, sp, #4
+ 1199 0016 0222     		movs	r2, #2
+ 1200 0018 897B     		ldrb	r1, [r1, #14]	@ zero_extendqisi2
+ 1201 001a 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1202 001c FFF7FEFF 		bl	i2cread
+ 1203 0020 88B9     		cbnz	r0, .L164
+ 1204 0022 9DF80440 		ldrb	r4, [sp, #4]	@ zero_extendqisi2
+ 1205 0026 2402     		lsls	r4, r4, #8
+ 1206 0028 24B2     		sxth	r4, r4
+ 1207 002a 9DF80530 		ldrb	r3, [sp, #5]	@ zero_extendqisi2
+ 1208 002e 1C43     		orrs	r4, r4, r3
+ 1209 0030 15B1     		cbz	r5, .L162
+ 1210 0032 2846     		mov	r0, r5
+ 1211 0034 FFF7FEFF 		bl	get_ms
+ 1212              	.L162:
+ 1213 0038 3480     		strh	r4, [r6]	@ movhi
+ 1214 003a 0020     		movs	r0, #0
+ 1215              	.L160:
+ 1216 003c 02B0     		add	sp, sp, #8
+ 1217              		@ sp needed
+ 1218 003e 70BD     		pop	{r4, r5, r6, pc}
+ 1219              	.L163:
+ 1220 0040 4FF0FF30 		mov	r0, #-1
+ 1221 0044 7047     		bx	lr
+ 1222              	.L164:
+ 1223 0046 4FF0FF30 		mov	r0, #-1
+ 1224 004a F7E7     		b	.L160
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 22
+
+
+ 1225              	.L170:
+ 1226              		.align	2
+ 1227              	.L169:
+ 1228 004c 00000000 		.word	st
+ 1230              		.section	.text.mpu_set_accel_bias,"ax",%progbits
+ 1231              		.align	1
+ 1232              		.global	mpu_set_accel_bias
+ 1233              		.syntax unified
+ 1234              		.thumb
+ 1235              		.thumb_func
+ 1237              	mpu_set_accel_bias:
+ 1238              		@ args = 0, pretend = 0, frame = 32
+ 1239              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1240 0000 0028     		cmp	r0, #0
+ 1241 0002 00F09480 		beq	.L174
+ 1242 0006 70B5     		push	{r4, r5, r6, lr}
+ 1243 0008 88B0     		sub	sp, sp, #32
+ 1244 000a 0446     		mov	r4, r0
+ 1245 000c 0368     		ldr	r3, [r0]
+ 1246 000e 2BB9     		cbnz	r3, .L173
+ 1247 0010 4368     		ldr	r3, [r0, #4]
+ 1248 0012 1BB9     		cbnz	r3, .L173
+ 1249 0014 8068     		ldr	r0, [r0, #8]
+ 1250 0016 0028     		cmp	r0, #0
+ 1251 0018 00F08780 		beq	.L171
+ 1252              	.L173:
+ 1253 001c 4A4B     		ldr	r3, .L182
+ 1254 001e 5868     		ldr	r0, [r3, #4]
+ 1255 0020 06AB     		add	r3, sp, #24
+ 1256 0022 0322     		movs	r2, #3
+ 1257 0024 1146     		mov	r1, r2
+ 1258 0026 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1259 0028 FFF7FEFF 		bl	i2cread
+ 1260 002c 0028     		cmp	r0, #0
+ 1261 002e 40F08180 		bne	.L175
+ 1262 0032 9DF81810 		ldrb	r1, [sp, #24]	@ zero_extendqisi2
+ 1263 0036 0909     		lsrs	r1, r1, #4
+ 1264 0038 0831     		adds	r1, r1, #8
+ 1265 003a 01F00F01 		and	r1, r1, #15
+ 1266 003e ADF80010 		strh	r1, [sp]	@ movhi
+ 1267 0042 9DF81920 		ldrb	r2, [sp, #25]	@ zero_extendqisi2
+ 1268 0046 1209     		lsrs	r2, r2, #4
+ 1269 0048 0832     		adds	r2, r2, #8
+ 1270 004a 02F00F02 		and	r2, r2, #15
+ 1271 004e ADF80220 		strh	r2, [sp, #2]	@ movhi
+ 1272 0052 9DF81A30 		ldrb	r3, [sp, #26]	@ zero_extendqisi2
+ 1273 0056 1B09     		lsrs	r3, r3, #4
+ 1274 0058 0833     		adds	r3, r3, #8
+ 1275 005a 03F00F03 		and	r3, r3, #15
+ 1276 005e ADF80430 		strh	r3, [sp, #4]	@ movhi
+ 1277 0062 2668     		ldr	r6, [r4]
+ 1278 0064 7600     		lsls	r6, r6, #1
+ 1279 0066 4031     		adds	r1, r1, #64
+ 1280 0068 96FBF1F6 		sdiv	r6, r6, r1
+ 1281 006c ADF81060 		strh	r6, [sp, #16]	@ movhi
+ 1282 0070 6568     		ldr	r5, [r4, #4]
+ 1283 0072 6D00     		lsls	r5, r5, #1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 23
+
+
+ 1284 0074 4032     		adds	r2, r2, #64
+ 1285 0076 95FBF2F5 		sdiv	r5, r5, r2
+ 1286 007a ADF81250 		strh	r5, [sp, #18]	@ movhi
+ 1287 007e A468     		ldr	r4, [r4, #8]
+ 1288 0080 6400     		lsls	r4, r4, #1
+ 1289 0082 4033     		adds	r3, r3, #64
+ 1290 0084 94FBF3F4 		sdiv	r4, r4, r3
+ 1291 0088 ADF81440 		strh	r4, [sp, #20]	@ movhi
+ 1292 008c 2E4B     		ldr	r3, .L182
+ 1293 008e 5868     		ldr	r0, [r3, #4]
+ 1294 0090 06AB     		add	r3, sp, #24
+ 1295 0092 0622     		movs	r2, #6
+ 1296 0094 1146     		mov	r1, r2
+ 1297 0096 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1298 0098 FFF7FEFF 		bl	i2cread
+ 1299 009c 0028     		cmp	r0, #0
+ 1300 009e 4CD1     		bne	.L176
+ 1301 00a0 9DF81830 		ldrb	r3, [sp, #24]	@ zero_extendqisi2
+ 1302 00a4 9DF81910 		ldrb	r1, [sp, #25]	@ zero_extendqisi2
+ 1303 00a8 41EA0321 		orr	r1, r1, r3, lsl #8
+ 1304 00ac 09B2     		sxth	r1, r1
+ 1305 00ae ADF80810 		strh	r1, [sp, #8]	@ movhi
+ 1306 00b2 9DF81A30 		ldrb	r3, [sp, #26]	@ zero_extendqisi2
+ 1307 00b6 9DF81B20 		ldrb	r2, [sp, #27]	@ zero_extendqisi2
+ 1308 00ba 42EA0322 		orr	r2, r2, r3, lsl #8
+ 1309 00be 12B2     		sxth	r2, r2
+ 1310 00c0 ADF80A20 		strh	r2, [sp, #10]	@ movhi
+ 1311 00c4 9DF81C00 		ldrb	r0, [sp, #28]	@ zero_extendqisi2
+ 1312 00c8 9DF81D30 		ldrb	r3, [sp, #29]	@ zero_extendqisi2
+ 1313 00cc 43EA0023 		orr	r3, r3, r0, lsl #8
+ 1314 00d0 1BB2     		sxth	r3, r3
+ 1315 00d2 ADF80C30 		strh	r3, [sp, #12]	@ movhi
+ 1316 00d6 89B2     		uxth	r1, r1
+ 1317 00d8 11FA86F6 		uxtah	r6, r1, r6
+ 1318 00dc 31B2     		sxth	r1, r6
+ 1319 00de ADF81010 		strh	r1, [sp, #16]	@ movhi
+ 1320 00e2 92B2     		uxth	r2, r2
+ 1321 00e4 12FA85F5 		uxtah	r5, r2, r5
+ 1322 00e8 2AB2     		sxth	r2, r5
+ 1323 00ea ADF81220 		strh	r2, [sp, #18]	@ movhi
+ 1324 00ee 9BB2     		uxth	r3, r3
+ 1325 00f0 13FA84F4 		uxtah	r4, r3, r4
+ 1326 00f4 23B2     		sxth	r3, r4
+ 1327 00f6 ADF81430 		strh	r3, [sp, #20]	@ movhi
+ 1328 00fa 0912     		asrs	r1, r1, #8
+ 1329 00fc 8DF81810 		strb	r1, [sp, #24]
+ 1330 0100 8DF81960 		strb	r6, [sp, #25]
+ 1331 0104 1212     		asrs	r2, r2, #8
+ 1332 0106 8DF81A20 		strb	r2, [sp, #26]
+ 1333 010a 8DF81B50 		strb	r5, [sp, #27]
+ 1334 010e 1B12     		asrs	r3, r3, #8
+ 1335 0110 8DF81C30 		strb	r3, [sp, #28]
+ 1336 0114 8DF81D40 		strb	r4, [sp, #29]
+ 1337 0118 0B4B     		ldr	r3, .L182
+ 1338 011a 5868     		ldr	r0, [r3, #4]
+ 1339 011c 06AB     		add	r3, sp, #24
+ 1340 011e 0622     		movs	r2, #6
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 24
+
+
+ 1341 0120 1146     		mov	r1, r2
+ 1342 0122 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1343 0124 FFF7FEFF 		bl	i2cwrite
+ 1344 0128 50B9     		cbnz	r0, .L177
+ 1345              	.L171:
+ 1346 012a 08B0     		add	sp, sp, #32
+ 1347              		@ sp needed
+ 1348 012c 70BD     		pop	{r4, r5, r6, pc}
+ 1349              	.L174:
+ 1350 012e 4FF0FF30 		mov	r0, #-1
+ 1351 0132 7047     		bx	lr
+ 1352              	.L175:
+ 1353 0134 4FF0FF30 		mov	r0, #-1
+ 1354 0138 F7E7     		b	.L171
+ 1355              	.L176:
+ 1356 013a 4FF0FF30 		mov	r0, #-1
+ 1357 013e F4E7     		b	.L171
+ 1358              	.L177:
+ 1359 0140 4FF0FF30 		mov	r0, #-1
+ 1360 0144 F1E7     		b	.L171
+ 1361              	.L183:
+ 1362 0146 00BF     		.align	2
+ 1363              	.L182:
+ 1364 0148 00000000 		.word	st
+ 1366              		.section	.text.mpu_reset_fifo,"ax",%progbits
+ 1367              		.align	1
+ 1368              		.global	mpu_reset_fifo
+ 1369              		.syntax unified
+ 1370              		.thumb
+ 1371              		.thumb_func
+ 1373              	mpu_reset_fifo:
+ 1374              		@ args = 0, pretend = 0, frame = 8
+ 1375              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1376 0000 7A4B     		ldr	r3, .L211
+ 1377 0002 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 1378 0004 002B     		cmp	r3, #0
+ 1379 0006 00F0D080 		beq	.L195
+ 1380 000a 00B5     		push	{lr}
+ 1381 000c 83B0     		sub	sp, sp, #12
+ 1382 000e 0023     		movs	r3, #0
+ 1383 0010 8DF80730 		strb	r3, [sp, #7]
+ 1384 0014 754B     		ldr	r3, .L211
+ 1385 0016 5868     		ldr	r0, [r3, #4]
+ 1386 0018 1968     		ldr	r1, [r3]
+ 1387 001a 0DF10703 		add	r3, sp, #7
+ 1388 001e 0122     		movs	r2, #1
+ 1389 0020 C97B     		ldrb	r1, [r1, #15]	@ zero_extendqisi2
+ 1390 0022 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1391 0024 FFF7FEFF 		bl	i2cwrite
+ 1392 0028 0028     		cmp	r0, #0
+ 1393 002a 40F0C180 		bne	.L196
+ 1394 002e 6F4B     		ldr	r3, .L211
+ 1395 0030 5868     		ldr	r0, [r3, #4]
+ 1396 0032 1968     		ldr	r1, [r3]
+ 1397 0034 0DF10703 		add	r3, sp, #7
+ 1398 0038 0122     		movs	r2, #1
+ 1399 003a 4979     		ldrb	r1, [r1, #5]	@ zero_extendqisi2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 25
+
+
+ 1400 003c 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1401 003e FFF7FEFF 		bl	i2cwrite
+ 1402 0042 0028     		cmp	r0, #0
+ 1403 0044 40F0B780 		bne	.L197
+ 1404 0048 684B     		ldr	r3, .L211
+ 1405 004a 5868     		ldr	r0, [r3, #4]
+ 1406 004c 1968     		ldr	r1, [r3]
+ 1407 004e 0DF10703 		add	r3, sp, #7
+ 1408 0052 0122     		movs	r2, #1
+ 1409 0054 0979     		ldrb	r1, [r1, #4]	@ zero_extendqisi2
+ 1410 0056 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1411 0058 FFF7FEFF 		bl	i2cwrite
+ 1412 005c 0028     		cmp	r0, #0
+ 1413 005e 40F0AD80 		bne	.L198
+ 1414 0062 624B     		ldr	r3, .L211
+ 1415 0064 93F82430 		ldrb	r3, [r3, #36]	@ zero_extendqisi2
+ 1416 0068 002B     		cmp	r3, #0
+ 1417 006a 4FD0     		beq	.L186
+ 1418 006c 0C23     		movs	r3, #12
+ 1419 006e 8DF80730 		strb	r3, [sp, #7]
+ 1420 0072 5E4B     		ldr	r3, .L211
+ 1421 0074 5868     		ldr	r0, [r3, #4]
+ 1422 0076 1968     		ldr	r1, [r3]
+ 1423 0078 0DF10703 		add	r3, sp, #7
+ 1424 007c 0122     		movs	r2, #1
+ 1425 007e 0979     		ldrb	r1, [r1, #4]	@ zero_extendqisi2
+ 1426 0080 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1427 0082 FFF7FEFF 		bl	i2cwrite
+ 1428 0086 0028     		cmp	r0, #0
+ 1429 0088 40F09B80 		bne	.L199
+ 1430 008c 3220     		movs	r0, #50
+ 1431 008e FFF7FEFF 		bl	delay_ms
+ 1432 0092 C023     		movs	r3, #192
+ 1433 0094 8DF80730 		strb	r3, [sp, #7]
+ 1434 0098 544B     		ldr	r3, .L211
+ 1435 009a 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 1436 009c 13F0010F 		tst	r3, #1
+ 1437 00a0 02D0     		beq	.L187
+ 1438 00a2 E023     		movs	r3, #224
+ 1439 00a4 8DF80730 		strb	r3, [sp, #7]
+ 1440              	.L187:
+ 1441 00a8 504B     		ldr	r3, .L211
+ 1442 00aa 5868     		ldr	r0, [r3, #4]
+ 1443 00ac 1968     		ldr	r1, [r3]
+ 1444 00ae 0DF10703 		add	r3, sp, #7
+ 1445 00b2 0122     		movs	r2, #1
+ 1446 00b4 0979     		ldrb	r1, [r1, #4]	@ zero_extendqisi2
+ 1447 00b6 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1448 00b8 FFF7FEFF 		bl	i2cwrite
+ 1449 00bc 0028     		cmp	r0, #0
+ 1450 00be 40F08380 		bne	.L200
+ 1451 00c2 4A4B     		ldr	r3, .L211
+ 1452 00c4 5B7C     		ldrb	r3, [r3, #17]	@ zero_extendqisi2
+ 1453 00c6 F3B1     		cbz	r3, .L188
+ 1454 00c8 0223     		movs	r3, #2
+ 1455 00ca 8DF80730 		strb	r3, [sp, #7]
+ 1456              	.L189:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 26
+
+
+ 1457 00ce 474B     		ldr	r3, .L211
+ 1458 00d0 5868     		ldr	r0, [r3, #4]
+ 1459 00d2 1968     		ldr	r1, [r3]
+ 1460 00d4 0DF10703 		add	r3, sp, #7
+ 1461 00d8 0122     		movs	r2, #1
+ 1462 00da C97B     		ldrb	r1, [r1, #15]	@ zero_extendqisi2
+ 1463 00dc 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1464 00de FFF7FEFF 		bl	i2cwrite
+ 1465 00e2 0028     		cmp	r0, #0
+ 1466 00e4 73D1     		bne	.L201
+ 1467 00e6 8DF80700 		strb	r0, [sp, #7]
+ 1468 00ea 404B     		ldr	r3, .L211
+ 1469 00ec 5868     		ldr	r0, [r3, #4]
+ 1470 00ee 1968     		ldr	r1, [r3]
+ 1471 00f0 0DF10703 		add	r3, sp, #7
+ 1472 00f4 0122     		movs	r2, #1
+ 1473 00f6 4979     		ldrb	r1, [r1, #5]	@ zero_extendqisi2
+ 1474 00f8 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1475 00fa FFF7FEFF 		bl	i2cwrite
+ 1476 00fe 0028     		cmp	r0, #0
+ 1477 0100 68D1     		bne	.L202
+ 1478              	.L184:
+ 1479 0102 03B0     		add	sp, sp, #12
+ 1480              		@ sp needed
+ 1481 0104 00BD     		pop	{pc}
+ 1482              	.L188:
+ 1483 0106 8DF80730 		strb	r3, [sp, #7]
+ 1484 010a E0E7     		b	.L189
+ 1485              	.L186:
+ 1486 010c 0423     		movs	r3, #4
+ 1487 010e 8DF80730 		strb	r3, [sp, #7]
+ 1488 0112 364B     		ldr	r3, .L211
+ 1489 0114 5868     		ldr	r0, [r3, #4]
+ 1490 0116 1968     		ldr	r1, [r3]
+ 1491 0118 0DF10703 		add	r3, sp, #7
+ 1492 011c 0122     		movs	r2, #1
+ 1493 011e 0979     		ldrb	r1, [r1, #4]	@ zero_extendqisi2
+ 1494 0120 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1495 0122 FFF7FEFF 		bl	i2cwrite
+ 1496 0126 0028     		cmp	r0, #0
+ 1497 0128 57D1     		bne	.L203
+ 1498 012a 304B     		ldr	r3, .L211
+ 1499 012c 9B7C     		ldrb	r3, [r3, #18]	@ zero_extendqisi2
+ 1500 012e 23B9     		cbnz	r3, .L190
+ 1501 0130 2E4B     		ldr	r3, .L211
+ 1502 0132 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 1503 0134 13F0010F 		tst	r3, #1
+ 1504 0138 30D1     		bne	.L191
+ 1505              	.L190:
+ 1506 013a 4023     		movs	r3, #64
+ 1507 013c 8DF80730 		strb	r3, [sp, #7]
+ 1508              	.L192:
+ 1509 0140 2A4B     		ldr	r3, .L211
+ 1510 0142 5868     		ldr	r0, [r3, #4]
+ 1511 0144 1968     		ldr	r1, [r3]
+ 1512 0146 0DF10703 		add	r3, sp, #7
+ 1513 014a 0122     		movs	r2, #1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 27
+
+
+ 1514 014c 0979     		ldrb	r1, [r1, #4]	@ zero_extendqisi2
+ 1515 014e 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1516 0150 FFF7FEFF 		bl	i2cwrite
+ 1517 0154 0028     		cmp	r0, #0
+ 1518 0156 43D1     		bne	.L204
+ 1519 0158 3220     		movs	r0, #50
+ 1520 015a FFF7FEFF 		bl	delay_ms
+ 1521 015e 234B     		ldr	r3, .L211
+ 1522 0160 5B7C     		ldrb	r3, [r3, #17]	@ zero_extendqisi2
+ 1523 0162 FBB1     		cbz	r3, .L193
+ 1524 0164 0123     		movs	r3, #1
+ 1525 0166 8DF80730 		strb	r3, [sp, #7]
+ 1526              	.L194:
+ 1527 016a 204B     		ldr	r3, .L211
+ 1528 016c 5868     		ldr	r0, [r3, #4]
+ 1529 016e 1968     		ldr	r1, [r3]
+ 1530 0170 0DF10703 		add	r3, sp, #7
+ 1531 0174 0122     		movs	r2, #1
+ 1532 0176 C97B     		ldrb	r1, [r1, #15]	@ zero_extendqisi2
+ 1533 0178 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1534 017a FFF7FEFF 		bl	i2cwrite
+ 1535 017e 90BB     		cbnz	r0, .L205
+ 1536 0180 1A4B     		ldr	r3, .L211
+ 1537 0182 5868     		ldr	r0, [r3, #4]
+ 1538 0184 53F8101B 		ldr	r1, [r3], #16
+ 1539 0188 0122     		movs	r2, #1
+ 1540 018a 4979     		ldrb	r1, [r1, #5]	@ zero_extendqisi2
+ 1541 018c 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1542 018e FFF7FEFF 		bl	i2cwrite
+ 1543 0192 0028     		cmp	r0, #0
+ 1544 0194 B5D0     		beq	.L184
+ 1545 0196 4FF0FF30 		mov	r0, #-1
+ 1546 019a B2E7     		b	.L184
+ 1547              	.L191:
+ 1548 019c 6023     		movs	r3, #96
+ 1549 019e 8DF80730 		strb	r3, [sp, #7]
+ 1550 01a2 CDE7     		b	.L192
+ 1551              	.L193:
+ 1552 01a4 8DF80730 		strb	r3, [sp, #7]
+ 1553 01a8 DFE7     		b	.L194
+ 1554              	.L195:
+ 1555 01aa 4FF0FF30 		mov	r0, #-1
+ 1556 01ae 7047     		bx	lr
+ 1557              	.L196:
+ 1558 01b0 4FF0FF30 		mov	r0, #-1
+ 1559 01b4 A5E7     		b	.L184
+ 1560              	.L197:
+ 1561 01b6 4FF0FF30 		mov	r0, #-1
+ 1562 01ba A2E7     		b	.L184
+ 1563              	.L198:
+ 1564 01bc 4FF0FF30 		mov	r0, #-1
+ 1565 01c0 9FE7     		b	.L184
+ 1566              	.L199:
+ 1567 01c2 4FF0FF30 		mov	r0, #-1
+ 1568 01c6 9CE7     		b	.L184
+ 1569              	.L200:
+ 1570 01c8 4FF0FF30 		mov	r0, #-1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 28
+
+
+ 1571 01cc 99E7     		b	.L184
+ 1572              	.L201:
+ 1573 01ce 4FF0FF30 		mov	r0, #-1
+ 1574 01d2 96E7     		b	.L184
+ 1575              	.L202:
+ 1576 01d4 4FF0FF30 		mov	r0, #-1
+ 1577 01d8 93E7     		b	.L184
+ 1578              	.L203:
+ 1579 01da 4FF0FF30 		mov	r0, #-1
+ 1580 01de 90E7     		b	.L184
+ 1581              	.L204:
+ 1582 01e0 4FF0FF30 		mov	r0, #-1
+ 1583 01e4 8DE7     		b	.L184
+ 1584              	.L205:
+ 1585 01e6 4FF0FF30 		mov	r0, #-1
+ 1586 01ea 8AE7     		b	.L184
+ 1587              	.L212:
+ 1588              		.align	2
+ 1589              	.L211:
+ 1590 01ec 00000000 		.word	st
+ 1592              		.section	.text.mpu_get_gyro_fsr,"ax",%progbits
+ 1593              		.align	1
+ 1594              		.global	mpu_get_gyro_fsr
+ 1595              		.syntax unified
+ 1596              		.thumb
+ 1597              		.thumb_func
+ 1599              	mpu_get_gyro_fsr:
+ 1600              		@ args = 0, pretend = 0, frame = 0
+ 1601              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1602              		@ link register save eliminated.
+ 1603 0000 0E4B     		ldr	r3, .L221
+ 1604 0002 1B7A     		ldrb	r3, [r3, #8]	@ zero_extendqisi2
+ 1605 0004 022B     		cmp	r3, #2
+ 1606 0006 11D0     		beq	.L214
+ 1607 0008 06D8     		bhi	.L215
+ 1608 000a 5BB1     		cbz	r3, .L216
+ 1609 000c 012B     		cmp	r3, #1
+ 1610 000e 11D1     		bne	.L218
+ 1611 0010 4FF4FA73 		mov	r3, #500
+ 1612 0014 0380     		strh	r3, [r0]	@ movhi
+ 1613 0016 07E0     		b	.L220
+ 1614              	.L215:
+ 1615 0018 032B     		cmp	r3, #3
+ 1616 001a 0BD1     		bne	.L218
+ 1617 001c 4FF4FA63 		mov	r3, #2000
+ 1618 0020 0380     		strh	r3, [r0]	@ movhi
+ 1619 0022 01E0     		b	.L220
+ 1620              	.L216:
+ 1621 0024 FA23     		movs	r3, #250
+ 1622 0026 0380     		strh	r3, [r0]	@ movhi
+ 1623              	.L220:
+ 1624 0028 0020     		movs	r0, #0
+ 1625 002a 7047     		bx	lr
+ 1626              	.L214:
+ 1627 002c 4FF47A73 		mov	r3, #1000
+ 1628 0030 0380     		strh	r3, [r0]	@ movhi
+ 1629 0032 F9E7     		b	.L220
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 29
+
+
+ 1630              	.L218:
+ 1631 0034 0023     		movs	r3, #0
+ 1632 0036 0380     		strh	r3, [r0]	@ movhi
+ 1633 0038 F6E7     		b	.L220
+ 1634              	.L222:
+ 1635 003a 00BF     		.align	2
+ 1636              	.L221:
+ 1637 003c 00000000 		.word	st
+ 1639              		.section	.text.mpu_set_gyro_fsr,"ax",%progbits
+ 1640              		.align	1
+ 1641              		.global	mpu_set_gyro_fsr
+ 1642              		.syntax unified
+ 1643              		.thumb
+ 1644              		.thumb_func
+ 1646              	mpu_set_gyro_fsr:
+ 1647              		@ args = 0, pretend = 0, frame = 8
+ 1648              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1649 0000 234B     		ldr	r3, .L240
+ 1650 0002 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 1651 0004 002B     		cmp	r3, #0
+ 1652 0006 3BD0     		beq	.L231
+ 1653 0008 00B5     		push	{lr}
+ 1654 000a 83B0     		sub	sp, sp, #12
+ 1655 000c B0F57A7F 		cmp	r0, #1000
+ 1656 0010 32D0     		beq	.L225
+ 1657 0012 0BD8     		bhi	.L226
+ 1658 0014 FA28     		cmp	r0, #250
+ 1659 0016 13D0     		beq	.L227
+ 1660 0018 B0F5FA7F 		cmp	r0, #500
+ 1661 001c 03D1     		bne	.L238
+ 1662 001e 0823     		movs	r3, #8
+ 1663 0020 8DF80730 		strb	r3, [sp, #7]
+ 1664 0024 0FE0     		b	.L230
+ 1665              	.L238:
+ 1666 0026 4FF0FF30 		mov	r0, #-1
+ 1667 002a 23E0     		b	.L223
+ 1668              	.L226:
+ 1669 002c B0F5FA6F 		cmp	r0, #2000
+ 1670 0030 03D1     		bne	.L239
+ 1671 0032 1823     		movs	r3, #24
+ 1672 0034 8DF80730 		strb	r3, [sp, #7]
+ 1673 0038 05E0     		b	.L230
+ 1674              	.L239:
+ 1675 003a 4FF0FF30 		mov	r0, #-1
+ 1676 003e 19E0     		b	.L223
+ 1677              	.L227:
+ 1678 0040 0023     		movs	r3, #0
+ 1679 0042 8DF80730 		strb	r3, [sp, #7]
+ 1680              	.L230:
+ 1681 0046 124B     		ldr	r3, .L240
+ 1682 0048 1B7A     		ldrb	r3, [r3, #8]	@ zero_extendqisi2
+ 1683 004a 9DF80720 		ldrb	r2, [sp, #7]	@ zero_extendqisi2
+ 1684 004e B3EBD20F 		cmp	r3, r2, lsr #3
+ 1685 0052 18D0     		beq	.L232
+ 1686 0054 0E4B     		ldr	r3, .L240
+ 1687 0056 5868     		ldr	r0, [r3, #4]
+ 1688 0058 1968     		ldr	r1, [r3]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 30
+
+
+ 1689 005a 0DF10703 		add	r3, sp, #7
+ 1690 005e 0122     		movs	r2, #1
+ 1691 0060 8979     		ldrb	r1, [r1, #6]	@ zero_extendqisi2
+ 1692 0062 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1693 0064 FFF7FEFF 		bl	i2cwrite
+ 1694 0068 78B9     		cbnz	r0, .L233
+ 1695 006a 9DF80730 		ldrb	r3, [sp, #7]	@ zero_extendqisi2
+ 1696 006e DB08     		lsrs	r3, r3, #3
+ 1697 0070 074A     		ldr	r2, .L240
+ 1698 0072 1372     		strb	r3, [r2, #8]
+ 1699              	.L223:
+ 1700 0074 03B0     		add	sp, sp, #12
+ 1701              		@ sp needed
+ 1702 0076 00BD     		pop	{pc}
+ 1703              	.L225:
+ 1704 0078 1023     		movs	r3, #16
+ 1705 007a 8DF80730 		strb	r3, [sp, #7]
+ 1706 007e E2E7     		b	.L230
+ 1707              	.L231:
+ 1708 0080 4FF0FF30 		mov	r0, #-1
+ 1709 0084 7047     		bx	lr
+ 1710              	.L232:
+ 1711 0086 0020     		movs	r0, #0
+ 1712 0088 F4E7     		b	.L223
+ 1713              	.L233:
+ 1714 008a 4FF0FF30 		mov	r0, #-1
+ 1715 008e F1E7     		b	.L223
+ 1716              	.L241:
+ 1717              		.align	2
+ 1718              	.L240:
+ 1719 0090 00000000 		.word	st
+ 1721              		.section	.text.mpu_get_accel_fsr,"ax",%progbits
+ 1722              		.align	1
+ 1723              		.global	mpu_get_accel_fsr
+ 1724              		.syntax unified
+ 1725              		.thumb
+ 1726              		.thumb_func
+ 1728              	mpu_get_accel_fsr:
+ 1729              		@ args = 0, pretend = 0, frame = 0
+ 1730              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1731              		@ link register save eliminated.
+ 1732 0000 124B     		ldr	r3, .L253
+ 1733 0002 5B7A     		ldrb	r3, [r3, #9]	@ zero_extendqisi2
+ 1734 0004 022B     		cmp	r3, #2
+ 1735 0006 1BD0     		beq	.L243
+ 1736 0008 08D8     		bhi	.L244
+ 1737 000a 7BB1     		cbz	r3, .L245
+ 1738 000c 012B     		cmp	r3, #1
+ 1739 000e 02D1     		bne	.L251
+ 1740 0010 0423     		movs	r3, #4
+ 1741 0012 0370     		strb	r3, [r0]
+ 1742 0014 0CE0     		b	.L249
+ 1743              	.L251:
+ 1744 0016 4FF0FF30 		mov	r0, #-1
+ 1745 001a 7047     		bx	lr
+ 1746              	.L244:
+ 1747 001c 032B     		cmp	r3, #3
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 31
+
+
+ 1748 001e 02D1     		bne	.L252
+ 1749 0020 1023     		movs	r3, #16
+ 1750 0022 0370     		strb	r3, [r0]
+ 1751 0024 04E0     		b	.L249
+ 1752              	.L252:
+ 1753 0026 4FF0FF30 		mov	r0, #-1
+ 1754 002a 7047     		bx	lr
+ 1755              	.L245:
+ 1756 002c 0223     		movs	r3, #2
+ 1757 002e 0370     		strb	r3, [r0]
+ 1758              	.L249:
+ 1759 0030 064B     		ldr	r3, .L253
+ 1760 0032 DB7C     		ldrb	r3, [r3, #19]	@ zero_extendqisi2
+ 1761 0034 3BB1     		cbz	r3, .L250
+ 1762 0036 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+ 1763 0038 5B00     		lsls	r3, r3, #1
+ 1764 003a 0370     		strb	r3, [r0]
+ 1765 003c 0020     		movs	r0, #0
+ 1766 003e 7047     		bx	lr
+ 1767              	.L243:
+ 1768 0040 0823     		movs	r3, #8
+ 1769 0042 0370     		strb	r3, [r0]
+ 1770 0044 F4E7     		b	.L249
+ 1771              	.L250:
+ 1772 0046 1846     		mov	r0, r3
+ 1773 0048 7047     		bx	lr
+ 1774              	.L254:
+ 1775 004a 00BF     		.align	2
+ 1776              	.L253:
+ 1777 004c 00000000 		.word	st
+ 1779              		.section	.text.mpu_set_accel_fsr,"ax",%progbits
+ 1780              		.align	1
+ 1781              		.global	mpu_set_accel_fsr
+ 1782              		.syntax unified
+ 1783              		.thumb
+ 1784              		.thumb_func
+ 1786              	mpu_set_accel_fsr:
+ 1787              		@ args = 0, pretend = 0, frame = 8
+ 1788              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1789 0000 224B     		ldr	r3, .L272
+ 1790 0002 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 1791 0004 002B     		cmp	r3, #0
+ 1792 0006 38D0     		beq	.L263
+ 1793 0008 00B5     		push	{lr}
+ 1794 000a 83B0     		sub	sp, sp, #12
+ 1795 000c 0828     		cmp	r0, #8
+ 1796 000e 30D0     		beq	.L257
+ 1797 0010 0AD8     		bhi	.L258
+ 1798 0012 0228     		cmp	r0, #2
+ 1799 0014 11D0     		beq	.L259
+ 1800 0016 0428     		cmp	r0, #4
+ 1801 0018 03D1     		bne	.L270
+ 1802 001a 0823     		movs	r3, #8
+ 1803 001c 8DF80730 		strb	r3, [sp, #7]
+ 1804 0020 0EE0     		b	.L262
+ 1805              	.L270:
+ 1806 0022 4FF0FF30 		mov	r0, #-1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 32
+
+
+ 1807 0026 22E0     		b	.L255
+ 1808              	.L258:
+ 1809 0028 1028     		cmp	r0, #16
+ 1810 002a 03D1     		bne	.L271
+ 1811 002c 1823     		movs	r3, #24
+ 1812 002e 8DF80730 		strb	r3, [sp, #7]
+ 1813 0032 05E0     		b	.L262
+ 1814              	.L271:
+ 1815 0034 4FF0FF30 		mov	r0, #-1
+ 1816 0038 19E0     		b	.L255
+ 1817              	.L259:
+ 1818 003a 0023     		movs	r3, #0
+ 1819 003c 8DF80730 		strb	r3, [sp, #7]
+ 1820              	.L262:
+ 1821 0040 124B     		ldr	r3, .L272
+ 1822 0042 5B7A     		ldrb	r3, [r3, #9]	@ zero_extendqisi2
+ 1823 0044 9DF80720 		ldrb	r2, [sp, #7]	@ zero_extendqisi2
+ 1824 0048 B3EBD20F 		cmp	r3, r2, lsr #3
+ 1825 004c 18D0     		beq	.L264
+ 1826 004e 0F4B     		ldr	r3, .L272
+ 1827 0050 5868     		ldr	r0, [r3, #4]
+ 1828 0052 1968     		ldr	r1, [r3]
+ 1829 0054 0DF10703 		add	r3, sp, #7
+ 1830 0058 0122     		movs	r2, #1
+ 1831 005a C979     		ldrb	r1, [r1, #7]	@ zero_extendqisi2
+ 1832 005c 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1833 005e FFF7FEFF 		bl	i2cwrite
+ 1834 0062 78B9     		cbnz	r0, .L265
+ 1835 0064 9DF80730 		ldrb	r3, [sp, #7]	@ zero_extendqisi2
+ 1836 0068 DB08     		lsrs	r3, r3, #3
+ 1837 006a 084A     		ldr	r2, .L272
+ 1838 006c 5372     		strb	r3, [r2, #9]
+ 1839              	.L255:
+ 1840 006e 03B0     		add	sp, sp, #12
+ 1841              		@ sp needed
+ 1842 0070 00BD     		pop	{pc}
+ 1843              	.L257:
+ 1844 0072 1023     		movs	r3, #16
+ 1845 0074 8DF80730 		strb	r3, [sp, #7]
+ 1846 0078 E2E7     		b	.L262
+ 1847              	.L263:
+ 1848 007a 4FF0FF30 		mov	r0, #-1
+ 1849 007e 7047     		bx	lr
+ 1850              	.L264:
+ 1851 0080 0020     		movs	r0, #0
+ 1852 0082 F4E7     		b	.L255
+ 1853              	.L265:
+ 1854 0084 4FF0FF30 		mov	r0, #-1
+ 1855 0088 F1E7     		b	.L255
+ 1856              	.L273:
+ 1857 008a 00BF     		.align	2
+ 1858              	.L272:
+ 1859 008c 00000000 		.word	st
+ 1861              		.section	.text.mpu_get_lpf,"ax",%progbits
+ 1862              		.align	1
+ 1863              		.global	mpu_get_lpf
+ 1864              		.syntax unified
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 33
+
+
+ 1865              		.thumb
+ 1866              		.thumb_func
+ 1868              	mpu_get_lpf:
+ 1869              		@ args = 0, pretend = 0, frame = 0
+ 1870              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1871              		@ link register save eliminated.
+ 1872 0000 124B     		ldr	r3, .L284
+ 1873 0002 DB7A     		ldrb	r3, [r3, #11]	@ zero_extendqisi2
+ 1874 0004 042B     		cmp	r3, #4
+ 1875 0006 17D0     		beq	.L275
+ 1876 0008 09D8     		bhi	.L276
+ 1877 000a 022B     		cmp	r3, #2
+ 1878 000c 0ED0     		beq	.L277
+ 1879 000e 032B     		cmp	r3, #3
+ 1880 0010 0FD0     		beq	.L278
+ 1881 0012 012B     		cmp	r3, #1
+ 1882 0014 16D1     		bne	.L280
+ 1883 0016 BC23     		movs	r3, #188
+ 1884 0018 0380     		strh	r3, [r0]	@ movhi
+ 1885              	.L283:
+ 1886 001a 0020     		movs	r0, #0
+ 1887 001c 7047     		bx	lr
+ 1888              	.L276:
+ 1889 001e 052B     		cmp	r3, #5
+ 1890 0020 0DD0     		beq	.L281
+ 1891 0022 062B     		cmp	r3, #6
+ 1892 0024 0ED1     		bne	.L280
+ 1893 0026 0523     		movs	r3, #5
+ 1894 0028 0380     		strh	r3, [r0]	@ movhi
+ 1895 002a F6E7     		b	.L283
+ 1896              	.L277:
+ 1897 002c 6223     		movs	r3, #98
+ 1898 002e 0380     		strh	r3, [r0]	@ movhi
+ 1899 0030 F3E7     		b	.L283
+ 1900              	.L278:
+ 1901 0032 2A23     		movs	r3, #42
+ 1902 0034 0380     		strh	r3, [r0]	@ movhi
+ 1903 0036 F0E7     		b	.L283
+ 1904              	.L275:
+ 1905 0038 1423     		movs	r3, #20
+ 1906 003a 0380     		strh	r3, [r0]	@ movhi
+ 1907 003c EDE7     		b	.L283
+ 1908              	.L281:
+ 1909 003e 0A23     		movs	r3, #10
+ 1910 0040 0380     		strh	r3, [r0]	@ movhi
+ 1911 0042 EAE7     		b	.L283
+ 1912              	.L280:
+ 1913 0044 0023     		movs	r3, #0
+ 1914 0046 0380     		strh	r3, [r0]	@ movhi
+ 1915 0048 E7E7     		b	.L283
+ 1916              	.L285:
+ 1917 004a 00BF     		.align	2
+ 1918              	.L284:
+ 1919 004c 00000000 		.word	st
+ 1921              		.section	.text.mpu_set_lpf,"ax",%progbits
+ 1922              		.align	1
+ 1923              		.global	mpu_set_lpf
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 34
+
+
+ 1924              		.syntax unified
+ 1925              		.thumb
+ 1926              		.thumb_func
+ 1928              	mpu_set_lpf:
+ 1929              		@ args = 0, pretend = 0, frame = 8
+ 1930              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1931 0000 224B     		ldr	r3, .L301
+ 1932 0002 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 1933 0004 002B     		cmp	r3, #0
+ 1934 0006 39D0     		beq	.L294
+ 1935 0008 00B5     		push	{lr}
+ 1936 000a 83B0     		sub	sp, sp, #12
+ 1937 000c BB28     		cmp	r0, #187
+ 1938 000e 19D9     		bls	.L288
+ 1939 0010 0123     		movs	r3, #1
+ 1940 0012 8DF80730 		strb	r3, [sp, #7]
+ 1941              	.L289:
+ 1942 0016 1D4B     		ldr	r3, .L301
+ 1943 0018 DA7A     		ldrb	r2, [r3, #11]	@ zero_extendqisi2
+ 1944 001a 9DF80730 		ldrb	r3, [sp, #7]	@ zero_extendqisi2
+ 1945 001e 9A42     		cmp	r2, r3
+ 1946 0020 2FD0     		beq	.L295
+ 1947 0022 1A4B     		ldr	r3, .L301
+ 1948 0024 5868     		ldr	r0, [r3, #4]
+ 1949 0026 1968     		ldr	r1, [r3]
+ 1950 0028 0DF10703 		add	r3, sp, #7
+ 1951 002c 0122     		movs	r2, #1
+ 1952 002e 8978     		ldrb	r1, [r1, #2]	@ zero_extendqisi2
+ 1953 0030 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 1954 0032 FFF7FEFF 		bl	i2cwrite
+ 1955 0036 30BB     		cbnz	r0, .L296
+ 1956 0038 9DF80720 		ldrb	r2, [sp, #7]	@ zero_extendqisi2
+ 1957 003c 134B     		ldr	r3, .L301
+ 1958 003e DA72     		strb	r2, [r3, #11]
+ 1959              	.L286:
+ 1960 0040 03B0     		add	sp, sp, #12
+ 1961              		@ sp needed
+ 1962 0042 00BD     		pop	{pc}
+ 1963              	.L288:
+ 1964 0044 6128     		cmp	r0, #97
+ 1965 0046 03D9     		bls	.L290
+ 1966 0048 0223     		movs	r3, #2
+ 1967 004a 8DF80730 		strb	r3, [sp, #7]
+ 1968 004e E2E7     		b	.L289
+ 1969              	.L290:
+ 1970 0050 2928     		cmp	r0, #41
+ 1971 0052 03D9     		bls	.L291
+ 1972 0054 0323     		movs	r3, #3
+ 1973 0056 8DF80730 		strb	r3, [sp, #7]
+ 1974 005a DCE7     		b	.L289
+ 1975              	.L291:
+ 1976 005c 1328     		cmp	r0, #19
+ 1977 005e 03D9     		bls	.L292
+ 1978 0060 0423     		movs	r3, #4
+ 1979 0062 8DF80730 		strb	r3, [sp, #7]
+ 1980 0066 D6E7     		b	.L289
+ 1981              	.L292:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 35
+
+
+ 1982 0068 0928     		cmp	r0, #9
+ 1983 006a 03D9     		bls	.L293
+ 1984 006c 0523     		movs	r3, #5
+ 1985 006e 8DF80730 		strb	r3, [sp, #7]
+ 1986 0072 D0E7     		b	.L289
+ 1987              	.L293:
+ 1988 0074 0623     		movs	r3, #6
+ 1989 0076 8DF80730 		strb	r3, [sp, #7]
+ 1990 007a CCE7     		b	.L289
+ 1991              	.L294:
+ 1992 007c 4FF0FF30 		mov	r0, #-1
+ 1993 0080 7047     		bx	lr
+ 1994              	.L295:
+ 1995 0082 0020     		movs	r0, #0
+ 1996 0084 DCE7     		b	.L286
+ 1997              	.L296:
+ 1998 0086 4FF0FF30 		mov	r0, #-1
+ 1999 008a D9E7     		b	.L286
+ 2000              	.L302:
+ 2001              		.align	2
+ 2002              	.L301:
+ 2003 008c 00000000 		.word	st
+ 2005              		.section	.text.mpu_get_sample_rate,"ax",%progbits
+ 2006              		.align	1
+ 2007              		.global	mpu_get_sample_rate
+ 2008              		.syntax unified
+ 2009              		.thumb
+ 2010              		.thumb_func
+ 2012              	mpu_get_sample_rate:
+ 2013              		@ args = 0, pretend = 0, frame = 0
+ 2014              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2015              		@ link register save eliminated.
+ 2016 0000 054B     		ldr	r3, .L306
+ 2017 0002 93F82430 		ldrb	r3, [r3, #36]	@ zero_extendqisi2
+ 2018 0006 23B9     		cbnz	r3, .L305
+ 2019 0008 034B     		ldr	r3, .L306
+ 2020 000a DB89     		ldrh	r3, [r3, #14]
+ 2021 000c 0380     		strh	r3, [r0]	@ movhi
+ 2022 000e 0020     		movs	r0, #0
+ 2023 0010 7047     		bx	lr
+ 2024              	.L305:
+ 2025 0012 4FF0FF30 		mov	r0, #-1
+ 2026 0016 7047     		bx	lr
+ 2027              	.L307:
+ 2028              		.align	2
+ 2029              	.L306:
+ 2030 0018 00000000 		.word	st
+ 2032              		.section	.text.mpu_get_compass_sample_rate,"ax",%progbits
+ 2033              		.align	1
+ 2034              		.global	mpu_get_compass_sample_rate
+ 2035              		.syntax unified
+ 2036              		.thumb
+ 2037              		.thumb_func
+ 2039              	mpu_get_compass_sample_rate:
+ 2040              		@ args = 0, pretend = 0, frame = 0
+ 2041              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2042              		@ link register save eliminated.
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 36
+
+
+ 2043 0000 0023     		movs	r3, #0
+ 2044 0002 0380     		strh	r3, [r0]	@ movhi
+ 2045 0004 4FF0FF30 		mov	r0, #-1
+ 2046 0008 7047     		bx	lr
+ 2048              		.section	.text.mpu_set_compass_sample_rate,"ax",%progbits
+ 2049              		.align	1
+ 2050              		.global	mpu_set_compass_sample_rate
+ 2051              		.syntax unified
+ 2052              		.thumb
+ 2053              		.thumb_func
+ 2055              	mpu_set_compass_sample_rate:
+ 2056              		@ args = 0, pretend = 0, frame = 0
+ 2057              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2058              		@ link register save eliminated.
+ 2059 0000 4FF0FF30 		mov	r0, #-1
+ 2060 0004 7047     		bx	lr
+ 2062              		.section	.text.mpu_get_gyro_sens,"ax",%progbits
+ 2063              		.align	1
+ 2064              		.global	mpu_get_gyro_sens
+ 2065              		.syntax unified
+ 2066              		.thumb
+ 2067              		.thumb_func
+ 2069              	mpu_get_gyro_sens:
+ 2070              		@ args = 0, pretend = 0, frame = 0
+ 2071              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2072              		@ link register save eliminated.
+ 2073 0000 0F4B     		ldr	r3, .L319
+ 2074 0002 1B7A     		ldrb	r3, [r3, #8]	@ zero_extendqisi2
+ 2075 0004 022B     		cmp	r3, #2
+ 2076 0006 17D0     		beq	.L311
+ 2077 0008 09D8     		bhi	.L312
+ 2078 000a 8BB1     		cbz	r3, .L313
+ 2079 000c 012B     		cmp	r3, #1
+ 2080 000e 03D1     		bne	.L317
+ 2081 0010 0C4B     		ldr	r3, .L319+4
+ 2082 0012 0360     		str	r3, [r0]	@ float
+ 2083 0014 0020     		movs	r0, #0
+ 2084 0016 7047     		bx	lr
+ 2085              	.L317:
+ 2086 0018 4FF0FF30 		mov	r0, #-1
+ 2087 001c 7047     		bx	lr
+ 2088              	.L312:
+ 2089 001e 032B     		cmp	r3, #3
+ 2090 0020 03D1     		bne	.L318
+ 2091 0022 094B     		ldr	r3, .L319+8
+ 2092 0024 0360     		str	r3, [r0]	@ float
+ 2093 0026 0020     		movs	r0, #0
+ 2094 0028 7047     		bx	lr
+ 2095              	.L318:
+ 2096 002a 4FF0FF30 		mov	r0, #-1
+ 2097 002e 7047     		bx	lr
+ 2098              	.L313:
+ 2099 0030 064B     		ldr	r3, .L319+12
+ 2100 0032 0360     		str	r3, [r0]	@ float
+ 2101 0034 0020     		movs	r0, #0
+ 2102 0036 7047     		bx	lr
+ 2103              	.L311:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 37
+
+
+ 2104 0038 054B     		ldr	r3, .L319+16
+ 2105 003a 0360     		str	r3, [r0]	@ float
+ 2106 003c 0020     		movs	r0, #0
+ 2107 003e 7047     		bx	lr
+ 2108              	.L320:
+ 2109              		.align	2
+ 2110              	.L319:
+ 2111 0040 00000000 		.word	st
+ 2112 0044 00008342 		.word	1115881472
+ 2113 0048 33338341 		.word	1099117363
+ 2114 004c 00000343 		.word	1124270080
+ 2115 0050 33330342 		.word	1107505971
+ 2117              		.section	.text.mpu_get_accel_sens,"ax",%progbits
+ 2118              		.align	1
+ 2119              		.global	mpu_get_accel_sens
+ 2120              		.syntax unified
+ 2121              		.thumb
+ 2122              		.thumb_func
+ 2124              	mpu_get_accel_sens:
+ 2125              		@ args = 0, pretend = 0, frame = 0
+ 2126              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2127              		@ link register save eliminated.
+ 2128 0000 144B     		ldr	r3, .L332
+ 2129 0002 5B7A     		ldrb	r3, [r3, #9]	@ zero_extendqisi2
+ 2130 0004 022B     		cmp	r3, #2
+ 2131 0006 1ED0     		beq	.L322
+ 2132 0008 09D8     		bhi	.L323
+ 2133 000a 8BB1     		cbz	r3, .L324
+ 2134 000c 012B     		cmp	r3, #1
+ 2135 000e 03D1     		bne	.L330
+ 2136 0010 4FF40053 		mov	r3, #8192
+ 2137 0014 0380     		strh	r3, [r0]	@ movhi
+ 2138 0016 0EE0     		b	.L328
+ 2139              	.L330:
+ 2140 0018 4FF0FF30 		mov	r0, #-1
+ 2141 001c 7047     		bx	lr
+ 2142              	.L323:
+ 2143 001e 032B     		cmp	r3, #3
+ 2144 0020 03D1     		bne	.L331
+ 2145 0022 4FF40063 		mov	r3, #2048
+ 2146 0026 0380     		strh	r3, [r0]	@ movhi
+ 2147 0028 05E0     		b	.L328
+ 2148              	.L331:
+ 2149 002a 4FF0FF30 		mov	r0, #-1
+ 2150 002e 7047     		bx	lr
+ 2151              	.L324:
+ 2152 0030 4FF48043 		mov	r3, #16384
+ 2153 0034 0380     		strh	r3, [r0]	@ movhi
+ 2154              	.L328:
+ 2155 0036 074B     		ldr	r3, .L332
+ 2156 0038 DB7C     		ldrb	r3, [r3, #19]	@ zero_extendqisi2
+ 2157 003a 43B1     		cbz	r3, .L329
+ 2158 003c 0388     		ldrh	r3, [r0]
+ 2159 003e 5B08     		lsrs	r3, r3, #1
+ 2160 0040 0380     		strh	r3, [r0]	@ movhi
+ 2161 0042 0020     		movs	r0, #0
+ 2162 0044 7047     		bx	lr
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 38
+
+
+ 2163              	.L322:
+ 2164 0046 4FF48053 		mov	r3, #4096
+ 2165 004a 0380     		strh	r3, [r0]	@ movhi
+ 2166 004c F3E7     		b	.L328
+ 2167              	.L329:
+ 2168 004e 1846     		mov	r0, r3
+ 2169 0050 7047     		bx	lr
+ 2170              	.L333:
+ 2171 0052 00BF     		.align	2
+ 2172              	.L332:
+ 2173 0054 00000000 		.word	st
+ 2175              		.section	.text.mpu_get_fifo_config,"ax",%progbits
+ 2176              		.align	1
+ 2177              		.global	mpu_get_fifo_config
+ 2178              		.syntax unified
+ 2179              		.thumb
+ 2180              		.thumb_func
+ 2182              	mpu_get_fifo_config:
+ 2183              		@ args = 0, pretend = 0, frame = 0
+ 2184              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2185              		@ link register save eliminated.
+ 2186 0000 024B     		ldr	r3, .L335
+ 2187 0002 1B7C     		ldrb	r3, [r3, #16]	@ zero_extendqisi2
+ 2188 0004 0370     		strb	r3, [r0]
+ 2189 0006 0020     		movs	r0, #0
+ 2190 0008 7047     		bx	lr
+ 2191              	.L336:
+ 2192 000a 00BF     		.align	2
+ 2193              	.L335:
+ 2194 000c 00000000 		.word	st
+ 2196              		.section	.text.mpu_configure_fifo,"ax",%progbits
+ 2197              		.align	1
+ 2198              		.global	mpu_configure_fifo
+ 2199              		.syntax unified
+ 2200              		.thumb
+ 2201              		.thumb_func
+ 2203              	mpu_configure_fifo:
+ 2204              		@ args = 0, pretend = 0, frame = 0
+ 2205              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2206 0000 70B5     		push	{r4, r5, r6, lr}
+ 2207 0002 1A4B     		ldr	r3, .L348
+ 2208 0004 93F82430 		ldrb	r3, [r3, #36]	@ zero_extendqisi2
+ 2209 0008 4BBB     		cbnz	r3, .L343
+ 2210 000a 00F0FE04 		and	r4, r0, #254
+ 2211 000e 174B     		ldr	r3, .L348
+ 2212 0010 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 2213 0012 3BB3     		cbz	r3, .L344
+ 2214 0014 154A     		ldr	r2, .L348
+ 2215 0016 117C     		ldrb	r1, [r2, #16]	@ zero_extendqisi2
+ 2216 0018 0E46     		mov	r6, r1
+ 2217 001a 2340     		ands	r3, r3, r4
+ 2218 001c 1374     		strb	r3, [r2, #16]
+ 2219 001e A342     		cmp	r3, r4
+ 2220 0020 0CD0     		beq	.L345
+ 2221 0022 4FF0FF33 		mov	r3, #-1
+ 2222 0026 1D46     		mov	r5, r3
+ 2223              	.L339:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 39
+
+
+ 2224 0028 14B9     		cbnz	r4, .L340
+ 2225 002a 104B     		ldr	r3, .L348
+ 2226 002c 1B7D     		ldrb	r3, [r3, #20]	@ zero_extendqisi2
+ 2227 002e 43B1     		cbz	r3, .L341
+ 2228              	.L340:
+ 2229 0030 0120     		movs	r0, #1
+ 2230 0032 FFF7FEFF 		bl	set_int_enable
+ 2231              	.L342:
+ 2232 0036 44B9     		cbnz	r4, .L347
+ 2233              	.L337:
+ 2234 0038 2846     		mov	r0, r5
+ 2235 003a 70BD     		pop	{r4, r5, r6, pc}
+ 2236              	.L345:
+ 2237 003c 0023     		movs	r3, #0
+ 2238 003e 1D46     		mov	r5, r3
+ 2239 0040 F2E7     		b	.L339
+ 2240              	.L341:
+ 2241 0042 1846     		mov	r0, r3
+ 2242 0044 FFF7FEFF 		bl	set_int_enable
+ 2243 0048 F5E7     		b	.L342
+ 2244              	.L347:
+ 2245 004a FFF7FEFF 		bl	mpu_reset_fifo
+ 2246 004e 0028     		cmp	r0, #0
+ 2247 0050 F2D0     		beq	.L337
+ 2248 0052 064B     		ldr	r3, .L348
+ 2249 0054 1E74     		strb	r6, [r3, #16]
+ 2250 0056 4FF0FF33 		mov	r3, #-1
+ 2251 005a 1D46     		mov	r5, r3
+ 2252 005c ECE7     		b	.L337
+ 2253              	.L343:
+ 2254 005e 0023     		movs	r3, #0
+ 2255 0060 1D46     		mov	r5, r3
+ 2256 0062 E9E7     		b	.L337
+ 2257              	.L344:
+ 2258 0064 4FF0FF33 		mov	r3, #-1
+ 2259 0068 1D46     		mov	r5, r3
+ 2260 006a E5E7     		b	.L337
+ 2261              	.L349:
+ 2262              		.align	2
+ 2263              	.L348:
+ 2264 006c 00000000 		.word	st
+ 2266              		.section	.text.mpu_get_power_state,"ax",%progbits
+ 2267              		.align	1
+ 2268              		.global	mpu_get_power_state
+ 2269              		.syntax unified
+ 2270              		.thumb
+ 2271              		.thumb_func
+ 2273              	mpu_get_power_state:
+ 2274              		@ args = 0, pretend = 0, frame = 0
+ 2275              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2276              		@ link register save eliminated.
+ 2277 0000 044B     		ldr	r3, .L353
+ 2278 0002 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 2279 0004 1BB1     		cbz	r3, .L351
+ 2280 0006 0123     		movs	r3, #1
+ 2281 0008 0370     		strb	r3, [r0]
+ 2282              	.L352:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 40
+
+
+ 2283 000a 0020     		movs	r0, #0
+ 2284 000c 7047     		bx	lr
+ 2285              	.L351:
+ 2286 000e 0370     		strb	r3, [r0]
+ 2287 0010 FBE7     		b	.L352
+ 2288              	.L354:
+ 2289 0012 00BF     		.align	2
+ 2290              	.L353:
+ 2291 0014 00000000 		.word	st
+ 2293              		.section	.text.mpu_get_int_status,"ax",%progbits
+ 2294              		.align	1
+ 2295              		.global	mpu_get_int_status
+ 2296              		.syntax unified
+ 2297              		.thumb
+ 2298              		.thumb_func
+ 2300              	mpu_get_int_status:
+ 2301              		@ args = 0, pretend = 0, frame = 8
+ 2302              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2303 0000 0F4B     		ldr	r3, .L363
+ 2304 0002 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 2305 0004 ABB1     		cbz	r3, .L357
+ 2306 0006 10B5     		push	{r4, lr}
+ 2307 0008 82B0     		sub	sp, sp, #8
+ 2308 000a 0446     		mov	r4, r0
+ 2309 000c 0C4B     		ldr	r3, .L363
+ 2310 000e 5868     		ldr	r0, [r3, #4]
+ 2311 0010 1968     		ldr	r1, [r3]
+ 2312 0012 01AB     		add	r3, sp, #4
+ 2313 0014 0222     		movs	r2, #2
+ 2314 0016 097C     		ldrb	r1, [r1, #16]	@ zero_extendqisi2
+ 2315 0018 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 2316 001a FFF7FEFF 		bl	i2cread
+ 2317 001e 58B9     		cbnz	r0, .L358
+ 2318 0020 9DF80420 		ldrb	r2, [sp, #4]	@ zero_extendqisi2
+ 2319 0024 9DF80530 		ldrb	r3, [sp, #5]	@ zero_extendqisi2
+ 2320 0028 43EA0223 		orr	r3, r3, r2, lsl #8
+ 2321 002c 2380     		strh	r3, [r4]	@ movhi
+ 2322              	.L355:
+ 2323 002e 02B0     		add	sp, sp, #8
+ 2324              		@ sp needed
+ 2325 0030 10BD     		pop	{r4, pc}
+ 2326              	.L357:
+ 2327 0032 4FF0FF30 		mov	r0, #-1
+ 2328 0036 7047     		bx	lr
+ 2329              	.L358:
+ 2330 0038 4FF0FF30 		mov	r0, #-1
+ 2331 003c F7E7     		b	.L355
+ 2332              	.L364:
+ 2333 003e 00BF     		.align	2
+ 2334              	.L363:
+ 2335 0040 00000000 		.word	st
+ 2337              		.section	.text.mpu_read_fifo,"ax",%progbits
+ 2338              		.align	1
+ 2339              		.global	mpu_read_fifo
+ 2340              		.syntax unified
+ 2341              		.thumb
+ 2342              		.thumb_func
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 41
+
+
+ 2344              	mpu_read_fifo:
+ 2345              		@ args = 4, pretend = 0, frame = 16
+ 2346              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2347 0000 2DE9F047 		push	{r4, r5, r6, r7, r8, r9, r10, lr}
+ 2348 0004 84B0     		sub	sp, sp, #16
+ 2349 0006 1E46     		mov	r6, r3
+ 2350 0008 7F4B     		ldr	r3, .L389
+ 2351 000a 93F82430 		ldrb	r3, [r3, #36]	@ zero_extendqisi2
+ 2352 000e 002B     		cmp	r3, #0
+ 2353 0010 40F0DF80 		bne	.L375
+ 2354 0014 8146     		mov	r9, r0
+ 2355 0016 8A46     		mov	r10, r1
+ 2356 0018 9046     		mov	r8, r2
+ 2357 001a 3370     		strb	r3, [r6]
+ 2358 001c 7A4B     		ldr	r3, .L389
+ 2359 001e 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 2360 0020 002B     		cmp	r3, #0
+ 2361 0022 00F0D980 		beq	.L376
+ 2362 0026 784B     		ldr	r3, .L389
+ 2363 0028 1D7C     		ldrb	r5, [r3, #16]	@ zero_extendqisi2
+ 2364 002a 002D     		cmp	r5, #0
+ 2365 002c 00F0D780 		beq	.L377
+ 2366 0030 15F04004 		ands	r4, r5, #64
+ 2367 0034 00D0     		beq	.L367
+ 2368 0036 0224     		movs	r4, #2
+ 2369              	.L367:
+ 2370 0038 15F0200F 		tst	r5, #32
+ 2371 003c 01D0     		beq	.L368
+ 2372 003e 0234     		adds	r4, r4, #2
+ 2373 0040 E4B2     		uxtb	r4, r4
+ 2374              	.L368:
+ 2375 0042 15F0100F 		tst	r5, #16
+ 2376 0046 01D0     		beq	.L369
+ 2377 0048 0234     		adds	r4, r4, #2
+ 2378 004a E4B2     		uxtb	r4, r4
+ 2379              	.L369:
+ 2380 004c 15F0080F 		tst	r5, #8
+ 2381 0050 01D0     		beq	.L370
+ 2382 0052 0634     		adds	r4, r4, #6
+ 2383 0054 E4B2     		uxtb	r4, r4
+ 2384              	.L370:
+ 2385 0056 6C4B     		ldr	r3, .L389
+ 2386 0058 5868     		ldr	r0, [r3, #4]
+ 2387 005a 1968     		ldr	r1, [r3]
+ 2388 005c 01AB     		add	r3, sp, #4
+ 2389 005e 0222     		movs	r2, #2
+ 2390 0060 897A     		ldrb	r1, [r1, #10]	@ zero_extendqisi2
+ 2391 0062 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 2392 0064 FFF7FEFF 		bl	i2cread
+ 2393 0068 0028     		cmp	r0, #0
+ 2394 006a 40F0BB80 		bne	.L379
+ 2395 006e 9DF80430 		ldrb	r3, [sp, #4]	@ zero_extendqisi2
+ 2396 0072 9DF80550 		ldrb	r5, [sp, #5]	@ zero_extendqisi2
+ 2397 0076 45EA0325 		orr	r5, r5, r3, lsl #8
+ 2398 007a 2746     		mov	r7, r4
+ 2399 007c AC42     		cmp	r4, r5
+ 2400 007e 00F2B480 		bhi	.L380
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 42
+
+
+ 2401 0082 614B     		ldr	r3, .L389
+ 2402 0084 5868     		ldr	r0, [r3, #4]
+ 2403 0086 4388     		ldrh	r3, [r0, #2]
+ 2404 0088 B5EB530F 		cmp	r5, r3, lsr #1
+ 2405 008c 0FD9     		bls	.L371
+ 2406 008e 5E4B     		ldr	r3, .L389
+ 2407 0090 1968     		ldr	r1, [r3]
+ 2408 0092 01AB     		add	r3, sp, #4
+ 2409 0094 0122     		movs	r2, #1
+ 2410 0096 497C     		ldrb	r1, [r1, #17]	@ zero_extendqisi2
+ 2411 0098 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 2412 009a FFF7FEFF 		bl	i2cread
+ 2413 009e 0028     		cmp	r0, #0
+ 2414 00a0 40F0A780 		bne	.L381
+ 2415 00a4 9DF80430 		ldrb	r3, [sp, #4]	@ zero_extendqisi2
+ 2416 00a8 13F0100F 		tst	r3, #16
+ 2417 00ac 39D1     		bne	.L388
+ 2418              	.L371:
+ 2419 00ae 4046     		mov	r0, r8
+ 2420 00b0 FFF7FEFF 		bl	get_ms
+ 2421 00b4 544B     		ldr	r3, .L389
+ 2422 00b6 5868     		ldr	r0, [r3, #4]
+ 2423 00b8 1968     		ldr	r1, [r3]
+ 2424 00ba 01AB     		add	r3, sp, #4
+ 2425 00bc 2246     		mov	r2, r4
+ 2426 00be C97A     		ldrb	r1, [r1, #11]	@ zero_extendqisi2
+ 2427 00c0 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 2428 00c2 FFF7FEFF 		bl	i2cread
+ 2429 00c6 0028     		cmp	r0, #0
+ 2430 00c8 40F09680 		bne	.L382
+ 2431 00cc 95FBF4F5 		sdiv	r5, r5, r4
+ 2432 00d0 013D     		subs	r5, r5, #1
+ 2433 00d2 0C9B     		ldr	r3, [sp, #48]
+ 2434 00d4 1D70     		strb	r5, [r3]
+ 2435 00d6 3070     		strb	r0, [r6]
+ 2436 00d8 002C     		cmp	r4, #0
+ 2437 00da 44D0     		beq	.L383
+ 2438 00dc 4A4B     		ldr	r3, .L389
+ 2439 00de 1B7C     		ldrb	r3, [r3, #16]	@ zero_extendqisi2
+ 2440 00e0 13F0080F 		tst	r3, #8
+ 2441 00e4 22D0     		beq	.L384
+ 2442 00e6 9DF80420 		ldrb	r2, [sp, #4]	@ zero_extendqisi2
+ 2443 00ea 9DF80530 		ldrb	r3, [sp, #5]	@ zero_extendqisi2
+ 2444 00ee 43EA0223 		orr	r3, r3, r2, lsl #8
+ 2445 00f2 AAF80030 		strh	r3, [r10]	@ movhi
+ 2446 00f6 9DF80620 		ldrb	r2, [sp, #6]	@ zero_extendqisi2
+ 2447 00fa 9DF80730 		ldrb	r3, [sp, #7]	@ zero_extendqisi2
+ 2448 00fe 43EA0223 		orr	r3, r3, r2, lsl #8
+ 2449 0102 AAF80230 		strh	r3, [r10, #2]	@ movhi
+ 2450 0106 9DF80820 		ldrb	r2, [sp, #8]	@ zero_extendqisi2
+ 2451 010a 9DF80930 		ldrb	r3, [sp, #9]	@ zero_extendqisi2
+ 2452 010e 43EA0223 		orr	r3, r3, r2, lsl #8
+ 2453 0112 AAF80430 		strh	r3, [r10, #4]	@ movhi
+ 2454 0116 3378     		ldrb	r3, [r6]	@ zero_extendqisi2
+ 2455 0118 43F00803 		orr	r3, r3, #8
+ 2456 011c 3370     		strb	r3, [r6]
+ 2457 011e 0623     		movs	r3, #6
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 43
+
+
+ 2458 0120 05E0     		b	.L373
+ 2459              	.L388:
+ 2460 0122 FFF7FEFF 		bl	mpu_reset_fifo
+ 2461 0126 6FF00100 		mvn	r0, #1
+ 2462 012a 5FE0     		b	.L365
+ 2463              	.L384:
+ 2464 012c 0023     		movs	r3, #0
+ 2465              	.L373:
+ 2466 012e 9F42     		cmp	r7, r3
+ 2467 0130 1AD0     		beq	.L372
+ 2468 0132 354A     		ldr	r2, .L389
+ 2469 0134 127C     		ldrb	r2, [r2, #16]	@ zero_extendqisi2
+ 2470 0136 12F0400F 		tst	r2, #64
+ 2471 013a 15D0     		beq	.L372
+ 2472 013c 03F11002 		add	r2, r3, #16
+ 2473 0140 6A44     		add	r2, sp, r2
+ 2474 0142 12F80C1C 		ldrb	r1, [r2, #-12]	@ zero_extendqisi2
+ 2475 0146 03F11102 		add	r2, r3, #17
+ 2476 014a 6A44     		add	r2, sp, r2
+ 2477 014c 12F80C2C 		ldrb	r2, [r2, #-12]	@ zero_extendqisi2
+ 2478 0150 42EA0122 		orr	r2, r2, r1, lsl #8
+ 2479 0154 A9F80020 		strh	r2, [r9]	@ movhi
+ 2480 0158 3278     		ldrb	r2, [r6]	@ zero_extendqisi2
+ 2481 015a 42F04002 		orr	r2, r2, #64
+ 2482 015e 3270     		strb	r2, [r6]
+ 2483 0160 0233     		adds	r3, r3, #2
+ 2484 0162 9BB2     		uxth	r3, r3
+ 2485 0164 00E0     		b	.L372
+ 2486              	.L383:
+ 2487 0166 2346     		mov	r3, r4
+ 2488              	.L372:
+ 2489 0168 9F42     		cmp	r7, r3
+ 2490 016a 18D0     		beq	.L374
+ 2491 016c 264A     		ldr	r2, .L389
+ 2492 016e 127C     		ldrb	r2, [r2, #16]	@ zero_extendqisi2
+ 2493 0170 12F0200F 		tst	r2, #32
+ 2494 0174 13D0     		beq	.L374
+ 2495 0176 03F11002 		add	r2, r3, #16
+ 2496 017a 6A44     		add	r2, sp, r2
+ 2497 017c 12F80C1C 		ldrb	r1, [r2, #-12]	@ zero_extendqisi2
+ 2498 0180 03F11102 		add	r2, r3, #17
+ 2499 0184 6A44     		add	r2, sp, r2
+ 2500 0186 12F80C2C 		ldrb	r2, [r2, #-12]	@ zero_extendqisi2
+ 2501 018a 42EA0122 		orr	r2, r2, r1, lsl #8
+ 2502 018e A9F80220 		strh	r2, [r9, #2]	@ movhi
+ 2503 0192 3278     		ldrb	r2, [r6]	@ zero_extendqisi2
+ 2504 0194 42F02002 		orr	r2, r2, #32
+ 2505 0198 3270     		strb	r2, [r6]
+ 2506 019a 0233     		adds	r3, r3, #2
+ 2507 019c 9BB2     		uxth	r3, r3
+ 2508              	.L374:
+ 2509 019e 9F42     		cmp	r7, r3
+ 2510 01a0 2DD0     		beq	.L385
+ 2511 01a2 194A     		ldr	r2, .L389
+ 2512 01a4 127C     		ldrb	r2, [r2, #16]	@ zero_extendqisi2
+ 2513 01a6 12F0100F 		tst	r2, #16
+ 2514 01aa 2AD0     		beq	.L386
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 44
+
+
+ 2515 01ac 03F11002 		add	r2, r3, #16
+ 2516 01b0 6A44     		add	r2, sp, r2
+ 2517 01b2 12F80C2C 		ldrb	r2, [r2, #-12]	@ zero_extendqisi2
+ 2518 01b6 1133     		adds	r3, r3, #17
+ 2519 01b8 6B44     		add	r3, sp, r3
+ 2520 01ba 13F80C3C 		ldrb	r3, [r3, #-12]	@ zero_extendqisi2
+ 2521 01be 43EA0223 		orr	r3, r3, r2, lsl #8
+ 2522 01c2 A9F80430 		strh	r3, [r9, #4]	@ movhi
+ 2523 01c6 3378     		ldrb	r3, [r6]	@ zero_extendqisi2
+ 2524 01c8 43F01003 		orr	r3, r3, #16
+ 2525 01cc 3370     		strb	r3, [r6]
+ 2526 01ce 0020     		movs	r0, #0
+ 2527 01d0 0CE0     		b	.L365
+ 2528              	.L375:
+ 2529 01d2 4FF0FF30 		mov	r0, #-1
+ 2530 01d6 09E0     		b	.L365
+ 2531              	.L376:
+ 2532 01d8 4FF0FF30 		mov	r0, #-1
+ 2533 01dc 06E0     		b	.L365
+ 2534              	.L377:
+ 2535 01de 4FF0FF30 		mov	r0, #-1
+ 2536 01e2 03E0     		b	.L365
+ 2537              	.L379:
+ 2538 01e4 4FF0FF30 		mov	r0, #-1
+ 2539 01e8 00E0     		b	.L365
+ 2540              	.L380:
+ 2541 01ea 0020     		movs	r0, #0
+ 2542              	.L365:
+ 2543 01ec 04B0     		add	sp, sp, #16
+ 2544              		@ sp needed
+ 2545 01ee BDE8F087 		pop	{r4, r5, r6, r7, r8, r9, r10, pc}
+ 2546              	.L381:
+ 2547 01f2 4FF0FF30 		mov	r0, #-1
+ 2548 01f6 F9E7     		b	.L365
+ 2549              	.L382:
+ 2550 01f8 4FF0FF30 		mov	r0, #-1
+ 2551 01fc F6E7     		b	.L365
+ 2552              	.L385:
+ 2553 01fe 0020     		movs	r0, #0
+ 2554 0200 F4E7     		b	.L365
+ 2555              	.L386:
+ 2556 0202 0020     		movs	r0, #0
+ 2557 0204 F2E7     		b	.L365
+ 2558              	.L390:
+ 2559 0206 00BF     		.align	2
+ 2560              	.L389:
+ 2561 0208 00000000 		.word	st
+ 2563              		.section	.text.mpu_read_fifo_stream,"ax",%progbits
+ 2564              		.align	1
+ 2565              		.global	mpu_read_fifo_stream
+ 2566              		.syntax unified
+ 2567              		.thumb
+ 2568              		.thumb_func
+ 2570              	mpu_read_fifo_stream:
+ 2571              		@ args = 0, pretend = 0, frame = 8
+ 2572              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2573 0000 2E4B     		ldr	r3, .L406
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 45
+
+
+ 2574 0002 93F82430 		ldrb	r3, [r3, #36]	@ zero_extendqisi2
+ 2575 0006 002B     		cmp	r3, #0
+ 2576 0008 48D0     		beq	.L395
+ 2577 000a F0B5     		push	{r4, r5, r6, r7, lr}
+ 2578 000c 83B0     		sub	sp, sp, #12
+ 2579 000e 0546     		mov	r5, r0
+ 2580 0010 0E46     		mov	r6, r1
+ 2581 0012 1746     		mov	r7, r2
+ 2582 0014 294B     		ldr	r3, .L406
+ 2583 0016 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 2584 0018 002B     		cmp	r3, #0
+ 2585 001a 42D0     		beq	.L396
+ 2586 001c 274B     		ldr	r3, .L406
+ 2587 001e 5868     		ldr	r0, [r3, #4]
+ 2588 0020 1968     		ldr	r1, [r3]
+ 2589 0022 01AB     		add	r3, sp, #4
+ 2590 0024 0222     		movs	r2, #2
+ 2591 0026 897A     		ldrb	r1, [r1, #10]	@ zero_extendqisi2
+ 2592 0028 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 2593 002a FFF7FEFF 		bl	i2cread
+ 2594 002e 0028     		cmp	r0, #0
+ 2595 0030 3AD1     		bne	.L397
+ 2596 0032 9DF80430 		ldrb	r3, [sp, #4]	@ zero_extendqisi2
+ 2597 0036 9DF80540 		ldrb	r4, [sp, #5]	@ zero_extendqisi2
+ 2598 003a 44EA0324 		orr	r4, r4, r3, lsl #8
+ 2599 003e AC42     		cmp	r4, r5
+ 2600 0040 23D3     		bcc	.L404
+ 2601 0042 1E4B     		ldr	r3, .L406
+ 2602 0044 5868     		ldr	r0, [r3, #4]
+ 2603 0046 4388     		ldrh	r3, [r0, #2]
+ 2604 0048 B4EB530F 		cmp	r4, r3, lsr #1
+ 2605 004c 0DD9     		bls	.L394
+ 2606 004e 1B4B     		ldr	r3, .L406
+ 2607 0050 1968     		ldr	r1, [r3]
+ 2608 0052 01AB     		add	r3, sp, #4
+ 2609 0054 0122     		movs	r2, #1
+ 2610 0056 497C     		ldrb	r1, [r1, #17]	@ zero_extendqisi2
+ 2611 0058 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 2612 005a FFF7FEFF 		bl	i2cread
+ 2613 005e 30BB     		cbnz	r0, .L398
+ 2614 0060 9DF80430 		ldrb	r3, [sp, #4]	@ zero_extendqisi2
+ 2615 0064 13F0100F 		tst	r3, #16
+ 2616 0068 13D1     		bne	.L405
+ 2617              	.L394:
+ 2618 006a 144B     		ldr	r3, .L406
+ 2619 006c 5868     		ldr	r0, [r3, #4]
+ 2620 006e 1968     		ldr	r1, [r3]
+ 2621 0070 3346     		mov	r3, r6
+ 2622 0072 EAB2     		uxtb	r2, r5
+ 2623 0074 C97A     		ldrb	r1, [r1, #11]	@ zero_extendqisi2
+ 2624 0076 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 2625 0078 FFF7FEFF 		bl	i2cread
+ 2626 007c D0B9     		cbnz	r0, .L399
+ 2627 007e B4FBF5F4 		udiv	r4, r4, r5
+ 2628 0082 013C     		subs	r4, r4, #1
+ 2629 0084 3C70     		strb	r4, [r7]
+ 2630              	.L391:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 46
+
+
+ 2631 0086 03B0     		add	sp, sp, #12
+ 2632              		@ sp needed
+ 2633 0088 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 2634              	.L404:
+ 2635 008a 3870     		strb	r0, [r7]
+ 2636 008c 4FF0FF30 		mov	r0, #-1
+ 2637 0090 F9E7     		b	.L391
+ 2638              	.L405:
+ 2639 0092 FFF7FEFF 		bl	mpu_reset_fifo
+ 2640 0096 6FF00100 		mvn	r0, #1
+ 2641 009a F4E7     		b	.L391
+ 2642              	.L395:
+ 2643 009c 4FF0FF30 		mov	r0, #-1
+ 2644 00a0 7047     		bx	lr
+ 2645              	.L396:
+ 2646 00a2 4FF0FF30 		mov	r0, #-1
+ 2647 00a6 EEE7     		b	.L391
+ 2648              	.L397:
+ 2649 00a8 4FF0FF30 		mov	r0, #-1
+ 2650 00ac EBE7     		b	.L391
+ 2651              	.L398:
+ 2652 00ae 4FF0FF30 		mov	r0, #-1
+ 2653 00b2 E8E7     		b	.L391
+ 2654              	.L399:
+ 2655 00b4 4FF0FF30 		mov	r0, #-1
+ 2656 00b8 E5E7     		b	.L391
+ 2657              	.L407:
+ 2658 00ba 00BF     		.align	2
+ 2659              	.L406:
+ 2660 00bc 00000000 		.word	st
+ 2662              		.section	.text.mpu_set_bypass,"ax",%progbits
+ 2663              		.align	1
+ 2664              		.global	mpu_set_bypass
+ 2665              		.syntax unified
+ 2666              		.thumb
+ 2667              		.thumb_func
+ 2669              	mpu_set_bypass:
+ 2670              		@ args = 0, pretend = 0, frame = 8
+ 2671              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2672 0000 574B     		ldr	r3, .L430
+ 2673 0002 9B7C     		ldrb	r3, [r3, #18]	@ zero_extendqisi2
+ 2674 0004 8342     		cmp	r3, r0
+ 2675 0006 00F09A80 		beq	.L419
+ 2676 000a 10B5     		push	{r4, lr}
+ 2677 000c 82B0     		sub	sp, sp, #8
+ 2678 000e 0446     		mov	r4, r0
+ 2679 0010 0028     		cmp	r0, #0
+ 2680 0012 44D0     		beq	.L410
+ 2681 0014 524B     		ldr	r3, .L430
+ 2682 0016 5868     		ldr	r0, [r3, #4]
+ 2683 0018 1968     		ldr	r1, [r3]
+ 2684 001a 0DF10703 		add	r3, sp, #7
+ 2685 001e 0122     		movs	r2, #1
+ 2686 0020 0979     		ldrb	r1, [r1, #4]	@ zero_extendqisi2
+ 2687 0022 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 2688 0024 FFF7FEFF 		bl	i2cread
+ 2689 0028 0028     		cmp	r0, #0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 47
+
+
+ 2690 002a 40F08A80 		bne	.L420
+ 2691 002e 9DF80730 		ldrb	r3, [sp, #7]	@ zero_extendqisi2
+ 2692 0032 23F02003 		bic	r3, r3, #32
+ 2693 0036 8DF80730 		strb	r3, [sp, #7]
+ 2694 003a 494B     		ldr	r3, .L430
+ 2695 003c 5868     		ldr	r0, [r3, #4]
+ 2696 003e 1968     		ldr	r1, [r3]
+ 2697 0040 0DF10703 		add	r3, sp, #7
+ 2698 0044 0122     		movs	r2, #1
+ 2699 0046 0979     		ldrb	r1, [r1, #4]	@ zero_extendqisi2
+ 2700 0048 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 2701 004a FFF7FEFF 		bl	i2cwrite
+ 2702 004e 0028     		cmp	r0, #0
+ 2703 0050 7AD1     		bne	.L421
+ 2704 0052 0320     		movs	r0, #3
+ 2705 0054 FFF7FEFF 		bl	delay_ms
+ 2706 0058 0223     		movs	r3, #2
+ 2707 005a 8DF80730 		strb	r3, [sp, #7]
+ 2708 005e 404B     		ldr	r3, .L430
+ 2709 0060 93F82230 		ldrb	r3, [r3, #34]	@ zero_extendqisi2
+ 2710 0064 13B1     		cbz	r3, .L411
+ 2711 0066 8223     		movs	r3, #130
+ 2712 0068 8DF80730 		strb	r3, [sp, #7]
+ 2713              	.L411:
+ 2714 006c 3C4B     		ldr	r3, .L430
+ 2715 006e 93F82330 		ldrb	r3, [r3, #35]	@ zero_extendqisi2
+ 2716 0072 2BB1     		cbz	r3, .L412
+ 2717 0074 9DF80730 		ldrb	r3, [sp, #7]	@ zero_extendqisi2
+ 2718 0078 43F03003 		orr	r3, r3, #48
+ 2719 007c 8DF80730 		strb	r3, [sp, #7]
+ 2720              	.L412:
+ 2721 0080 374B     		ldr	r3, .L430
+ 2722 0082 5868     		ldr	r0, [r3, #4]
+ 2723 0084 1968     		ldr	r1, [r3]
+ 2724 0086 0DF10703 		add	r3, sp, #7
+ 2725 008a 0122     		movs	r2, #1
+ 2726 008c 097D     		ldrb	r1, [r1, #20]	@ zero_extendqisi2
+ 2727 008e 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 2728 0090 FFF7FEFF 		bl	i2cwrite
+ 2729 0094 0028     		cmp	r0, #0
+ 2730 0096 44D0     		beq	.L413
+ 2731 0098 4FF0FF30 		mov	r0, #-1
+ 2732 009c 43E0     		b	.L408
+ 2733              	.L410:
+ 2734 009e 304B     		ldr	r3, .L430
+ 2735 00a0 5868     		ldr	r0, [r3, #4]
+ 2736 00a2 1968     		ldr	r1, [r3]
+ 2737 00a4 0DF10703 		add	r3, sp, #7
+ 2738 00a8 0122     		movs	r2, #1
+ 2739 00aa 0979     		ldrb	r1, [r1, #4]	@ zero_extendqisi2
+ 2740 00ac 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 2741 00ae FFF7FEFF 		bl	i2cread
+ 2742 00b2 0028     		cmp	r0, #0
+ 2743 00b4 4BD1     		bne	.L423
+ 2744 00b6 2A4B     		ldr	r3, .L430
+ 2745 00b8 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 2746 00ba 13F0010F 		tst	r3, #1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 48
+
+
+ 2747 00be 34D0     		beq	.L414
+ 2748 00c0 9DF80730 		ldrb	r3, [sp, #7]	@ zero_extendqisi2
+ 2749 00c4 43F02003 		orr	r3, r3, #32
+ 2750 00c8 8DF80730 		strb	r3, [sp, #7]
+ 2751              	.L415:
+ 2752 00cc 244B     		ldr	r3, .L430
+ 2753 00ce 5868     		ldr	r0, [r3, #4]
+ 2754 00d0 1968     		ldr	r1, [r3]
+ 2755 00d2 0DF10703 		add	r3, sp, #7
+ 2756 00d6 0122     		movs	r2, #1
+ 2757 00d8 0979     		ldrb	r1, [r1, #4]	@ zero_extendqisi2
+ 2758 00da 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 2759 00dc FFF7FEFF 		bl	i2cwrite
+ 2760 00e0 0028     		cmp	r0, #0
+ 2761 00e2 37D1     		bne	.L424
+ 2762 00e4 0320     		movs	r0, #3
+ 2763 00e6 FFF7FEFF 		bl	delay_ms
+ 2764 00ea 1D4B     		ldr	r3, .L430
+ 2765 00ec 93F82230 		ldrb	r3, [r3, #34]	@ zero_extendqisi2
+ 2766 00f0 13B3     		cbz	r3, .L416
+ 2767 00f2 8023     		movs	r3, #128
+ 2768 00f4 8DF80730 		strb	r3, [sp, #7]
+ 2769              	.L417:
+ 2770 00f8 194B     		ldr	r3, .L430
+ 2771 00fa 93F82330 		ldrb	r3, [r3, #35]	@ zero_extendqisi2
+ 2772 00fe 2BB1     		cbz	r3, .L418
+ 2773 0100 9DF80730 		ldrb	r3, [sp, #7]	@ zero_extendqisi2
+ 2774 0104 43F03003 		orr	r3, r3, #48
+ 2775 0108 8DF80730 		strb	r3, [sp, #7]
+ 2776              	.L418:
+ 2777 010c 144B     		ldr	r3, .L430
+ 2778 010e 5868     		ldr	r0, [r3, #4]
+ 2779 0110 1968     		ldr	r1, [r3]
+ 2780 0112 0DF10703 		add	r3, sp, #7
+ 2781 0116 0122     		movs	r2, #1
+ 2782 0118 097D     		ldrb	r1, [r1, #20]	@ zero_extendqisi2
+ 2783 011a 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 2784 011c FFF7FEFF 		bl	i2cwrite
+ 2785 0120 D8B9     		cbnz	r0, .L425
+ 2786              	.L413:
+ 2787 0122 0F4B     		ldr	r3, .L430
+ 2788 0124 9C74     		strb	r4, [r3, #18]
+ 2789              	.L408:
+ 2790 0126 02B0     		add	sp, sp, #8
+ 2791              		@ sp needed
+ 2792 0128 10BD     		pop	{r4, pc}
+ 2793              	.L414:
+ 2794 012a 9DF80730 		ldrb	r3, [sp, #7]	@ zero_extendqisi2
+ 2795 012e 23F02003 		bic	r3, r3, #32
+ 2796 0132 8DF80730 		strb	r3, [sp, #7]
+ 2797 0136 C9E7     		b	.L415
+ 2798              	.L416:
+ 2799 0138 8DF80730 		strb	r3, [sp, #7]
+ 2800 013c DCE7     		b	.L417
+ 2801              	.L419:
+ 2802 013e 0020     		movs	r0, #0
+ 2803 0140 7047     		bx	lr
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 49
+
+
+ 2804              	.L420:
+ 2805 0142 4FF0FF30 		mov	r0, #-1
+ 2806 0146 EEE7     		b	.L408
+ 2807              	.L421:
+ 2808 0148 4FF0FF30 		mov	r0, #-1
+ 2809 014c EBE7     		b	.L408
+ 2810              	.L423:
+ 2811 014e 4FF0FF30 		mov	r0, #-1
+ 2812 0152 E8E7     		b	.L408
+ 2813              	.L424:
+ 2814 0154 4FF0FF30 		mov	r0, #-1
+ 2815 0158 E5E7     		b	.L408
+ 2816              	.L425:
+ 2817 015a 4FF0FF30 		mov	r0, #-1
+ 2818 015e E2E7     		b	.L408
+ 2819              	.L431:
+ 2820              		.align	2
+ 2821              	.L430:
+ 2822 0160 00000000 		.word	st
+ 2824              		.section	.text.mpu_set_int_level,"ax",%progbits
+ 2825              		.align	1
+ 2826              		.global	mpu_set_int_level
+ 2827              		.syntax unified
+ 2828              		.thumb
+ 2829              		.thumb_func
+ 2831              	mpu_set_int_level:
+ 2832              		@ args = 0, pretend = 0, frame = 0
+ 2833              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2834              		@ link register save eliminated.
+ 2835 0000 024B     		ldr	r3, .L433
+ 2836 0002 83F82200 		strb	r0, [r3, #34]
+ 2837 0006 0020     		movs	r0, #0
+ 2838 0008 7047     		bx	lr
+ 2839              	.L434:
+ 2840 000a 00BF     		.align	2
+ 2841              	.L433:
+ 2842 000c 00000000 		.word	st
+ 2844              		.section	.text.mpu_set_int_latched,"ax",%progbits
+ 2845              		.align	1
+ 2846              		.global	mpu_set_int_latched
+ 2847              		.syntax unified
+ 2848              		.thumb
+ 2849              		.thumb_func
+ 2851              	mpu_set_int_latched:
+ 2852              		@ args = 0, pretend = 0, frame = 8
+ 2853              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2854 0000 1B4B     		ldr	r3, .L447
+ 2855 0002 93F82330 		ldrb	r3, [r3, #35]	@ zero_extendqisi2
+ 2856 0006 8342     		cmp	r3, r0
+ 2857 0008 2CD0     		beq	.L441
+ 2858 000a 10B5     		push	{r4, lr}
+ 2859 000c 82B0     		sub	sp, sp, #8
+ 2860 000e 0446     		mov	r4, r0
+ 2861 0010 28B3     		cbz	r0, .L437
+ 2862 0012 3023     		movs	r3, #48
+ 2863 0014 8DF80730 		strb	r3, [sp, #7]
+ 2864              	.L438:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 50
+
+
+ 2865 0018 154B     		ldr	r3, .L447
+ 2866 001a 9B7C     		ldrb	r3, [r3, #18]	@ zero_extendqisi2
+ 2867 001c 2BB1     		cbz	r3, .L439
+ 2868 001e 9DF80730 		ldrb	r3, [sp, #7]	@ zero_extendqisi2
+ 2869 0022 43F00203 		orr	r3, r3, #2
+ 2870 0026 8DF80730 		strb	r3, [sp, #7]
+ 2871              	.L439:
+ 2872 002a 114B     		ldr	r3, .L447
+ 2873 002c 93F82230 		ldrb	r3, [r3, #34]	@ zero_extendqisi2
+ 2874 0030 2BB1     		cbz	r3, .L440
+ 2875 0032 9DF80730 		ldrb	r3, [sp, #7]	@ zero_extendqisi2
+ 2876 0036 63F07F03 		orn	r3, r3, #127
+ 2877 003a 8DF80730 		strb	r3, [sp, #7]
+ 2878              	.L440:
+ 2879 003e 0C4B     		ldr	r3, .L447
+ 2880 0040 5868     		ldr	r0, [r3, #4]
+ 2881 0042 1968     		ldr	r1, [r3]
+ 2882 0044 0DF10703 		add	r3, sp, #7
+ 2883 0048 0122     		movs	r2, #1
+ 2884 004a 097D     		ldrb	r1, [r1, #20]	@ zero_extendqisi2
+ 2885 004c 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 2886 004e FFF7FEFF 		bl	i2cwrite
+ 2887 0052 48B9     		cbnz	r0, .L442
+ 2888 0054 064B     		ldr	r3, .L447
+ 2889 0056 83F82340 		strb	r4, [r3, #35]
+ 2890              	.L435:
+ 2891 005a 02B0     		add	sp, sp, #8
+ 2892              		@ sp needed
+ 2893 005c 10BD     		pop	{r4, pc}
+ 2894              	.L437:
+ 2895 005e 8DF80700 		strb	r0, [sp, #7]
+ 2896 0062 D9E7     		b	.L438
+ 2897              	.L441:
+ 2898 0064 0020     		movs	r0, #0
+ 2899 0066 7047     		bx	lr
+ 2900              	.L442:
+ 2901 0068 4FF0FF30 		mov	r0, #-1
+ 2902 006c F5E7     		b	.L435
+ 2903              	.L448:
+ 2904 006e 00BF     		.align	2
+ 2905              	.L447:
+ 2906 0070 00000000 		.word	st
+ 2908              		.section	.text.mpu_lp_accel_mode,"ax",%progbits
+ 2909              		.align	1
+ 2910              		.global	mpu_lp_accel_mode
+ 2911              		.syntax unified
+ 2912              		.thumb
+ 2913              		.thumb_func
+ 2915              	mpu_lp_accel_mode:
+ 2916              		@ args = 0, pretend = 0, frame = 8
+ 2917              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2918 0000 2828     		cmp	r0, #40
+ 2919 0002 5CD8     		bhi	.L456
+ 2920 0004 10B5     		push	{r4, lr}
+ 2921 0006 82B0     		sub	sp, sp, #8
+ 2922 0008 0446     		mov	r4, r0
+ 2923 000a A8B9     		cbnz	r0, .L451
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 51
+
+
+ 2924 000c FFF7FEFF 		bl	mpu_set_int_latched
+ 2925 0010 8DF80440 		strb	r4, [sp, #4]
+ 2926 0014 0723     		movs	r3, #7
+ 2927 0016 8DF80530 		strb	r3, [sp, #5]
+ 2928 001a 2D4B     		ldr	r3, .L465
+ 2929 001c 5868     		ldr	r0, [r3, #4]
+ 2930 001e 1968     		ldr	r1, [r3]
+ 2931 0020 01AB     		add	r3, sp, #4
+ 2932 0022 0222     		movs	r2, #2
+ 2933 0024 897C     		ldrb	r1, [r1, #18]	@ zero_extendqisi2
+ 2934 0026 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 2935 0028 FFF7FEFF 		bl	i2cwrite
+ 2936 002c 0028     		cmp	r0, #0
+ 2937 002e 49D1     		bne	.L457
+ 2938 0030 274B     		ldr	r3, .L465
+ 2939 0032 1875     		strb	r0, [r3, #20]
+ 2940              	.L449:
+ 2941 0034 02B0     		add	sp, sp, #8
+ 2942              		@ sp needed
+ 2943 0036 10BD     		pop	{r4, pc}
+ 2944              	.L451:
+ 2945 0038 0120     		movs	r0, #1
+ 2946 003a FFF7FEFF 		bl	mpu_set_int_latched
+ 2947 003e 2023     		movs	r3, #32
+ 2948 0040 8DF80430 		strb	r3, [sp, #4]
+ 2949 0044 012C     		cmp	r4, #1
+ 2950 0046 25D0     		beq	.L463
+ 2951 0048 052C     		cmp	r4, #5
+ 2952 004a 2AD9     		bls	.L464
+ 2953 004c 142C     		cmp	r4, #20
+ 2954 004e 2FD8     		bhi	.L455
+ 2955 0050 0223     		movs	r3, #2
+ 2956 0052 8DF80530 		strb	r3, [sp, #5]
+ 2957 0056 0A20     		movs	r0, #10
+ 2958 0058 FFF7FEFF 		bl	mpu_set_lpf
+ 2959              	.L453:
+ 2960 005c 9DF80530 		ldrb	r3, [sp, #5]	@ zero_extendqisi2
+ 2961 0060 9B01     		lsls	r3, r3, #6
+ 2962 0062 43F00703 		orr	r3, r3, #7
+ 2963 0066 8DF80530 		strb	r3, [sp, #5]
+ 2964 006a 194B     		ldr	r3, .L465
+ 2965 006c 5868     		ldr	r0, [r3, #4]
+ 2966 006e 1968     		ldr	r1, [r3]
+ 2967 0070 01AB     		add	r3, sp, #4
+ 2968 0072 0222     		movs	r2, #2
+ 2969 0074 897C     		ldrb	r1, [r1, #18]	@ zero_extendqisi2
+ 2970 0076 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 2971 0078 FFF7FEFF 		bl	i2cwrite
+ 2972 007c 28BB     		cbnz	r0, .L458
+ 2973 007e 144B     		ldr	r3, .L465
+ 2974 0080 0822     		movs	r2, #8
+ 2975 0082 9A72     		strb	r2, [r3, #10]
+ 2976 0084 0446     		mov	r4, r0
+ 2977 0086 1873     		strb	r0, [r3, #12]
+ 2978 0088 0122     		movs	r2, #1
+ 2979 008a 1A75     		strb	r2, [r3, #20]
+ 2980 008c FFF7FEFF 		bl	mpu_configure_fifo
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 52
+
+
+ 2981 0090 2046     		mov	r0, r4
+ 2982 0092 CFE7     		b	.L449
+ 2983              	.L463:
+ 2984 0094 0023     		movs	r3, #0
+ 2985 0096 8DF80530 		strb	r3, [sp, #5]
+ 2986 009a 0520     		movs	r0, #5
+ 2987 009c FFF7FEFF 		bl	mpu_set_lpf
+ 2988 00a0 DCE7     		b	.L453
+ 2989              	.L464:
+ 2990 00a2 0123     		movs	r3, #1
+ 2991 00a4 8DF80530 		strb	r3, [sp, #5]
+ 2992 00a8 0520     		movs	r0, #5
+ 2993 00aa FFF7FEFF 		bl	mpu_set_lpf
+ 2994 00ae D5E7     		b	.L453
+ 2995              	.L455:
+ 2996 00b0 0323     		movs	r3, #3
+ 2997 00b2 8DF80530 		strb	r3, [sp, #5]
+ 2998 00b6 1420     		movs	r0, #20
+ 2999 00b8 FFF7FEFF 		bl	mpu_set_lpf
+ 3000 00bc CEE7     		b	.L453
+ 3001              	.L456:
+ 3002 00be 4FF0FF30 		mov	r0, #-1
+ 3003 00c2 7047     		bx	lr
+ 3004              	.L457:
+ 3005 00c4 4FF0FF30 		mov	r0, #-1
+ 3006 00c8 B4E7     		b	.L449
+ 3007              	.L458:
+ 3008 00ca 4FF0FF30 		mov	r0, #-1
+ 3009 00ce B1E7     		b	.L449
+ 3010              	.L466:
+ 3011              		.align	2
+ 3012              	.L465:
+ 3013 00d0 00000000 		.word	st
+ 3015              		.section	.text.mpu_set_sample_rate,"ax",%progbits
+ 3016              		.align	1
+ 3017              		.global	mpu_set_sample_rate
+ 3018              		.syntax unified
+ 3019              		.thumb
+ 3020              		.thumb_func
+ 3022              	mpu_set_sample_rate:
+ 3023              		@ args = 0, pretend = 0, frame = 8
+ 3024              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3025 0000 264B     		ldr	r3, .L482
+ 3026 0002 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 3027 0004 002B     		cmp	r3, #0
+ 3028 0006 40D0     		beq	.L472
+ 3029 0008 10B5     		push	{r4, lr}
+ 3030 000a 82B0     		sub	sp, sp, #8
+ 3031 000c 0446     		mov	r4, r0
+ 3032 000e 234B     		ldr	r3, .L482
+ 3033 0010 93F82430 		ldrb	r3, [r3, #36]	@ zero_extendqisi2
+ 3034 0014 002B     		cmp	r3, #0
+ 3035 0016 3BD1     		bne	.L473
+ 3036 0018 204B     		ldr	r3, .L482
+ 3037 001a 1B7D     		ldrb	r3, [r3, #20]	@ zero_extendqisi2
+ 3038 001c 33B1     		cbz	r3, .L469
+ 3039 001e 431E     		subs	r3, r0, #1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 53
+
+
+ 3040 0020 9BB2     		uxth	r3, r3
+ 3041 0022 272B     		cmp	r3, #39
+ 3042 0024 0AD9     		bls	.L481
+ 3043 0026 0020     		movs	r0, #0
+ 3044 0028 FFF7FEFF 		bl	mpu_lp_accel_mode
+ 3045              	.L469:
+ 3046 002c 032C     		cmp	r4, #3
+ 3047 002e 0AD9     		bls	.L474
+ 3048 0030 B4F57A7F 		cmp	r4, #1000
+ 3049 0034 08D9     		bls	.L471
+ 3050 0036 4FF47A74 		mov	r4, #1000
+ 3051 003a 05E0     		b	.L471
+ 3052              	.L481:
+ 3053 003c C0B2     		uxtb	r0, r0
+ 3054 003e FFF7FEFF 		bl	mpu_lp_accel_mode
+ 3055 0042 0020     		movs	r0, #0
+ 3056 0044 1FE0     		b	.L467
+ 3057              	.L474:
+ 3058 0046 0424     		movs	r4, #4
+ 3059              	.L471:
+ 3060 0048 4FF47A73 		mov	r3, #1000
+ 3061 004c 93FBF4F3 		sdiv	r3, r3, r4
+ 3062 0050 013B     		subs	r3, r3, #1
+ 3063 0052 8DF80730 		strb	r3, [sp, #7]
+ 3064 0056 114B     		ldr	r3, .L482
+ 3065 0058 5868     		ldr	r0, [r3, #4]
+ 3066 005a 1968     		ldr	r1, [r3]
+ 3067 005c 0DF10703 		add	r3, sp, #7
+ 3068 0060 0122     		movs	r2, #1
+ 3069 0062 4978     		ldrb	r1, [r1, #1]	@ zero_extendqisi2
+ 3070 0064 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 3071 0066 FFF7FEFF 		bl	i2cwrite
+ 3072 006a A0B9     		cbnz	r0, .L476
+ 3073 006c 9DF80730 		ldrb	r3, [sp, #7]	@ zero_extendqisi2
+ 3074 0070 0133     		adds	r3, r3, #1
+ 3075 0072 4FF47A70 		mov	r0, #1000
+ 3076 0076 90FBF3F0 		sdiv	r0, r0, r3
+ 3077 007a 084B     		ldr	r3, .L482
+ 3078 007c D881     		strh	r0, [r3, #14]	@ movhi
+ 3079 007e 4008     		lsrs	r0, r0, #1
+ 3080 0080 FFF7FEFF 		bl	mpu_set_lpf
+ 3081 0084 0020     		movs	r0, #0
+ 3082              	.L467:
+ 3083 0086 02B0     		add	sp, sp, #8
+ 3084              		@ sp needed
+ 3085 0088 10BD     		pop	{r4, pc}
+ 3086              	.L472:
+ 3087 008a 4FF0FF30 		mov	r0, #-1
+ 3088 008e 7047     		bx	lr
+ 3089              	.L473:
+ 3090 0090 4FF0FF30 		mov	r0, #-1
+ 3091 0094 F7E7     		b	.L467
+ 3092              	.L476:
+ 3093 0096 4FF0FF30 		mov	r0, #-1
+ 3094 009a F4E7     		b	.L467
+ 3095              	.L483:
+ 3096              		.align	2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 54
+
+
+ 3097              	.L482:
+ 3098 009c 00000000 		.word	st
+ 3100              		.section	.text.mpu_set_sensors,"ax",%progbits
+ 3101              		.align	1
+ 3102              		.global	mpu_set_sensors
+ 3103              		.syntax unified
+ 3104              		.thumb
+ 3105              		.thumb_func
+ 3107              	mpu_set_sensors:
+ 3108              		@ args = 0, pretend = 0, frame = 8
+ 3109              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3110 0000 10B5     		push	{r4, lr}
+ 3111 0002 82B0     		sub	sp, sp, #8
+ 3112 0004 0446     		mov	r4, r0
+ 3113 0006 10F0700F 		tst	r0, #112
+ 3114 000a 4FD0     		beq	.L485
+ 3115 000c 0123     		movs	r3, #1
+ 3116 000e 8DF80730 		strb	r3, [sp, #7]
+ 3117              	.L486:
+ 3118 0012 324B     		ldr	r3, .L500
+ 3119 0014 5868     		ldr	r0, [r3, #4]
+ 3120 0016 1968     		ldr	r1, [r3]
+ 3121 0018 0DF10703 		add	r3, sp, #7
+ 3122 001c 0122     		movs	r2, #1
+ 3123 001e 897C     		ldrb	r1, [r1, #18]	@ zero_extendqisi2
+ 3124 0020 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 3125 0022 FFF7FEFF 		bl	i2cwrite
+ 3126 0026 0028     		cmp	r0, #0
+ 3127 0028 49D1     		bne	.L497
+ 3128 002a 9DF80730 		ldrb	r3, [sp, #7]	@ zero_extendqisi2
+ 3129 002e 03F0BF03 		and	r3, r3, #191
+ 3130 0032 2A4A     		ldr	r2, .L500
+ 3131 0034 1373     		strb	r3, [r2, #12]
+ 3132 0036 8DF80700 		strb	r0, [sp, #7]
+ 3133 003a 14F0400F 		tst	r4, #64
+ 3134 003e 02D1     		bne	.L490
+ 3135 0040 0423     		movs	r3, #4
+ 3136 0042 8DF80730 		strb	r3, [sp, #7]
+ 3137              	.L490:
+ 3138 0046 14F0200F 		tst	r4, #32
+ 3139 004a 05D1     		bne	.L491
+ 3140 004c 9DF80730 		ldrb	r3, [sp, #7]	@ zero_extendqisi2
+ 3141 0050 43F00203 		orr	r3, r3, #2
+ 3142 0054 8DF80730 		strb	r3, [sp, #7]
+ 3143              	.L491:
+ 3144 0058 14F0100F 		tst	r4, #16
+ 3145 005c 05D1     		bne	.L492
+ 3146 005e 9DF80730 		ldrb	r3, [sp, #7]	@ zero_extendqisi2
+ 3147 0062 43F00103 		orr	r3, r3, #1
+ 3148 0066 8DF80730 		strb	r3, [sp, #7]
+ 3149              	.L492:
+ 3150 006a 14F0080F 		tst	r4, #8
+ 3151 006e 05D1     		bne	.L493
+ 3152 0070 9DF80730 		ldrb	r3, [sp, #7]	@ zero_extendqisi2
+ 3153 0074 43F03803 		orr	r3, r3, #56
+ 3154 0078 8DF80730 		strb	r3, [sp, #7]
+ 3155              	.L493:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 55
+
+
+ 3156 007c 174B     		ldr	r3, .L500
+ 3157 007e 5868     		ldr	r0, [r3, #4]
+ 3158 0080 1968     		ldr	r1, [r3]
+ 3159 0082 0DF10703 		add	r3, sp, #7
+ 3160 0086 0122     		movs	r2, #1
+ 3161 0088 C97C     		ldrb	r1, [r1, #19]	@ zero_extendqisi2
+ 3162 008a 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 3163 008c FFF7FEFF 		bl	i2cwrite
+ 3164 0090 D8B9     		cbnz	r0, .L498
+ 3165 0092 0CB1     		cbz	r4, .L495
+ 3166 0094 082C     		cmp	r4, #8
+ 3167 0096 1ED1     		bne	.L499
+ 3168              	.L495:
+ 3169 0098 104B     		ldr	r3, .L500
+ 3170 009a 9C72     		strb	r4, [r3, #10]
+ 3171 009c 0024     		movs	r4, #0
+ 3172 009e 1C75     		strb	r4, [r3, #20]
+ 3173 00a0 3220     		movs	r0, #50
+ 3174 00a2 FFF7FEFF 		bl	delay_ms
+ 3175 00a6 2046     		mov	r0, r4
+ 3176              	.L484:
+ 3177 00a8 02B0     		add	sp, sp, #8
+ 3178              		@ sp needed
+ 3179 00aa 10BD     		pop	{r4, pc}
+ 3180              	.L485:
+ 3181 00ac 18B1     		cbz	r0, .L487
+ 3182 00ae 0023     		movs	r3, #0
+ 3183 00b0 8DF80730 		strb	r3, [sp, #7]
+ 3184 00b4 ADE7     		b	.L486
+ 3185              	.L487:
+ 3186 00b6 4023     		movs	r3, #64
+ 3187 00b8 8DF80730 		strb	r3, [sp, #7]
+ 3188 00bc A9E7     		b	.L486
+ 3189              	.L497:
+ 3190 00be 074B     		ldr	r3, .L500
+ 3191 00c0 0022     		movs	r2, #0
+ 3192 00c2 9A72     		strb	r2, [r3, #10]
+ 3193 00c4 4FF0FF30 		mov	r0, #-1
+ 3194 00c8 EEE7     		b	.L484
+ 3195              	.L498:
+ 3196 00ca 044B     		ldr	r3, .L500
+ 3197 00cc 0022     		movs	r2, #0
+ 3198 00ce 9A72     		strb	r2, [r3, #10]
+ 3199 00d0 4FF0FF30 		mov	r0, #-1
+ 3200 00d4 E8E7     		b	.L484
+ 3201              	.L499:
+ 3202 00d6 FFF7FEFF 		bl	mpu_set_int_latched
+ 3203 00da DDE7     		b	.L495
+ 3204              	.L501:
+ 3205              		.align	2
+ 3206              	.L500:
+ 3207 00dc 00000000 		.word	st
+ 3209              		.section	.rodata.mpu_init.str1.4,"aMS",%progbits,1
+ 3210              		.align	2
+ 3211              	.LC0:
+ 3212 0000 37383100 		.ascii	"781\000"
+ 3213              		.align	2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 56
+
+
+ 3214              	.LC1:
+ 3215 0004 37393000 		.ascii	"790\000"
+ 3216              		.align	2
+ 3217              	.LC2:
+ 3218 0008 556E7375 		.ascii	"Unsupported software product rev %d.\012\000"
+ 3218      70706F72 
+ 3218      74656420 
+ 3218      736F6674 
+ 3218      77617265 
+ 3219 002e 0000     		.align	2
+ 3220              	.LC3:
+ 3221 0030 38313400 		.ascii	"814\000"
+ 3222              		.align	2
+ 3223              	.LC4:
+ 3224 0034 50726F64 		.ascii	"Product ID read as 0 indicates device is either inc"
+ 3224      75637420 
+ 3224      49442072 
+ 3224      65616420 
+ 3224      61732030 
+ 3225 0067 6F6D7061 		.ascii	"ompatible or an MPU3050.\000"
+ 3225      7469626C 
+ 3225      65206F72 
+ 3225      20616E20 
+ 3225      4D505533 
+ 3226              		.align	2
+ 3227              	.LC5:
+ 3228 0080 48616C66 		.ascii	"Half sensitivity part found.\000"
+ 3228      2073656E 
+ 3228      73697469 
+ 3228      76697479 
+ 3228      20706172 
+ 3229 009d 000000   		.align	2
+ 3230              	.LC6:
+ 3231 00a0 38373100 		.ascii	"871\000"
+ 3232              		.align	2
+ 3233              	.LC7:
+ 3234 00a4 38373600 		.ascii	"876\000"
+ 3235              		.align	2
+ 3236              	.LC8:
+ 3237 00a8 38383100 		.ascii	"881\000"
+ 3238              		.align	2
+ 3239              	.LC9:
+ 3240 00ac 38383600 		.ascii	"886\000"
+ 3241              		.align	2
+ 3242              	.LC10:
+ 3243 00b0 38393100 		.ascii	"891\000"
+ 3244              		.align	2
+ 3245              	.LC11:
+ 3246 00b4 39303600 		.ascii	"906\000"
+ 3247              		.section	.text.mpu_init,"ax",%progbits
+ 3248              		.align	1
+ 3249              		.global	mpu_init
+ 3250              		.syntax unified
+ 3251              		.thumb
+ 3252              		.thumb_func
+ 3254              	mpu_init:
+ 3255              		@ args = 0, pretend = 0, frame = 8
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 57
+
+
+ 3256              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3257 0000 10B5     		push	{r4, lr}
+ 3258 0002 82B0     		sub	sp, sp, #8
+ 3259 0004 8023     		movs	r3, #128
+ 3260 0006 8DF80030 		strb	r3, [sp]
+ 3261 000a 7B4B     		ldr	r3, .L533
+ 3262 000c 5868     		ldr	r0, [r3, #4]
+ 3263 000e 1968     		ldr	r1, [r3]
+ 3264 0010 6B46     		mov	r3, sp
+ 3265 0012 0122     		movs	r2, #1
+ 3266 0014 897C     		ldrb	r1, [r1, #18]	@ zero_extendqisi2
+ 3267 0016 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 3268 0018 FFF7FEFF 		bl	i2cwrite
+ 3269 001c 0028     		cmp	r0, #0
+ 3270 001e 79D1     		bne	.L521
+ 3271 0020 C820     		movs	r0, #200
+ 3272 0022 FFF7FEFF 		bl	delay_ms
+ 3273 0026 0023     		movs	r3, #0
+ 3274 0028 8DF80030 		strb	r3, [sp]
+ 3275 002c 724B     		ldr	r3, .L533
+ 3276 002e 5868     		ldr	r0, [r3, #4]
+ 3277 0030 1968     		ldr	r1, [r3]
+ 3278 0032 6B46     		mov	r3, sp
+ 3279 0034 0122     		movs	r2, #1
+ 3280 0036 897C     		ldrb	r1, [r1, #18]	@ zero_extendqisi2
+ 3281 0038 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 3282 003a FFF7FEFF 		bl	i2cwrite
+ 3283 003e 0028     		cmp	r0, #0
+ 3284 0040 6FD1     		bne	.L522
+ 3285 0042 C820     		movs	r0, #200
+ 3286 0044 FFF7FEFF 		bl	delay_ms
+ 3287 0048 6B4B     		ldr	r3, .L533
+ 3288 004a 5868     		ldr	r0, [r3, #4]
+ 3289 004c 1968     		ldr	r1, [r3]
+ 3290 004e 6B46     		mov	r3, sp
+ 3291 0050 0622     		movs	r2, #6
+ 3292 0052 897D     		ldrb	r1, [r1, #22]	@ zero_extendqisi2
+ 3293 0054 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 3294 0056 FFF7FEFF 		bl	i2cread
+ 3295 005a 0028     		cmp	r0, #0
+ 3296 005c 40F0C780 		bne	.L519
+ 3297 0060 9DF80530 		ldrb	r3, [sp, #5]	@ zero_extendqisi2
+ 3298 0064 9B00     		lsls	r3, r3, #2
+ 3299 0066 03F00403 		and	r3, r3, #4
+ 3300 006a 9DF80320 		ldrb	r2, [sp, #3]	@ zero_extendqisi2
+ 3301 006e 5200     		lsls	r2, r2, #1
+ 3302 0070 02F00202 		and	r2, r2, #2
+ 3303 0074 1343     		orrs	r3, r3, r2
+ 3304 0076 9DF80110 		ldrb	r1, [sp, #1]	@ zero_extendqisi2
+ 3305 007a 01F00101 		and	r1, r1, #1
+ 3306 007e 1943     		orrs	r1, r1, r3
+ 3307 0080 61D0     		beq	.L506
+ 3308 0082 0129     		cmp	r1, #1
+ 3309 0084 54D0     		beq	.L523
+ 3310 0086 0229     		cmp	r1, #2
+ 3311 0088 56D1     		bne	.L509
+ 3312 008a 5B4B     		ldr	r3, .L533
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 58
+
+
+ 3313 008c 0022     		movs	r2, #0
+ 3314 008e DA74     		strb	r2, [r3, #19]
+ 3315              	.L508:
+ 3316 0090 594B     		ldr	r3, .L533
+ 3317 0092 FF22     		movs	r2, #255
+ 3318 0094 9A72     		strb	r2, [r3, #10]
+ 3319 0096 1A72     		strb	r2, [r3, #8]
+ 3320 0098 5A72     		strb	r2, [r3, #9]
+ 3321 009a DA72     		strb	r2, [r3, #11]
+ 3322 009c 4FF6FF71 		movw	r1, #65535
+ 3323 00a0 D981     		strh	r1, [r3, #14]	@ movhi
+ 3324 00a2 1A74     		strb	r2, [r3, #16]
+ 3325 00a4 9A74     		strb	r2, [r3, #18]
+ 3326 00a6 0122     		movs	r2, #1
+ 3327 00a8 1A73     		strb	r2, [r3, #12]
+ 3328 00aa 83F82220 		strb	r2, [r3, #34]
+ 3329 00ae 0022     		movs	r2, #0
+ 3330 00b0 83F82320 		strb	r2, [r3, #35]
+ 3331 00b4 5A75     		strb	r2, [r3, #21]
+ 3332 00b6 1A75     		strb	r2, [r3, #20]
+ 3333 00b8 C3F81620 		str	r2, [r3, #22]	@ unaligned
+ 3334 00bc C3F81A20 		str	r2, [r3, #26]	@ unaligned
+ 3335 00c0 C3F81E20 		str	r2, [r3, #30]	@ unaligned
+ 3336 00c4 83F82420 		strb	r2, [r3, #36]
+ 3337 00c8 83F82520 		strb	r2, [r3, #37]
+ 3338 00cc DA84     		strh	r2, [r3, #38]	@ movhi
+ 3339 00ce 4FF4FA60 		mov	r0, #2000
+ 3340 00d2 FFF7FEFF 		bl	mpu_set_gyro_fsr
+ 3341 00d6 0028     		cmp	r0, #0
+ 3342 00d8 5FD1     		bne	.L524
+ 3343 00da 0220     		movs	r0, #2
+ 3344 00dc FFF7FEFF 		bl	mpu_set_accel_fsr
+ 3345 00e0 0028     		cmp	r0, #0
+ 3346 00e2 61D1     		bne	.L525
+ 3347 00e4 2A20     		movs	r0, #42
+ 3348 00e6 FFF7FEFF 		bl	mpu_set_lpf
+ 3349 00ea 0028     		cmp	r0, #0
+ 3350 00ec 63D1     		bne	.L526
+ 3351 00ee 3220     		movs	r0, #50
+ 3352 00f0 FFF7FEFF 		bl	mpu_set_sample_rate
+ 3353 00f4 0028     		cmp	r0, #0
+ 3354 00f6 65D1     		bne	.L527
+ 3355 00f8 FFF7FEFF 		bl	mpu_configure_fifo
+ 3356 00fc 0028     		cmp	r0, #0
+ 3357 00fe 68D1     		bne	.L528
+ 3358 0100 FFF7FEFF 		bl	mpu_set_bypass
+ 3359 0104 0446     		mov	r4, r0
+ 3360 0106 0028     		cmp	r0, #0
+ 3361 0108 6AD1     		bne	.L529
+ 3362 010a FFF7FEFF 		bl	mpu_set_sensors
+ 3363              	.L502:
+ 3364 010e 2046     		mov	r0, r4
+ 3365 0110 02B0     		add	sp, sp, #8
+ 3366              		@ sp needed
+ 3367 0112 10BD     		pop	{r4, pc}
+ 3368              	.L521:
+ 3369 0114 3948     		ldr	r0, .L533+4
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 59
+
+
+ 3370 0116 FFF7FEFF 		bl	puts
+ 3371 011a 4FF0FF33 		mov	r3, #-1
+ 3372 011e 1C46     		mov	r4, r3
+ 3373 0120 F5E7     		b	.L502
+ 3374              	.L522:
+ 3375 0122 3748     		ldr	r0, .L533+8
+ 3376 0124 FFF7FEFF 		bl	puts
+ 3377 0128 4FF0FF33 		mov	r3, #-1
+ 3378 012c 1C46     		mov	r4, r3
+ 3379 012e EEE7     		b	.L502
+ 3380              	.L523:
+ 3381 0130 314B     		ldr	r3, .L533
+ 3382 0132 0122     		movs	r2, #1
+ 3383 0134 DA74     		strb	r2, [r3, #19]
+ 3384 0136 ABE7     		b	.L508
+ 3385              	.L509:
+ 3386 0138 3248     		ldr	r0, .L533+12
+ 3387 013a FFF7FEFF 		bl	printf
+ 3388 013e 4FF0FF33 		mov	r3, #-1
+ 3389 0142 1C46     		mov	r4, r3
+ 3390 0144 E3E7     		b	.L502
+ 3391              	.L506:
+ 3392 0146 2C4B     		ldr	r3, .L533
+ 3393 0148 5868     		ldr	r0, [r3, #4]
+ 3394 014a 1968     		ldr	r1, [r3]
+ 3395 014c 6B46     		mov	r3, sp
+ 3396 014e 0122     		movs	r2, #1
+ 3397 0150 C978     		ldrb	r1, [r1, #3]	@ zero_extendqisi2
+ 3398 0152 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 3399 0154 FFF7FEFF 		bl	i2cread
+ 3400 0158 50B9     		cbnz	r0, .L530
+ 3401 015a 9DF80030 		ldrb	r3, [sp]	@ zero_extendqisi2
+ 3402 015e 13F00F03 		ands	r3, r3, #15
+ 3403 0162 0CD0     		beq	.L531
+ 3404 0164 042B     		cmp	r3, #4
+ 3405 0166 11D0     		beq	.L532
+ 3406 0168 234B     		ldr	r3, .L533
+ 3407 016a 0022     		movs	r2, #0
+ 3408 016c DA74     		strb	r2, [r3, #19]
+ 3409 016e 8FE7     		b	.L508
+ 3410              	.L530:
+ 3411 0170 2548     		ldr	r0, .L533+16
+ 3412 0172 FFF7FEFF 		bl	puts
+ 3413 0176 4FF0FF33 		mov	r3, #-1
+ 3414 017a 1C46     		mov	r4, r3
+ 3415 017c C7E7     		b	.L502
+ 3416              	.L531:
+ 3417 017e 2348     		ldr	r0, .L533+20
+ 3418 0180 FFF7FEFF 		bl	puts
+ 3419 0184 4FF0FF33 		mov	r3, #-1
+ 3420 0188 1C46     		mov	r4, r3
+ 3421 018a C0E7     		b	.L502
+ 3422              	.L532:
+ 3423 018c 2048     		ldr	r0, .L533+24
+ 3424 018e FFF7FEFF 		bl	puts
+ 3425 0192 194B     		ldr	r3, .L533
+ 3426 0194 0122     		movs	r2, #1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 60
+
+
+ 3427 0196 DA74     		strb	r2, [r3, #19]
+ 3428 0198 7AE7     		b	.L508
+ 3429              	.L524:
+ 3430 019a 1E48     		ldr	r0, .L533+28
+ 3431 019c FFF7FEFF 		bl	puts
+ 3432 01a0 4FF0FF33 		mov	r3, #-1
+ 3433 01a4 1C46     		mov	r4, r3
+ 3434 01a6 B2E7     		b	.L502
+ 3435              	.L525:
+ 3436 01a8 1B48     		ldr	r0, .L533+32
+ 3437 01aa FFF7FEFF 		bl	puts
+ 3438 01ae 4FF0FF33 		mov	r3, #-1
+ 3439 01b2 1C46     		mov	r4, r3
+ 3440 01b4 ABE7     		b	.L502
+ 3441              	.L526:
+ 3442 01b6 1948     		ldr	r0, .L533+36
+ 3443 01b8 FFF7FEFF 		bl	puts
+ 3444 01bc 4FF0FF33 		mov	r3, #-1
+ 3445 01c0 1C46     		mov	r4, r3
+ 3446 01c2 A4E7     		b	.L502
+ 3447              	.L527:
+ 3448 01c4 1648     		ldr	r0, .L533+40
+ 3449 01c6 FFF7FEFF 		bl	puts
+ 3450 01ca 4FF0FF33 		mov	r3, #-1
+ 3451 01ce 1C46     		mov	r4, r3
+ 3452 01d0 9DE7     		b	.L502
+ 3453              	.L528:
+ 3454 01d2 1448     		ldr	r0, .L533+44
+ 3455 01d4 FFF7FEFF 		bl	puts
+ 3456 01d8 4FF0FF33 		mov	r3, #-1
+ 3457 01dc 1C46     		mov	r4, r3
+ 3458 01de 96E7     		b	.L502
+ 3459              	.L529:
+ 3460 01e0 1148     		ldr	r0, .L533+48
+ 3461 01e2 FFF7FEFF 		bl	puts
+ 3462 01e6 4FF0FF33 		mov	r3, #-1
+ 3463 01ea 1C46     		mov	r4, r3
+ 3464 01ec 8FE7     		b	.L502
+ 3465              	.L519:
+ 3466 01ee 4FF0FF33 		mov	r3, #-1
+ 3467 01f2 1C46     		mov	r4, r3
+ 3468 01f4 8BE7     		b	.L502
+ 3469              	.L534:
+ 3470 01f6 00BF     		.align	2
+ 3471              	.L533:
+ 3472 01f8 00000000 		.word	st
+ 3473 01fc 00000000 		.word	.LC0
+ 3474 0200 04000000 		.word	.LC1
+ 3475 0204 08000000 		.word	.LC2
+ 3476 0208 30000000 		.word	.LC3
+ 3477 020c 34000000 		.word	.LC4
+ 3478 0210 80000000 		.word	.LC5
+ 3479 0214 A0000000 		.word	.LC6
+ 3480 0218 A4000000 		.word	.LC7
+ 3481 021c A8000000 		.word	.LC8
+ 3482 0220 AC000000 		.word	.LC9
+ 3483 0224 B0000000 		.word	.LC10
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 61
+
+
+ 3484 0228 B4000000 		.word	.LC11
+ 3486              		.section	.text.mpu_write_mem,"ax",%progbits
+ 3487              		.align	1
+ 3488              		.global	mpu_write_mem
+ 3489              		.syntax unified
+ 3490              		.thumb
+ 3491              		.thumb_func
+ 3493              	mpu_write_mem:
+ 3494              		@ args = 0, pretend = 0, frame = 8
+ 3495              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3496 0000 52B3     		cbz	r2, .L537
+ 3497 0002 30B5     		push	{r4, r5, lr}
+ 3498 0004 83B0     		sub	sp, sp, #12
+ 3499 0006 0C46     		mov	r4, r1
+ 3500 0008 1546     		mov	r5, r2
+ 3501 000a 1B4B     		ldr	r3, .L546
+ 3502 000c 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 3503 000e 33B3     		cbz	r3, .L538
+ 3504 0010 030A     		lsrs	r3, r0, #8
+ 3505 0012 8DF80430 		strb	r3, [sp, #4]
+ 3506 0016 C0B2     		uxtb	r0, r0
+ 3507 0018 8DF80500 		strb	r0, [sp, #5]
+ 3508 001c 0844     		add	r0, r0, r1
+ 3509 001e 164B     		ldr	r3, .L546
+ 3510 0020 D3F804C0 		ldr	ip, [r3, #4]
+ 3511 0024 BCF80A30 		ldrh	r3, [ip, #10]
+ 3512 0028 9842     		cmp	r0, r3
+ 3513 002a 1BDC     		bgt	.L539
+ 3514 002c 124B     		ldr	r3, .L546
+ 3515 002e 1968     		ldr	r1, [r3]
+ 3516 0030 01AB     		add	r3, sp, #4
+ 3517 0032 0222     		movs	r2, #2
+ 3518 0034 097E     		ldrb	r1, [r1, #24]	@ zero_extendqisi2
+ 3519 0036 9CF80000 		ldrb	r0, [ip]	@ zero_extendqisi2
+ 3520 003a FFF7FEFF 		bl	i2cwrite
+ 3521 003e A0B9     		cbnz	r0, .L540
+ 3522 0040 0D4B     		ldr	r3, .L546
+ 3523 0042 5868     		ldr	r0, [r3, #4]
+ 3524 0044 1968     		ldr	r1, [r3]
+ 3525 0046 2B46     		mov	r3, r5
+ 3526 0048 E2B2     		uxtb	r2, r4
+ 3527 004a 497D     		ldrb	r1, [r1, #21]	@ zero_extendqisi2
+ 3528 004c 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 3529 004e FFF7FEFF 		bl	i2cwrite
+ 3530 0052 68B9     		cbnz	r0, .L541
+ 3531              	.L535:
+ 3532 0054 03B0     		add	sp, sp, #12
+ 3533              		@ sp needed
+ 3534 0056 30BD     		pop	{r4, r5, pc}
+ 3535              	.L537:
+ 3536 0058 4FF0FF30 		mov	r0, #-1
+ 3537 005c 7047     		bx	lr
+ 3538              	.L538:
+ 3539 005e 4FF0FF30 		mov	r0, #-1
+ 3540 0062 F7E7     		b	.L535
+ 3541              	.L539:
+ 3542 0064 4FF0FF30 		mov	r0, #-1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 62
+
+
+ 3543 0068 F4E7     		b	.L535
+ 3544              	.L540:
+ 3545 006a 4FF0FF30 		mov	r0, #-1
+ 3546 006e F1E7     		b	.L535
+ 3547              	.L541:
+ 3548 0070 4FF0FF30 		mov	r0, #-1
+ 3549 0074 EEE7     		b	.L535
+ 3550              	.L547:
+ 3551 0076 00BF     		.align	2
+ 3552              	.L546:
+ 3553 0078 00000000 		.word	st
+ 3555              		.section	.text.mpu_read_mem,"ax",%progbits
+ 3556              		.align	1
+ 3557              		.global	mpu_read_mem
+ 3558              		.syntax unified
+ 3559              		.thumb
+ 3560              		.thumb_func
+ 3562              	mpu_read_mem:
+ 3563              		@ args = 0, pretend = 0, frame = 8
+ 3564              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3565 0000 52B3     		cbz	r2, .L550
+ 3566 0002 30B5     		push	{r4, r5, lr}
+ 3567 0004 83B0     		sub	sp, sp, #12
+ 3568 0006 0C46     		mov	r4, r1
+ 3569 0008 1546     		mov	r5, r2
+ 3570 000a 1B4B     		ldr	r3, .L559
+ 3571 000c 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 3572 000e 33B3     		cbz	r3, .L551
+ 3573 0010 030A     		lsrs	r3, r0, #8
+ 3574 0012 8DF80430 		strb	r3, [sp, #4]
+ 3575 0016 C0B2     		uxtb	r0, r0
+ 3576 0018 8DF80500 		strb	r0, [sp, #5]
+ 3577 001c 0844     		add	r0, r0, r1
+ 3578 001e 164B     		ldr	r3, .L559
+ 3579 0020 D3F804C0 		ldr	ip, [r3, #4]
+ 3580 0024 BCF80A30 		ldrh	r3, [ip, #10]
+ 3581 0028 9842     		cmp	r0, r3
+ 3582 002a 1BDC     		bgt	.L552
+ 3583 002c 124B     		ldr	r3, .L559
+ 3584 002e 1968     		ldr	r1, [r3]
+ 3585 0030 01AB     		add	r3, sp, #4
+ 3586 0032 0222     		movs	r2, #2
+ 3587 0034 097E     		ldrb	r1, [r1, #24]	@ zero_extendqisi2
+ 3588 0036 9CF80000 		ldrb	r0, [ip]	@ zero_extendqisi2
+ 3589 003a FFF7FEFF 		bl	i2cwrite
+ 3590 003e A0B9     		cbnz	r0, .L553
+ 3591 0040 0D4B     		ldr	r3, .L559
+ 3592 0042 5868     		ldr	r0, [r3, #4]
+ 3593 0044 1968     		ldr	r1, [r3]
+ 3594 0046 2B46     		mov	r3, r5
+ 3595 0048 E2B2     		uxtb	r2, r4
+ 3596 004a 497D     		ldrb	r1, [r1, #21]	@ zero_extendqisi2
+ 3597 004c 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 3598 004e FFF7FEFF 		bl	i2cread
+ 3599 0052 68B9     		cbnz	r0, .L554
+ 3600              	.L548:
+ 3601 0054 03B0     		add	sp, sp, #12
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 63
+
+
+ 3602              		@ sp needed
+ 3603 0056 30BD     		pop	{r4, r5, pc}
+ 3604              	.L550:
+ 3605 0058 4FF0FF30 		mov	r0, #-1
+ 3606 005c 7047     		bx	lr
+ 3607              	.L551:
+ 3608 005e 4FF0FF30 		mov	r0, #-1
+ 3609 0062 F7E7     		b	.L548
+ 3610              	.L552:
+ 3611 0064 4FF0FF30 		mov	r0, #-1
+ 3612 0068 F4E7     		b	.L548
+ 3613              	.L553:
+ 3614 006a 4FF0FF30 		mov	r0, #-1
+ 3615 006e F1E7     		b	.L548
+ 3616              	.L554:
+ 3617 0070 4FF0FF30 		mov	r0, #-1
+ 3618 0074 EEE7     		b	.L548
+ 3619              	.L560:
+ 3620 0076 00BF     		.align	2
+ 3621              	.L559:
+ 3622 0078 00000000 		.word	st
+ 3624              		.section	.text.mpu_load_firmware,"ax",%progbits
+ 3625              		.align	1
+ 3626              		.global	mpu_load_firmware
+ 3627              		.syntax unified
+ 3628              		.thumb
+ 3629              		.thumb_func
+ 3631              	mpu_load_firmware:
+ 3632              		@ args = 0, pretend = 0, frame = 24
+ 3633              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3634 0000 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 3635 0004 87B0     		sub	sp, sp, #28
+ 3636 0006 9B46     		mov	fp, r3
+ 3637 0008 294B     		ldr	r3, .L573
+ 3638 000a 93F82530 		ldrb	r3, [r3, #37]	@ zero_extendqisi2
+ 3639 000e 002B     		cmp	r3, #0
+ 3640 0010 3CD1     		bne	.L565
+ 3641 0012 0746     		mov	r7, r0
+ 3642 0014 8846     		mov	r8, r1
+ 3643 0016 9246     		mov	r10, r2
+ 3644 0018 0029     		cmp	r1, #0
+ 3645 001a 3AD0     		beq	.L566
+ 3646 001c 1C46     		mov	r4, r3
+ 3647              	.L563:
+ 3648 001e BC42     		cmp	r4, r7
+ 3649 0020 1BD2     		bcs	.L572
+ 3650 0022 3E1B     		subs	r6, r7, r4
+ 3651 0024 102E     		cmp	r6, #16
+ 3652 0026 A8BF     		it	ge
+ 3653 0028 1026     		movge	r6, #16
+ 3654 002a B5B2     		uxth	r5, r6
+ 3655 002c 08EB0409 		add	r9, r8, r4
+ 3656 0030 4A46     		mov	r2, r9
+ 3657 0032 2946     		mov	r1, r5
+ 3658 0034 2046     		mov	r0, r4
+ 3659 0036 FFF7FEFF 		bl	mpu_write_mem
+ 3660 003a 68BB     		cbnz	r0, .L567
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 64
+
+
+ 3661 003c 02AA     		add	r2, sp, #8
+ 3662 003e 2946     		mov	r1, r5
+ 3663 0040 2046     		mov	r0, r4
+ 3664 0042 FFF7FEFF 		bl	mpu_read_mem
+ 3665 0046 50BB     		cbnz	r0, .L568
+ 3666 0048 2A46     		mov	r2, r5
+ 3667 004a 02A9     		add	r1, sp, #8
+ 3668 004c 4846     		mov	r0, r9
+ 3669 004e FFF7FEFF 		bl	memcmp
+ 3670 0052 38BB     		cbnz	r0, .L569
+ 3671 0054 2544     		add	r5, r5, r4
+ 3672 0056 ACB2     		uxth	r4, r5
+ 3673 0058 E1E7     		b	.L563
+ 3674              	.L572:
+ 3675 005a 5246     		mov	r2, r10
+ 3676 005c 130A     		lsrs	r3, r2, #8
+ 3677 005e 8DF80430 		strb	r3, [sp, #4]
+ 3678 0062 8DF805A0 		strb	r10, [sp, #5]
+ 3679 0066 124B     		ldr	r3, .L573
+ 3680 0068 5868     		ldr	r0, [r3, #4]
+ 3681 006a 1968     		ldr	r1, [r3]
+ 3682 006c 01AB     		add	r3, sp, #4
+ 3683 006e 0222     		movs	r2, #2
+ 3684 0070 897E     		ldrb	r1, [r1, #26]	@ zero_extendqisi2
+ 3685 0072 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 3686 0074 FFF7FEFF 		bl	i2cwrite
+ 3687 0078 B8B9     		cbnz	r0, .L570
+ 3688 007a 0D4B     		ldr	r3, .L573
+ 3689 007c 0122     		movs	r2, #1
+ 3690 007e 83F82520 		strb	r2, [r3, #37]
+ 3691 0082 A3F826B0 		strh	fp, [r3, #38]	@ movhi
+ 3692              	.L561:
+ 3693 0086 07B0     		add	sp, sp, #28
+ 3694              		@ sp needed
+ 3695 0088 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 3696              	.L565:
+ 3697 008c 4FF0FF30 		mov	r0, #-1
+ 3698 0090 F9E7     		b	.L561
+ 3699              	.L566:
+ 3700 0092 4FF0FF30 		mov	r0, #-1
+ 3701 0096 F6E7     		b	.L561
+ 3702              	.L567:
+ 3703 0098 4FF0FF30 		mov	r0, #-1
+ 3704 009c F3E7     		b	.L561
+ 3705              	.L568:
+ 3706 009e 4FF0FF30 		mov	r0, #-1
+ 3707 00a2 F0E7     		b	.L561
+ 3708              	.L569:
+ 3709 00a4 6FF00100 		mvn	r0, #1
+ 3710 00a8 EDE7     		b	.L561
+ 3711              	.L570:
+ 3712 00aa 4FF0FF30 		mov	r0, #-1
+ 3713 00ae EAE7     		b	.L561
+ 3714              	.L574:
+ 3715              		.align	2
+ 3716              	.L573:
+ 3717 00b0 00000000 		.word	st
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 65
+
+
+ 3719              		.section	.text.mpu_set_dmp_state,"ax",%progbits
+ 3720              		.align	1
+ 3721              		.global	mpu_set_dmp_state
+ 3722              		.syntax unified
+ 3723              		.thumb
+ 3724              		.thumb_func
+ 3726              	mpu_set_dmp_state:
+ 3727              		@ args = 0, pretend = 0, frame = 8
+ 3728              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3729 0000 234B     		ldr	r3, .L584
+ 3730 0002 93F82430 		ldrb	r3, [r3, #36]	@ zero_extendqisi2
+ 3731 0006 8342     		cmp	r3, r0
+ 3732 0008 3DD0     		beq	.L578
+ 3733 000a 10B5     		push	{r4, lr}
+ 3734 000c 82B0     		sub	sp, sp, #8
+ 3735 000e 20B3     		cbz	r0, .L577
+ 3736 0010 1F4B     		ldr	r3, .L584
+ 3737 0012 93F82530 		ldrb	r3, [r3, #37]	@ zero_extendqisi2
+ 3738 0016 002B     		cmp	r3, #0
+ 3739 0018 37D0     		beq	.L579
+ 3740 001a 0020     		movs	r0, #0
+ 3741 001c FFF7FEFF 		bl	set_int_enable
+ 3742 0020 0020     		movs	r0, #0
+ 3743 0022 FFF7FEFF 		bl	mpu_set_bypass
+ 3744 0026 1A4C     		ldr	r4, .L584
+ 3745 0028 E08C     		ldrh	r0, [r4, #38]
+ 3746 002a FFF7FEFF 		bl	mpu_set_sample_rate
+ 3747 002e 4FF00003 		mov	r3, #0
+ 3748 0032 8DF80730 		strb	r3, [sp, #7]
+ 3749 0036 6068     		ldr	r0, [r4, #4]
+ 3750 0038 0DF10703 		add	r3, sp, #7
+ 3751 003c 0122     		movs	r2, #1
+ 3752 003e 2321     		movs	r1, #35
+ 3753 0040 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 3754 0042 FFF7FEFF 		bl	i2cwrite
+ 3755 0046 0120     		movs	r0, #1
+ 3756 0048 84F82400 		strb	r0, [r4, #36]
+ 3757 004c FFF7FEFF 		bl	set_int_enable
+ 3758 0050 FFF7FEFF 		bl	mpu_reset_fifo
+ 3759 0054 0020     		movs	r0, #0
+ 3760              	.L575:
+ 3761 0056 02B0     		add	sp, sp, #8
+ 3762              		@ sp needed
+ 3763 0058 10BD     		pop	{r4, pc}
+ 3764              	.L577:
+ 3765 005a FFF7FEFF 		bl	set_int_enable
+ 3766 005e 0C4C     		ldr	r4, .L584
+ 3767 0060 237C     		ldrb	r3, [r4, #16]	@ zero_extendqisi2
+ 3768 0062 8DF80730 		strb	r3, [sp, #7]
+ 3769 0066 6068     		ldr	r0, [r4, #4]
+ 3770 0068 0DF10703 		add	r3, sp, #7
+ 3771 006c 0122     		movs	r2, #1
+ 3772 006e 2321     		movs	r1, #35
+ 3773 0070 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 3774 0072 FFF7FEFF 		bl	i2cwrite
+ 3775 0076 4FF00003 		mov	r3, #0
+ 3776 007a 84F82430 		strb	r3, [r4, #36]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 66
+
+
+ 3777 007e FFF7FEFF 		bl	mpu_reset_fifo
+ 3778 0082 0020     		movs	r0, #0
+ 3779 0084 E7E7     		b	.L575
+ 3780              	.L578:
+ 3781 0086 0020     		movs	r0, #0
+ 3782 0088 7047     		bx	lr
+ 3783              	.L579:
+ 3784 008a 4FF0FF30 		mov	r0, #-1
+ 3785 008e E2E7     		b	.L575
+ 3786              	.L585:
+ 3787              		.align	2
+ 3788              	.L584:
+ 3789 0090 00000000 		.word	st
+ 3791              		.section	.text.mpu_run_self_test,"ax",%progbits
+ 3792              		.align	1
+ 3793              		.global	mpu_run_self_test
+ 3794              		.syntax unified
+ 3795              		.thumb
+ 3796              		.thumb_func
+ 3798              	mpu_run_self_test:
+ 3799              		@ args = 0, pretend = 0, frame = 32
+ 3800              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3801 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 3802 0004 88B0     		sub	sp, sp, #32
+ 3803 0006 0546     		mov	r5, r0
+ 3804 0008 0E46     		mov	r6, r1
+ 3805 000a 3E4B     		ldr	r3, .L605
+ 3806 000c 93F82470 		ldrb	r7, [r3, #36]	@ zero_extendqisi2
+ 3807 0010 FFB9     		cbnz	r7, .L602
+ 3808              	.L587:
+ 3809 0012 01A8     		add	r0, sp, #4
+ 3810 0014 FFF7FEFF 		bl	mpu_get_gyro_fsr
+ 3811 0018 0DF10700 		add	r0, sp, #7
+ 3812 001c FFF7FEFF 		bl	mpu_get_accel_fsr
+ 3813 0020 6846     		mov	r0, sp
+ 3814 0022 FFF7FEFF 		bl	mpu_get_lpf
+ 3815 0026 0DF10200 		add	r0, sp, #2
+ 3816 002a FFF7FEFF 		bl	mpu_get_sample_rate
+ 3817 002e 354B     		ldr	r3, .L605
+ 3818 0030 9B7A     		ldrb	r3, [r3, #10]	@ zero_extendqisi2
+ 3819 0032 9846     		mov	r8, r3
+ 3820 0034 0DF10600 		add	r0, sp, #6
+ 3821 0038 FFF7FEFF 		bl	mpu_get_fifo_config
+ 3822 003c 0024     		movs	r4, #0
+ 3823              	.L588:
+ 3824 003e 012C     		cmp	r4, #1
+ 3825 0040 0CDC     		bgt	.L589
+ 3826 0042 0022     		movs	r2, #0
+ 3827 0044 3146     		mov	r1, r6
+ 3828 0046 2846     		mov	r0, r5
+ 3829 0048 FFF7FEFF 		bl	get_st_biases
+ 3830 004c 30B1     		cbz	r0, .L589
+ 3831 004e 0134     		adds	r4, r4, #1
+ 3832 0050 F5E7     		b	.L588
+ 3833              	.L602:
+ 3834 0052 0020     		movs	r0, #0
+ 3835 0054 FFF7FEFF 		bl	mpu_set_dmp_state
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 67
+
+
+ 3836 0058 0127     		movs	r7, #1
+ 3837 005a DAE7     		b	.L587
+ 3838              	.L589:
+ 3839 005c 022C     		cmp	r4, #2
+ 3840 005e 49D0     		beq	.L598
+ 3841 0060 0024     		movs	r4, #0
+ 3842 0062 00E0     		b	.L592
+ 3843              	.L603:
+ 3844 0064 0134     		adds	r4, r4, #1
+ 3845              	.L592:
+ 3846 0066 012C     		cmp	r4, #1
+ 3847 0068 06DC     		bgt	.L593
+ 3848 006a 0122     		movs	r2, #1
+ 3849 006c 02A9     		add	r1, sp, #8
+ 3850 006e 05A8     		add	r0, sp, #20
+ 3851 0070 FFF7FEFF 		bl	get_st_biases
+ 3852 0074 0028     		cmp	r0, #0
+ 3853 0076 F5D1     		bne	.L603
+ 3854              	.L593:
+ 3855 0078 022C     		cmp	r4, #2
+ 3856 007a 3DD0     		beq	.L599
+ 3857 007c 02A9     		add	r1, sp, #8
+ 3858 007e 3046     		mov	r0, r6
+ 3859 0080 FFF7FEFF 		bl	accel_self_test
+ 3860 0084 C6B2     		uxtb	r6, r0
+ 3861 0086 05A9     		add	r1, sp, #20
+ 3862 0088 2846     		mov	r0, r5
+ 3863 008a FFF7FEFF 		bl	gyro_self_test
+ 3864 008e 10F0FF0F 		tst	r0, #255
+ 3865 0092 2DD0     		beq	.L600
+ 3866 0094 0024     		movs	r4, #0
+ 3867              	.L595:
+ 3868 0096 0EB9     		cbnz	r6, .L596
+ 3869 0098 44F00204 		orr	r4, r4, #2
+ 3870              	.L596:
+ 3871 009c 44F00404 		orr	r4, r4, #4
+ 3872              	.L591:
+ 3873 00a0 184B     		ldr	r3, .L605
+ 3874 00a2 FF22     		movs	r2, #255
+ 3875 00a4 1A72     		strb	r2, [r3, #8]
+ 3876 00a6 5A72     		strb	r2, [r3, #9]
+ 3877 00a8 DA72     		strb	r2, [r3, #11]
+ 3878 00aa 4FF6FF71 		movw	r1, #65535
+ 3879 00ae D981     		strh	r1, [r3, #14]	@ movhi
+ 3880 00b0 9A72     		strb	r2, [r3, #10]
+ 3881 00b2 1A74     		strb	r2, [r3, #16]
+ 3882 00b4 0122     		movs	r2, #1
+ 3883 00b6 1A73     		strb	r2, [r3, #12]
+ 3884 00b8 BDF80400 		ldrh	r0, [sp, #4]
+ 3885 00bc FFF7FEFF 		bl	mpu_set_gyro_fsr
+ 3886 00c0 9DF80700 		ldrb	r0, [sp, #7]	@ zero_extendqisi2
+ 3887 00c4 FFF7FEFF 		bl	mpu_set_accel_fsr
+ 3888 00c8 BDF80000 		ldrh	r0, [sp]
+ 3889 00cc FFF7FEFF 		bl	mpu_set_lpf
+ 3890 00d0 BDF80200 		ldrh	r0, [sp, #2]
+ 3891 00d4 FFF7FEFF 		bl	mpu_set_sample_rate
+ 3892 00d8 4046     		mov	r0, r8
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 68
+
+
+ 3893 00da FFF7FEFF 		bl	mpu_set_sensors
+ 3894 00de 9DF80600 		ldrb	r0, [sp, #6]	@ zero_extendqisi2
+ 3895 00e2 FFF7FEFF 		bl	mpu_configure_fifo
+ 3896 00e6 4FB9     		cbnz	r7, .L604
+ 3897              	.L586:
+ 3898 00e8 2046     		mov	r0, r4
+ 3899 00ea 08B0     		add	sp, sp, #32
+ 3900              		@ sp needed
+ 3901 00ec BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 3902              	.L600:
+ 3903 00f0 0124     		movs	r4, #1
+ 3904 00f2 D0E7     		b	.L595
+ 3905              	.L598:
+ 3906 00f4 0024     		movs	r4, #0
+ 3907 00f6 D3E7     		b	.L591
+ 3908              	.L599:
+ 3909 00f8 0024     		movs	r4, #0
+ 3910 00fa D1E7     		b	.L591
+ 3911              	.L604:
+ 3912 00fc 0120     		movs	r0, #1
+ 3913 00fe FFF7FEFF 		bl	mpu_set_dmp_state
+ 3914 0102 F1E7     		b	.L586
+ 3915              	.L606:
+ 3916              		.align	2
+ 3917              	.L605:
+ 3918 0104 00000000 		.word	st
+ 3920              		.section	.text.mpu_get_dmp_state,"ax",%progbits
+ 3921              		.align	1
+ 3922              		.global	mpu_get_dmp_state
+ 3923              		.syntax unified
+ 3924              		.thumb
+ 3925              		.thumb_func
+ 3927              	mpu_get_dmp_state:
+ 3928              		@ args = 0, pretend = 0, frame = 0
+ 3929              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3930              		@ link register save eliminated.
+ 3931 0000 024B     		ldr	r3, .L608
+ 3932 0002 93F82430 		ldrb	r3, [r3, #36]	@ zero_extendqisi2
+ 3933 0006 0370     		strb	r3, [r0]
+ 3934 0008 0020     		movs	r0, #0
+ 3935 000a 7047     		bx	lr
+ 3936              	.L609:
+ 3937              		.align	2
+ 3938              	.L608:
+ 3939 000c 00000000 		.word	st
+ 3941              		.section	.text.mpu_get_compass_reg,"ax",%progbits
+ 3942              		.align	1
+ 3943              		.global	mpu_get_compass_reg
+ 3944              		.syntax unified
+ 3945              		.thumb
+ 3946              		.thumb_func
+ 3948              	mpu_get_compass_reg:
+ 3949              		@ args = 0, pretend = 0, frame = 0
+ 3950              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3951              		@ link register save eliminated.
+ 3952 0000 4FF0FF30 		mov	r0, #-1
+ 3953 0004 7047     		bx	lr
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 69
+
+
+ 3955              		.section	.text.mpu_get_compass_fsr,"ax",%progbits
+ 3956              		.align	1
+ 3957              		.global	mpu_get_compass_fsr
+ 3958              		.syntax unified
+ 3959              		.thumb
+ 3960              		.thumb_func
+ 3962              	mpu_get_compass_fsr:
+ 3963              		@ args = 0, pretend = 0, frame = 0
+ 3964              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3965              		@ link register save eliminated.
+ 3966 0000 4FF0FF30 		mov	r0, #-1
+ 3967 0004 7047     		bx	lr
+ 3969              		.section	.text.mpu_lp_motion_interrupt,"ax",%progbits
+ 3970              		.align	1
+ 3971              		.global	mpu_lp_motion_interrupt
+ 3972              		.syntax unified
+ 3973              		.thumb
+ 3974              		.thumb_func
+ 3976              	mpu_lp_motion_interrupt:
+ 3977              		@ args = 0, pretend = 0, frame = 8
+ 3978              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3979 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 3980 0002 83B0     		sub	sp, sp, #12
+ 3981 0004 002A     		cmp	r2, #0
+ 3982 0006 00F0D780 		beq	.L627
+ 3983 000a 0D46     		mov	r5, r1
+ 3984 000c 1646     		mov	r6, r2
+ 3985 000e B0F5FF5F 		cmp	r0, #8160
+ 3986 0012 05D8     		bhi	.L628
+ 3987 0014 1F28     		cmp	r0, #31
+ 3988 0016 74D9     		bls	.L629
+ 3989 0018 C0F34713 		ubfx	r3, r0, #5, #8
+ 3990 001c 1F46     		mov	r7, r3
+ 3991 001e 01E0     		b	.L614
+ 3992              	.L628:
+ 3993 0020 FF23     		movs	r3, #255
+ 3994 0022 1F46     		mov	r7, r3
+ 3995              	.L614:
+ 3996 0024 0DB9     		cbnz	r5, .L615
+ 3997 0026 0123     		movs	r3, #1
+ 3998 0028 1D46     		mov	r5, r3
+ 3999              	.L615:
+ 4000 002a 282E     		cmp	r6, #40
+ 4001 002c 00F2D580 		bhi	.L631
+ 4002 0030 6D4B     		ldr	r3, .L639
+ 4003 0032 5B7D     		ldrb	r3, [r3, #21]	@ zero_extendqisi2
+ 4004 0034 E3B9     		cbnz	r3, .L617
+ 4005 0036 6C4B     		ldr	r3, .L639
+ 4006 0038 93F82430 		ldrb	r3, [r3, #36]	@ zero_extendqisi2
+ 4007 003c 002B     		cmp	r3, #0
+ 4008 003e 63D1     		bne	.L634
+ 4009 0040 694B     		ldr	r3, .L639
+ 4010 0042 0022     		movs	r2, #0
+ 4011 0044 83F82020 		strb	r2, [r3, #32]
+ 4012              	.L619:
+ 4013 0048 684C     		ldr	r4, .L639+4
+ 4014 004a 2046     		mov	r0, r4
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 70
+
+
+ 4015 004c FFF7FEFF 		bl	mpu_get_gyro_fsr
+ 4016 0050 A01C     		adds	r0, r4, #2
+ 4017 0052 FFF7FEFF 		bl	mpu_get_accel_fsr
+ 4018 0056 201D     		adds	r0, r4, #4
+ 4019 0058 FFF7FEFF 		bl	mpu_get_lpf
+ 4020 005c A01D     		adds	r0, r4, #6
+ 4021 005e FFF7FEFF 		bl	mpu_get_sample_rate
+ 4022 0062 14F80C3C 		ldrb	r3, [r4, #-12]	@ zero_extendqisi2
+ 4023 0066 2372     		strb	r3, [r4, #8]
+ 4024 0068 04F10900 		add	r0, r4, #9
+ 4025 006c FFF7FEFF 		bl	mpu_get_fifo_config
+ 4026              	.L617:
+ 4027 0070 0020     		movs	r0, #0
+ 4028 0072 FFF7FEFF 		bl	set_int_enable
+ 4029 0076 0020     		movs	r0, #0
+ 4030 0078 FFF7FEFF 		bl	mpu_lp_accel_mode
+ 4031 007c 0023     		movs	r3, #0
+ 4032 007e 8DF80430 		strb	r3, [sp, #4]
+ 4033 0082 594B     		ldr	r3, .L639
+ 4034 0084 5868     		ldr	r0, [r3, #4]
+ 4035 0086 1968     		ldr	r1, [r3]
+ 4036 0088 01AB     		add	r3, sp, #4
+ 4037 008a 0122     		movs	r2, #1
+ 4038 008c 8978     		ldrb	r1, [r1, #2]	@ zero_extendqisi2
+ 4039 008e 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 4040 0090 FFF7FEFF 		bl	i2cwrite
+ 4041 0094 0028     		cmp	r0, #0
+ 4042 0096 40F0A380 		bne	.L632
+ 4043 009a 4023     		movs	r3, #64
+ 4044 009c 8DF80430 		strb	r3, [sp, #4]
+ 4045 00a0 514B     		ldr	r3, .L639
+ 4046 00a2 5868     		ldr	r0, [r3, #4]
+ 4047 00a4 1968     		ldr	r1, [r3]
+ 4048 00a6 01AB     		add	r3, sp, #4
+ 4049 00a8 0122     		movs	r2, #1
+ 4050 00aa C97B     		ldrb	r1, [r1, #15]	@ zero_extendqisi2
+ 4051 00ac 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 4052 00ae FFF7FEFF 		bl	i2cwrite
+ 4053 00b2 88B3     		cbz	r0, .L635
+ 4054              	.L620:
+ 4055 00b4 4C4C     		ldr	r4, .L639
+ 4056 00b6 FF23     		movs	r3, #255
+ 4057 00b8 2372     		strb	r3, [r4, #8]
+ 4058 00ba 6372     		strb	r3, [r4, #9]
+ 4059 00bc E372     		strb	r3, [r4, #11]
+ 4060 00be 4FF6FF72 		movw	r2, #65535
+ 4061 00c2 E281     		strh	r2, [r4, #14]	@ movhi
+ 4062 00c4 A372     		strb	r3, [r4, #10]
+ 4063 00c6 2374     		strb	r3, [r4, #16]
+ 4064 00c8 0123     		movs	r3, #1
+ 4065 00ca 2373     		strb	r3, [r4, #12]
+ 4066 00cc A07F     		ldrb	r0, [r4, #30]	@ zero_extendqisi2
+ 4067 00ce FFF7FEFF 		bl	mpu_set_sensors
+ 4068 00d2 E08A     		ldrh	r0, [r4, #22]
+ 4069 00d4 FFF7FEFF 		bl	mpu_set_gyro_fsr
+ 4070 00d8 207E     		ldrb	r0, [r4, #24]	@ zero_extendqisi2
+ 4071 00da FFF7FEFF 		bl	mpu_set_accel_fsr
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 71
+
+
+ 4072 00de 608B     		ldrh	r0, [r4, #26]
+ 4073 00e0 FFF7FEFF 		bl	mpu_set_lpf
+ 4074 00e4 A08B     		ldrh	r0, [r4, #28]
+ 4075 00e6 FFF7FEFF 		bl	mpu_set_sample_rate
+ 4076 00ea E07F     		ldrb	r0, [r4, #31]	@ zero_extendqisi2
+ 4077 00ec FFF7FEFF 		bl	mpu_configure_fifo
+ 4078 00f0 94F82030 		ldrb	r3, [r4, #32]	@ zero_extendqisi2
+ 4079 00f4 002B     		cmp	r3, #0
+ 4080 00f6 6CD1     		bne	.L636
+ 4081              	.L626:
+ 4082 00f8 0020     		movs	r0, #0
+ 4083 00fa 3B4B     		ldr	r3, .L639
+ 4084 00fc 5875     		strb	r0, [r3, #21]
+ 4085              	.L612:
+ 4086 00fe 03B0     		add	sp, sp, #12
+ 4087              		@ sp needed
+ 4088 0100 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 4089              	.L629:
+ 4090 0102 0123     		movs	r3, #1
+ 4091 0104 1F46     		mov	r7, r3
+ 4092 0106 8DE7     		b	.L614
+ 4093              	.L634:
+ 4094 0108 0020     		movs	r0, #0
+ 4095 010a FFF7FEFF 		bl	mpu_set_dmp_state
+ 4096 010e 364B     		ldr	r3, .L639
+ 4097 0110 0122     		movs	r2, #1
+ 4098 0112 83F82020 		strb	r2, [r3, #32]
+ 4099 0116 97E7     		b	.L619
+ 4100              	.L635:
+ 4101 0118 8DF80470 		strb	r7, [sp, #4]
+ 4102 011c 8DF80550 		strb	r5, [sp, #5]
+ 4103 0120 314B     		ldr	r3, .L639
+ 4104 0122 5868     		ldr	r0, [r3, #4]
+ 4105 0124 1968     		ldr	r1, [r3]
+ 4106 0126 01AB     		add	r3, sp, #4
+ 4107 0128 0222     		movs	r2, #2
+ 4108 012a 097A     		ldrb	r1, [r1, #8]	@ zero_extendqisi2
+ 4109 012c 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 4110 012e FFF7FEFF 		bl	i2cwrite
+ 4111 0132 0028     		cmp	r0, #0
+ 4112 0134 BED1     		bne	.L620
+ 4113 0136 0520     		movs	r0, #5
+ 4114 0138 FFF7FEFF 		bl	delay_ms
+ 4115 013c 2A4A     		ldr	r2, .L639
+ 4116 013e 537A     		ldrb	r3, [r2, #9]	@ zero_extendqisi2
+ 4117 0140 DB00     		lsls	r3, r3, #3
+ 4118 0142 43F00703 		orr	r3, r3, #7
+ 4119 0146 8DF80430 		strb	r3, [sp, #4]
+ 4120 014a 5068     		ldr	r0, [r2, #4]
+ 4121 014c 1168     		ldr	r1, [r2]
+ 4122 014e 01AB     		add	r3, sp, #4
+ 4123 0150 0122     		movs	r2, #1
+ 4124 0152 C979     		ldrb	r1, [r1, #7]	@ zero_extendqisi2
+ 4125 0154 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 4126 0156 FFF7FEFF 		bl	i2cwrite
+ 4127 015a 0028     		cmp	r0, #0
+ 4128 015c AAD1     		bne	.L620
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 72
+
+
+ 4129 015e 2023     		movs	r3, #32
+ 4130 0160 8DF80430 		strb	r3, [sp, #4]
+ 4131 0164 012E     		cmp	r6, #1
+ 4132 0166 05D0     		beq	.L637
+ 4133 0168 052E     		cmp	r6, #5
+ 4134 016a 1BD8     		bhi	.L623
+ 4135 016c 0123     		movs	r3, #1
+ 4136 016e 8DF80530 		strb	r3, [sp, #5]
+ 4137 0172 01E0     		b	.L622
+ 4138              	.L637:
+ 4139 0174 8DF80500 		strb	r0, [sp, #5]
+ 4140              	.L622:
+ 4141 0178 9DF80530 		ldrb	r3, [sp, #5]	@ zero_extendqisi2
+ 4142 017c 9B01     		lsls	r3, r3, #6
+ 4143 017e 43F00703 		orr	r3, r3, #7
+ 4144 0182 8DF80530 		strb	r3, [sp, #5]
+ 4145 0186 184B     		ldr	r3, .L639
+ 4146 0188 5868     		ldr	r0, [r3, #4]
+ 4147 018a 1968     		ldr	r1, [r3]
+ 4148 018c 01AB     		add	r3, sp, #4
+ 4149 018e 0222     		movs	r2, #2
+ 4150 0190 897C     		ldrb	r1, [r1, #18]	@ zero_extendqisi2
+ 4151 0192 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 4152 0194 FFF7FEFF 		bl	i2cwrite
+ 4153 0198 0028     		cmp	r0, #0
+ 4154 019a 8BD1     		bne	.L620
+ 4155 019c 124B     		ldr	r3, .L639
+ 4156 019e 0122     		movs	r2, #1
+ 4157 01a0 5A75     		strb	r2, [r3, #21]
+ 4158 01a2 ACE7     		b	.L612
+ 4159              	.L623:
+ 4160 01a4 142E     		cmp	r6, #20
+ 4161 01a6 03D8     		bhi	.L624
+ 4162 01a8 0223     		movs	r3, #2
+ 4163 01aa 8DF80530 		strb	r3, [sp, #5]
+ 4164 01ae E3E7     		b	.L622
+ 4165              	.L624:
+ 4166 01b0 0323     		movs	r3, #3
+ 4167 01b2 8DF80530 		strb	r3, [sp, #5]
+ 4168 01b6 DFE7     		b	.L622
+ 4169              	.L627:
+ 4170 01b8 1346     		mov	r3, r2
+ 4171              	.L613:
+ 4172 01ba 0B2B     		cmp	r3, #11
+ 4173 01bc 06D8     		bhi	.L638
+ 4174 01be 0B4A     		ldr	r2, .L639+4
+ 4175 01c0 D25C     		ldrb	r2, [r2, r3]	@ zero_extendqisi2
+ 4176 01c2 002A     		cmp	r2, #0
+ 4177 01c4 7FF476AF 		bne	.L620
+ 4178 01c8 0133     		adds	r3, r3, #1
+ 4179 01ca F6E7     		b	.L613
+ 4180              	.L638:
+ 4181 01cc 4FF0FF30 		mov	r0, #-1
+ 4182 01d0 95E7     		b	.L612
+ 4183              	.L636:
+ 4184 01d2 0120     		movs	r0, #1
+ 4185 01d4 FFF7FEFF 		bl	mpu_set_dmp_state
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 73
+
+
+ 4186 01d8 8EE7     		b	.L626
+ 4187              	.L631:
+ 4188 01da 4FF0FF30 		mov	r0, #-1
+ 4189 01de 8EE7     		b	.L612
+ 4190              	.L632:
+ 4191 01e0 4FF0FF30 		mov	r0, #-1
+ 4192 01e4 8BE7     		b	.L612
+ 4193              	.L640:
+ 4194 01e6 00BF     		.align	2
+ 4195              	.L639:
+ 4196 01e8 00000000 		.word	st
+ 4197 01ec 16000000 		.word	st+22
+ 4199              		.section	.data.st,"aw"
+ 4200              		.align	2
+ 4203              	st:
+ 4204 0000 00000000 		.word	reg
+ 4205 0004 00000000 		.word	hw
+ 4206 0008 00       		.byte	0
+ 4207 0009 00000000 		.space	31
+ 4207      00000000 
+ 4207      00000000 
+ 4207      00000000 
+ 4207      00000000 
+ 4208 0028 00000000 		.word	test
+ 4209              		.global	test
+ 4210              		.section	.rodata.test,"a"
+ 4211              		.align	2
+ 4214              	test:
+ 4215 0000 83000000 		.word	131
+ 4216 0004 00080000 		.word	2048
+ 4217 0008 00       		.byte	0
+ 4218 0009 01       		.byte	1
+ 4219 000a 00       		.byte	0
+ 4220 000b 18       		.byte	24
+ 4221 000c 3200     		.short	50
+ 4222 000e 05       		.byte	5
+ 4223 000f 00       		.space	1
+ 4224 0010 00002041 		.word	1092616192
+ 4225 0014 0000D242 		.word	1121058816
+ 4226 0018 295C0F3E 		.word	1041194025
+ 4227 001c 9A99993E 		.word	1050253722
+ 4228 0020 3333733F 		.word	1064514355
+ 4229 0024 295C0F3E 		.word	1041194025
+ 4230              		.global	reg
+ 4231              		.section	.rodata.reg,"a"
+ 4232              		.align	2
+ 4235              	reg:
+ 4236 0000 75       		.byte	117
+ 4237 0001 19       		.byte	25
+ 4238 0002 1A       		.byte	26
+ 4239 0003 0C       		.byte	12
+ 4240 0004 6A       		.byte	106
+ 4241 0005 23       		.byte	35
+ 4242 0006 1B       		.byte	27
+ 4243 0007 1C       		.byte	28
+ 4244 0008 1F       		.byte	31
+ 4245 0009 20       		.byte	32
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 74
+
+
+ 4246 000a 72       		.byte	114
+ 4247 000b 74       		.byte	116
+ 4248 000c 43       		.byte	67
+ 4249 000d 3B       		.byte	59
+ 4250 000e 41       		.byte	65
+ 4251 000f 38       		.byte	56
+ 4252 0010 39       		.byte	57
+ 4253 0011 3A       		.byte	58
+ 4254 0012 6B       		.byte	107
+ 4255 0013 6C       		.byte	108
+ 4256 0014 37       		.byte	55
+ 4257 0015 6F       		.byte	111
+ 4258 0016 06       		.byte	6
+ 4259 0017 24       		.byte	36
+ 4260 0018 6D       		.byte	109
+ 4261 0019 6E       		.byte	110
+ 4262 001a 70       		.byte	112
+ 4263              		.global	hw
+ 4264              		.section	.rodata.hw,"a"
+ 4265              		.align	2
+ 4268              	hw:
+ 4269 0000 68       		.byte	104
+ 4270 0001 00       		.space	1
+ 4271 0002 0004     		.short	1024
+ 4272 0004 76       		.byte	118
+ 4273 0005 00       		.space	1
+ 4274 0006 5401     		.short	340
+ 4275 0008 F7FD     		.short	-521
+ 4276 000a 0001     		.short	256
+ 4277              		.global	__aeabi_ldivmod
+ 4278              		.ident	"GCC: (xPack GNU Arm Embedded GCC x86_64) 15.2.1 20251203"
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 75
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 inv_mpu.c
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:18     .text.get_accel_prod_shift:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:23     .text.get_accel_prod_shift:00000000 get_accel_prod_shift
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:106    .text.get_accel_prod_shift:000000c0 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:4203   .data.st:00000000 st
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:111    .text.accel_self_test:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:116    .text.accel_self_test:00000000 accel_self_test
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:181    .text.accel_self_test:0000009c $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:187    .text.gyro_self_test:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:192    .text.gyro_self_test:00000000 gyro_self_test
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:288    .text.gyro_self_test:000000f0 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:295    .text.set_int_enable:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:300    .text.set_int_enable:00000000 set_int_enable
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:373    .text.set_int_enable:0000008c $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:376    .text.get_ms:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:382    .text.get_ms:00000000 get_ms
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:392    .text.delay_us:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:398    .text.delay_us:00000000 delay_us
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:419    .text.delay_ms:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:425    .text.delay_ms:00000000 delay_ms
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:433    .text.get_st_biases:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:438    .text.get_st_biases:00000000 get_st_biases
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:674    .text.get_st_biases:00000230 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:677    .text.get_st_biases:00000238 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:894    .text.get_st_biases:00000430 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:897    .text.mpu_reg_dump:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:903    .text.mpu_reg_dump:00000000 mpu_reg_dump
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:945    .text.mpu_reg_dump:00000044 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:948    .text.mpu_read_reg:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:954    .text.mpu_read_reg:00000000 mpu_read_reg
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:990    .text.mpu_read_reg:00000044 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:993    .text.mpu_get_gyro_reg:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:999    .text.mpu_get_gyro_reg:00000000 mpu_get_gyro_reg
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1048   .text.mpu_get_gyro_reg:0000006c $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1051   .text.mpu_get_accel_reg:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1057   .text.mpu_get_accel_reg:00000000 mpu_get_accel_reg
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1106   .text.mpu_get_accel_reg:0000006c $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1109   .text.mpu_get_temperature:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1115   .text.mpu_get_temperature:00000000 mpu_get_temperature
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1175   .text.mpu_get_temperature:00000088 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1179   .text.mpu_get_temp_reg:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1185   .text.mpu_get_temp_reg:00000000 mpu_get_temp_reg
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1228   .text.mpu_get_temp_reg:0000004c $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1231   .text.mpu_set_accel_bias:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1237   .text.mpu_set_accel_bias:00000000 mpu_set_accel_bias
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1364   .text.mpu_set_accel_bias:00000148 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1367   .text.mpu_reset_fifo:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1373   .text.mpu_reset_fifo:00000000 mpu_reset_fifo
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1590   .text.mpu_reset_fifo:000001ec $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1593   .text.mpu_get_gyro_fsr:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1599   .text.mpu_get_gyro_fsr:00000000 mpu_get_gyro_fsr
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1637   .text.mpu_get_gyro_fsr:0000003c $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1640   .text.mpu_set_gyro_fsr:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1646   .text.mpu_set_gyro_fsr:00000000 mpu_set_gyro_fsr
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1719   .text.mpu_set_gyro_fsr:00000090 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1722   .text.mpu_get_accel_fsr:00000000 $t
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 76
+
+
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1728   .text.mpu_get_accel_fsr:00000000 mpu_get_accel_fsr
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1777   .text.mpu_get_accel_fsr:0000004c $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1780   .text.mpu_set_accel_fsr:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1786   .text.mpu_set_accel_fsr:00000000 mpu_set_accel_fsr
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1859   .text.mpu_set_accel_fsr:0000008c $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1862   .text.mpu_get_lpf:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1868   .text.mpu_get_lpf:00000000 mpu_get_lpf
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1919   .text.mpu_get_lpf:0000004c $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1922   .text.mpu_set_lpf:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:1928   .text.mpu_set_lpf:00000000 mpu_set_lpf
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2003   .text.mpu_set_lpf:0000008c $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2006   .text.mpu_get_sample_rate:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2012   .text.mpu_get_sample_rate:00000000 mpu_get_sample_rate
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2030   .text.mpu_get_sample_rate:00000018 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2033   .text.mpu_get_compass_sample_rate:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2039   .text.mpu_get_compass_sample_rate:00000000 mpu_get_compass_sample_rate
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2049   .text.mpu_set_compass_sample_rate:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2055   .text.mpu_set_compass_sample_rate:00000000 mpu_set_compass_sample_rate
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2063   .text.mpu_get_gyro_sens:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2069   .text.mpu_get_gyro_sens:00000000 mpu_get_gyro_sens
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2111   .text.mpu_get_gyro_sens:00000040 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2118   .text.mpu_get_accel_sens:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2124   .text.mpu_get_accel_sens:00000000 mpu_get_accel_sens
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2173   .text.mpu_get_accel_sens:00000054 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2176   .text.mpu_get_fifo_config:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2182   .text.mpu_get_fifo_config:00000000 mpu_get_fifo_config
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2194   .text.mpu_get_fifo_config:0000000c $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2197   .text.mpu_configure_fifo:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2203   .text.mpu_configure_fifo:00000000 mpu_configure_fifo
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2264   .text.mpu_configure_fifo:0000006c $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2267   .text.mpu_get_power_state:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2273   .text.mpu_get_power_state:00000000 mpu_get_power_state
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2291   .text.mpu_get_power_state:00000014 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2294   .text.mpu_get_int_status:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2300   .text.mpu_get_int_status:00000000 mpu_get_int_status
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2335   .text.mpu_get_int_status:00000040 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2338   .text.mpu_read_fifo:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2344   .text.mpu_read_fifo:00000000 mpu_read_fifo
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2561   .text.mpu_read_fifo:00000208 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2564   .text.mpu_read_fifo_stream:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2570   .text.mpu_read_fifo_stream:00000000 mpu_read_fifo_stream
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2660   .text.mpu_read_fifo_stream:000000bc $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2663   .text.mpu_set_bypass:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2669   .text.mpu_set_bypass:00000000 mpu_set_bypass
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2822   .text.mpu_set_bypass:00000160 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2825   .text.mpu_set_int_level:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2831   .text.mpu_set_int_level:00000000 mpu_set_int_level
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2842   .text.mpu_set_int_level:0000000c $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2845   .text.mpu_set_int_latched:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2851   .text.mpu_set_int_latched:00000000 mpu_set_int_latched
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2906   .text.mpu_set_int_latched:00000070 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2909   .text.mpu_lp_accel_mode:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:2915   .text.mpu_lp_accel_mode:00000000 mpu_lp_accel_mode
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3013   .text.mpu_lp_accel_mode:000000d0 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3016   .text.mpu_set_sample_rate:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3022   .text.mpu_set_sample_rate:00000000 mpu_set_sample_rate
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3098   .text.mpu_set_sample_rate:0000009c $d
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cceAbjFE.s 			page 77
+
+
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3101   .text.mpu_set_sensors:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3107   .text.mpu_set_sensors:00000000 mpu_set_sensors
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3207   .text.mpu_set_sensors:000000dc $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3210   .rodata.mpu_init.str1.4:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3248   .text.mpu_init:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3254   .text.mpu_init:00000000 mpu_init
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3472   .text.mpu_init:000001f8 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3487   .text.mpu_write_mem:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3493   .text.mpu_write_mem:00000000 mpu_write_mem
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3553   .text.mpu_write_mem:00000078 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3556   .text.mpu_read_mem:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3562   .text.mpu_read_mem:00000000 mpu_read_mem
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3622   .text.mpu_read_mem:00000078 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3625   .text.mpu_load_firmware:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3631   .text.mpu_load_firmware:00000000 mpu_load_firmware
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3717   .text.mpu_load_firmware:000000b0 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3720   .text.mpu_set_dmp_state:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3726   .text.mpu_set_dmp_state:00000000 mpu_set_dmp_state
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3789   .text.mpu_set_dmp_state:00000090 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3792   .text.mpu_run_self_test:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3798   .text.mpu_run_self_test:00000000 mpu_run_self_test
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3918   .text.mpu_run_self_test:00000104 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3921   .text.mpu_get_dmp_state:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3927   .text.mpu_get_dmp_state:00000000 mpu_get_dmp_state
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3939   .text.mpu_get_dmp_state:0000000c $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3942   .text.mpu_get_compass_reg:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3948   .text.mpu_get_compass_reg:00000000 mpu_get_compass_reg
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3956   .text.mpu_get_compass_fsr:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3962   .text.mpu_get_compass_fsr:00000000 mpu_get_compass_fsr
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3970   .text.mpu_lp_motion_interrupt:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:3976   .text.mpu_lp_motion_interrupt:00000000 mpu_lp_motion_interrupt
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:4196   .text.mpu_lp_motion_interrupt:000001e8 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:4200   .data.st:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:4235   .rodata.reg:00000000 reg
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:4268   .rodata.hw:00000000 hw
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:4214   .rodata.test:00000000 test
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:4211   .rodata.test:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:4232   .rodata.reg:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cceAbjFE.s:4265   .rodata.hw:00000000 $d
+
+UNDEFINED SYMBOLS
+i2cread
+i2cwrite
+HAL_GetTick
+HAL_Delay
+__aeabi_ldivmod
+puts
+printf
+memcmp

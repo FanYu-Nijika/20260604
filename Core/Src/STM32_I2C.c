@@ -2,7 +2,7 @@
 
 #define PIN_SCL		I2C_SCL_Pin
 #define PIN_SDA		I2C_SDA_Pin
-// #define I2C_GPIO	I2C_SCL_GPIO_Port
+#define I2C_GPIO	I2C_SCL_GPIO_Port
 
 // #define SCL_H         HAL_GPIO_WritePin(I2C_GPIO,PIN_SCL,GPIO_PIN_SET)
 // #define SCL_L         HAL_GPIO_WritePin(I2C_GPIO, PIN_SCL,GPIO_PIN_RESET)

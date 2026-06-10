@@ -25,6 +25,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "mpu6050.h"
+#include "GUI.h"
 #include "tim.h"
 #include "gpio.h"
 #include <stdio.h>
@@ -48,16 +50,29 @@
     //     .Kd = 0.5f,
     //     .setpoint = g_sp
     // };
-struct PID_Inc {
+typedef struct {
     float Kp;
     float Ki;
     float Kd;
     float setpoint;
     float integral;
-    float last_error;
-};
-/* USER CODE END PM */
+    float err, lerr, perr;
+    float output;
+} PID_Inc;
 
+typedef struct {
+    float Kp, Ki, Kd;
+    float setpoint;
+    float integral, output;
+    float err, last_error;
+    float out_max, out_min;
+} PID_Pos;
+
+float PID_Inc_Calc(PID_Inc *p, float mv);
+float PID_Pos_Calc(PID_Pos *p, float mv);
+/* USER CODE END PM */
+#define OUT_MAX 2000.0f
+#define OUT_MIN 1000.0f
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN Variables */
 
@@ -168,6 +183,7 @@ void StartDefaultTask(void *argument)
 {
   /* USER CODE BEGIN StartDefaultTask */
   /* Infinite loop */
+    float g_sp = 0;
     int dir = 1; float spd = 0;
     HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_4);
     __HAL_TIM_SetCompare(&htim1, TIM_CHANNEL_4, 1500);
@@ -186,19 +202,62 @@ void StartDefaultTask(void *argument)
         .setpoint = g_sp
     };
     uint32_t tick = osKernelGetTickCount();
+    uint8_t key_flags = 0;
+    uint8_t pid_mode = 0; // 0: 速度控制 / 1: 角度控制
     while (1) {
+        key_flags = osThreadFlagsWait(0x0F, osFlagsWaitAny, 0);
+        if (key_flags & 0x04) {
+          pid_mode = !pid_mode;
+          if (pid_mode) {
+              printf("Switched to Angle Control Mode\n");
+              pid.setpoint = g_sp; // 切换到角度控制时，保持当前设定角度
+          }
+          else {
+              printf("Switched to Speed Control Mode\n");
+          }
+        }
+        if (key_flags & 0x01) { // K1: 正向调速/增加预设角
+            if (pid_mode) {
+                g_sp += 5.0f; // 角度控制模式：增加预设角度
+                if (g_sp > 90.0f) g_sp = 90.0f;
+                printf("Increased setpoint angle: %.1f\n", g_sp);
+            }
+            else {
+                dir = 1; spd += 0.1f; // 速度控制模式：增加速度
+                if (spd > 1.0f) spd = 1.0f;
+                Servo_SetSpeed(dir, spd);
+            }
+        }
+        if (key_flags & 0x08) { // K2: 加速
+            if (pid_mode) {
+                g_sp -= 5.0f; // 角度控制模式：减少预设角度
+                if (g_sp < -90.0f) g_sp = -90.0f;
+                printf("Decreased setpoint angle: %.1f\n", g_sp);
+            }
+            else {
+                dir = -1; spd += 0.1f; // 速度控制模式：增加速度
+                if (spd > 1.0f) spd = 1.0f;
+                Servo_SetSpeed(dir, spd);
+            }
+        }
         if (mpuok)
         {
             MPU_getdata();                                                // 1 数据读取
             printf("%.1f, %.1f\n", g_sp, fAZ);
         }
-        float angle = fAZ;
-        float out = PID_Inc_Calc(&pid, angle);                            // 2 PID计算输出
-        float pw = 1500 + out;
-        if (pw > 2000) pw = 2000;
-        if (pw < 1000) pw = 1000;
-        TIM1->CCR4 = (uint16_t)(pw);                                      // 3 控制执行
-        
+        if (pid_mode) {
+            float angle = fAZ;
+            float out = PID_Inc_Calc(&pid, angle);                            // 2 PID计算输出
+            float pw = 1500 + out;
+            if (pw > 2000) pw = 2000;
+            if (pw < 1000) pw = 1000;
+            TIM1->CCR4 = (uint16_t)(pw);                                      // 3 控制执行
+        }
+        else {
+            Servo_SetSpeed(dir, spd);
+        }
+
+
         tick += 10;
         osDelayUntil(tick);                                               // 4 延时等待姿态变化
     }
@@ -278,6 +337,29 @@ void StartGUITask(void *argument)
 
 /* Private application code --------------------------------------------------*/
 /* USER CODE BEGIN Application */
-
+float PID_Inc_Calc(PID_Inc *p, float mv) {
+    p->err = p->setpoint - mv;
+    float dP = p->Kp*(p->err - p->lerr);
+    float dI = p->Ki*p->err;
+    float dD = p->Kd*(p->err - 2*p->lerr + p->perr);
+    p->output += dP + dI + dD;
+    if (p->output > OUT_MAX) p->output = OUT_MAX;
+    if (p->output < OUT_MIN) p->output = OUT_MIN;
+    p->perr = p->lerr;
+    p->lerr = p->err;
+    return p->output;
+}
+float PID_Pos_Calc(PID_Pos *p, float mv) {
+    p->err = p->setpoint - mv;
+    p->integral += p->err;
+    float dP = p->Kp*p->err;
+    float dI = p->Ki*p->integral;
+    float dD = p->Kd*(p->err - p->last_error);
+    p->output = dP + dI + dD;
+    if (p->output > p->out_max) p->output = p->out_max;
+    if (p->output < p->out_min) p->output = p->out_min;
+    p->last_error = p->err;
+    return p->output;
+}
 /* USER CODE END Application */
 

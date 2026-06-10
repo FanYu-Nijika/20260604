@@ -1,0 +1,809 @@
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cciaqQDE.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"MPU6050.c"
+  16              		.text
+  17              		.section	.text.inv_row_2_scale,"ax",%progbits
+  18              		.align	1
+  19              		.syntax unified
+  20              		.thumb
+  21              		.thumb_func
+  23              	inv_row_2_scale:
+  24              		@ args = 0, pretend = 0, frame = 0
+  25              		@ frame_needed = 0, uses_anonymous_args = 0
+  26              		@ link register save eliminated.
+  27 0000 90F90030 		ldrsb	r3, [r0]
+  28 0004 002B     		cmp	r3, #0
+  29 0006 01DD     		ble	.L9
+  30 0008 0020     		movs	r0, #0
+  31 000a 7047     		bx	lr
+  32              	.L9:
+  33 000c 0FDB     		blt	.L4
+  34 000e 90F90130 		ldrsb	r3, [r0, #1]
+  35 0012 002B     		cmp	r3, #0
+  36 0014 01DD     		ble	.L10
+  37 0016 0120     		movs	r0, #1
+  38 0018 7047     		bx	lr
+  39              	.L10:
+  40 001a 0ADB     		blt	.L6
+  41 001c 90F90230 		ldrsb	r3, [r0, #2]
+  42 0020 002B     		cmp	r3, #0
+  43 0022 08DC     		bgt	.L7
+  44 0024 01DB     		blt	.L11
+  45 0026 0720     		movs	r0, #7
+  46 0028 7047     		bx	lr
+  47              	.L11:
+  48 002a 0620     		movs	r0, #6
+  49 002c 7047     		bx	lr
+  50              	.L4:
+  51 002e 0420     		movs	r0, #4
+  52 0030 7047     		bx	lr
+  53              	.L6:
+  54 0032 0520     		movs	r0, #5
+  55 0034 7047     		bx	lr
+  56              	.L7:
+  57 0036 0220     		movs	r0, #2
+  58 0038 7047     		bx	lr
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cciaqQDE.s 			page 2
+
+
+  60              		.section	.text.inv_orientation_matrix_to_scalar,"ax",%progbits
+  61              		.align	1
+  62              		.syntax unified
+  63              		.thumb
+  64              		.thumb_func
+  66              	inv_orientation_matrix_to_scalar:
+  67              		@ args = 0, pretend = 0, frame = 0
+  68              		@ frame_needed = 0, uses_anonymous_args = 0
+  69 0000 38B5     		push	{r3, r4, r5, lr}
+  70 0002 0546     		mov	r5, r0
+  71 0004 FFF7FEFF 		bl	inv_row_2_scale
+  72 0008 0446     		mov	r4, r0
+  73 000a E81C     		adds	r0, r5, #3
+  74 000c FFF7FEFF 		bl	inv_row_2_scale
+  75 0010 44EAC004 		orr	r4, r4, r0, lsl #3
+  76 0014 24B2     		sxth	r4, r4
+  77 0016 A81D     		adds	r0, r5, #6
+  78 0018 FFF7FEFF 		bl	inv_row_2_scale
+  79 001c 44EA8010 		orr	r0, r4, r0, lsl #6
+  80 0020 80B2     		uxth	r0, r0
+  81 0022 38BD     		pop	{r3, r4, r5, pc}
+  83              		.section	.rodata.run_self_test.str1.4,"aMS",%progbits,1
+  84              		.align	2
+  85              	.LC0:
+  86 0000 73657474 		.ascii	"setting bias succesfully ......\000"
+  86      696E6720 
+  86      62696173 
+  86      20737563 
+  86      63657366 
+  87              		.align	2
+  88              	.LC1:
+  89 0020 62696173 		.ascii	"bias has not been modified ......\000"
+  89      20686173 
+  89      206E6F74 
+  89      20626565 
+  89      6E206D6F 
+  90              		.section	.text.run_self_test,"ax",%progbits
+  91              		.align	1
+  92              		.syntax unified
+  93              		.thumb
+  94              		.thumb_func
+  96              	run_self_test:
+  97              		@ args = 0, pretend = 0, frame = 32
+  98              		@ frame_needed = 0, uses_anonymous_args = 0
+  99 0000 00B5     		push	{lr}
+ 100 0002 89B0     		sub	sp, sp, #36
+ 101 0004 02A9     		add	r1, sp, #8
+ 102 0006 05A8     		add	r0, sp, #20
+ 103 0008 FFF7FEFF 		bl	mpu_run_self_test
+ 104 000c 0728     		cmp	r0, #7
+ 105 000e 04D0     		beq	.L18
+ 106 0010 2148     		ldr	r0, .L19
+ 107 0012 FFF7FEFF 		bl	puts
+ 108              	.L14:
+ 109 0016 09B0     		add	sp, sp, #36
+ 110              		@ sp needed
+ 111 0018 00BD     		pop	{pc}
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cciaqQDE.s 			page 3
+
+
+ 112              	.L18:
+ 113 001a 01A8     		add	r0, sp, #4
+ 114 001c FFF7FEFF 		bl	mpu_get_gyro_sens
+ 115 0020 9DED017A 		vldr.32	s14, [sp, #4]
+ 116 0024 DDED057A 		vldr.32	s15, [sp, #20]	@ int
+ 117 0028 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 118 002c 67EE877A 		vmul.f32	s15, s15, s14
+ 119 0030 FDEEE77A 		vcvt.s32.f32	s15, s15
+ 120 0034 CDED057A 		vstr.32	s15, [sp, #20]	@ int
+ 121 0038 DDED067A 		vldr.32	s15, [sp, #24]	@ int
+ 122 003c F8EEE77A 		vcvt.f32.s32	s15, s15
+ 123 0040 67EE877A 		vmul.f32	s15, s15, s14
+ 124 0044 FDEEE77A 		vcvt.s32.f32	s15, s15
+ 125 0048 CDED067A 		vstr.32	s15, [sp, #24]	@ int
+ 126 004c DDED077A 		vldr.32	s15, [sp, #28]	@ int
+ 127 0050 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 128 0054 67EE877A 		vmul.f32	s15, s15, s14
+ 129 0058 FDEEE77A 		vcvt.s32.f32	s15, s15
+ 130 005c CDED077A 		vstr.32	s15, [sp, #28]	@ int
+ 131 0060 05A8     		add	r0, sp, #20
+ 132 0062 FFF7FEFF 		bl	dmp_set_gyro_bias
+ 133 0066 0DF10200 		add	r0, sp, #2
+ 134 006a FFF7FEFF 		bl	mpu_get_accel_sens
+ 135 006e BDF80230 		ldrh	r3, [sp, #2]
+ 136 0072 029A     		ldr	r2, [sp, #8]
+ 137 0074 03FB02F2 		mul	r2, r3, r2
+ 138 0078 0292     		str	r2, [sp, #8]
+ 139 007a 039A     		ldr	r2, [sp, #12]
+ 140 007c 03FB02F2 		mul	r2, r3, r2
+ 141 0080 0392     		str	r2, [sp, #12]
+ 142 0082 049A     		ldr	r2, [sp, #16]
+ 143 0084 02FB03F3 		mul	r3, r2, r3
+ 144 0088 0493     		str	r3, [sp, #16]
+ 145 008a 02A8     		add	r0, sp, #8
+ 146 008c FFF7FEFF 		bl	dmp_set_accel_bias
+ 147 0090 0248     		ldr	r0, .L19+4
+ 148 0092 FFF7FEFF 		bl	puts
+ 149 0096 BEE7     		b	.L14
+ 150              	.L20:
+ 151              		.align	2
+ 152              	.L19:
+ 153 0098 20000000 		.word	.LC1
+ 154 009c 00000000 		.word	.LC0
+ 156              		.section	.rodata.MPU_init.str1.4,"aMS",%progbits,1
+ 157              		.align	2
+ 158              	.LC2:
+ 159 0000 6D707520 		.ascii	"mpu initialization complete......\000"
+ 159      696E6974 
+ 159      69616C69 
+ 159      7A617469 
+ 159      6F6E2063 
+ 160 0022 0000     		.align	2
+ 161              	.LC3:
+ 162 0024 6D70755F 		.ascii	"mpu_set_sensor complete ......\000"
+ 162      7365745F 
+ 162      73656E73 
+ 162      6F722063 
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cciaqQDE.s 			page 4
+
+
+ 162      6F6D706C 
+ 163 0043 00       		.align	2
+ 164              	.LC4:
+ 165 0044 6D70755F 		.ascii	"mpu_set_sensor come across error ......\000"
+ 165      7365745F 
+ 165      73656E73 
+ 165      6F722063 
+ 165      6F6D6520 
+ 166              		.align	2
+ 167              	.LC5:
+ 168 006c 6D70755F 		.ascii	"mpu_configure_fifo complete ......\000"
+ 168      636F6E66 
+ 168      69677572 
+ 168      655F6669 
+ 168      666F2063 
+ 169 008f 00       		.align	2
+ 170              	.LC6:
+ 171 0090 6D70755F 		.ascii	"mpu_configure_fifo come across error ......\000"
+ 171      636F6E66 
+ 171      69677572 
+ 171      655F6669 
+ 171      666F2063 
+ 172              		.align	2
+ 173              	.LC7:
+ 174 00bc 6D70755F 		.ascii	"mpu_set_sample_rate complete ......\000"
+ 174      7365745F 
+ 174      73616D70 
+ 174      6C655F72 
+ 174      61746520 
+ 175              		.align	2
+ 176              	.LC8:
+ 177 00e0 6D70755F 		.ascii	"mpu_set_sample_rate error ......\000"
+ 177      7365745F 
+ 177      73616D70 
+ 177      6C655F72 
+ 177      61746520 
+ 178 0101 000000   		.align	2
+ 179              	.LC9:
+ 180 0104 646D705F 		.ascii	"dmp_load_motion_driver_firmware complete ......\000"
+ 180      6C6F6164 
+ 180      5F6D6F74 
+ 180      696F6E5F 
+ 180      64726976 
+ 181              		.align	2
+ 182              	.LC10:
+ 183 0134 646D705F 		.ascii	"dmp_load_motion_driver_firmware come across error ."
+ 183      6C6F6164 
+ 183      5F6D6F74 
+ 183      696F6E5F 
+ 183      64726976 
+ 184 0167 2E2E2E2E 		.ascii	".....\000"
+ 184      2E00
+ 185 016d 000000   		.align	2
+ 186              	.LC11:
+ 187 0170 646D705F 		.ascii	"dmp_set_orientation complete ......\000"
+ 187      7365745F 
+ 187      6F726965 
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cciaqQDE.s 			page 5
+
+
+ 187      6E746174 
+ 187      696F6E20 
+ 188              		.align	2
+ 189              	.LC12:
+ 190 0194 646D705F 		.ascii	"dmp_set_orientation come across error ......\000"
+ 190      7365745F 
+ 190      6F726965 
+ 190      6E746174 
+ 190      696F6E20 
+ 191 01c1 000000   		.align	2
+ 192              	.LC13:
+ 193 01c4 646D705F 		.ascii	"dmp_enable_feature complete ......\000"
+ 193      656E6162 
+ 193      6C655F66 
+ 193      65617475 
+ 193      72652063 
+ 194 01e7 00       		.align	2
+ 195              	.LC14:
+ 196 01e8 646D705F 		.ascii	"dmp_enable_feature come across error ......\000"
+ 196      656E6162 
+ 196      6C655F66 
+ 196      65617475 
+ 196      72652063 
+ 197              		.align	2
+ 198              	.LC15:
+ 199 0214 646D705F 		.ascii	"dmp_set_fifo_rate complete ......\000"
+ 199      7365745F 
+ 199      6669666F 
+ 199      5F726174 
+ 199      6520636F 
+ 200 0236 0000     		.align	2
+ 201              	.LC16:
+ 202 0238 646D705F 		.ascii	"dmp_set_fifo_rate come across error ......\000"
+ 202      7365745F 
+ 202      6669666F 
+ 202      5F726174 
+ 202      6520636F 
+ 203 0263 00       		.align	2
+ 204              	.LC17:
+ 205 0264 6D70755F 		.ascii	"mpu_set_dmp_state complete ......\000"
+ 205      7365745F 
+ 205      646D705F 
+ 205      73746174 
+ 205      6520636F 
+ 206 0286 0000     		.align	2
+ 207              	.LC18:
+ 208 0288 6D70755F 		.ascii	"mpu_set_dmp_state come across error ......\000"
+ 208      7365745F 
+ 208      646D705F 
+ 208      73746174 
+ 208      6520636F 
+ 209              		.section	.text.MPU_init,"ax",%progbits
+ 210              		.align	1
+ 211              		.global	MPU_init
+ 212              		.syntax unified
+ 213              		.thumb
+ 214              		.thumb_func
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cciaqQDE.s 			page 6
+
+
+ 216              	MPU_init:
+ 217              		@ args = 0, pretend = 0, frame = 0
+ 218              		@ frame_needed = 0, uses_anonymous_args = 0
+ 219 0000 38B5     		push	{r3, r4, r5, lr}
+ 220 0002 FFF7FEFF 		bl	mpu_init
+ 221 0006 18B1     		cbz	r0, .L47
+ 222 0008 0023     		movs	r3, #0
+ 223 000a 1C46     		mov	r4, r3
+ 224              	.L21:
+ 225 000c 2046     		mov	r0, r4
+ 226 000e 38BD     		pop	{r3, r4, r5, pc}
+ 227              	.L47:
+ 228 0010 0446     		mov	r4, r0
+ 229 0012 3848     		ldr	r0, .L55
+ 230 0014 FFF7FEFF 		bl	puts
+ 231 0018 7820     		movs	r0, #120
+ 232 001a FFF7FEFF 		bl	mpu_set_sensors
+ 233 001e 0546     		mov	r5, r0
+ 234 0020 0028     		cmp	r0, #0
+ 235 0022 42D1     		bne	.L23
+ 236 0024 3448     		ldr	r0, .L55+4
+ 237 0026 FFF7FEFF 		bl	puts
+ 238 002a 7820     		movs	r0, #120
+ 239 002c FFF7FEFF 		bl	mpu_configure_fifo
+ 240 0030 0446     		mov	r4, r0
+ 241 0032 0028     		cmp	r0, #0
+ 242 0034 3DD1     		bne	.L48
+ 243 0036 3148     		ldr	r0, .L55+8
+ 244 0038 FFF7FEFF 		bl	puts
+ 245 003c 3220     		movs	r0, #50
+ 246 003e FFF7FEFF 		bl	mpu_set_sample_rate
+ 247 0042 0546     		mov	r5, r0
+ 248 0044 0028     		cmp	r0, #0
+ 249 0046 39D1     		bne	.L49
+ 250 0048 2D48     		ldr	r0, .L55+12
+ 251 004a FFF7FEFF 		bl	puts
+ 252 004e FFF7FEFF 		bl	dmp_load_motion_driver_firmware
+ 253 0052 0446     		mov	r4, r0
+ 254 0054 B0BB     		cbnz	r0, .L50
+ 255 0056 2B48     		ldr	r0, .L55+16
+ 256 0058 FFF7FEFF 		bl	puts
+ 257 005c 2A48     		ldr	r0, .L55+20
+ 258 005e FFF7FEFF 		bl	inv_orientation_matrix_to_scalar
+ 259 0062 FFF7FEFF 		bl	dmp_set_orientation
+ 260 0066 0546     		mov	r5, r0
+ 261 0068 88BB     		cbnz	r0, .L51
+ 262 006a 2848     		ldr	r0, .L55+24
+ 263 006c FFF7FEFF 		bl	puts
+ 264 0070 40F27310 		movw	r0, #371
+ 265 0074 FFF7FEFF 		bl	dmp_enable_feature
+ 266 0078 0446     		mov	r4, r0
+ 267 007a 60BB     		cbnz	r0, .L52
+ 268 007c 2448     		ldr	r0, .L55+28
+ 269 007e FFF7FEFF 		bl	puts
+ 270 0082 3220     		movs	r0, #50
+ 271 0084 FFF7FEFF 		bl	dmp_set_fifo_rate
+ 272 0088 0546     		mov	r5, r0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cciaqQDE.s 			page 7
+
+
+ 273 008a 48BB     		cbnz	r0, .L53
+ 274 008c 2148     		ldr	r0, .L55+32
+ 275 008e FFF7FEFF 		bl	puts
+ 276 0092 FFF7FEFF 		bl	run_self_test
+ 277 0096 0120     		movs	r0, #1
+ 278 0098 FFF7FEFF 		bl	mpu_set_dmp_state
+ 279 009c 20BB     		cbnz	r0, .L54
+ 280 009e 1E48     		ldr	r0, .L55+36
+ 281 00a0 FFF7FEFF 		bl	puts
+ 282 00a4 0123     		movs	r3, #1
+ 283 00a6 1C46     		mov	r4, r3
+ 284 00a8 B0E7     		b	.L21
+ 285              	.L23:
+ 286 00aa 1C48     		ldr	r0, .L55+40
+ 287 00ac FFF7FEFF 		bl	puts
+ 288 00b0 ACE7     		b	.L21
+ 289              	.L48:
+ 290 00b2 1B48     		ldr	r0, .L55+44
+ 291 00b4 FFF7FEFF 		bl	puts
+ 292 00b8 2C46     		mov	r4, r5
+ 293 00ba A7E7     		b	.L21
+ 294              	.L49:
+ 295 00bc 1948     		ldr	r0, .L55+48
+ 296 00be FFF7FEFF 		bl	puts
+ 297 00c2 A3E7     		b	.L21
+ 298              	.L50:
+ 299 00c4 1848     		ldr	r0, .L55+52
+ 300 00c6 FFF7FEFF 		bl	puts
+ 301 00ca 2C46     		mov	r4, r5
+ 302 00cc 9EE7     		b	.L21
+ 303              	.L51:
+ 304 00ce 1748     		ldr	r0, .L55+56
+ 305 00d0 FFF7FEFF 		bl	puts
+ 306 00d4 9AE7     		b	.L21
+ 307              	.L52:
+ 308 00d6 1648     		ldr	r0, .L55+60
+ 309 00d8 FFF7FEFF 		bl	puts
+ 310 00dc 2C46     		mov	r4, r5
+ 311 00de 95E7     		b	.L21
+ 312              	.L53:
+ 313 00e0 1448     		ldr	r0, .L55+64
+ 314 00e2 FFF7FEFF 		bl	puts
+ 315 00e6 91E7     		b	.L21
+ 316              	.L54:
+ 317 00e8 1348     		ldr	r0, .L55+68
+ 318 00ea FFF7FEFF 		bl	puts
+ 319 00ee 2C46     		mov	r4, r5
+ 320 00f0 8CE7     		b	.L21
+ 321              	.L56:
+ 322 00f2 00BF     		.align	2
+ 323              	.L55:
+ 324 00f4 00000000 		.word	.LC2
+ 325 00f8 24000000 		.word	.LC3
+ 326 00fc 6C000000 		.word	.LC5
+ 327 0100 BC000000 		.word	.LC7
+ 328 0104 04010000 		.word	.LC9
+ 329 0108 00000000 		.word	gyro_orientation
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cciaqQDE.s 			page 8
+
+
+ 330 010c 70010000 		.word	.LC11
+ 331 0110 C4010000 		.word	.LC13
+ 332 0114 14020000 		.word	.LC15
+ 333 0118 64020000 		.word	.LC17
+ 334 011c 44000000 		.word	.LC4
+ 335 0120 90000000 		.word	.LC6
+ 336 0124 E0000000 		.word	.LC8
+ 337 0128 34010000 		.word	.LC10
+ 338 012c 94010000 		.word	.LC12
+ 339 0130 E8010000 		.word	.LC14
+ 340 0134 38020000 		.word	.LC16
+ 341 0138 88020000 		.word	.LC18
+ 343              		.section	.text.MPU_getdata,"ax",%progbits
+ 344              		.align	1
+ 345              		.global	MPU_getdata
+ 346              		.syntax unified
+ 347              		.thumb
+ 348              		.thumb_func
+ 350              	MPU_getdata:
+ 351              		@ args = 0, pretend = 0, frame = 40
+ 352              		@ frame_needed = 0, uses_anonymous_args = 0
+ 353 0000 10B5     		push	{r4, lr}
+ 354 0002 2DED088B 		vpush.64	{d8, d9, d10, d11}
+ 355 0006 8CB0     		sub	sp, sp, #48
+ 356 0008 0DF11903 		add	r3, sp, #25
+ 357 000c 0193     		str	r3, [sp, #4]
+ 358 000e 0DF11A03 		add	r3, sp, #26
+ 359 0012 0093     		str	r3, [sp]
+ 360 0014 0BAB     		add	r3, sp, #44
+ 361 0016 02AA     		add	r2, sp, #8
+ 362 0018 07A9     		add	r1, sp, #28
+ 363 001a 09A8     		add	r0, sp, #36
+ 364 001c FFF7FEFF 		bl	dmp_read_fifo
+ 365 0020 BDF91A40 		ldrsh	r4, [sp, #26]
+ 366 0024 14F4807F 		tst	r4, #256
+ 367 0028 21D1     		bne	.L62
+ 368              	.L58:
+ 369 002a 14F0700F 		tst	r4, #112
+ 370 002e 0BD0     		beq	.L59
+ 371 0030 BDF92420 		ldrsh	r2, [sp, #36]
+ 372 0034 644B     		ldr	r3, .L63+8
+ 373 0036 1A80     		strh	r2, [r3]	@ movhi
+ 374 0038 BDF92620 		ldrsh	r2, [sp, #38]
+ 375 003c 634B     		ldr	r3, .L63+12
+ 376 003e 1A80     		strh	r2, [r3]	@ movhi
+ 377 0040 BDF92820 		ldrsh	r2, [sp, #40]
+ 378 0044 624B     		ldr	r3, .L63+16
+ 379 0046 1A80     		strh	r2, [r3]	@ movhi
+ 380              	.L59:
+ 381 0048 14F0080F 		tst	r4, #8
+ 382 004c 0BD0     		beq	.L57
+ 383 004e BDF91C20 		ldrsh	r2, [sp, #28]
+ 384 0052 604B     		ldr	r3, .L63+20
+ 385 0054 1A80     		strh	r2, [r3]	@ movhi
+ 386 0056 BDF91E20 		ldrsh	r2, [sp, #30]
+ 387 005a 5F4B     		ldr	r3, .L63+24
+ 388 005c 1A80     		strh	r2, [r3]	@ movhi
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cciaqQDE.s 			page 9
+
+
+ 389 005e BDF92020 		ldrsh	r2, [sp, #32]
+ 390 0062 5E4B     		ldr	r3, .L63+28
+ 391 0064 1A80     		strh	r2, [r3]	@ movhi
+ 392              	.L57:
+ 393 0066 0CB0     		add	sp, sp, #48
+ 394              		@ sp needed
+ 395 0068 BDEC088B 		vldm	sp!, {d8-d11}
+ 396 006c 10BD     		pop	{r4, pc}
+ 397              	.L62:
+ 398 006e DDED027A 		vldr.32	s15, [sp, #8]	@ int
+ 399 0072 B8EEE78A 		vcvt.f32.s32	s16, s15
+ 400 0076 DFED5A7A 		vldr.32	s15, .L63+32
+ 401 007a 28EE278A 		vmul.f32	s16, s16, s15
+ 402 007e 594B     		ldr	r3, .L63+36
+ 403 0080 83ED008A 		vstr.32	s16, [r3]
+ 404 0084 9DED037A 		vldr.32	s14, [sp, #12]	@ int
+ 405 0088 B8EEC79A 		vcvt.f32.s32	s18, s14
+ 406 008c 29EE279A 		vmul.f32	s18, s18, s15
+ 407 0090 554B     		ldr	r3, .L63+40
+ 408 0092 83ED009A 		vstr.32	s18, [r3]
+ 409 0096 9DED047A 		vldr.32	s14, [sp, #16]	@ int
+ 410 009a F8EEC78A 		vcvt.f32.s32	s17, s14
+ 411 009e 68EEA78A 		vmul.f32	s17, s17, s15
+ 412 00a2 524B     		ldr	r3, .L63+44
+ 413 00a4 C3ED008A 		vstr.32	s17, [r3]
+ 414 00a8 9DED057A 		vldr.32	s14, [sp, #20]	@ int
+ 415 00ac F8EEC79A 		vcvt.f32.s32	s19, s14
+ 416 00b0 69EEA79A 		vmul.f32	s19, s19, s15
+ 417 00b4 4E4B     		ldr	r3, .L63+48
+ 418 00b6 C3ED009A 		vstr.32	s19, [r3]
+ 419 00ba F8EE007A 		vmov.f32	s15, #-2.0e+0
+ 420 00be 29EE27AA 		vmul.f32	s20, s18, s15
+ 421 00c2 29EE8A7A 		vmul.f32	s14, s19, s20
+ 422 00c6 78EE08AA 		vadd.f32	s21, s16, s16
+ 423 00ca 68EEAA7A 		vmul.f32	s15, s17, s21
+ 424 00ce 77EE277A 		vadd.f32	s15, s14, s15
+ 425 00d2 17EE900A 		vmov	r0, s15
+ 426 00d6 FFF7FEFF 		bl	__aeabi_f2d
+ 427 00da 41EC100B 		vmov	d0, r0, r1
+ 428 00de FFF7FEFF 		bl	asin
+ 429 00e2 51EC100B 		vmov	r0, r1, d0
+ 430 00e6 36A3     		adr	r3, .L63
+ 431 00e8 D3E90023 		ldrd	r2, [r3]
+ 432 00ec FFF7FEFF 		bl	__aeabi_dmul
+ 433 00f0 FFF7FEFF 		bl	__aeabi_d2f
+ 434 00f4 3F4B     		ldr	r3, .L63+52
+ 435 00f6 1860     		str	r0, [r3]	@ float
+ 436 00f8 38EEA87A 		vadd.f32	s14, s17, s17
+ 437 00fc 69EE876A 		vmul.f32	s13, s19, s14
+ 438 0100 69EE2A7A 		vmul.f32	s15, s18, s21
+ 439 0104 36EEA7BA 		vadd.f32	s22, s13, s15
+ 440 0108 69EE0A7A 		vmul.f32	s15, s18, s20
+ 441 010c 28EE877A 		vmul.f32	s14, s17, s14
+ 442 0110 77EEC77A 		vsub.f32	s15, s15, s14
+ 443 0114 B7EE007A 		vmov.f32	s14, #1.0e+0
+ 444 0118 77EE877A 		vadd.f32	s15, s15, s14
+ 445 011c 17EE900A 		vmov	r0, s15
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cciaqQDE.s 			page 10
+
+
+ 446 0120 FFF7FEFF 		bl	__aeabi_f2d
+ 447 0124 41EC1A0B 		vmov	d10, r0, r1
+ 448 0128 1BEE100A 		vmov	r0, s22
+ 449 012c FFF7FEFF 		bl	__aeabi_f2d
+ 450 0130 B0EE4A1A 		vmov.f32	s2, s20
+ 451 0134 F0EE6A1A 		vmov.f32	s3, s21
+ 452 0138 41EC100B 		vmov	d0, r0, r1
+ 453 013c FFF7FEFF 		bl	atan2
+ 454 0140 51EC100B 		vmov	r0, r1, d0
+ 455 0144 1EA3     		adr	r3, .L63
+ 456 0146 D3E90023 		ldrd	r2, [r3]
+ 457 014a FFF7FEFF 		bl	__aeabi_dmul
+ 458 014e FFF7FEFF 		bl	__aeabi_d2f
+ 459 0152 294B     		ldr	r3, .L63+56
+ 460 0154 1860     		str	r0, [r3]	@ float
+ 461 0156 69EE287A 		vmul.f32	s15, s18, s17
+ 462 015a 28EE297A 		vmul.f32	s14, s16, s19
+ 463 015e 77EE877A 		vadd.f32	s15, s15, s14
+ 464 0162 37EEA7AA 		vadd.f32	s20, s15, s15
+ 465 0166 28EE088A 		vmul.f32	s16, s16, s16
+ 466 016a 29EE099A 		vmul.f32	s18, s18, s18
+ 467 016e 38EE098A 		vadd.f32	s16, s16, s18
+ 468 0172 68EEA88A 		vmul.f32	s17, s17, s17
+ 469 0176 38EE688A 		vsub.f32	s16, s16, s17
+ 470 017a 69EEA99A 		vmul.f32	s19, s19, s19
+ 471 017e 78EE697A 		vsub.f32	s15, s16, s19
+ 472 0182 17EE900A 		vmov	r0, s15
+ 473 0186 FFF7FEFF 		bl	__aeabi_f2d
+ 474 018a 41EC180B 		vmov	d8, r0, r1
+ 475 018e 1AEE100A 		vmov	r0, s20
+ 476 0192 FFF7FEFF 		bl	__aeabi_f2d
+ 477 0196 B0EE481A 		vmov.f32	s2, s16
+ 478 019a F0EE681A 		vmov.f32	s3, s17
+ 479 019e 41EC100B 		vmov	d0, r0, r1
+ 480 01a2 FFF7FEFF 		bl	atan2
+ 481 01a6 51EC100B 		vmov	r0, r1, d0
+ 482 01aa 05A3     		adr	r3, .L63
+ 483 01ac D3E90023 		ldrd	r2, [r3]
+ 484 01b0 FFF7FEFF 		bl	__aeabi_dmul
+ 485 01b4 FFF7FEFF 		bl	__aeabi_d2f
+ 486 01b8 104B     		ldr	r3, .L63+60
+ 487 01ba 1860     		str	r0, [r3]	@ float
+ 488 01bc 35E7     		b	.L58
+ 489              	.L64:
+ 490 01be 00BF     		.align	3
+ 491              	.L63:
+ 492 01c0 66666666 		.word	1717986918
+ 493 01c4 66A64C40 		.word	1078765158
+ 494 01c8 00000000 		.word	gx
+ 495 01cc 00000000 		.word	gy
+ 496 01d0 00000000 		.word	gz
+ 497 01d4 00000000 		.word	ax
+ 498 01d8 00000000 		.word	ay
+ 499 01dc 00000000 		.word	az
+ 500 01e0 00008030 		.word	813694976
+ 501 01e4 00000000 		.word	q0
+ 502 01e8 00000000 		.word	q1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cciaqQDE.s 			page 11
+
+
+ 503 01ec 00000000 		.word	q2
+ 504 01f0 00000000 		.word	q3
+ 505 01f4 00000000 		.word	fAX
+ 506 01f8 00000000 		.word	fAY
+ 507 01fc 00000000 		.word	fAZ
+ 509              		.section	.text.MPU6050_ReturnTemp,"ax",%progbits
+ 510              		.align	1
+ 511              		.global	MPU6050_ReturnTemp
+ 512              		.syntax unified
+ 513              		.thumb
+ 514              		.thumb_func
+ 516              	MPU6050_ReturnTemp:
+ 517              		@ args = 0, pretend = 0, frame = 8
+ 518              		@ frame_needed = 0, uses_anonymous_args = 0
+ 519 0000 10B5     		push	{r4, lr}
+ 520 0002 82B0     		sub	sp, sp, #8
+ 521 0004 0446     		mov	r4, r0
+ 522 0006 0021     		movs	r1, #0
+ 523 0008 0DF10600 		add	r0, sp, #6
+ 524 000c FFF7FEFF 		bl	mpu_get_temp_reg
+ 525 0010 78B9     		cbnz	r0, .L65
+ 526 0012 BDF90600 		ldrsh	r0, [sp, #6]
+ 527 0016 FFF7FEFF 		bl	__aeabi_i2d
+ 528 001a 0022     		movs	r2, #0
+ 529 001c 084B     		ldr	r3, .L68+8
+ 530 001e FFF7FEFF 		bl	__aeabi_ddiv
+ 531 0022 05A3     		adr	r3, .L68
+ 532 0024 D3E90023 		ldrd	r2, [r3]
+ 533 0028 FFF7FEFF 		bl	__aeabi_dadd
+ 534 002c FFF7FEFF 		bl	__aeabi_d2f
+ 535 0030 2060     		str	r0, [r4]	@ float
+ 536              	.L65:
+ 537 0032 02B0     		add	sp, sp, #8
+ 538              		@ sp needed
+ 539 0034 10BD     		pop	{r4, pc}
+ 540              	.L69:
+ 541 0036 00BF     		.align	3
+ 542              	.L68:
+ 543 0038 A4703D0A 		.word	171798692
+ 544 003c D7434240 		.word	1078084567
+ 545 0040 00407540 		.word	1081425920
+ 547              		.section	.data.gyro_orientation,"aw"
+ 548              		.align	2
+ 551              	gyro_orientation:
+ 552 0000 FF000000 		.ascii	"\377\000\000\000\377\000\000\000\001"
+ 552      FF000000 
+ 552      01
+ 553              		.global	gz
+ 554              		.section	.bss.gz,"aw",%nobits
+ 555              		.align	1
+ 558              	gz:
+ 559 0000 0000     		.space	2
+ 560              		.global	gy
+ 561              		.section	.bss.gy,"aw",%nobits
+ 562              		.align	1
+ 565              	gy:
+ 566 0000 0000     		.space	2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cciaqQDE.s 			page 12
+
+
+ 567              		.global	gx
+ 568              		.section	.bss.gx,"aw",%nobits
+ 569              		.align	1
+ 572              	gx:
+ 573 0000 0000     		.space	2
+ 574              		.global	az
+ 575              		.section	.bss.az,"aw",%nobits
+ 576              		.align	1
+ 579              	az:
+ 580 0000 0000     		.space	2
+ 581              		.global	ay
+ 582              		.section	.bss.ay,"aw",%nobits
+ 583              		.align	1
+ 586              	ay:
+ 587 0000 0000     		.space	2
+ 588              		.global	ax
+ 589              		.section	.bss.ax,"aw",%nobits
+ 590              		.align	1
+ 593              	ax:
+ 594 0000 0000     		.space	2
+ 595              		.global	fAZ
+ 596              		.section	.bss.fAZ,"aw",%nobits
+ 597              		.align	2
+ 600              	fAZ:
+ 601 0000 00000000 		.space	4
+ 602              		.global	fAY
+ 603              		.section	.bss.fAY,"aw",%nobits
+ 604              		.align	2
+ 607              	fAY:
+ 608 0000 00000000 		.space	4
+ 609              		.global	fAX
+ 610              		.section	.bss.fAX,"aw",%nobits
+ 611              		.align	2
+ 614              	fAX:
+ 615 0000 00000000 		.space	4
+ 616              		.global	q3
+ 617              		.section	.bss.q3,"aw",%nobits
+ 618              		.align	2
+ 621              	q3:
+ 622 0000 00000000 		.space	4
+ 623              		.global	q2
+ 624              		.section	.bss.q2,"aw",%nobits
+ 625              		.align	2
+ 628              	q2:
+ 629 0000 00000000 		.space	4
+ 630              		.global	q1
+ 631              		.section	.bss.q1,"aw",%nobits
+ 632              		.align	2
+ 635              	q1:
+ 636 0000 00000000 		.space	4
+ 637              		.global	q0
+ 638              		.section	.data.q0,"aw"
+ 639              		.align	2
+ 642              	q0:
+ 643 0000 0000803F 		.word	1065353216
+ 644              		.global	__aeabi_dadd
+ 645              		.global	__aeabi_ddiv
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cciaqQDE.s 			page 13
+
+
+ 646              		.global	__aeabi_i2d
+ 647              		.global	__aeabi_d2f
+ 648              		.global	__aeabi_dmul
+ 649              		.global	__aeabi_f2d
+ 650              		.ident	"GCC: (xPack GNU Arm Embedded GCC x86_64) 15.2.1 20251203"
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cciaqQDE.s 			page 14
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 MPU6050.c
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:18     .text.inv_row_2_scale:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:23     .text.inv_row_2_scale:00000000 inv_row_2_scale
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:61     .text.inv_orientation_matrix_to_scalar:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:66     .text.inv_orientation_matrix_to_scalar:00000000 inv_orientation_matrix_to_scalar
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:84     .rodata.run_self_test.str1.4:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:91     .text.run_self_test:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:96     .text.run_self_test:00000000 run_self_test
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:153    .text.run_self_test:00000098 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:157    .rodata.MPU_init.str1.4:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:210    .text.MPU_init:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:216    .text.MPU_init:00000000 MPU_init
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:324    .text.MPU_init:000000f4 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:551    .data.gyro_orientation:00000000 gyro_orientation
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:344    .text.MPU_getdata:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:350    .text.MPU_getdata:00000000 MPU_getdata
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:492    .text.MPU_getdata:000001c0 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:572    .bss.gx:00000000 gx
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:565    .bss.gy:00000000 gy
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:558    .bss.gz:00000000 gz
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:593    .bss.ax:00000000 ax
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:586    .bss.ay:00000000 ay
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:579    .bss.az:00000000 az
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:642    .data.q0:00000000 q0
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:635    .bss.q1:00000000 q1
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:628    .bss.q2:00000000 q2
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:621    .bss.q3:00000000 q3
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:614    .bss.fAX:00000000 fAX
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:607    .bss.fAY:00000000 fAY
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:600    .bss.fAZ:00000000 fAZ
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:510    .text.MPU6050_ReturnTemp:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:516    .text.MPU6050_ReturnTemp:00000000 MPU6050_ReturnTemp
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:543    .text.MPU6050_ReturnTemp:00000038 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:548    .data.gyro_orientation:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:555    .bss.gz:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:562    .bss.gy:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:569    .bss.gx:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:576    .bss.az:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:583    .bss.ay:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:590    .bss.ax:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:597    .bss.fAZ:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:604    .bss.fAY:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:611    .bss.fAX:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:618    .bss.q3:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:625    .bss.q2:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:632    .bss.q1:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cciaqQDE.s:639    .data.q0:00000000 $d
+
+UNDEFINED SYMBOLS
+mpu_run_self_test
+puts
+mpu_get_gyro_sens
+dmp_set_gyro_bias
+mpu_get_accel_sens
+dmp_set_accel_bias
+mpu_init
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cciaqQDE.s 			page 15
+
+
+mpu_set_sensors
+mpu_configure_fifo
+mpu_set_sample_rate
+dmp_load_motion_driver_firmware
+dmp_set_orientation
+dmp_enable_feature
+dmp_set_fifo_rate
+mpu_set_dmp_state
+dmp_read_fifo
+__aeabi_f2d
+asin
+__aeabi_dmul
+__aeabi_d2f
+atan2
+mpu_get_temp_reg
+__aeabi_i2d
+__aeabi_ddiv
+__aeabi_dadd

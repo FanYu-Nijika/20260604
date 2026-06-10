@@ -1,0 +1,1599 @@
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"STM32_I2C.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Core/Src/STM32_I2C.c"
+  20              		.section	.text.I2C_delay,"ax",%progbits
+  21              		.align	1
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	I2C_delay:
+  27              	.LFB134:
+   1:Core/Src/STM32_I2C.c **** #include "STM32_I2C.h"
+   2:Core/Src/STM32_I2C.c **** 
+   3:Core/Src/STM32_I2C.c **** #define PIN_SCL		I2C_SCL_Pin
+   4:Core/Src/STM32_I2C.c **** #define PIN_SDA		I2C_SDA_Pin
+   5:Core/Src/STM32_I2C.c **** #define I2C_GPIO	I2C_SCL_GPIO_Port
+   6:Core/Src/STM32_I2C.c **** 
+   7:Core/Src/STM32_I2C.c **** // #define SCL_H         HAL_GPIO_WritePin(I2C_GPIO,PIN_SCL,GPIO_PIN_SET)
+   8:Core/Src/STM32_I2C.c **** // #define SCL_L         HAL_GPIO_WritePin(I2C_GPIO, PIN_SCL,GPIO_PIN_RESET)
+   9:Core/Src/STM32_I2C.c **** 
+  10:Core/Src/STM32_I2C.c **** // #define SDA_H         HAL_GPIO_WritePin(I2C_GPIO, PIN_SDA,GPIO_PIN_SET)
+  11:Core/Src/STM32_I2C.c **** // #define SDA_L         HAL_GPIO_WritePin(I2C_GPIO, PIN_SDA,GPIO_PIN_RESET)
+  12:Core/Src/STM32_I2C.c **** 
+  13:Core/Src/STM32_I2C.c **** // #define SCL_read      HAL_GPIO_ReadPin(I2C_GPIO, PIN_SCL)
+  14:Core/Src/STM32_I2C.c **** // #define SDA_read      HAL_GPIO_ReadPin(I2C_GPIO, PIN_SDA)
+  15:Core/Src/STM32_I2C.c **** 
+  16:Core/Src/STM32_I2C.c **** #define I2C_SCL_GPIO    I2C_SCL_GPIO_Port
+  17:Core/Src/STM32_I2C.c **** #define I2C_SDA_GPIO    I2C_SDA_GPIO_Port
+  18:Core/Src/STM32_I2C.c **** 
+  19:Core/Src/STM32_I2C.c **** #define SCL_H         HAL_GPIO_WritePin(I2C_SCL_GPIO,PIN_SCL,GPIO_PIN_SET)
+  20:Core/Src/STM32_I2C.c **** #define SCL_L         HAL_GPIO_WritePin(I2C_SCL_GPIO, PIN_SCL,GPIO_PIN_RESET)
+  21:Core/Src/STM32_I2C.c **** 
+  22:Core/Src/STM32_I2C.c **** #define SDA_H         HAL_GPIO_WritePin(I2C_SDA_GPIO, PIN_SDA,GPIO_PIN_SET)
+  23:Core/Src/STM32_I2C.c **** #define SDA_L         HAL_GPIO_WritePin(I2C_SDA_GPIO, PIN_SDA,GPIO_PIN_RESET)
+  24:Core/Src/STM32_I2C.c **** 
+  25:Core/Src/STM32_I2C.c **** #define SCL_read      HAL_GPIO_ReadPin(I2C_SCL_GPIO, PIN_SCL)
+  26:Core/Src/STM32_I2C.c **** #define SDA_read      HAL_GPIO_ReadPin(I2C_SDA_GPIO, PIN_SDA)
+  27:Core/Src/STM32_I2C.c **** 
+  28:Core/Src/STM32_I2C.c **** static void I2C_delay(void)
+  29:Core/Src/STM32_I2C.c **** {
+  28              		.loc 1 29 1 view -0
+  29              		.cfi_startproc
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 2
+
+
+  30              		@ args = 0, pretend = 0, frame = 8
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32              		@ link register save eliminated.
+  33 0000 82B0     		sub	sp, sp, #8
+  34              		.cfi_def_cfa_offset 8
+  30:Core/Src/STM32_I2C.c ****     volatile int i = 10;
+  35              		.loc 1 30 5 view .LVU1
+  36              		.loc 1 30 18 is_stmt 0 view .LVU2
+  37 0002 0A23     		movs	r3, #10
+  38 0004 0193     		str	r3, [sp, #4]
+  31:Core/Src/STM32_I2C.c ****     while (i)
+  39              		.loc 1 31 5 is_stmt 1 view .LVU3
+  40              		.loc 1 31 11 is_stmt 0 view .LVU4
+  41 0006 02E0     		b	.L2
+  42              	.L3:
+  32:Core/Src/STM32_I2C.c ****         i--;
+  43              		.loc 1 32 9 is_stmt 1 view .LVU5
+  44              		.loc 1 32 10 is_stmt 0 view .LVU6
+  45 0008 019B     		ldr	r3, [sp, #4]
+  46 000a 013B     		subs	r3, r3, #1
+  47 000c 0193     		str	r3, [sp, #4]
+  48              	.L2:
+  31:Core/Src/STM32_I2C.c ****     while (i)
+  49              		.loc 1 31 12 is_stmt 1 view .LVU7
+  50 000e 019B     		ldr	r3, [sp, #4]
+  51 0010 002B     		cmp	r3, #0
+  52 0012 F9D1     		bne	.L3
+  33:Core/Src/STM32_I2C.c **** }
+  53              		.loc 1 33 1 is_stmt 0 view .LVU8
+  54 0014 02B0     		add	sp, sp, #8
+  55              		.cfi_def_cfa_offset 0
+  56              		@ sp needed
+  57 0016 7047     		bx	lr
+  58              		.cfi_endproc
+  59              	.LFE134:
+  61              		.section	.text.I2C_SendByte,"ax",%progbits
+  62              		.align	1
+  63              		.syntax unified
+  64              		.thumb
+  65              		.thumb_func
+  67              	I2C_SendByte:
+  68              	.LVL0:
+  69              	.LFB140:
+  34:Core/Src/STM32_I2C.c **** 
+  35:Core/Src/STM32_I2C.c **** static bool I2C_Start(void)
+  36:Core/Src/STM32_I2C.c **** {
+  37:Core/Src/STM32_I2C.c ****     SDA_H;
+  38:Core/Src/STM32_I2C.c ****     SCL_H;
+  39:Core/Src/STM32_I2C.c ****     I2C_delay();
+  40:Core/Src/STM32_I2C.c ****     if (!SDA_read)
+  41:Core/Src/STM32_I2C.c ****         return false;
+  42:Core/Src/STM32_I2C.c ****     SDA_L;
+  43:Core/Src/STM32_I2C.c ****     I2C_delay();
+  44:Core/Src/STM32_I2C.c ****     if (SDA_read)
+  45:Core/Src/STM32_I2C.c ****         return false;
+  46:Core/Src/STM32_I2C.c ****     SDA_L;
+  47:Core/Src/STM32_I2C.c ****     I2C_delay();
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 3
+
+
+  48:Core/Src/STM32_I2C.c ****     return true;
+  49:Core/Src/STM32_I2C.c **** }
+  50:Core/Src/STM32_I2C.c **** 
+  51:Core/Src/STM32_I2C.c **** static void I2C_Stop(void)
+  52:Core/Src/STM32_I2C.c **** {
+  53:Core/Src/STM32_I2C.c ****     SCL_L;
+  54:Core/Src/STM32_I2C.c ****     I2C_delay();
+  55:Core/Src/STM32_I2C.c ****     SDA_L;
+  56:Core/Src/STM32_I2C.c ****     I2C_delay();
+  57:Core/Src/STM32_I2C.c ****     SCL_H;
+  58:Core/Src/STM32_I2C.c ****     I2C_delay();
+  59:Core/Src/STM32_I2C.c ****     SDA_H;
+  60:Core/Src/STM32_I2C.c ****     I2C_delay();
+  61:Core/Src/STM32_I2C.c **** }
+  62:Core/Src/STM32_I2C.c **** 
+  63:Core/Src/STM32_I2C.c **** static void I2C_Ack(void)
+  64:Core/Src/STM32_I2C.c **** {
+  65:Core/Src/STM32_I2C.c ****     SCL_L;
+  66:Core/Src/STM32_I2C.c ****     I2C_delay();
+  67:Core/Src/STM32_I2C.c ****     SDA_L;
+  68:Core/Src/STM32_I2C.c ****     I2C_delay();
+  69:Core/Src/STM32_I2C.c ****     SCL_H;
+  70:Core/Src/STM32_I2C.c ****     I2C_delay();
+  71:Core/Src/STM32_I2C.c ****     SCL_L;
+  72:Core/Src/STM32_I2C.c ****     I2C_delay();
+  73:Core/Src/STM32_I2C.c **** }
+  74:Core/Src/STM32_I2C.c **** 
+  75:Core/Src/STM32_I2C.c **** static void I2C_NoAck(void)
+  76:Core/Src/STM32_I2C.c **** {
+  77:Core/Src/STM32_I2C.c ****     SCL_L;
+  78:Core/Src/STM32_I2C.c ****     I2C_delay();
+  79:Core/Src/STM32_I2C.c ****     SDA_H;
+  80:Core/Src/STM32_I2C.c ****     I2C_delay();
+  81:Core/Src/STM32_I2C.c ****     SCL_H;
+  82:Core/Src/STM32_I2C.c ****     I2C_delay();
+  83:Core/Src/STM32_I2C.c ****     SCL_L;
+  84:Core/Src/STM32_I2C.c ****     I2C_delay();
+  85:Core/Src/STM32_I2C.c **** }
+  86:Core/Src/STM32_I2C.c **** 
+  87:Core/Src/STM32_I2C.c **** static bool I2C_WaitAck(void)
+  88:Core/Src/STM32_I2C.c **** {
+  89:Core/Src/STM32_I2C.c ****     SCL_L;
+  90:Core/Src/STM32_I2C.c ****     I2C_delay();
+  91:Core/Src/STM32_I2C.c ****     SDA_H;
+  92:Core/Src/STM32_I2C.c ****     I2C_delay();
+  93:Core/Src/STM32_I2C.c ****     SCL_H;
+  94:Core/Src/STM32_I2C.c ****     I2C_delay();
+  95:Core/Src/STM32_I2C.c ****     if (SDA_read) {
+  96:Core/Src/STM32_I2C.c ****         SCL_L;
+  97:Core/Src/STM32_I2C.c ****         return false;
+  98:Core/Src/STM32_I2C.c ****     }
+  99:Core/Src/STM32_I2C.c ****     SCL_L;
+ 100:Core/Src/STM32_I2C.c ****     return true;
+ 101:Core/Src/STM32_I2C.c **** }
+ 102:Core/Src/STM32_I2C.c **** 
+ 103:Core/Src/STM32_I2C.c **** static void I2C_SendByte(uint8_t byte)
+ 104:Core/Src/STM32_I2C.c **** {
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 4
+
+
+  70              		.loc 1 104 1 is_stmt 1 view -0
+  71              		.cfi_startproc
+  72              		@ args = 0, pretend = 0, frame = 0
+  73              		@ frame_needed = 0, uses_anonymous_args = 0
+  74              		.loc 1 104 1 is_stmt 0 view .LVU10
+  75 0000 38B5     		push	{r3, r4, r5, lr}
+  76              		.cfi_def_cfa_offset 16
+  77              		.cfi_offset 3, -16
+  78              		.cfi_offset 4, -12
+  79              		.cfi_offset 5, -8
+  80              		.cfi_offset 14, -4
+  81 0002 0446     		mov	r4, r0
+ 105:Core/Src/STM32_I2C.c ****     uint8_t i = 8;
+  82              		.loc 1 105 5 is_stmt 1 view .LVU11
+  83              	.LVL1:
+ 106:Core/Src/STM32_I2C.c ****     while (i--) {
+  84              		.loc 1 106 5 view .LVU12
+ 105:Core/Src/STM32_I2C.c ****     uint8_t i = 8;
+  85              		.loc 1 105 13 is_stmt 0 view .LVU13
+  86 0004 0822     		movs	r2, #8
+  87              		.loc 1 106 11 view .LVU14
+  88 0006 10E0     		b	.L6
+  89              	.LVL2:
+  90              	.L12:
+ 107:Core/Src/STM32_I2C.c ****         SCL_L;
+ 108:Core/Src/STM32_I2C.c ****         I2C_delay();
+ 109:Core/Src/STM32_I2C.c ****         if (byte & 0x80)
+ 110:Core/Src/STM32_I2C.c ****             SDA_H;
+  91              		.loc 1 110 13 is_stmt 1 view .LVU15
+  92 0008 0122     		movs	r2, #1
+  93 000a 0221     		movs	r1, #2
+  94 000c 1348     		ldr	r0, .L13
+  95 000e FFF7FEFF 		bl	HAL_GPIO_WritePin
+  96              	.LVL3:
+  97              	.L8:
+ 111:Core/Src/STM32_I2C.c ****         else
+ 112:Core/Src/STM32_I2C.c ****             SDA_L;
+ 113:Core/Src/STM32_I2C.c ****         byte <<= 1;
+  98              		.loc 1 113 9 view .LVU16
+  99              		.loc 1 113 14 is_stmt 0 view .LVU17
+ 100 0012 6400     		lsls	r4, r4, #1
+ 101              	.LVL4:
+ 102              		.loc 1 113 14 view .LVU18
+ 103 0014 E4B2     		uxtb	r4, r4
+ 104              	.LVL5:
+ 114:Core/Src/STM32_I2C.c ****         I2C_delay();
+ 105              		.loc 1 114 9 is_stmt 1 view .LVU19
+ 106 0016 FFF7FEFF 		bl	I2C_delay
+ 107              	.LVL6:
+ 115:Core/Src/STM32_I2C.c ****         SCL_H;
+ 108              		.loc 1 115 9 view .LVU20
+ 109 001a 0122     		movs	r2, #1
+ 110 001c 0421     		movs	r1, #4
+ 111 001e 0F48     		ldr	r0, .L13
+ 112 0020 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 113              	.LVL7:
+ 116:Core/Src/STM32_I2C.c ****         I2C_delay();
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 5
+
+
+ 114              		.loc 1 116 9 view .LVU21
+ 115 0024 FFF7FEFF 		bl	I2C_delay
+ 116              	.LVL8:
+ 106:Core/Src/STM32_I2C.c ****         SCL_L;
+ 117              		.loc 1 106 13 is_stmt 0 view .LVU22
+ 118 0028 2A46     		mov	r2, r5
+ 119              	.LVL9:
+ 120              	.L6:
+ 106:Core/Src/STM32_I2C.c ****         SCL_L;
+ 121              		.loc 1 106 12 is_stmt 1 view .LVU23
+ 106:Core/Src/STM32_I2C.c ****         SCL_L;
+ 122              		.loc 1 106 13 is_stmt 0 view .LVU24
+ 123 002a 531E     		subs	r3, r2, #1
+ 124 002c DDB2     		uxtb	r5, r3
+ 125              	.LVL10:
+ 106:Core/Src/STM32_I2C.c ****         SCL_L;
+ 126              		.loc 1 106 12 view .LVU25
+ 127 002e 7AB1     		cbz	r2, .L11
+ 107:Core/Src/STM32_I2C.c ****         I2C_delay();
+ 128              		.loc 1 107 9 is_stmt 1 view .LVU26
+ 129 0030 0022     		movs	r2, #0
+ 130 0032 0421     		movs	r1, #4
+ 131 0034 0948     		ldr	r0, .L13
+ 132 0036 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 133              	.LVL11:
+ 108:Core/Src/STM32_I2C.c ****         if (byte & 0x80)
+ 134              		.loc 1 108 9 view .LVU27
+ 135 003a FFF7FEFF 		bl	I2C_delay
+ 136              	.LVL12:
+ 109:Core/Src/STM32_I2C.c ****             SDA_H;
+ 137              		.loc 1 109 9 view .LVU28
+ 109:Core/Src/STM32_I2C.c ****             SDA_H;
+ 138              		.loc 1 109 12 is_stmt 0 view .LVU29
+ 139 003e 14F0800F 		tst	r4, #128
+ 140 0042 E1D1     		bne	.L12
+ 112:Core/Src/STM32_I2C.c ****         byte <<= 1;
+ 141              		.loc 1 112 13 is_stmt 1 view .LVU30
+ 142 0044 0022     		movs	r2, #0
+ 143 0046 0221     		movs	r1, #2
+ 144 0048 0448     		ldr	r0, .L13
+ 145 004a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 146              	.LVL13:
+ 147 004e E0E7     		b	.L8
+ 148              	.L11:
+ 117:Core/Src/STM32_I2C.c ****     }
+ 118:Core/Src/STM32_I2C.c ****     SCL_L;
+ 149              		.loc 1 118 5 view .LVU31
+ 150 0050 0421     		movs	r1, #4
+ 151 0052 0248     		ldr	r0, .L13
+ 152 0054 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 153              	.LVL14:
+ 119:Core/Src/STM32_I2C.c **** }
+ 154              		.loc 1 119 1 is_stmt 0 view .LVU32
+ 155 0058 38BD     		pop	{r3, r4, r5, pc}
+ 156              	.LVL15:
+ 157              	.L14:
+ 158              		.loc 1 119 1 view .LVU33
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 6
+
+
+ 159 005a 00BF     		.align	2
+ 160              	.L13:
+ 161 005c 00000240 		.word	1073872896
+ 162              		.cfi_endproc
+ 163              	.LFE140:
+ 165              		.section	.text.I2C_Stop,"ax",%progbits
+ 166              		.align	1
+ 167              		.syntax unified
+ 168              		.thumb
+ 169              		.thumb_func
+ 171              	I2C_Stop:
+ 172              	.LFB136:
+  52:Core/Src/STM32_I2C.c ****     SCL_L;
+ 173              		.loc 1 52 1 is_stmt 1 view -0
+ 174              		.cfi_startproc
+ 175              		@ args = 0, pretend = 0, frame = 0
+ 176              		@ frame_needed = 0, uses_anonymous_args = 0
+ 177 0000 10B5     		push	{r4, lr}
+ 178              		.cfi_def_cfa_offset 8
+ 179              		.cfi_offset 4, -8
+ 180              		.cfi_offset 14, -4
+  53:Core/Src/STM32_I2C.c ****     I2C_delay();
+ 181              		.loc 1 53 5 view .LVU35
+ 182 0002 0F4C     		ldr	r4, .L17
+ 183 0004 0022     		movs	r2, #0
+ 184 0006 0421     		movs	r1, #4
+ 185 0008 2046     		mov	r0, r4
+ 186 000a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 187              	.LVL16:
+  54:Core/Src/STM32_I2C.c ****     SDA_L;
+ 188              		.loc 1 54 5 view .LVU36
+ 189 000e FFF7FEFF 		bl	I2C_delay
+ 190              	.LVL17:
+  55:Core/Src/STM32_I2C.c ****     I2C_delay();
+ 191              		.loc 1 55 5 view .LVU37
+ 192 0012 0022     		movs	r2, #0
+ 193 0014 0221     		movs	r1, #2
+ 194 0016 2046     		mov	r0, r4
+ 195 0018 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 196              	.LVL18:
+  56:Core/Src/STM32_I2C.c ****     SCL_H;
+ 197              		.loc 1 56 5 view .LVU38
+ 198 001c FFF7FEFF 		bl	I2C_delay
+ 199              	.LVL19:
+  57:Core/Src/STM32_I2C.c ****     I2C_delay();
+ 200              		.loc 1 57 5 view .LVU39
+ 201 0020 0122     		movs	r2, #1
+ 202 0022 0421     		movs	r1, #4
+ 203 0024 2046     		mov	r0, r4
+ 204 0026 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 205              	.LVL20:
+  58:Core/Src/STM32_I2C.c ****     SDA_H;
+ 206              		.loc 1 58 5 view .LVU40
+ 207 002a FFF7FEFF 		bl	I2C_delay
+ 208              	.LVL21:
+  59:Core/Src/STM32_I2C.c ****     I2C_delay();
+ 209              		.loc 1 59 5 view .LVU41
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 7
+
+
+ 210 002e 0122     		movs	r2, #1
+ 211 0030 0221     		movs	r1, #2
+ 212 0032 2046     		mov	r0, r4
+ 213 0034 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 214              	.LVL22:
+  60:Core/Src/STM32_I2C.c **** }
+ 215              		.loc 1 60 5 view .LVU42
+ 216 0038 FFF7FEFF 		bl	I2C_delay
+ 217              	.LVL23:
+  61:Core/Src/STM32_I2C.c **** 
+ 218              		.loc 1 61 1 is_stmt 0 view .LVU43
+ 219 003c 10BD     		pop	{r4, pc}
+ 220              	.L18:
+ 221 003e 00BF     		.align	2
+ 222              	.L17:
+ 223 0040 00000240 		.word	1073872896
+ 224              		.cfi_endproc
+ 225              	.LFE136:
+ 227              		.section	.text.I2C_NoAck,"ax",%progbits
+ 228              		.align	1
+ 229              		.syntax unified
+ 230              		.thumb
+ 231              		.thumb_func
+ 233              	I2C_NoAck:
+ 234              	.LFB138:
+  76:Core/Src/STM32_I2C.c ****     SCL_L;
+ 235              		.loc 1 76 1 is_stmt 1 view -0
+ 236              		.cfi_startproc
+ 237              		@ args = 0, pretend = 0, frame = 0
+ 238              		@ frame_needed = 0, uses_anonymous_args = 0
+ 239 0000 10B5     		push	{r4, lr}
+ 240              		.cfi_def_cfa_offset 8
+ 241              		.cfi_offset 4, -8
+ 242              		.cfi_offset 14, -4
+  77:Core/Src/STM32_I2C.c ****     I2C_delay();
+ 243              		.loc 1 77 5 view .LVU45
+ 244 0002 0F4C     		ldr	r4, .L21
+ 245 0004 0022     		movs	r2, #0
+ 246 0006 0421     		movs	r1, #4
+ 247 0008 2046     		mov	r0, r4
+ 248 000a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 249              	.LVL24:
+  78:Core/Src/STM32_I2C.c ****     SDA_H;
+ 250              		.loc 1 78 5 view .LVU46
+ 251 000e FFF7FEFF 		bl	I2C_delay
+ 252              	.LVL25:
+  79:Core/Src/STM32_I2C.c ****     I2C_delay();
+ 253              		.loc 1 79 5 view .LVU47
+ 254 0012 0122     		movs	r2, #1
+ 255 0014 0221     		movs	r1, #2
+ 256 0016 2046     		mov	r0, r4
+ 257 0018 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 258              	.LVL26:
+  80:Core/Src/STM32_I2C.c ****     SCL_H;
+ 259              		.loc 1 80 5 view .LVU48
+ 260 001c FFF7FEFF 		bl	I2C_delay
+ 261              	.LVL27:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 8
+
+
+  81:Core/Src/STM32_I2C.c ****     I2C_delay();
+ 262              		.loc 1 81 5 view .LVU49
+ 263 0020 0122     		movs	r2, #1
+ 264 0022 0421     		movs	r1, #4
+ 265 0024 2046     		mov	r0, r4
+ 266 0026 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 267              	.LVL28:
+  82:Core/Src/STM32_I2C.c ****     SCL_L;
+ 268              		.loc 1 82 5 view .LVU50
+ 269 002a FFF7FEFF 		bl	I2C_delay
+ 270              	.LVL29:
+  83:Core/Src/STM32_I2C.c ****     I2C_delay();
+ 271              		.loc 1 83 5 view .LVU51
+ 272 002e 0022     		movs	r2, #0
+ 273 0030 0421     		movs	r1, #4
+ 274 0032 2046     		mov	r0, r4
+ 275 0034 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 276              	.LVL30:
+  84:Core/Src/STM32_I2C.c **** }
+ 277              		.loc 1 84 5 view .LVU52
+ 278 0038 FFF7FEFF 		bl	I2C_delay
+ 279              	.LVL31:
+  85:Core/Src/STM32_I2C.c **** 
+ 280              		.loc 1 85 1 is_stmt 0 view .LVU53
+ 281 003c 10BD     		pop	{r4, pc}
+ 282              	.L22:
+ 283 003e 00BF     		.align	2
+ 284              	.L21:
+ 285 0040 00000240 		.word	1073872896
+ 286              		.cfi_endproc
+ 287              	.LFE138:
+ 289              		.section	.text.I2C_Ack,"ax",%progbits
+ 290              		.align	1
+ 291              		.syntax unified
+ 292              		.thumb
+ 293              		.thumb_func
+ 295              	I2C_Ack:
+ 296              	.LFB137:
+  64:Core/Src/STM32_I2C.c ****     SCL_L;
+ 297              		.loc 1 64 1 is_stmt 1 view -0
+ 298              		.cfi_startproc
+ 299              		@ args = 0, pretend = 0, frame = 0
+ 300              		@ frame_needed = 0, uses_anonymous_args = 0
+ 301 0000 10B5     		push	{r4, lr}
+ 302              		.cfi_def_cfa_offset 8
+ 303              		.cfi_offset 4, -8
+ 304              		.cfi_offset 14, -4
+  65:Core/Src/STM32_I2C.c ****     I2C_delay();
+ 305              		.loc 1 65 5 view .LVU55
+ 306 0002 0F4C     		ldr	r4, .L25
+ 307 0004 0022     		movs	r2, #0
+ 308 0006 0421     		movs	r1, #4
+ 309 0008 2046     		mov	r0, r4
+ 310 000a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 311              	.LVL32:
+  66:Core/Src/STM32_I2C.c ****     SDA_L;
+ 312              		.loc 1 66 5 view .LVU56
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 9
+
+
+ 313 000e FFF7FEFF 		bl	I2C_delay
+ 314              	.LVL33:
+  67:Core/Src/STM32_I2C.c ****     I2C_delay();
+ 315              		.loc 1 67 5 view .LVU57
+ 316 0012 0022     		movs	r2, #0
+ 317 0014 0221     		movs	r1, #2
+ 318 0016 2046     		mov	r0, r4
+ 319 0018 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 320              	.LVL34:
+  68:Core/Src/STM32_I2C.c ****     SCL_H;
+ 321              		.loc 1 68 5 view .LVU58
+ 322 001c FFF7FEFF 		bl	I2C_delay
+ 323              	.LVL35:
+  69:Core/Src/STM32_I2C.c ****     I2C_delay();
+ 324              		.loc 1 69 5 view .LVU59
+ 325 0020 0122     		movs	r2, #1
+ 326 0022 0421     		movs	r1, #4
+ 327 0024 2046     		mov	r0, r4
+ 328 0026 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 329              	.LVL36:
+  70:Core/Src/STM32_I2C.c ****     SCL_L;
+ 330              		.loc 1 70 5 view .LVU60
+ 331 002a FFF7FEFF 		bl	I2C_delay
+ 332              	.LVL37:
+  71:Core/Src/STM32_I2C.c ****     I2C_delay();
+ 333              		.loc 1 71 5 view .LVU61
+ 334 002e 0022     		movs	r2, #0
+ 335 0030 0421     		movs	r1, #4
+ 336 0032 2046     		mov	r0, r4
+ 337 0034 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 338              	.LVL38:
+  72:Core/Src/STM32_I2C.c **** }
+ 339              		.loc 1 72 5 view .LVU62
+ 340 0038 FFF7FEFF 		bl	I2C_delay
+ 341              	.LVL39:
+  73:Core/Src/STM32_I2C.c **** 
+ 342              		.loc 1 73 1 is_stmt 0 view .LVU63
+ 343 003c 10BD     		pop	{r4, pc}
+ 344              	.L26:
+ 345 003e 00BF     		.align	2
+ 346              	.L25:
+ 347 0040 00000240 		.word	1073872896
+ 348              		.cfi_endproc
+ 349              	.LFE137:
+ 351              		.section	.text.I2C_Start,"ax",%progbits
+ 352              		.align	1
+ 353              		.syntax unified
+ 354              		.thumb
+ 355              		.thumb_func
+ 357              	I2C_Start:
+ 358              	.LFB135:
+  36:Core/Src/STM32_I2C.c ****     SDA_H;
+ 359              		.loc 1 36 1 is_stmt 1 view -0
+ 360              		.cfi_startproc
+ 361              		@ args = 0, pretend = 0, frame = 0
+ 362              		@ frame_needed = 0, uses_anonymous_args = 0
+ 363 0000 10B5     		push	{r4, lr}
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 10
+
+
+ 364              		.cfi_def_cfa_offset 8
+ 365              		.cfi_offset 4, -8
+ 366              		.cfi_offset 14, -4
+  37:Core/Src/STM32_I2C.c ****     SCL_H;
+ 367              		.loc 1 37 5 view .LVU65
+ 368 0002 154C     		ldr	r4, .L33
+ 369 0004 0122     		movs	r2, #1
+ 370 0006 0221     		movs	r1, #2
+ 371 0008 2046     		mov	r0, r4
+ 372 000a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 373              	.LVL40:
+  38:Core/Src/STM32_I2C.c ****     I2C_delay();
+ 374              		.loc 1 38 5 view .LVU66
+ 375 000e 0122     		movs	r2, #1
+ 376 0010 0421     		movs	r1, #4
+ 377 0012 2046     		mov	r0, r4
+ 378 0014 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 379              	.LVL41:
+  39:Core/Src/STM32_I2C.c ****     if (!SDA_read)
+ 380              		.loc 1 39 5 view .LVU67
+ 381 0018 FFF7FEFF 		bl	I2C_delay
+ 382              	.LVL42:
+  40:Core/Src/STM32_I2C.c ****         return false;
+ 383              		.loc 1 40 5 view .LVU68
+  40:Core/Src/STM32_I2C.c ****         return false;
+ 384              		.loc 1 40 10 is_stmt 0 view .LVU69
+ 385 001c 0221     		movs	r1, #2
+ 386 001e 2046     		mov	r0, r4
+ 387 0020 FFF7FEFF 		bl	HAL_GPIO_ReadPin
+ 388              	.LVL43:
+  40:Core/Src/STM32_I2C.c ****         return false;
+ 389              		.loc 1 40 8 discriminator 1 view .LVU70
+ 390 0024 00B9     		cbnz	r0, .L31
+ 391              	.L28:
+  49:Core/Src/STM32_I2C.c **** 
+ 392              		.loc 1 49 1 view .LVU71
+ 393 0026 10BD     		pop	{r4, pc}
+ 394              	.L31:
+  42:Core/Src/STM32_I2C.c ****     I2C_delay();
+ 395              		.loc 1 42 5 is_stmt 1 view .LVU72
+ 396 0028 0022     		movs	r2, #0
+ 397 002a 0221     		movs	r1, #2
+ 398 002c 2046     		mov	r0, r4
+ 399 002e FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 400              	.LVL44:
+  43:Core/Src/STM32_I2C.c ****     if (SDA_read)
+ 401              		.loc 1 43 5 view .LVU73
+ 402 0032 FFF7FEFF 		bl	I2C_delay
+ 403              	.LVL45:
+  44:Core/Src/STM32_I2C.c ****         return false;
+ 404              		.loc 1 44 5 view .LVU74
+  44:Core/Src/STM32_I2C.c ****         return false;
+ 405              		.loc 1 44 9 is_stmt 0 view .LVU75
+ 406 0036 0221     		movs	r1, #2
+ 407 0038 2046     		mov	r0, r4
+ 408 003a FFF7FEFF 		bl	HAL_GPIO_ReadPin
+ 409              	.LVL46:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 11
+
+
+  44:Core/Src/STM32_I2C.c ****         return false;
+ 410              		.loc 1 44 8 discriminator 1 view .LVU76
+ 411 003e 08B1     		cbz	r0, .L32
+  45:Core/Src/STM32_I2C.c ****     SDA_L;
+ 412              		.loc 1 45 16 view .LVU77
+ 413 0040 0020     		movs	r0, #0
+ 414 0042 F0E7     		b	.L28
+ 415              	.L32:
+  46:Core/Src/STM32_I2C.c ****     I2C_delay();
+ 416              		.loc 1 46 5 is_stmt 1 view .LVU78
+ 417 0044 0246     		mov	r2, r0
+ 418 0046 0221     		movs	r1, #2
+ 419 0048 2046     		mov	r0, r4
+ 420 004a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 421              	.LVL47:
+  47:Core/Src/STM32_I2C.c ****     return true;
+ 422              		.loc 1 47 5 view .LVU79
+ 423 004e FFF7FEFF 		bl	I2C_delay
+ 424              	.LVL48:
+  48:Core/Src/STM32_I2C.c **** }
+ 425              		.loc 1 48 5 view .LVU80
+  48:Core/Src/STM32_I2C.c **** }
+ 426              		.loc 1 48 12 is_stmt 0 view .LVU81
+ 427 0052 0120     		movs	r0, #1
+ 428 0054 E7E7     		b	.L28
+ 429              	.L34:
+ 430 0056 00BF     		.align	2
+ 431              	.L33:
+ 432 0058 00000240 		.word	1073872896
+ 433              		.cfi_endproc
+ 434              	.LFE135:
+ 436              		.section	.text.I2C_WaitAck,"ax",%progbits
+ 437              		.align	1
+ 438              		.syntax unified
+ 439              		.thumb
+ 440              		.thumb_func
+ 442              	I2C_WaitAck:
+ 443              	.LFB139:
+  88:Core/Src/STM32_I2C.c ****     SCL_L;
+ 444              		.loc 1 88 1 is_stmt 1 view -0
+ 445              		.cfi_startproc
+ 446              		@ args = 0, pretend = 0, frame = 0
+ 447              		@ frame_needed = 0, uses_anonymous_args = 0
+ 448 0000 10B5     		push	{r4, lr}
+ 449              		.cfi_def_cfa_offset 8
+ 450              		.cfi_offset 4, -8
+ 451              		.cfi_offset 14, -4
+  89:Core/Src/STM32_I2C.c ****     I2C_delay();
+ 452              		.loc 1 89 5 view .LVU83
+ 453 0002 144C     		ldr	r4, .L40
+ 454 0004 0022     		movs	r2, #0
+ 455 0006 0421     		movs	r1, #4
+ 456 0008 2046     		mov	r0, r4
+ 457 000a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 458              	.LVL49:
+  90:Core/Src/STM32_I2C.c ****     SDA_H;
+ 459              		.loc 1 90 5 view .LVU84
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 12
+
+
+ 460 000e FFF7FEFF 		bl	I2C_delay
+ 461              	.LVL50:
+  91:Core/Src/STM32_I2C.c ****     I2C_delay();
+ 462              		.loc 1 91 5 view .LVU85
+ 463 0012 0122     		movs	r2, #1
+ 464 0014 0221     		movs	r1, #2
+ 465 0016 2046     		mov	r0, r4
+ 466 0018 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 467              	.LVL51:
+  92:Core/Src/STM32_I2C.c ****     SCL_H;
+ 468              		.loc 1 92 5 view .LVU86
+ 469 001c FFF7FEFF 		bl	I2C_delay
+ 470              	.LVL52:
+  93:Core/Src/STM32_I2C.c ****     I2C_delay();
+ 471              		.loc 1 93 5 view .LVU87
+ 472 0020 0122     		movs	r2, #1
+ 473 0022 0421     		movs	r1, #4
+ 474 0024 2046     		mov	r0, r4
+ 475 0026 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 476              	.LVL53:
+  94:Core/Src/STM32_I2C.c ****     if (SDA_read) {
+ 477              		.loc 1 94 5 view .LVU88
+ 478 002a FFF7FEFF 		bl	I2C_delay
+ 479              	.LVL54:
+  95:Core/Src/STM32_I2C.c ****         SCL_L;
+ 480              		.loc 1 95 5 view .LVU89
+  95:Core/Src/STM32_I2C.c ****         SCL_L;
+ 481              		.loc 1 95 9 is_stmt 0 view .LVU90
+ 482 002e 0221     		movs	r1, #2
+ 483 0030 2046     		mov	r0, r4
+ 484 0032 FFF7FEFF 		bl	HAL_GPIO_ReadPin
+ 485              	.LVL55:
+  95:Core/Src/STM32_I2C.c ****         SCL_L;
+ 486              		.loc 1 95 8 discriminator 1 view .LVU91
+ 487 0036 30B9     		cbnz	r0, .L39
+  99:Core/Src/STM32_I2C.c ****     return true;
+ 488              		.loc 1 99 5 is_stmt 1 view .LVU92
+ 489 0038 0246     		mov	r2, r0
+ 490 003a 0421     		movs	r1, #4
+ 491 003c 0548     		ldr	r0, .L40
+ 492 003e FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 493              	.LVL56:
+ 100:Core/Src/STM32_I2C.c **** }
+ 494              		.loc 1 100 5 view .LVU93
+ 100:Core/Src/STM32_I2C.c **** }
+ 495              		.loc 1 100 12 is_stmt 0 view .LVU94
+ 496 0042 0120     		movs	r0, #1
+ 497              	.L37:
+ 101:Core/Src/STM32_I2C.c **** 
+ 498              		.loc 1 101 1 view .LVU95
+ 499 0044 10BD     		pop	{r4, pc}
+ 500              	.L39:
+  96:Core/Src/STM32_I2C.c ****         return false;
+ 501              		.loc 1 96 9 is_stmt 1 view .LVU96
+ 502 0046 0022     		movs	r2, #0
+ 503 0048 0421     		movs	r1, #4
+ 504 004a 2046     		mov	r0, r4
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 13
+
+
+ 505 004c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 506              	.LVL57:
+  97:Core/Src/STM32_I2C.c ****     }
+ 507              		.loc 1 97 9 view .LVU97
+  97:Core/Src/STM32_I2C.c ****     }
+ 508              		.loc 1 97 16 is_stmt 0 view .LVU98
+ 509 0050 0020     		movs	r0, #0
+ 510 0052 F7E7     		b	.L37
+ 511              	.L41:
+ 512              		.align	2
+ 513              	.L40:
+ 514 0054 00000240 		.word	1073872896
+ 515              		.cfi_endproc
+ 516              	.LFE139:
+ 518              		.section	.text.I2C_ReceiveByte,"ax",%progbits
+ 519              		.align	1
+ 520              		.syntax unified
+ 521              		.thumb
+ 522              		.thumb_func
+ 524              	I2C_ReceiveByte:
+ 525              	.LFB141:
+ 120:Core/Src/STM32_I2C.c **** 
+ 121:Core/Src/STM32_I2C.c **** static uint8_t I2C_ReceiveByte(void)
+ 122:Core/Src/STM32_I2C.c **** {
+ 526              		.loc 1 122 1 is_stmt 1 view -0
+ 527              		.cfi_startproc
+ 528              		@ args = 0, pretend = 0, frame = 0
+ 529              		@ frame_needed = 0, uses_anonymous_args = 0
+ 530 0000 70B5     		push	{r4, r5, r6, lr}
+ 531              		.cfi_def_cfa_offset 16
+ 532              		.cfi_offset 4, -16
+ 533              		.cfi_offset 5, -12
+ 534              		.cfi_offset 6, -8
+ 535              		.cfi_offset 14, -4
+ 123:Core/Src/STM32_I2C.c ****     uint8_t i = 8;
+ 536              		.loc 1 123 5 view .LVU100
+ 537              	.LVL58:
+ 124:Core/Src/STM32_I2C.c ****     uint8_t byte = 0;
+ 538              		.loc 1 124 5 view .LVU101
+ 125:Core/Src/STM32_I2C.c **** 
+ 126:Core/Src/STM32_I2C.c ****     SDA_H;
+ 539              		.loc 1 126 5 view .LVU102
+ 540 0002 0122     		movs	r2, #1
+ 541 0004 0221     		movs	r1, #2
+ 542 0006 1548     		ldr	r0, .L48
+ 543 0008 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 544              	.LVL59:
+ 127:Core/Src/STM32_I2C.c ****     while (i--) {
+ 545              		.loc 1 127 5 view .LVU103
+ 124:Core/Src/STM32_I2C.c ****     uint8_t byte = 0;
+ 546              		.loc 1 124 13 is_stmt 0 view .LVU104
+ 547 000c 0024     		movs	r4, #0
+ 123:Core/Src/STM32_I2C.c ****     uint8_t byte = 0;
+ 548              		.loc 1 123 13 view .LVU105
+ 549 000e 0822     		movs	r2, #8
+ 550              		.loc 1 127 11 view .LVU106
+ 551 0010 00E0     		b	.L43
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 14
+
+
+ 552              	.LVL60:
+ 553              	.L44:
+ 122:Core/Src/STM32_I2C.c ****     uint8_t i = 8;
+ 554              		.loc 1 122 1 view .LVU107
+ 555 0012 2A46     		mov	r2, r5
+ 556              	.LVL61:
+ 557              	.L43:
+ 558              		.loc 1 127 12 is_stmt 1 view .LVU108
+ 559              		.loc 1 127 13 is_stmt 0 view .LVU109
+ 560 0014 531E     		subs	r3, r2, #1
+ 561 0016 DDB2     		uxtb	r5, r3
+ 562              	.LVL62:
+ 563              		.loc 1 127 12 view .LVU110
+ 564 0018 CAB1     		cbz	r2, .L47
+ 128:Core/Src/STM32_I2C.c ****         byte <<= 1;
+ 565              		.loc 1 128 9 is_stmt 1 view .LVU111
+ 566              		.loc 1 128 14 is_stmt 0 view .LVU112
+ 567 001a 6400     		lsls	r4, r4, #1
+ 568              	.LVL63:
+ 569              		.loc 1 128 14 view .LVU113
+ 570 001c E4B2     		uxtb	r4, r4
+ 571              	.LVL64:
+ 129:Core/Src/STM32_I2C.c ****         SCL_L;
+ 572              		.loc 1 129 9 is_stmt 1 view .LVU114
+ 573 001e 0F4E     		ldr	r6, .L48
+ 574 0020 0022     		movs	r2, #0
+ 575 0022 0421     		movs	r1, #4
+ 576 0024 3046     		mov	r0, r6
+ 577 0026 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 578              	.LVL65:
+ 130:Core/Src/STM32_I2C.c ****         I2C_delay();
+ 579              		.loc 1 130 9 view .LVU115
+ 580 002a FFF7FEFF 		bl	I2C_delay
+ 581              	.LVL66:
+ 131:Core/Src/STM32_I2C.c ****         SCL_H;
+ 582              		.loc 1 131 9 view .LVU116
+ 583 002e 0122     		movs	r2, #1
+ 584 0030 0421     		movs	r1, #4
+ 585 0032 3046     		mov	r0, r6
+ 586 0034 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 587              	.LVL67:
+ 132:Core/Src/STM32_I2C.c ****         I2C_delay();
+ 588              		.loc 1 132 9 view .LVU117
+ 589 0038 FFF7FEFF 		bl	I2C_delay
+ 590              	.LVL68:
+ 133:Core/Src/STM32_I2C.c ****         if (SDA_read) {
+ 591              		.loc 1 133 9 view .LVU118
+ 592              		.loc 1 133 13 is_stmt 0 view .LVU119
+ 593 003c 0221     		movs	r1, #2
+ 594 003e 3046     		mov	r0, r6
+ 595 0040 FFF7FEFF 		bl	HAL_GPIO_ReadPin
+ 596              	.LVL69:
+ 597              		.loc 1 133 12 discriminator 1 view .LVU120
+ 598 0044 0028     		cmp	r0, #0
+ 599 0046 E4D0     		beq	.L44
+ 134:Core/Src/STM32_I2C.c ****             byte |= 0x01;
+ 600              		.loc 1 134 13 is_stmt 1 view .LVU121
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 15
+
+
+ 601              		.loc 1 134 18 is_stmt 0 view .LVU122
+ 602 0048 44F00104 		orr	r4, r4, #1
+ 603              	.LVL70:
+ 604              		.loc 1 134 18 view .LVU123
+ 605 004c E1E7     		b	.L44
+ 606              	.L47:
+ 135:Core/Src/STM32_I2C.c ****         }
+ 136:Core/Src/STM32_I2C.c ****     }
+ 137:Core/Src/STM32_I2C.c ****     SCL_L;
+ 607              		.loc 1 137 5 is_stmt 1 view .LVU124
+ 608 004e 0421     		movs	r1, #4
+ 609 0050 0248     		ldr	r0, .L48
+ 610 0052 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 611              	.LVL71:
+ 138:Core/Src/STM32_I2C.c ****     return byte;
+ 612              		.loc 1 138 5 view .LVU125
+ 139:Core/Src/STM32_I2C.c **** }
+ 613              		.loc 1 139 1 is_stmt 0 view .LVU126
+ 614 0056 2046     		mov	r0, r4
+ 615 0058 70BD     		pop	{r4, r5, r6, pc}
+ 616              	.LVL72:
+ 617              	.L49:
+ 618              		.loc 1 139 1 view .LVU127
+ 619 005a 00BF     		.align	2
+ 620              	.L48:
+ 621 005c 00000240 		.word	1073872896
+ 622              		.cfi_endproc
+ 623              	.LFE141:
+ 625              		.section	.text.i2cInit,"ax",%progbits
+ 626              		.align	1
+ 627              		.global	i2cInit
+ 628              		.syntax unified
+ 629              		.thumb
+ 630              		.thumb_func
+ 632              	i2cInit:
+ 633              	.LFB142:
+ 140:Core/Src/STM32_I2C.c **** 
+ 141:Core/Src/STM32_I2C.c **** void i2cInit(void)
+ 142:Core/Src/STM32_I2C.c **** {
+ 634              		.loc 1 142 1 is_stmt 1 view -0
+ 635              		.cfi_startproc
+ 636              		@ args = 0, pretend = 0, frame = 24
+ 637              		@ frame_needed = 0, uses_anonymous_args = 0
+ 638 0000 00B5     		push	{lr}
+ 639              		.cfi_def_cfa_offset 4
+ 640              		.cfi_offset 14, -4
+ 641 0002 87B0     		sub	sp, sp, #28
+ 642              		.cfi_def_cfa_offset 32
+ 143:Core/Src/STM32_I2C.c ****     GPIO_InitTypeDef gpio;
+ 643              		.loc 1 143 5 view .LVU129
+ 144:Core/Src/STM32_I2C.c **** 	//�Ѹ���
+ 145:Core/Src/STM32_I2C.c ****     gpio.Pin = PIN_SCL | PIN_SDA;
+ 644              		.loc 1 145 5 view .LVU130
+ 645              		.loc 1 145 14 is_stmt 0 view .LVU131
+ 646 0004 0623     		movs	r3, #6
+ 647 0006 0193     		str	r3, [sp, #4]
+ 146:Core/Src/STM32_I2C.c ****     gpio.Speed = GPIO_SPEED_FREQ_MEDIUM;
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 16
+
+
+ 648              		.loc 1 146 5 is_stmt 1 view .LVU132
+ 649              		.loc 1 146 16 is_stmt 0 view .LVU133
+ 650 0008 0123     		movs	r3, #1
+ 651 000a 0493     		str	r3, [sp, #16]
+ 147:Core/Src/STM32_I2C.c ****     gpio.Mode = GPIO_MODE_OUTPUT_OD;
+ 652              		.loc 1 147 5 is_stmt 1 view .LVU134
+ 653              		.loc 1 147 15 is_stmt 0 view .LVU135
+ 654 000c 1123     		movs	r3, #17
+ 655 000e 0293     		str	r3, [sp, #8]
+ 148:Core/Src/STM32_I2C.c ****     HAL_GPIO_Init(I2C_GPIO, &gpio);
+ 656              		.loc 1 148 5 is_stmt 1 view .LVU136
+ 657 0010 01A9     		add	r1, sp, #4
+ 658 0012 0248     		ldr	r0, .L52
+ 659 0014 FFF7FEFF 		bl	HAL_GPIO_Init
+ 660              	.LVL73:
+ 149:Core/Src/STM32_I2C.c **** }
+ 661              		.loc 1 149 1 is_stmt 0 view .LVU137
+ 662 0018 07B0     		add	sp, sp, #28
+ 663              		.cfi_def_cfa_offset 4
+ 664              		@ sp needed
+ 665 001a 00BD     		pop	{pc}
+ 666              	.L53:
+ 667              		.align	2
+ 668              	.L52:
+ 669 001c 00000240 		.word	1073872896
+ 670              		.cfi_endproc
+ 671              	.LFE142:
+ 673              		.section	.text.i2cWriteBuffer,"ax",%progbits
+ 674              		.align	1
+ 675              		.global	i2cWriteBuffer
+ 676              		.syntax unified
+ 677              		.thumb
+ 678              		.thumb_func
+ 680              	i2cWriteBuffer:
+ 681              	.LVL74:
+ 682              	.LFB143:
+ 150:Core/Src/STM32_I2C.c **** 
+ 151:Core/Src/STM32_I2C.c **** bool i2cWriteBuffer(uint8_t addr, uint8_t reg, uint8_t len, uint8_t * data)
+ 152:Core/Src/STM32_I2C.c **** {
+ 683              		.loc 1 152 1 is_stmt 1 view -0
+ 684              		.cfi_startproc
+ 685              		@ args = 0, pretend = 0, frame = 0
+ 686              		@ frame_needed = 0, uses_anonymous_args = 0
+ 687              		.loc 1 152 1 is_stmt 0 view .LVU139
+ 688 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 689              		.cfi_def_cfa_offset 24
+ 690              		.cfi_offset 4, -24
+ 691              		.cfi_offset 5, -20
+ 692              		.cfi_offset 6, -16
+ 693              		.cfi_offset 7, -12
+ 694              		.cfi_offset 8, -8
+ 695              		.cfi_offset 14, -4
+ 696 0004 0446     		mov	r4, r0
+ 697 0006 8846     		mov	r8, r1
+ 698 0008 1546     		mov	r5, r2
+ 699 000a 1E46     		mov	r6, r3
+ 153:Core/Src/STM32_I2C.c ****     int i;
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 17
+
+
+ 700              		.loc 1 153 5 is_stmt 1 view .LVU140
+ 154:Core/Src/STM32_I2C.c ****     if (!I2C_Start())
+ 701              		.loc 1 154 5 view .LVU141
+ 702              		.loc 1 154 10 is_stmt 0 view .LVU142
+ 703 000c FFF7FEFF 		bl	I2C_Start
+ 704              	.LVL75:
+ 705              		.loc 1 154 8 discriminator 1 view .LVU143
+ 706 0010 0746     		mov	r7, r0
+ 707 0012 10B9     		cbnz	r0, .L61
+ 708              	.LVL76:
+ 709              	.L55:
+ 155:Core/Src/STM32_I2C.c ****         return false;
+ 156:Core/Src/STM32_I2C.c ****     I2C_SendByte(addr << 1 | I2C_Direction_Transmitter);
+ 157:Core/Src/STM32_I2C.c ****     if (!I2C_WaitAck()) {
+ 158:Core/Src/STM32_I2C.c ****         I2C_Stop();
+ 159:Core/Src/STM32_I2C.c ****         return false;
+ 160:Core/Src/STM32_I2C.c ****     }
+ 161:Core/Src/STM32_I2C.c ****     I2C_SendByte(reg);
+ 162:Core/Src/STM32_I2C.c ****     I2C_WaitAck();
+ 163:Core/Src/STM32_I2C.c ****     for (i = 0; i < len; i++) {
+ 164:Core/Src/STM32_I2C.c ****         I2C_SendByte(data[i]);
+ 165:Core/Src/STM32_I2C.c ****         if (!I2C_WaitAck()) {
+ 166:Core/Src/STM32_I2C.c ****             I2C_Stop();
+ 167:Core/Src/STM32_I2C.c ****             return false;
+ 168:Core/Src/STM32_I2C.c ****         }
+ 169:Core/Src/STM32_I2C.c ****     }
+ 170:Core/Src/STM32_I2C.c ****     I2C_Stop();
+ 171:Core/Src/STM32_I2C.c ****     return true;
+ 172:Core/Src/STM32_I2C.c **** }
+ 710              		.loc 1 172 1 view .LVU144
+ 711 0014 3846     		mov	r0, r7
+ 712 0016 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 713              	.LVL77:
+ 714              	.L61:
+ 156:Core/Src/STM32_I2C.c ****     if (!I2C_WaitAck()) {
+ 715              		.loc 1 156 5 is_stmt 1 view .LVU145
+ 716 001a 6400     		lsls	r4, r4, #1
+ 717 001c 04F0FE00 		and	r0, r4, #254
+ 718 0020 FFF7FEFF 		bl	I2C_SendByte
+ 719              	.LVL78:
+ 157:Core/Src/STM32_I2C.c ****         I2C_Stop();
+ 720              		.loc 1 157 5 view .LVU146
+ 157:Core/Src/STM32_I2C.c ****         I2C_Stop();
+ 721              		.loc 1 157 10 is_stmt 0 view .LVU147
+ 722 0024 FFF7FEFF 		bl	I2C_WaitAck
+ 723              	.LVL79:
+ 157:Core/Src/STM32_I2C.c ****         I2C_Stop();
+ 724              		.loc 1 157 8 discriminator 1 view .LVU148
+ 725 0028 0746     		mov	r7, r0
+ 726 002a 80B1     		cbz	r0, .L62
+ 161:Core/Src/STM32_I2C.c ****     I2C_WaitAck();
+ 727              		.loc 1 161 5 is_stmt 1 view .LVU149
+ 728 002c 4046     		mov	r0, r8
+ 729 002e FFF7FEFF 		bl	I2C_SendByte
+ 730              	.LVL80:
+ 162:Core/Src/STM32_I2C.c ****     for (i = 0; i < len; i++) {
+ 731              		.loc 1 162 5 view .LVU150
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 18
+
+
+ 732 0032 FFF7FEFF 		bl	I2C_WaitAck
+ 733              	.LVL81:
+ 163:Core/Src/STM32_I2C.c ****         I2C_SendByte(data[i]);
+ 734              		.loc 1 163 5 view .LVU151
+ 163:Core/Src/STM32_I2C.c ****         I2C_SendByte(data[i]);
+ 735              		.loc 1 163 12 is_stmt 0 view .LVU152
+ 736 0036 0024     		movs	r4, #0
+ 737              	.LVL82:
+ 738              	.L57:
+ 163:Core/Src/STM32_I2C.c ****         I2C_SendByte(data[i]);
+ 739              		.loc 1 163 19 is_stmt 1 discriminator 1 view .LVU153
+ 740 0038 A542     		cmp	r5, r4
+ 741 003a 0EDD     		ble	.L63
+ 164:Core/Src/STM32_I2C.c ****         if (!I2C_WaitAck()) {
+ 742              		.loc 1 164 9 view .LVU154
+ 743 003c 305D     		ldrb	r0, [r6, r4]	@ zero_extendqisi2
+ 744 003e FFF7FEFF 		bl	I2C_SendByte
+ 745              	.LVL83:
+ 165:Core/Src/STM32_I2C.c ****             I2C_Stop();
+ 746              		.loc 1 165 9 view .LVU155
+ 165:Core/Src/STM32_I2C.c ****             I2C_Stop();
+ 747              		.loc 1 165 14 is_stmt 0 view .LVU156
+ 748 0042 FFF7FEFF 		bl	I2C_WaitAck
+ 749              	.LVL84:
+ 165:Core/Src/STM32_I2C.c ****             I2C_Stop();
+ 750              		.loc 1 165 12 discriminator 1 view .LVU157
+ 751 0046 0746     		mov	r7, r0
+ 752 0048 20B1     		cbz	r0, .L64
+ 163:Core/Src/STM32_I2C.c ****         I2C_SendByte(data[i]);
+ 753              		.loc 1 163 27 is_stmt 1 discriminator 2 view .LVU158
+ 754 004a 0134     		adds	r4, r4, #1
+ 755              	.LVL85:
+ 163:Core/Src/STM32_I2C.c ****         I2C_SendByte(data[i]);
+ 756              		.loc 1 163 27 is_stmt 0 discriminator 2 view .LVU159
+ 757 004c F4E7     		b	.L57
+ 758              	.LVL86:
+ 759              	.L62:
+ 158:Core/Src/STM32_I2C.c ****         return false;
+ 760              		.loc 1 158 9 is_stmt 1 view .LVU160
+ 761 004e FFF7FEFF 		bl	I2C_Stop
+ 762              	.LVL87:
+ 159:Core/Src/STM32_I2C.c ****     }
+ 763              		.loc 1 159 9 view .LVU161
+ 159:Core/Src/STM32_I2C.c ****     }
+ 764              		.loc 1 159 16 is_stmt 0 view .LVU162
+ 765 0052 DFE7     		b	.L55
+ 766              	.LVL88:
+ 767              	.L64:
+ 166:Core/Src/STM32_I2C.c ****             return false;
+ 768              		.loc 1 166 13 is_stmt 1 view .LVU163
+ 769 0054 FFF7FEFF 		bl	I2C_Stop
+ 770              	.LVL89:
+ 167:Core/Src/STM32_I2C.c ****         }
+ 771              		.loc 1 167 13 view .LVU164
+ 167:Core/Src/STM32_I2C.c ****         }
+ 772              		.loc 1 167 20 is_stmt 0 view .LVU165
+ 773 0058 DCE7     		b	.L55
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 19
+
+
+ 774              	.L63:
+ 170:Core/Src/STM32_I2C.c ****     return true;
+ 775              		.loc 1 170 5 is_stmt 1 view .LVU166
+ 776 005a FFF7FEFF 		bl	I2C_Stop
+ 777              	.LVL90:
+ 171:Core/Src/STM32_I2C.c **** }
+ 778              		.loc 1 171 5 view .LVU167
+ 171:Core/Src/STM32_I2C.c **** }
+ 779              		.loc 1 171 12 is_stmt 0 view .LVU168
+ 780 005e 0123     		movs	r3, #1
+ 781 0060 1F46     		mov	r7, r3
+ 782 0062 D7E7     		b	.L55
+ 783              		.cfi_endproc
+ 784              	.LFE143:
+ 786              		.section	.text.i2cwrite,"ax",%progbits
+ 787              		.align	1
+ 788              		.global	i2cwrite
+ 789              		.syntax unified
+ 790              		.thumb
+ 791              		.thumb_func
+ 793              	i2cwrite:
+ 794              	.LVL91:
+ 795              	.LFB144:
+ 173:Core/Src/STM32_I2C.c **** /////////////////////////////////////////////////////////////////////////////////
+ 174:Core/Src/STM32_I2C.c **** int8_t i2cwrite(uint8_t addr, uint8_t reg, uint8_t len, uint8_t * data)
+ 175:Core/Src/STM32_I2C.c **** {
+ 796              		.loc 1 175 1 is_stmt 1 view -0
+ 797              		.cfi_startproc
+ 798              		@ args = 0, pretend = 0, frame = 0
+ 799              		@ frame_needed = 0, uses_anonymous_args = 0
+ 800              		.loc 1 175 1 is_stmt 0 view .LVU170
+ 801 0000 08B5     		push	{r3, lr}
+ 802              		.cfi_def_cfa_offset 8
+ 803              		.cfi_offset 3, -8
+ 804              		.cfi_offset 14, -4
+ 176:Core/Src/STM32_I2C.c **** 	if(i2cWriteBuffer(addr,reg,len,data))
+ 805              		.loc 1 176 2 is_stmt 1 view .LVU171
+ 806              		.loc 1 176 5 is_stmt 0 view .LVU172
+ 807 0002 FFF7FEFF 		bl	i2cWriteBuffer
+ 808              	.LVL92:
+ 809              		.loc 1 176 4 discriminator 1 view .LVU173
+ 810 0006 08B1     		cbz	r0, .L67
+ 177:Core/Src/STM32_I2C.c **** 	{
+ 178:Core/Src/STM32_I2C.c **** 		return TRUE;
+ 811              		.loc 1 178 10 view .LVU174
+ 812 0008 0020     		movs	r0, #0
+ 813              	.L66:
+ 179:Core/Src/STM32_I2C.c **** 	}
+ 180:Core/Src/STM32_I2C.c **** 	else
+ 181:Core/Src/STM32_I2C.c **** 	{
+ 182:Core/Src/STM32_I2C.c **** 		return FALSE;
+ 183:Core/Src/STM32_I2C.c **** 	}
+ 184:Core/Src/STM32_I2C.c **** 	//return FALSE;
+ 185:Core/Src/STM32_I2C.c **** }
+ 814              		.loc 1 185 1 view .LVU175
+ 815 000a 08BD     		pop	{r3, pc}
+ 816              	.L67:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 20
+
+
+ 182:Core/Src/STM32_I2C.c **** 	}
+ 817              		.loc 1 182 10 view .LVU176
+ 818 000c 4FF0FF30 		mov	r0, #-1
+ 819 0010 FBE7     		b	.L66
+ 820              		.cfi_endproc
+ 821              	.LFE144:
+ 823              		.section	.text.i2cWrite,"ax",%progbits
+ 824              		.align	1
+ 825              		.global	i2cWrite
+ 826              		.syntax unified
+ 827              		.thumb
+ 828              		.thumb_func
+ 830              	i2cWrite:
+ 831              	.LVL93:
+ 832              	.LFB146:
+ 186:Core/Src/STM32_I2C.c **** int8_t i2cread(uint8_t addr, uint8_t reg, uint8_t len, uint8_t *buf)
+ 187:Core/Src/STM32_I2C.c **** {
+ 188:Core/Src/STM32_I2C.c **** 	if(i2cRead(addr,reg,len,buf))
+ 189:Core/Src/STM32_I2C.c **** 	{
+ 190:Core/Src/STM32_I2C.c **** 		return TRUE;
+ 191:Core/Src/STM32_I2C.c **** 	}
+ 192:Core/Src/STM32_I2C.c **** 	else
+ 193:Core/Src/STM32_I2C.c **** 	{
+ 194:Core/Src/STM32_I2C.c **** 		return FALSE;
+ 195:Core/Src/STM32_I2C.c **** 	}
+ 196:Core/Src/STM32_I2C.c **** 	//return FALSE;
+ 197:Core/Src/STM32_I2C.c **** }
+ 198:Core/Src/STM32_I2C.c **** //////////////////////////////////////////////////////////////////////////////////
+ 199:Core/Src/STM32_I2C.c **** bool i2cWrite(uint8_t addr, uint8_t reg, uint8_t data)
+ 200:Core/Src/STM32_I2C.c **** {
+ 833              		.loc 1 200 1 is_stmt 1 view -0
+ 834              		.cfi_startproc
+ 835              		@ args = 0, pretend = 0, frame = 0
+ 836              		@ frame_needed = 0, uses_anonymous_args = 0
+ 837              		.loc 1 200 1 is_stmt 0 view .LVU178
+ 838 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 839              		.cfi_def_cfa_offset 24
+ 840              		.cfi_offset 3, -24
+ 841              		.cfi_offset 4, -20
+ 842              		.cfi_offset 5, -16
+ 843              		.cfi_offset 6, -12
+ 844              		.cfi_offset 7, -8
+ 845              		.cfi_offset 14, -4
+ 846 0002 0446     		mov	r4, r0
+ 847 0004 0E46     		mov	r6, r1
+ 848 0006 1746     		mov	r7, r2
+ 201:Core/Src/STM32_I2C.c ****     if (!I2C_Start())
+ 849              		.loc 1 201 5 is_stmt 1 view .LVU179
+ 850              		.loc 1 201 10 is_stmt 0 view .LVU180
+ 851 0008 FFF7FEFF 		bl	I2C_Start
+ 852              	.LVL94:
+ 853              		.loc 1 201 8 discriminator 1 view .LVU181
+ 854 000c 0546     		mov	r5, r0
+ 855 000e 08B9     		cbnz	r0, .L73
+ 856              	.L70:
+ 202:Core/Src/STM32_I2C.c ****         return false;
+ 203:Core/Src/STM32_I2C.c ****     I2C_SendByte(addr << 1 | I2C_Direction_Transmitter);
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 21
+
+
+ 204:Core/Src/STM32_I2C.c ****     if (!I2C_WaitAck()) {
+ 205:Core/Src/STM32_I2C.c ****         I2C_Stop();
+ 206:Core/Src/STM32_I2C.c ****         return false;
+ 207:Core/Src/STM32_I2C.c ****     }
+ 208:Core/Src/STM32_I2C.c ****     I2C_SendByte(reg);
+ 209:Core/Src/STM32_I2C.c ****     I2C_WaitAck();
+ 210:Core/Src/STM32_I2C.c ****     I2C_SendByte(data);
+ 211:Core/Src/STM32_I2C.c ****     I2C_WaitAck();
+ 212:Core/Src/STM32_I2C.c ****     I2C_Stop();
+ 213:Core/Src/STM32_I2C.c ****     return true;
+ 214:Core/Src/STM32_I2C.c **** }
+ 857              		.loc 1 214 1 view .LVU182
+ 858 0010 2846     		mov	r0, r5
+ 859 0012 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 860              	.LVL95:
+ 861              	.L73:
+ 203:Core/Src/STM32_I2C.c ****     if (!I2C_WaitAck()) {
+ 862              		.loc 1 203 5 is_stmt 1 view .LVU183
+ 863 0014 6000     		lsls	r0, r4, #1
+ 864 0016 00F0FE00 		and	r0, r0, #254
+ 865 001a FFF7FEFF 		bl	I2C_SendByte
+ 866              	.LVL96:
+ 204:Core/Src/STM32_I2C.c ****         I2C_Stop();
+ 867              		.loc 1 204 5 view .LVU184
+ 204:Core/Src/STM32_I2C.c ****         I2C_Stop();
+ 868              		.loc 1 204 10 is_stmt 0 view .LVU185
+ 869 001e FFF7FEFF 		bl	I2C_WaitAck
+ 870              	.LVL97:
+ 204:Core/Src/STM32_I2C.c ****         I2C_Stop();
+ 871              		.loc 1 204 8 discriminator 1 view .LVU186
+ 872 0022 0546     		mov	r5, r0
+ 873 0024 70B1     		cbz	r0, .L74
+ 208:Core/Src/STM32_I2C.c ****     I2C_WaitAck();
+ 874              		.loc 1 208 5 is_stmt 1 view .LVU187
+ 875 0026 3046     		mov	r0, r6
+ 876 0028 FFF7FEFF 		bl	I2C_SendByte
+ 877              	.LVL98:
+ 209:Core/Src/STM32_I2C.c ****     I2C_SendByte(data);
+ 878              		.loc 1 209 5 view .LVU188
+ 879 002c FFF7FEFF 		bl	I2C_WaitAck
+ 880              	.LVL99:
+ 210:Core/Src/STM32_I2C.c ****     I2C_WaitAck();
+ 881              		.loc 1 210 5 view .LVU189
+ 882 0030 3846     		mov	r0, r7
+ 883 0032 FFF7FEFF 		bl	I2C_SendByte
+ 884              	.LVL100:
+ 211:Core/Src/STM32_I2C.c ****     I2C_Stop();
+ 885              		.loc 1 211 5 view .LVU190
+ 886 0036 FFF7FEFF 		bl	I2C_WaitAck
+ 887              	.LVL101:
+ 212:Core/Src/STM32_I2C.c ****     return true;
+ 888              		.loc 1 212 5 view .LVU191
+ 889 003a FFF7FEFF 		bl	I2C_Stop
+ 890              	.LVL102:
+ 213:Core/Src/STM32_I2C.c **** }
+ 891              		.loc 1 213 5 view .LVU192
+ 213:Core/Src/STM32_I2C.c **** }
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 22
+
+
+ 892              		.loc 1 213 12 is_stmt 0 view .LVU193
+ 893 003e 0123     		movs	r3, #1
+ 894 0040 1D46     		mov	r5, r3
+ 895 0042 E5E7     		b	.L70
+ 896              	.L74:
+ 205:Core/Src/STM32_I2C.c ****         return false;
+ 897              		.loc 1 205 9 is_stmt 1 view .LVU194
+ 898 0044 FFF7FEFF 		bl	I2C_Stop
+ 899              	.LVL103:
+ 206:Core/Src/STM32_I2C.c ****     }
+ 900              		.loc 1 206 9 view .LVU195
+ 206:Core/Src/STM32_I2C.c ****     }
+ 901              		.loc 1 206 16 is_stmt 0 view .LVU196
+ 902 0048 E2E7     		b	.L70
+ 903              		.cfi_endproc
+ 904              	.LFE146:
+ 906              		.section	.text.i2cRead,"ax",%progbits
+ 907              		.align	1
+ 908              		.global	i2cRead
+ 909              		.syntax unified
+ 910              		.thumb
+ 911              		.thumb_func
+ 913              	i2cRead:
+ 914              	.LVL104:
+ 915              	.LFB147:
+ 215:Core/Src/STM32_I2C.c **** 
+ 216:Core/Src/STM32_I2C.c **** bool i2cRead(uint8_t addr, uint8_t reg, uint8_t len, uint8_t *buf)
+ 217:Core/Src/STM32_I2C.c **** {
+ 916              		.loc 1 217 1 is_stmt 1 view -0
+ 917              		.cfi_startproc
+ 918              		@ args = 0, pretend = 0, frame = 0
+ 919              		@ frame_needed = 0, uses_anonymous_args = 0
+ 920              		.loc 1 217 1 is_stmt 0 view .LVU198
+ 921 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 922              		.cfi_def_cfa_offset 24
+ 923              		.cfi_offset 4, -24
+ 924              		.cfi_offset 5, -20
+ 925              		.cfi_offset 6, -16
+ 926              		.cfi_offset 7, -12
+ 927              		.cfi_offset 8, -8
+ 928              		.cfi_offset 14, -4
+ 929 0004 0646     		mov	r6, r0
+ 930 0006 8846     		mov	r8, r1
+ 931 0008 1446     		mov	r4, r2
+ 932 000a 1D46     		mov	r5, r3
+ 218:Core/Src/STM32_I2C.c ****     if (!I2C_Start())
+ 933              		.loc 1 218 5 is_stmt 1 view .LVU199
+ 934              		.loc 1 218 10 is_stmt 0 view .LVU200
+ 935 000c FFF7FEFF 		bl	I2C_Start
+ 936              	.LVL105:
+ 937              		.loc 1 218 8 discriminator 1 view .LVU201
+ 938 0010 0746     		mov	r7, r0
+ 939 0012 10B9     		cbnz	r0, .L83
+ 940              	.LVL106:
+ 941              	.L76:
+ 219:Core/Src/STM32_I2C.c ****         return false;
+ 220:Core/Src/STM32_I2C.c ****     I2C_SendByte(addr << 1 | I2C_Direction_Transmitter);
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 23
+
+
+ 221:Core/Src/STM32_I2C.c ****     if (!I2C_WaitAck()) {
+ 222:Core/Src/STM32_I2C.c ****         I2C_Stop();
+ 223:Core/Src/STM32_I2C.c ****         return false;
+ 224:Core/Src/STM32_I2C.c ****     }
+ 225:Core/Src/STM32_I2C.c ****     I2C_SendByte(reg);
+ 226:Core/Src/STM32_I2C.c ****     I2C_WaitAck();
+ 227:Core/Src/STM32_I2C.c ****     I2C_Start();
+ 228:Core/Src/STM32_I2C.c ****     I2C_SendByte(addr << 1 | I2C_Direction_Receiver);
+ 229:Core/Src/STM32_I2C.c ****     I2C_WaitAck();
+ 230:Core/Src/STM32_I2C.c ****     while (len) {
+ 231:Core/Src/STM32_I2C.c ****         *buf = I2C_ReceiveByte();
+ 232:Core/Src/STM32_I2C.c ****         if (len == 1)
+ 233:Core/Src/STM32_I2C.c ****             I2C_NoAck();
+ 234:Core/Src/STM32_I2C.c ****         else
+ 235:Core/Src/STM32_I2C.c ****             I2C_Ack();
+ 236:Core/Src/STM32_I2C.c ****         buf++;
+ 237:Core/Src/STM32_I2C.c ****         len--;
+ 238:Core/Src/STM32_I2C.c ****     }
+ 239:Core/Src/STM32_I2C.c ****     I2C_Stop();
+ 240:Core/Src/STM32_I2C.c ****     return true;
+ 241:Core/Src/STM32_I2C.c **** }
+ 942              		.loc 1 241 1 view .LVU202
+ 943 0014 3846     		mov	r0, r7
+ 944 0016 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 945              	.LVL107:
+ 946              	.L83:
+ 220:Core/Src/STM32_I2C.c ****     if (!I2C_WaitAck()) {
+ 947              		.loc 1 220 5 is_stmt 1 view .LVU203
+ 948 001a 7000     		lsls	r0, r6, #1
+ 949 001c 00F0FE00 		and	r0, r0, #254
+ 950 0020 FFF7FEFF 		bl	I2C_SendByte
+ 951              	.LVL108:
+ 221:Core/Src/STM32_I2C.c ****         I2C_Stop();
+ 952              		.loc 1 221 5 view .LVU204
+ 221:Core/Src/STM32_I2C.c ****         I2C_Stop();
+ 953              		.loc 1 221 10 is_stmt 0 view .LVU205
+ 954 0024 FFF7FEFF 		bl	I2C_WaitAck
+ 955              	.LVL109:
+ 221:Core/Src/STM32_I2C.c ****         I2C_Stop();
+ 956              		.loc 1 221 8 discriminator 1 view .LVU206
+ 957 0028 0746     		mov	r7, r0
+ 958 002a 78B1     		cbz	r0, .L84
+ 225:Core/Src/STM32_I2C.c ****     I2C_WaitAck();
+ 959              		.loc 1 225 5 is_stmt 1 view .LVU207
+ 960 002c 4046     		mov	r0, r8
+ 961 002e FFF7FEFF 		bl	I2C_SendByte
+ 962              	.LVL110:
+ 226:Core/Src/STM32_I2C.c ****     I2C_Start();
+ 963              		.loc 1 226 5 view .LVU208
+ 964 0032 FFF7FEFF 		bl	I2C_WaitAck
+ 965              	.LVL111:
+ 227:Core/Src/STM32_I2C.c ****     I2C_SendByte(addr << 1 | I2C_Direction_Receiver);
+ 966              		.loc 1 227 5 view .LVU209
+ 967 0036 FFF7FEFF 		bl	I2C_Start
+ 968              	.LVL112:
+ 228:Core/Src/STM32_I2C.c ****     I2C_WaitAck();
+ 969              		.loc 1 228 5 view .LVU210
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 24
+
+
+ 228:Core/Src/STM32_I2C.c ****     I2C_WaitAck();
+ 970              		.loc 1 228 28 is_stmt 0 view .LVU211
+ 971 003a 7000     		lsls	r0, r6, #1
+ 972 003c 40F00100 		orr	r0, r0, #1
+ 228:Core/Src/STM32_I2C.c ****     I2C_WaitAck();
+ 973              		.loc 1 228 5 view .LVU212
+ 974 0040 C0B2     		uxtb	r0, r0
+ 975 0042 FFF7FEFF 		bl	I2C_SendByte
+ 976              	.LVL113:
+ 229:Core/Src/STM32_I2C.c ****     while (len) {
+ 977              		.loc 1 229 5 is_stmt 1 view .LVU213
+ 978 0046 FFF7FEFF 		bl	I2C_WaitAck
+ 979              	.LVL114:
+ 230:Core/Src/STM32_I2C.c ****         *buf = I2C_ReceiveByte();
+ 980              		.loc 1 230 5 view .LVU214
+ 230:Core/Src/STM32_I2C.c ****         *buf = I2C_ReceiveByte();
+ 981              		.loc 1 230 11 is_stmt 0 view .LVU215
+ 982 004a 07E0     		b	.L78
+ 983              	.L84:
+ 222:Core/Src/STM32_I2C.c ****         return false;
+ 984              		.loc 1 222 9 is_stmt 1 view .LVU216
+ 985 004c FFF7FEFF 		bl	I2C_Stop
+ 986              	.LVL115:
+ 223:Core/Src/STM32_I2C.c ****     }
+ 987              		.loc 1 223 9 view .LVU217
+ 223:Core/Src/STM32_I2C.c ****     }
+ 988              		.loc 1 223 16 is_stmt 0 view .LVU218
+ 989 0050 E0E7     		b	.L76
+ 990              	.L86:
+ 233:Core/Src/STM32_I2C.c ****         else
+ 991              		.loc 1 233 13 is_stmt 1 view .LVU219
+ 992 0052 FFF7FEFF 		bl	I2C_NoAck
+ 993              	.LVL116:
+ 994              	.L80:
+ 236:Core/Src/STM32_I2C.c ****         len--;
+ 995              		.loc 1 236 9 view .LVU220
+ 236:Core/Src/STM32_I2C.c ****         len--;
+ 996              		.loc 1 236 12 is_stmt 0 view .LVU221
+ 997 0056 0135     		adds	r5, r5, #1
+ 998              	.LVL117:
+ 237:Core/Src/STM32_I2C.c ****     }
+ 999              		.loc 1 237 9 is_stmt 1 view .LVU222
+ 237:Core/Src/STM32_I2C.c ****     }
+ 1000              		.loc 1 237 12 is_stmt 0 view .LVU223
+ 1001 0058 013C     		subs	r4, r4, #1
+ 1002              	.LVL118:
+ 237:Core/Src/STM32_I2C.c ****     }
+ 1003              		.loc 1 237 12 view .LVU224
+ 1004 005a E4B2     		uxtb	r4, r4
+ 1005              	.LVL119:
+ 1006              	.L78:
+ 230:Core/Src/STM32_I2C.c ****         *buf = I2C_ReceiveByte();
+ 1007              		.loc 1 230 12 is_stmt 1 view .LVU225
+ 1008 005c 3CB1     		cbz	r4, .L85
+ 231:Core/Src/STM32_I2C.c ****         if (len == 1)
+ 1009              		.loc 1 231 9 view .LVU226
+ 231:Core/Src/STM32_I2C.c ****         if (len == 1)
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 25
+
+
+ 1010              		.loc 1 231 16 is_stmt 0 view .LVU227
+ 1011 005e FFF7FEFF 		bl	I2C_ReceiveByte
+ 1012              	.LVL120:
+ 231:Core/Src/STM32_I2C.c ****         if (len == 1)
+ 1013              		.loc 1 231 14 discriminator 1 view .LVU228
+ 1014 0062 2870     		strb	r0, [r5]
+ 232:Core/Src/STM32_I2C.c ****             I2C_NoAck();
+ 1015              		.loc 1 232 9 is_stmt 1 view .LVU229
+ 232:Core/Src/STM32_I2C.c ****             I2C_NoAck();
+ 1016              		.loc 1 232 12 is_stmt 0 view .LVU230
+ 1017 0064 012C     		cmp	r4, #1
+ 1018 0066 F4D0     		beq	.L86
+ 235:Core/Src/STM32_I2C.c ****         buf++;
+ 1019              		.loc 1 235 13 is_stmt 1 view .LVU231
+ 1020 0068 FFF7FEFF 		bl	I2C_Ack
+ 1021              	.LVL121:
+ 1022 006c F3E7     		b	.L80
+ 1023              	.L85:
+ 239:Core/Src/STM32_I2C.c ****     return true;
+ 1024              		.loc 1 239 5 view .LVU232
+ 1025 006e FFF7FEFF 		bl	I2C_Stop
+ 1026              	.LVL122:
+ 240:Core/Src/STM32_I2C.c **** }
+ 1027              		.loc 1 240 5 view .LVU233
+ 240:Core/Src/STM32_I2C.c **** }
+ 1028              		.loc 1 240 12 is_stmt 0 view .LVU234
+ 1029 0072 0123     		movs	r3, #1
+ 1030 0074 1F46     		mov	r7, r3
+ 1031 0076 CDE7     		b	.L76
+ 1032              		.cfi_endproc
+ 1033              	.LFE147:
+ 1035              		.section	.text.i2cread,"ax",%progbits
+ 1036              		.align	1
+ 1037              		.global	i2cread
+ 1038              		.syntax unified
+ 1039              		.thumb
+ 1040              		.thumb_func
+ 1042              	i2cread:
+ 1043              	.LVL123:
+ 1044              	.LFB145:
+ 187:Core/Src/STM32_I2C.c **** 	if(i2cRead(addr,reg,len,buf))
+ 1045              		.loc 1 187 1 is_stmt 1 view -0
+ 1046              		.cfi_startproc
+ 1047              		@ args = 0, pretend = 0, frame = 0
+ 1048              		@ frame_needed = 0, uses_anonymous_args = 0
+ 187:Core/Src/STM32_I2C.c **** 	if(i2cRead(addr,reg,len,buf))
+ 1049              		.loc 1 187 1 is_stmt 0 view .LVU236
+ 1050 0000 08B5     		push	{r3, lr}
+ 1051              		.cfi_def_cfa_offset 8
+ 1052              		.cfi_offset 3, -8
+ 1053              		.cfi_offset 14, -4
+ 188:Core/Src/STM32_I2C.c **** 	{
+ 1054              		.loc 1 188 2 is_stmt 1 view .LVU237
+ 188:Core/Src/STM32_I2C.c **** 	{
+ 1055              		.loc 1 188 5 is_stmt 0 view .LVU238
+ 1056 0002 FFF7FEFF 		bl	i2cRead
+ 1057              	.LVL124:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 26
+
+
+ 188:Core/Src/STM32_I2C.c **** 	{
+ 1058              		.loc 1 188 4 discriminator 1 view .LVU239
+ 1059 0006 08B1     		cbz	r0, .L89
+ 190:Core/Src/STM32_I2C.c **** 	}
+ 1060              		.loc 1 190 10 view .LVU240
+ 1061 0008 0020     		movs	r0, #0
+ 1062              	.L88:
+ 197:Core/Src/STM32_I2C.c **** //////////////////////////////////////////////////////////////////////////////////
+ 1063              		.loc 1 197 1 view .LVU241
+ 1064 000a 08BD     		pop	{r3, pc}
+ 1065              	.L89:
+ 194:Core/Src/STM32_I2C.c **** 	}
+ 1066              		.loc 1 194 10 view .LVU242
+ 1067 000c 4FF0FF30 		mov	r0, #-1
+ 1068 0010 FBE7     		b	.L88
+ 1069              		.cfi_endproc
+ 1070              	.LFE145:
+ 1072              		.section	.text.i2cGetErrorCounter,"ax",%progbits
+ 1073              		.align	1
+ 1074              		.global	i2cGetErrorCounter
+ 1075              		.syntax unified
+ 1076              		.thumb
+ 1077              		.thumb_func
+ 1079              	i2cGetErrorCounter:
+ 1080              	.LFB148:
+ 242:Core/Src/STM32_I2C.c **** 
+ 243:Core/Src/STM32_I2C.c **** uint16_t i2cGetErrorCounter(void)
+ 244:Core/Src/STM32_I2C.c **** {
+ 1081              		.loc 1 244 1 is_stmt 1 view -0
+ 1082              		.cfi_startproc
+ 1083              		@ args = 0, pretend = 0, frame = 0
+ 1084              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1085              		@ link register save eliminated.
+ 245:Core/Src/STM32_I2C.c ****     // TODO maybe fix this, but since this is test code, doesn't matter.
+ 246:Core/Src/STM32_I2C.c ****     return 0;
+ 1086              		.loc 1 246 5 view .LVU244
+ 247:Core/Src/STM32_I2C.c **** }
+ 1087              		.loc 1 247 1 is_stmt 0 view .LVU245
+ 1088 0000 0020     		movs	r0, #0
+ 1089 0002 7047     		bx	lr
+ 1090              		.cfi_endproc
+ 1091              	.LFE148:
+ 1093              		.text
+ 1094              	.Letext0:
+ 1095              		.file 2 "C:/Users/34494/AppData/Roaming/Code/User/globalStorage/bmd.stm32-for-vscode/@xpack-dev-to
+ 1096              		.file 3 "C:/Users/34494/AppData/Roaming/Code/User/globalStorage/bmd.stm32-for-vscode/@xpack-dev-to
+ 1097              		.file 4 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h"
+ 1098              		.file 5 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h"
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cccDHLn2.s 			page 27
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 STM32_I2C.c
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:21     .text.I2C_delay:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:26     .text.I2C_delay:00000000 I2C_delay
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:62     .text.I2C_SendByte:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:67     .text.I2C_SendByte:00000000 I2C_SendByte
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:161    .text.I2C_SendByte:0000005c $d
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:166    .text.I2C_Stop:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:171    .text.I2C_Stop:00000000 I2C_Stop
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:223    .text.I2C_Stop:00000040 $d
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:228    .text.I2C_NoAck:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:233    .text.I2C_NoAck:00000000 I2C_NoAck
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:285    .text.I2C_NoAck:00000040 $d
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:290    .text.I2C_Ack:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:295    .text.I2C_Ack:00000000 I2C_Ack
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:347    .text.I2C_Ack:00000040 $d
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:352    .text.I2C_Start:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:357    .text.I2C_Start:00000000 I2C_Start
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:432    .text.I2C_Start:00000058 $d
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:437    .text.I2C_WaitAck:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:442    .text.I2C_WaitAck:00000000 I2C_WaitAck
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:514    .text.I2C_WaitAck:00000054 $d
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:519    .text.I2C_ReceiveByte:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:524    .text.I2C_ReceiveByte:00000000 I2C_ReceiveByte
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:621    .text.I2C_ReceiveByte:0000005c $d
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:626    .text.i2cInit:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:632    .text.i2cInit:00000000 i2cInit
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:669    .text.i2cInit:0000001c $d
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:674    .text.i2cWriteBuffer:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:680    .text.i2cWriteBuffer:00000000 i2cWriteBuffer
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:787    .text.i2cwrite:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:793    .text.i2cwrite:00000000 i2cwrite
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:824    .text.i2cWrite:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:830    .text.i2cWrite:00000000 i2cWrite
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:907    .text.i2cRead:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:913    .text.i2cRead:00000000 i2cRead
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:1036   .text.i2cread:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:1042   .text.i2cread:00000000 i2cread
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:1073   .text.i2cGetErrorCounter:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cccDHLn2.s:1079   .text.i2cGetErrorCounter:00000000 i2cGetErrorCounter
+
+UNDEFINED SYMBOLS
+HAL_GPIO_WritePin
+HAL_GPIO_ReadPin
+HAL_GPIO_Init

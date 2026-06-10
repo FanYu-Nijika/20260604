@@ -1,0 +1,4378 @@
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"GUISlim.c"
+  16              		.text
+  17              		.section	.text.is_valid_utf8_sequence,"ax",%progbits
+  18              		.align	1
+  19              		.syntax unified
+  20              		.thumb
+  21              		.thumb_func
+  23              	is_valid_utf8_sequence:
+  24              		@ args = 0, pretend = 0, frame = 0
+  25              		@ frame_needed = 0, uses_anonymous_args = 0
+  26 0000 0123     		movs	r3, #1
+  27 0002 1360     		str	r3, [r2]
+  28 0004 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+  29 0006 90F900C0 		ldrsb	ip, [r0]
+  30 000a BCF1000F 		cmp	ip, #0
+  31 000e 75DA     		bge	.L5
+  32 0010 03F0E00C 		and	ip, r3, #224
+  33 0014 BCF1C00F 		cmp	ip, #192
+  34 0018 0BD0     		beq	.L26
+  35 001a 03F0F00C 		and	ip, r3, #240
+  36 001e BCF1E00F 		cmp	ip, #224
+  37 0022 19D0     		beq	.L27
+  38 0024 03F0F80C 		and	ip, r3, #248
+  39 0028 BCF1F00F 		cmp	ip, #240
+  40 002c 37D0     		beq	.L28
+  41 002e 0020     		movs	r0, #0
+  42 0030 7047     		bx	lr
+  43              	.L26:
+  44 0032 0129     		cmp	r1, #1
+  45 0034 65D9     		bls	.L6
+  46 0036 4178     		ldrb	r1, [r0, #1]	@ zero_extendqisi2
+  47 0038 01F0C000 		and	r0, r1, #192
+  48 003c 8028     		cmp	r0, #128
+  49 003e 62D1     		bne	.L7
+  50 0040 9B01     		lsls	r3, r3, #6
+  51 0042 03F4F863 		and	r3, r3, #1984
+  52 0046 01F03F01 		and	r1, r1, #63
+  53 004a 0B43     		orrs	r3, r3, r1
+  54 004c 7F2B     		cmp	r3, #127
+  55 004e 5CD9     		bls	.L8
+  56 0050 0223     		movs	r3, #2
+  57 0052 1360     		str	r3, [r2]
+  58 0054 0120     		movs	r0, #1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 2
+
+
+  59 0056 7047     		bx	lr
+  60              	.L27:
+  61 0058 0229     		cmp	r1, #2
+  62 005a 58D9     		bls	.L9
+  63 005c 4178     		ldrb	r1, [r0, #1]	@ zero_extendqisi2
+  64 005e 01F0C00C 		and	ip, r1, #192
+  65 0062 BCF1800F 		cmp	ip, #128
+  66 0066 54D1     		bne	.L10
+  67 0068 8078     		ldrb	r0, [r0, #2]	@ zero_extendqisi2
+  68 006a 00F0C00C 		and	ip, r0, #192
+  69 006e BCF1800F 		cmp	ip, #128
+  70 0072 50D1     		bne	.L11
+  71 0074 1B03     		lsls	r3, r3, #12
+  72 0076 9BB2     		uxth	r3, r3
+  73 0078 8901     		lsls	r1, r1, #6
+  74 007a 01F47C61 		and	r1, r1, #4032
+  75 007e 0B43     		orrs	r3, r3, r1
+  76 0080 00F03F00 		and	r0, r0, #63
+  77 0084 0343     		orrs	r3, r3, r0
+  78 0086 B3F5006F 		cmp	r3, #2048
+  79 008a 46D3     		bcc	.L12
+  80 008c A3F55843 		sub	r3, r3, #55296
+  81 0090 B3F5006F 		cmp	r3, #2048
+  82 0094 43D3     		bcc	.L13
+  83 0096 0323     		movs	r3, #3
+  84 0098 1360     		str	r3, [r2]
+  85 009a 0120     		movs	r0, #1
+  86 009c 7047     		bx	lr
+  87              	.L28:
+  88 009e 0329     		cmp	r1, #3
+  89 00a0 3FD9     		bls	.L16
+  90 00a2 4178     		ldrb	r1, [r0, #1]	@ zero_extendqisi2
+  91 00a4 01F0C00C 		and	ip, r1, #192
+  92 00a8 BCF1800F 		cmp	ip, #128
+  93 00ac 3BD1     		bne	.L17
+  94 00ae 00B5     		push	{lr}
+  95 00b0 90F802C0 		ldrb	ip, [r0, #2]	@ zero_extendqisi2
+  96 00b4 0CF0C00E 		and	lr, ip, #192
+  97 00b8 BEF1800F 		cmp	lr, #128
+  98 00bc 35D1     		bne	.L18
+  99 00be C078     		ldrb	r0, [r0, #3]	@ zero_extendqisi2
+ 100 00c0 00F0C00E 		and	lr, r0, #192
+ 101 00c4 BEF1800F 		cmp	lr, #128
+ 102 00c8 31D1     		bne	.L19
+ 103 00ca 9B04     		lsls	r3, r3, #18
+ 104 00cc 03F4E013 		and	r3, r3, #1835008
+ 105 00d0 0903     		lsls	r1, r1, #12
+ 106 00d2 01F47C31 		and	r1, r1, #258048
+ 107 00d6 0B43     		orrs	r3, r3, r1
+ 108 00d8 4FEA8C11 		lsl	r1, ip, #6
+ 109 00dc 01F47C61 		and	r1, r1, #4032
+ 110 00e0 0B43     		orrs	r3, r3, r1
+ 111 00e2 00F03F00 		and	r0, r0, #63
+ 112 00e6 0343     		orrs	r3, r3, r0
+ 113 00e8 B3F5803F 		cmp	r3, #65536
+ 114 00ec 21D3     		bcc	.L20
+ 115 00ee B3F5881F 		cmp	r3, #1114112
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 3
+
+
+ 116 00f2 20D2     		bcs	.L21
+ 117 00f4 0423     		movs	r3, #4
+ 118 00f6 1360     		str	r3, [r2]
+ 119 00f8 0120     		movs	r0, #1
+ 120 00fa 17E0     		b	.L1
+ 121              	.L5:
+ 122 00fc 4FF0FF30 		mov	r0, #-1
+ 123 0100 7047     		bx	lr
+ 124              	.L6:
+ 125 0102 0020     		movs	r0, #0
+ 126 0104 7047     		bx	lr
+ 127              	.L7:
+ 128 0106 0020     		movs	r0, #0
+ 129 0108 7047     		bx	lr
+ 130              	.L8:
+ 131 010a 0020     		movs	r0, #0
+ 132 010c 7047     		bx	lr
+ 133              	.L9:
+ 134 010e 0020     		movs	r0, #0
+ 135 0110 7047     		bx	lr
+ 136              	.L10:
+ 137 0112 0020     		movs	r0, #0
+ 138 0114 7047     		bx	lr
+ 139              	.L11:
+ 140 0116 0020     		movs	r0, #0
+ 141 0118 7047     		bx	lr
+ 142              	.L12:
+ 143 011a 0020     		movs	r0, #0
+ 144 011c 7047     		bx	lr
+ 145              	.L13:
+ 146 011e 0020     		movs	r0, #0
+ 147 0120 7047     		bx	lr
+ 148              	.L16:
+ 149 0122 0020     		movs	r0, #0
+ 150 0124 7047     		bx	lr
+ 151              	.L17:
+ 152 0126 0020     		movs	r0, #0
+ 153 0128 7047     		bx	lr
+ 154              	.L18:
+ 155 012a 0020     		movs	r0, #0
+ 156              	.L1:
+ 157 012c 00BD     		pop	{pc}
+ 158              	.L19:
+ 159 012e 0020     		movs	r0, #0
+ 160 0130 FCE7     		b	.L1
+ 161              	.L20:
+ 162 0132 0020     		movs	r0, #0
+ 163 0134 FAE7     		b	.L1
+ 164              	.L21:
+ 165 0136 0020     		movs	r0, #0
+ 166 0138 F8E7     		b	.L1
+ 168              		.section	.text.is_valid_gbk_sequence,"ax",%progbits
+ 169              		.align	1
+ 170              		.syntax unified
+ 171              		.thumb
+ 172              		.thumb_func
+ 174              	is_valid_gbk_sequence:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 4
+
+
+ 175              		@ args = 0, pretend = 0, frame = 0
+ 176              		@ frame_needed = 0, uses_anonymous_args = 0
+ 177              		@ link register save eliminated.
+ 178 0000 0123     		movs	r3, #1
+ 179 0002 1360     		str	r3, [r2]
+ 180 0004 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+ 181 0006 802B     		cmp	r3, #128
+ 182 0008 13D9     		bls	.L32
+ 183 000a 7F33     		adds	r3, r3, #127
+ 184 000c DBB2     		uxtb	r3, r3
+ 185 000e 7D2B     		cmp	r3, #125
+ 186 0010 12D8     		bhi	.L33
+ 187 0012 0129     		cmp	r1, #1
+ 188 0014 12D9     		bls	.L34
+ 189 0016 4178     		ldrb	r1, [r0, #1]	@ zero_extendqisi2
+ 190 0018 A1F14003 		sub	r3, r1, #64
+ 191 001c DBB2     		uxtb	r3, r3
+ 192 001e 3E2B     		cmp	r3, #62
+ 193 0020 03D9     		bls	.L31
+ 194 0022 81F08001 		eor	r1, r1, #128
+ 195 0026 7E29     		cmp	r1, #126
+ 196 0028 0AD8     		bhi	.L35
+ 197              	.L31:
+ 198 002a 0223     		movs	r3, #2
+ 199 002c 1360     		str	r3, [r2]
+ 200 002e 0120     		movs	r0, #1
+ 201 0030 7047     		bx	lr
+ 202              	.L32:
+ 203 0032 4FF0FF30 		mov	r0, #-1
+ 204 0036 7047     		bx	lr
+ 205              	.L33:
+ 206 0038 0020     		movs	r0, #0
+ 207 003a 7047     		bx	lr
+ 208              	.L34:
+ 209 003c 0020     		movs	r0, #0
+ 210 003e 7047     		bx	lr
+ 211              	.L35:
+ 212 0040 0020     		movs	r0, #0
+ 213 0042 7047     		bx	lr
+ 215              		.section	.text.get_gbk_char_frequency_score,"ax",%progbits
+ 216              		.align	1
+ 217              		.syntax unified
+ 218              		.thumb
+ 219              		.thumb_func
+ 221              	get_gbk_char_frequency_score:
+ 222              		@ args = 0, pretend = 0, frame = 0
+ 223              		@ frame_needed = 0, uses_anonymous_args = 0
+ 224              		@ link register save eliminated.
+ 225 0000 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+ 226 0002 03F15002 		add	r2, r3, #80
+ 227 0006 D2B2     		uxtb	r2, r2
+ 228 0008 272A     		cmp	r2, #39
+ 229 000a 04D8     		bhi	.L37
+ 230 000c 4278     		ldrb	r2, [r0, #1]	@ zero_extendqisi2
+ 231 000e 5F32     		adds	r2, r2, #95
+ 232 0010 D2B2     		uxtb	r2, r2
+ 233 0012 5D2A     		cmp	r2, #93
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 5
+
+
+ 234 0014 14D9     		bls	.L40
+ 235              	.L37:
+ 236 0016 03F12802 		add	r2, r3, #40
+ 237 001a D2B2     		uxtb	r2, r2
+ 238 001c 1F2A     		cmp	r2, #31
+ 239 001e 04D8     		bhi	.L39
+ 240 0020 4278     		ldrb	r2, [r0, #1]	@ zero_extendqisi2
+ 241 0022 5F32     		adds	r2, r2, #95
+ 242 0024 D2B2     		uxtb	r2, r2
+ 243 0026 5D2A     		cmp	r2, #93
+ 244 0028 0CD9     		bls	.L41
+ 245              	.L39:
+ 246 002a 03F17F02 		add	r2, r3, #127
+ 247 002e D2B2     		uxtb	r2, r2
+ 248 0030 1F2A     		cmp	r2, #31
+ 249 0032 09D9     		bls	.L42
+ 250 0034 5633     		adds	r3, r3, #86
+ 251 0036 DBB2     		uxtb	r3, r3
+ 252 0038 542B     		cmp	r3, #84
+ 253 003a 07D9     		bls	.L43
+ 254 003c 0220     		movs	r0, #2
+ 255 003e 7047     		bx	lr
+ 256              	.L40:
+ 257 0040 0320     		movs	r0, #3
+ 258 0042 7047     		bx	lr
+ 259              	.L41:
+ 260 0044 0320     		movs	r0, #3
+ 261 0046 7047     		bx	lr
+ 262              	.L42:
+ 263 0048 0120     		movs	r0, #1
+ 264 004a 7047     		bx	lr
+ 265              	.L43:
+ 266 004c 0120     		movs	r0, #1
+ 267 004e 7047     		bx	lr
+ 269              		.section	.text.get_utf8_char_frequency_score,"ax",%progbits
+ 270              		.align	1
+ 271              		.syntax unified
+ 272              		.thumb
+ 273              		.thumb_func
+ 275              	get_utf8_char_frequency_score:
+ 276              		@ args = 0, pretend = 0, frame = 0
+ 277              		@ frame_needed = 0, uses_anonymous_args = 0
+ 278              		@ link register save eliminated.
+ 279 0000 0329     		cmp	r1, #3
+ 280 0002 01D0     		beq	.L51
+ 281 0004 0120     		movs	r0, #1
+ 282 0006 7047     		bx	lr
+ 283              	.L51:
+ 284 0008 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+ 285 000a 03F0F002 		and	r2, r3, #240
+ 286 000e E02A     		cmp	r2, #224
+ 287 0010 01D0     		beq	.L52
+ 288 0012 0120     		movs	r0, #1
+ 289 0014 7047     		bx	lr
+ 290              	.L52:
+ 291 0016 1B03     		lsls	r3, r3, #12
+ 292 0018 9BB2     		uxth	r3, r3
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 6
+
+
+ 293 001a 4278     		ldrb	r2, [r0, #1]	@ zero_extendqisi2
+ 294 001c 9201     		lsls	r2, r2, #6
+ 295 001e 02F47C62 		and	r2, r2, #4032
+ 296 0022 1343     		orrs	r3, r3, r2
+ 297 0024 8278     		ldrb	r2, [r0, #2]	@ zero_extendqisi2
+ 298 0026 02F03F02 		and	r2, r2, #63
+ 299 002a 1343     		orrs	r3, r3, r2
+ 300 002c A3F59C42 		sub	r2, r3, #19968
+ 301 0030 B2F5A44F 		cmp	r2, #20992
+ 302 0034 0AD3     		bcc	.L48
+ 303 0036 A3F55052 		sub	r2, r3, #13312
+ 304 003a B2F5CE5F 		cmp	r2, #6592
+ 305 003e 07D3     		bcc	.L49
+ 306 0040 A3F54053 		sub	r3, r3, #12288
+ 307 0044 3F2B     		cmp	r3, #63
+ 308 0046 05D9     		bls	.L50
+ 309 0048 0120     		movs	r0, #1
+ 310 004a 7047     		bx	lr
+ 311              	.L48:
+ 312 004c 0320     		movs	r0, #3
+ 313 004e 7047     		bx	lr
+ 314              	.L49:
+ 315 0050 0220     		movs	r0, #2
+ 316 0052 7047     		bx	lr
+ 317              	.L50:
+ 318 0054 0220     		movs	r0, #2
+ 319 0056 7047     		bx	lr
+ 321              		.section	.text.GUIPROP_FindChar,"ax",%progbits
+ 322              		.align	1
+ 323              		.syntax unified
+ 324              		.thumb
+ 325              		.thumb_func
+ 327              	GUIPROP_FindChar:
+ 328              		@ args = 0, pretend = 0, frame = 0
+ 329              		@ frame_needed = 0, uses_anonymous_args = 0
+ 330              		@ link register save eliminated.
+ 331 0000 00E0     		b	.L54
+ 332              	.L55:
+ 333 0002 8068     		ldr	r0, [r0, #8]
+ 334              	.L54:
+ 335 0004 28B1     		cbz	r0, .L56
+ 336 0006 0388     		ldrh	r3, [r0]
+ 337 0008 8B42     		cmp	r3, r1
+ 338 000a FAD8     		bhi	.L55
+ 339 000c 4388     		ldrh	r3, [r0, #2]
+ 340 000e 8B42     		cmp	r3, r1
+ 341 0010 F7D3     		bcc	.L55
+ 342              	.L56:
+ 343 0012 7047     		bx	lr
+ 345              		.section	.text._GotoY,"ax",%progbits
+ 346              		.align	1
+ 347              		.syntax unified
+ 348              		.thumb
+ 349              		.thumb_func
+ 351              	_GotoY:
+ 352              		@ args = 0, pretend = 0, frame = 0
+ 353              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 7
+
+
+ 354              		@ link register save eliminated.
+ 355 0000 014B     		ldr	r3, .L59
+ 356 0002 D882     		strh	r0, [r3, #22]	@ movhi
+ 357 0004 0020     		movs	r0, #0
+ 358 0006 7047     		bx	lr
+ 359              	.L60:
+ 360              		.align	2
+ 361              	.L59:
+ 362 0008 00000000 		.word	GUI_Context
+ 364              		.section	.text._GotoX,"ax",%progbits
+ 365              		.align	1
+ 366              		.syntax unified
+ 367              		.thumb
+ 368              		.thumb_func
+ 370              	_GotoX:
+ 371              		@ args = 0, pretend = 0, frame = 0
+ 372              		@ frame_needed = 0, uses_anonymous_args = 0
+ 373              		@ link register save eliminated.
+ 374 0000 014B     		ldr	r3, .L62
+ 375 0002 9882     		strh	r0, [r3, #20]	@ movhi
+ 376 0004 0020     		movs	r0, #0
+ 377 0006 7047     		bx	lr
+ 378              	.L63:
+ 379              		.align	2
+ 380              	.L62:
+ 381 0008 00000000 		.word	GUI_Context
+ 383              		.section	.text.DB2SJIS,"ax",%progbits
+ 384              		.align	1
+ 385              		.syntax unified
+ 386              		.thumb
+ 387              		.thumb_func
+ 389              	DB2SJIS:
+ 390              		@ args = 0, pretend = 0, frame = 0
+ 391              		@ frame_needed = 0, uses_anonymous_args = 0
+ 392              		@ link register save eliminated.
+ 393 0000 41EA0020 		orr	r0, r1, r0, lsl #8
+ 394 0004 7047     		bx	lr
+ 396              		.section	.text._GetLineLen_SJIS,"ax",%progbits
+ 397              		.align	1
+ 398              		.syntax unified
+ 399              		.thumb
+ 400              		.thumb_func
+ 402              	_GetLineLen_SJIS:
+ 403              		@ args = 0, pretend = 0, frame = 0
+ 404              		@ frame_needed = 0, uses_anonymous_args = 0
+ 405              		@ link register save eliminated.
+ 406 0000 0346     		mov	r3, r0
+ 407 0002 0020     		movs	r0, #0
+ 408 0004 04E0     		b	.L66
+ 409              	.L71:
+ 410 0006 0130     		adds	r0, r0, #1
+ 411 0008 03F1020C 		add	ip, r3, #2
+ 412              	.L68:
+ 413 000c 0130     		adds	r0, r0, #1
+ 414 000e 6346     		mov	r3, ip
+ 415              	.L66:
+ 416 0010 1A78     		ldrb	r2, [r3]	@ zero_extendqisi2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 8
+
+
+ 417 0012 42B1     		cbz	r2, .L65
+ 418 0014 8842     		cmp	r0, r1
+ 419 0016 06DA     		bge	.L65
+ 420 0018 03F1010C 		add	ip, r3, #1
+ 421 001c 12F0800F 		tst	r2, #128
+ 422 0020 F1D1     		bne	.L71
+ 423 0022 0A2A     		cmp	r2, #10
+ 424 0024 F2D1     		bne	.L68
+ 425              	.L65:
+ 426 0026 7047     		bx	lr
+ 428              		.section	.text._GetCharCode,"ax",%progbits
+ 429              		.align	1
+ 430              		.syntax unified
+ 431              		.thumb
+ 432              		.thumb_func
+ 434              	_GetCharCode:
+ 435              		@ args = 0, pretend = 0, frame = 0
+ 436              		@ frame_needed = 0, uses_anonymous_args = 0
+ 437              		@ link register save eliminated.
+ 438 0000 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 439 0002 7047     		bx	lr
+ 441              		.section	.text._GetCharSize,"ax",%progbits
+ 442              		.align	1
+ 443              		.syntax unified
+ 444              		.thumb
+ 445              		.thumb_func
+ 447              	_GetCharSize:
+ 448              		@ args = 0, pretend = 0, frame = 0
+ 449              		@ frame_needed = 0, uses_anonymous_args = 0
+ 450              		@ link register save eliminated.
+ 451 0000 0120     		movs	r0, #1
+ 452 0002 7047     		bx	lr
+ 454              		.section	.text.LCD_GetXSize,"ax",%progbits
+ 455              		.align	1
+ 456              		.global	LCD_GetXSize
+ 457              		.syntax unified
+ 458              		.thumb
+ 459              		.thumb_func
+ 461              	LCD_GetXSize:
+ 462              		@ args = 0, pretend = 0, frame = 0
+ 463              		@ frame_needed = 0, uses_anonymous_args = 0
+ 464              		@ link register save eliminated.
+ 465 0000 8020     		movs	r0, #128
+ 466 0002 7047     		bx	lr
+ 468              		.section	.text.LCD_GetYSize,"ax",%progbits
+ 469              		.align	1
+ 470              		.global	LCD_GetYSize
+ 471              		.syntax unified
+ 472              		.thumb
+ 473              		.thumb_func
+ 475              	LCD_GetYSize:
+ 476              		@ args = 0, pretend = 0, frame = 0
+ 477              		@ frame_needed = 0, uses_anonymous_args = 0
+ 478              		@ link register save eliminated.
+ 479 0000 4020     		movs	r0, #64
+ 480 0002 7047     		bx	lr
+ 482              		.section	.text.GUI_GetXSize,"ax",%progbits
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 9
+
+
+ 483              		.align	1
+ 484              		.global	GUI_GetXSize
+ 485              		.syntax unified
+ 486              		.thumb
+ 487              		.thumb_func
+ 489              	GUI_GetXSize:
+ 490              		@ args = 0, pretend = 0, frame = 0
+ 491              		@ frame_needed = 0, uses_anonymous_args = 0
+ 492 0000 08B5     		push	{r3, lr}
+ 493 0002 FFF7FEFF 		bl	LCD_GetXSize
+ 494 0006 08BD     		pop	{r3, pc}
+ 496              		.section	.text.GUI_GetYSize,"ax",%progbits
+ 497              		.align	1
+ 498              		.global	GUI_GetYSize
+ 499              		.syntax unified
+ 500              		.thumb
+ 501              		.thumb_func
+ 503              	GUI_GetYSize:
+ 504              		@ args = 0, pretend = 0, frame = 0
+ 505              		@ frame_needed = 0, uses_anonymous_args = 0
+ 506 0000 08B5     		push	{r3, lr}
+ 507 0002 FFF7FEFF 		bl	LCD_GetYSize
+ 508 0006 08BD     		pop	{r3, pc}
+ 510              		.section	.text.LCD_GetRect,"ax",%progbits
+ 511              		.align	1
+ 512              		.global	LCD_GetRect
+ 513              		.syntax unified
+ 514              		.thumb
+ 515              		.thumb_func
+ 517              	LCD_GetRect:
+ 518              		@ args = 0, pretend = 0, frame = 0
+ 519              		@ frame_needed = 0, uses_anonymous_args = 0
+ 520 0000 10B5     		push	{r4, lr}
+ 521 0002 0446     		mov	r4, r0
+ 522 0004 0023     		movs	r3, #0
+ 523 0006 0380     		strh	r3, [r0]	@ movhi
+ 524 0008 4380     		strh	r3, [r0, #2]	@ movhi
+ 525 000a FFF7FEFF 		bl	LCD_GetXSize
+ 526 000e 0138     		subs	r0, r0, #1
+ 527 0010 A080     		strh	r0, [r4, #4]	@ movhi
+ 528 0012 FFF7FEFF 		bl	LCD_GetYSize
+ 529 0016 0138     		subs	r0, r0, #1
+ 530 0018 E080     		strh	r0, [r4, #6]	@ movhi
+ 531 001a 10BD     		pop	{r4, pc}
+ 533              		.section	.text.GUI_Init,"ax",%progbits
+ 534              		.align	1
+ 535              		.global	GUI_Init
+ 536              		.syntax unified
+ 537              		.thumb
+ 538              		.thumb_func
+ 540              	GUI_Init:
+ 541              		@ args = 0, pretend = 0, frame = 0
+ 542              		@ frame_needed = 0, uses_anonymous_args = 0
+ 543 0000 38B5     		push	{r3, r4, r5, lr}
+ 544 0002 0D4B     		ldr	r3, .L84
+ 545 0004 2E22     		movs	r2, #46
+ 546 0006 1A70     		strb	r2, [r3]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 10
+
+
+ 547 0008 0C4C     		ldr	r4, .L84+4
+ 548 000a 0025     		movs	r5, #0
+ 549 000c 2580     		strh	r5, [r4]	@ movhi
+ 550 000e 6580     		strh	r5, [r4, #2]	@ movhi
+ 551 0010 FFF7FEFF 		bl	LCD_GetXSize
+ 552 0014 0138     		subs	r0, r0, #1
+ 553 0016 A080     		strh	r0, [r4, #4]	@ movhi
+ 554 0018 FFF7FEFF 		bl	LCD_GetYSize
+ 555 001c 0138     		subs	r0, r0, #1
+ 556 001e E080     		strh	r0, [r4, #6]	@ movhi
+ 557 0020 A582     		strh	r5, [r4, #20]	@ movhi
+ 558 0022 E582     		strh	r5, [r4, #22]	@ movhi
+ 559 0024 064B     		ldr	r3, .L84+8
+ 560 0026 2361     		str	r3, [r4, #16]
+ 561 0028 0123     		movs	r3, #1
+ 562 002a 6372     		strb	r3, [r4, #9]
+ 563 002c 2377     		strb	r3, [r4, #28]
+ 564 002e FFF7FEFF 		bl	SSD1306_init
+ 565 0032 2846     		mov	r0, r5
+ 566 0034 38BD     		pop	{r3, r4, r5, pc}
+ 567              	.L85:
+ 568 0036 00BF     		.align	2
+ 569              	.L84:
+ 570 0038 00000000 		.word	GUI_DecChar
+ 571 003c 00000000 		.word	GUI_Context
+ 572 0040 00000000 		.word	GUI_Font8_ASCII
+ 574              		.section	.text.GUI_SetFont,"ax",%progbits
+ 575              		.align	1
+ 576              		.global	GUI_SetFont
+ 577              		.syntax unified
+ 578              		.thumb
+ 579              		.thumb_func
+ 581              	GUI_SetFont:
+ 582              		@ args = 0, pretend = 0, frame = 0
+ 583              		@ frame_needed = 0, uses_anonymous_args = 0
+ 584              		@ link register save eliminated.
+ 585 0000 0346     		mov	r3, r0
+ 586 0002 034A     		ldr	r2, .L88
+ 587 0004 1069     		ldr	r0, [r2, #16]
+ 588 0006 1A46     		mov	r2, r3
+ 589 0008 0BB1     		cbz	r3, .L86
+ 590 000a 014B     		ldr	r3, .L88
+ 591 000c 1A61     		str	r2, [r3, #16]
+ 592              	.L86:
+ 593 000e 7047     		bx	lr
+ 594              	.L89:
+ 595              		.align	2
+ 596              	.L88:
+ 597 0010 00000000 		.word	GUI_Context
+ 599              		.section	.text.GUI_GetFont,"ax",%progbits
+ 600              		.align	1
+ 601              		.global	GUI_GetFont
+ 602              		.syntax unified
+ 603              		.thumb
+ 604              		.thumb_func
+ 606              	GUI_GetFont:
+ 607              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 11
+
+
+ 608              		@ frame_needed = 0, uses_anonymous_args = 0
+ 609              		@ link register save eliminated.
+ 610 0000 014B     		ldr	r3, .L91
+ 611 0002 1869     		ldr	r0, [r3, #16]
+ 612 0004 7047     		bx	lr
+ 613              	.L92:
+ 614 0006 00BF     		.align	2
+ 615              	.L91:
+ 616 0008 00000000 		.word	GUI_Context
+ 618              		.section	.text.detect_encoding_comprehensive,"ax",%progbits
+ 619              		.align	1
+ 620              		.global	detect_encoding_comprehensive
+ 621              		.syntax unified
+ 622              		.thumb
+ 623              		.thumb_func
+ 625              	detect_encoding_comprehensive:
+ 626              		@ args = 0, pretend = 0, frame = 32
+ 627              		@ frame_needed = 0, uses_anonymous_args = 0
+ 628 0000 0028     		cmp	r0, #0
+ 629 0002 00F0C280 		beq	.L113
+ 630 0006 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 631 000a 89B0     		sub	sp, sp, #36
+ 632 000c 0546     		mov	r5, r0
+ 633 000e FFF7FEFF 		bl	strlen
+ 634 0012 0746     		mov	r7, r0
+ 635 0014 0028     		cmp	r0, #0
+ 636 0016 00F0BC80 		beq	.L93
+ 637 001a 0023     		movs	r3, #0
+ 638 001c 0293     		str	r3, [sp, #8]
+ 639 001e 0393     		str	r3, [sp, #12]
+ 640 0020 0493     		str	r3, [sp, #16]
+ 641 0022 0593     		str	r3, [sp, #20]
+ 642 0024 0693     		str	r3, [sp, #24]
+ 643 0026 0793     		str	r3, [sp, #28]
+ 644 0028 1C46     		mov	r4, r3
+ 645 002a 9B46     		mov	fp, r3
+ 646 002c 9A46     		mov	r10, r3
+ 647              	.L95:
+ 648 002e BC42     		cmp	r4, r7
+ 649 0030 6BD2     		bcs	.L131
+ 650 0032 05EB0408 		add	r8, r5, r4
+ 651 0036 2B57     		ldrsb	r3, [r5, r4]
+ 652 0038 002B     		cmp	r3, #0
+ 653 003a 04DB     		blt	.L96
+ 654 003c 079B     		ldr	r3, [sp, #28]
+ 655 003e 0133     		adds	r3, r3, #1
+ 656 0040 0793     		str	r3, [sp, #28]
+ 657 0042 0134     		adds	r4, r4, #1
+ 658 0044 F3E7     		b	.L95
+ 659              	.L96:
+ 660 0046 0123     		movs	r3, #1
+ 661 0048 0093     		str	r3, [sp]
+ 662 004a 0193     		str	r3, [sp, #4]
+ 663 004c 3E1B     		subs	r6, r7, r4
+ 664 004e 6A46     		mov	r2, sp
+ 665 0050 3146     		mov	r1, r6
+ 666 0052 4046     		mov	r0, r8
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 12
+
+
+ 667 0054 FFF7FEFF 		bl	is_valid_utf8_sequence
+ 668 0058 8146     		mov	r9, r0
+ 669 005a 01AA     		add	r2, sp, #4
+ 670 005c 3146     		mov	r1, r6
+ 671 005e 4046     		mov	r0, r8
+ 672 0060 FFF7FEFF 		bl	is_valid_gbk_sequence
+ 673 0064 B9F1010F 		cmp	r9, #1
+ 674 0068 0ED0     		beq	.L132
+ 675 006a 0128     		cmp	r0, #1
+ 676 006c 34D0     		beq	.L133
+ 677 006e B9F1000F 		cmp	r9, #0
+ 678 0072 42D1     		bne	.L103
+ 679 0074 0028     		cmp	r0, #0
+ 680 0076 3BD1     		bne	.L104
+ 681 0078 059B     		ldr	r3, [sp, #20]
+ 682 007a 0133     		adds	r3, r3, #1
+ 683 007c 0593     		str	r3, [sp, #20]
+ 684 007e 069B     		ldr	r3, [sp, #24]
+ 685 0080 0133     		adds	r3, r3, #1
+ 686 0082 0693     		str	r3, [sp, #24]
+ 687 0084 0134     		adds	r4, r4, #1
+ 688 0086 D2E7     		b	.L95
+ 689              	.L132:
+ 690 0088 0128     		cmp	r0, #1
+ 691 008a 08D0     		beq	.L134
+ 692 008c 029B     		ldr	r3, [sp, #8]
+ 693 008e 0133     		adds	r3, r3, #1
+ 694 0090 0293     		str	r3, [sp, #8]
+ 695 0092 5346     		mov	r3, r10
+ 696 0094 0433     		adds	r3, r3, #4
+ 697 0096 9A46     		mov	r10, r3
+ 698 0098 009B     		ldr	r3, [sp]
+ 699 009a 1C44     		add	r4, r4, r3
+ 700 009c C7E7     		b	.L95
+ 701              	.L134:
+ 702 009e 049B     		ldr	r3, [sp, #16]
+ 703 00a0 0133     		adds	r3, r3, #1
+ 704 00a2 0493     		str	r3, [sp, #16]
+ 705 00a4 009E     		ldr	r6, [sp]
+ 706 00a6 3146     		mov	r1, r6
+ 707 00a8 4046     		mov	r0, r8
+ 708 00aa FFF7FEFF 		bl	get_utf8_char_frequency_score
+ 709 00ae 8146     		mov	r9, r0
+ 710 00b0 4046     		mov	r0, r8
+ 711 00b2 FFF7FEFF 		bl	get_gbk_char_frequency_score
+ 712 00b6 5346     		mov	r3, r10
+ 713 00b8 4B44     		add	r3, r3, r9
+ 714 00ba 9A46     		mov	r10, r3
+ 715 00bc 5B46     		mov	r3, fp
+ 716 00be 0344     		add	r3, r3, r0
+ 717 00c0 9B46     		mov	fp, r3
+ 718 00c2 032E     		cmp	r6, #3
+ 719 00c4 01D0     		beq	.L135
+ 720              	.L100:
+ 721 00c6 3444     		add	r4, r4, r6
+ 722 00c8 B1E7     		b	.L95
+ 723              	.L135:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 13
+
+
+ 724 00ca 019B     		ldr	r3, [sp, #4]
+ 725 00cc 022B     		cmp	r3, #2
+ 726 00ce FAD1     		bne	.L100
+ 727 00d0 5346     		mov	r3, r10
+ 728 00d2 0233     		adds	r3, r3, #2
+ 729 00d4 9A46     		mov	r10, r3
+ 730 00d6 F6E7     		b	.L100
+ 731              	.L133:
+ 732 00d8 B9F1010F 		cmp	r9, #1
+ 733 00dc 0DD0     		beq	.L103
+ 734 00de 039B     		ldr	r3, [sp, #12]
+ 735 00e0 0133     		adds	r3, r3, #1
+ 736 00e2 0393     		str	r3, [sp, #12]
+ 737 00e4 5B46     		mov	r3, fp
+ 738 00e6 0433     		adds	r3, r3, #4
+ 739 00e8 9B46     		mov	fp, r3
+ 740 00ea 019B     		ldr	r3, [sp, #4]
+ 741 00ec 1C44     		add	r4, r4, r3
+ 742 00ee 9EE7     		b	.L95
+ 743              	.L104:
+ 744 00f0 059B     		ldr	r3, [sp, #20]
+ 745 00f2 0133     		adds	r3, r3, #1
+ 746 00f4 0593     		str	r3, [sp, #20]
+ 747 00f6 0134     		adds	r4, r4, #1
+ 748 00f8 99E7     		b	.L95
+ 749              	.L103:
+ 750 00fa 20B9     		cbnz	r0, .L105
+ 751 00fc 069B     		ldr	r3, [sp, #24]
+ 752 00fe 0133     		adds	r3, r3, #1
+ 753 0100 0693     		str	r3, [sp, #24]
+ 754 0102 0134     		adds	r4, r4, #1
+ 755 0104 93E7     		b	.L95
+ 756              	.L105:
+ 757 0106 0134     		adds	r4, r4, #1
+ 758 0108 91E7     		b	.L95
+ 759              	.L131:
+ 760 010a 029A     		ldr	r2, [sp, #8]
+ 761 010c 0399     		ldr	r1, [sp, #12]
+ 762 010e 5018     		adds	r0, r2, r1
+ 763 0110 049B     		ldr	r3, [sp, #16]
+ 764 0112 C018     		adds	r0, r0, r3
+ 765 0114 3DD0     		beq	.L93
+ 766 0116 002A     		cmp	r2, #0
+ 767 0118 03DD     		ble	.L107
+ 768 011a 069D     		ldr	r5, [sp, #24]
+ 769 011c 059C     		ldr	r4, [sp, #20]
+ 770 011e A542     		cmp	r5, r4
+ 771 0120 36DC     		bgt	.L115
+ 772              	.L107:
+ 773 0122 0029     		cmp	r1, #0
+ 774 0124 03DD     		ble	.L108
+ 775 0126 059D     		ldr	r5, [sp, #20]
+ 776 0128 069C     		ldr	r4, [sp, #24]
+ 777 012a A542     		cmp	r5, r4
+ 778 012c 34DC     		bgt	.L116
+ 779              	.L108:
+ 780 012e 002B     		cmp	r3, #0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 14
+
+
+ 781 0130 08DD     		ble	.L109
+ 782 0132 3AB9     		cbnz	r2, .L109
+ 783 0134 31B9     		cbnz	r1, .L109
+ 784 0136 DA45     		cmp	r10, fp
+ 785 0138 30DC     		bgt	.L117
+ 786 013a 01DB     		blt	.L136
+ 787 013c 0120     		movs	r0, #1
+ 788 013e 28E0     		b	.L93
+ 789              	.L136:
+ 790 0140 0220     		movs	r0, #2
+ 791 0142 26E0     		b	.L93
+ 792              	.L109:
+ 793 0144 002A     		cmp	r2, #0
+ 794 0146 17DD     		ble	.L110
+ 795 0148 0029     		cmp	r1, #0
+ 796 014a 15DD     		ble	.L110
+ 797 014c 1B4C     		ldr	r4, .L137
+ 798 014e 84FB0034 		smull	r3, r4, r4, r0
+ 799 0152 C317     		asrs	r3, r0, #31
+ 800 0154 C3EB6403 		rsb	r3, r3, r4, asr #1
+ 801 0158 9A42     		cmp	r2, r3
+ 802 015a 01DD     		ble	.L111
+ 803 015c 9942     		cmp	r1, r3
+ 804 015e 1FDC     		bgt	.L119
+ 805              	.L111:
+ 806 0160 B2EB410F 		cmp	r2, r1, lsl #1
+ 807 0164 1EDC     		bgt	.L120
+ 808 0166 B1EB420F 		cmp	r1, r2, lsl #1
+ 809 016a 1DDC     		bgt	.L121
+ 810 016c DA45     		cmp	r10, fp
+ 811 016e 01DD     		ble	.L122
+ 812 0170 0120     		movs	r0, #1
+ 813 0172 0EE0     		b	.L93
+ 814              	.L122:
+ 815 0174 0220     		movs	r0, #2
+ 816 0176 0CE0     		b	.L93
+ 817              	.L110:
+ 818 0178 002A     		cmp	r2, #0
+ 819 017a 17DC     		bgt	.L123
+ 820 017c 0029     		cmp	r1, #0
+ 821 017e 17DC     		bgt	.L124
+ 822 0180 DA45     		cmp	r10, fp
+ 823 0182 17DC     		bgt	.L125
+ 824 0184 18DB     		blt	.L126
+ 825 0186 0120     		movs	r0, #1
+ 826 0188 03E0     		b	.L93
+ 827              	.L113:
+ 828 018a 4FF0FF30 		mov	r0, #-1
+ 829 018e 7047     		bx	lr
+ 830              	.L115:
+ 831 0190 0120     		movs	r0, #1
+ 832              	.L93:
+ 833 0192 09B0     		add	sp, sp, #36
+ 834              		@ sp needed
+ 835 0194 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 836              	.L116:
+ 837 0198 0220     		movs	r0, #2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 15
+
+
+ 838 019a FAE7     		b	.L93
+ 839              	.L117:
+ 840 019c 0120     		movs	r0, #1
+ 841 019e F8E7     		b	.L93
+ 842              	.L119:
+ 843 01a0 0320     		movs	r0, #3
+ 844 01a2 F6E7     		b	.L93
+ 845              	.L120:
+ 846 01a4 0120     		movs	r0, #1
+ 847 01a6 F4E7     		b	.L93
+ 848              	.L121:
+ 849 01a8 0220     		movs	r0, #2
+ 850 01aa F2E7     		b	.L93
+ 851              	.L123:
+ 852 01ac 0120     		movs	r0, #1
+ 853 01ae F0E7     		b	.L93
+ 854              	.L124:
+ 855 01b0 0220     		movs	r0, #2
+ 856 01b2 EEE7     		b	.L93
+ 857              	.L125:
+ 858 01b4 0120     		movs	r0, #1
+ 859 01b6 ECE7     		b	.L93
+ 860              	.L126:
+ 861 01b8 0220     		movs	r0, #2
+ 862 01ba EAE7     		b	.L93
+ 863              	.L138:
+ 864              		.align	2
+ 865              	.L137:
+ 866 01bc 67666666 		.word	1717986919
+ 868              		.section	.text.detect_encoding_by_sequence,"ax",%progbits
+ 869              		.align	1
+ 870              		.global	detect_encoding_by_sequence
+ 871              		.syntax unified
+ 872              		.thumb
+ 873              		.thumb_func
+ 875              	detect_encoding_by_sequence:
+ 876              		@ args = 0, pretend = 0, frame = 0
+ 877              		@ frame_needed = 0, uses_anonymous_args = 0
+ 878 0000 08B5     		push	{r3, lr}
+ 879 0002 FFF7FEFF 		bl	detect_encoding_comprehensive
+ 880 0006 08BD     		pop	{r3, pc}
+ 882              		.section	.text.DrawBitLine1BPP,"ax",%progbits
+ 883              		.align	1
+ 884              		.global	DrawBitLine1BPP
+ 885              		.syntax unified
+ 886              		.thumb
+ 887              		.thumb_func
+ 889              	DrawBitLine1BPP:
+ 890              		@ args = 4, pretend = 0, frame = 0
+ 891              		@ frame_needed = 0, uses_anonymous_args = 0
+ 892 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 893 0004 0546     		mov	r5, r0
+ 894 0006 0F46     		mov	r7, r1
+ 895 0008 9046     		mov	r8, r2
+ 896 000a 069C     		ldr	r4, [sp, #24]
+ 897 000c 1678     		ldrb	r6, [r2]	@ zero_extendqisi2
+ 898 000e 03F00703 		and	r3, r3, #7
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 16
+
+
+ 899 0012 042B     		cmp	r3, #4
+ 900 0014 33D0     		beq	.L142
+ 901 0016 06DC     		bgt	.L143
+ 902 0018 022B     		cmp	r3, #2
+ 903 001a 18D0     		beq	.L144
+ 904 001c 032B     		cmp	r3, #3
+ 905 001e 22D0     		beq	.L145
+ 906 0020 012B     		cmp	r3, #1
+ 907 0022 70D0     		beq	.L146
+ 908 0024 61E0     		b	.L147
+ 909              	.L143:
+ 910 0026 062B     		cmp	r3, #6
+ 911 0028 41D0     		beq	.L148
+ 912 002a 072B     		cmp	r3, #7
+ 913 002c 4BD0     		beq	.L149
+ 914 002e 052B     		cmp	r3, #5
+ 915 0030 31D0     		beq	.L150
+ 916 0032 5AE0     		b	.L147
+ 917              	.L169:
+ 918 0034 4B4B     		ldr	r3, .L170
+ 919 0036 1A7F     		ldrb	r2, [r3, #28]	@ zero_extendqisi2
+ 920 0038 61E0     		b	.L152
+ 921              	.L154:
+ 922 003a 4A4B     		ldr	r3, .L170
+ 923 003c 1A7F     		ldrb	r2, [r3, #28]	@ zero_extendqisi2
+ 924 003e 013A     		subs	r2, r2, #1
+ 925 0040 18BF     		it	ne
+ 926 0042 0122     		movne	r2, #1
+ 927              	.L155:
+ 928 0044 FFF7FEFF 		bl	SSD1306_DrawPixel
+ 929 0048 013C     		subs	r4, r4, #1
+ 930 004a 00F08980 		beq	.L141
+ 931              	.L144:
+ 932 004e A81C     		adds	r0, r5, #2
+ 933 0050 80B2     		uxth	r0, r0
+ 934 0052 B9B2     		uxth	r1, r7
+ 935 0054 16F0200F 		tst	r6, #32
+ 936 0058 5ED0     		beq	.L156
+ 937 005a 424B     		ldr	r3, .L170
+ 938 005c 1A7F     		ldrb	r2, [r3, #28]	@ zero_extendqisi2
+ 939              	.L157:
+ 940 005e FFF7FEFF 		bl	SSD1306_DrawPixel
+ 941 0062 013C     		subs	r4, r4, #1
+ 942 0064 7CD0     		beq	.L141
+ 943              	.L145:
+ 944 0066 E81C     		adds	r0, r5, #3
+ 945 0068 80B2     		uxth	r0, r0
+ 946 006a B9B2     		uxth	r1, r7
+ 947 006c 16F0100F 		tst	r6, #16
+ 948 0070 58D0     		beq	.L158
+ 949 0072 3C4B     		ldr	r3, .L170
+ 950 0074 1A7F     		ldrb	r2, [r3, #28]	@ zero_extendqisi2
+ 951              	.L159:
+ 952 0076 FFF7FEFF 		bl	SSD1306_DrawPixel
+ 953 007a 013C     		subs	r4, r4, #1
+ 954 007c 70D0     		beq	.L141
+ 955              	.L142:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 17
+
+
+ 956 007e 281D     		adds	r0, r5, #4
+ 957 0080 80B2     		uxth	r0, r0
+ 958 0082 B9B2     		uxth	r1, r7
+ 959 0084 16F0080F 		tst	r6, #8
+ 960 0088 52D0     		beq	.L160
+ 961 008a 364B     		ldr	r3, .L170
+ 962 008c 1A7F     		ldrb	r2, [r3, #28]	@ zero_extendqisi2
+ 963              	.L161:
+ 964 008e FFF7FEFF 		bl	SSD1306_DrawPixel
+ 965 0092 013C     		subs	r4, r4, #1
+ 966 0094 64D0     		beq	.L141
+ 967              	.L150:
+ 968 0096 681D     		adds	r0, r5, #5
+ 969 0098 80B2     		uxth	r0, r0
+ 970 009a B9B2     		uxth	r1, r7
+ 971 009c 16F0040F 		tst	r6, #4
+ 972 00a0 4CD0     		beq	.L162
+ 973 00a2 304B     		ldr	r3, .L170
+ 974 00a4 1A7F     		ldrb	r2, [r3, #28]	@ zero_extendqisi2
+ 975              	.L163:
+ 976 00a6 FFF7FEFF 		bl	SSD1306_DrawPixel
+ 977 00aa 013C     		subs	r4, r4, #1
+ 978 00ac 58D0     		beq	.L141
+ 979              	.L148:
+ 980 00ae A81D     		adds	r0, r5, #6
+ 981 00b0 80B2     		uxth	r0, r0
+ 982 00b2 B9B2     		uxth	r1, r7
+ 983 00b4 16F0020F 		tst	r6, #2
+ 984 00b8 46D0     		beq	.L164
+ 985 00ba 2A4B     		ldr	r3, .L170
+ 986 00bc 1A7F     		ldrb	r2, [r3, #28]	@ zero_extendqisi2
+ 987              	.L165:
+ 988 00be FFF7FEFF 		bl	SSD1306_DrawPixel
+ 989 00c2 013C     		subs	r4, r4, #1
+ 990 00c4 4CD0     		beq	.L141
+ 991              	.L149:
+ 992 00c6 E81D     		adds	r0, r5, #7
+ 993 00c8 80B2     		uxth	r0, r0
+ 994 00ca B9B2     		uxth	r1, r7
+ 995 00cc 16F0010F 		tst	r6, #1
+ 996 00d0 40D0     		beq	.L166
+ 997 00d2 244B     		ldr	r3, .L170
+ 998 00d4 1A7F     		ldrb	r2, [r3, #28]	@ zero_extendqisi2
+ 999              	.L167:
+ 1000 00d6 FFF7FEFF 		bl	SSD1306_DrawPixel
+ 1001 00da 013C     		subs	r4, r4, #1
+ 1002 00dc 40D0     		beq	.L141
+ 1003 00de 0835     		adds	r5, r5, #8
+ 1004 00e0 4346     		mov	r3, r8
+ 1005 00e2 98F80160 		ldrb	r6, [r8, #1]	@ zero_extendqisi2
+ 1006 00e6 0133     		adds	r3, r3, #1
+ 1007 00e8 9846     		mov	r8, r3
+ 1008              	.L147:
+ 1009 00ea A8B2     		uxth	r0, r5
+ 1010 00ec B9B2     		uxth	r1, r7
+ 1011 00ee 16F0800F 		tst	r6, #128
+ 1012 00f2 9FD1     		bne	.L169
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 18
+
+
+ 1013 00f4 1B4B     		ldr	r3, .L170
+ 1014 00f6 1A7F     		ldrb	r2, [r3, #28]	@ zero_extendqisi2
+ 1015 00f8 013A     		subs	r2, r2, #1
+ 1016 00fa 18BF     		it	ne
+ 1017 00fc 0122     		movne	r2, #1
+ 1018              	.L152:
+ 1019 00fe FFF7FEFF 		bl	SSD1306_DrawPixel
+ 1020 0102 013C     		subs	r4, r4, #1
+ 1021 0104 2CD0     		beq	.L141
+ 1022              	.L146:
+ 1023 0106 681C     		adds	r0, r5, #1
+ 1024 0108 80B2     		uxth	r0, r0
+ 1025 010a B9B2     		uxth	r1, r7
+ 1026 010c 16F0400F 		tst	r6, #64
+ 1027 0110 93D0     		beq	.L154
+ 1028 0112 144B     		ldr	r3, .L170
+ 1029 0114 1A7F     		ldrb	r2, [r3, #28]	@ zero_extendqisi2
+ 1030 0116 95E7     		b	.L155
+ 1031              	.L156:
+ 1032 0118 124B     		ldr	r3, .L170
+ 1033 011a 1A7F     		ldrb	r2, [r3, #28]	@ zero_extendqisi2
+ 1034 011c 013A     		subs	r2, r2, #1
+ 1035 011e 18BF     		it	ne
+ 1036 0120 0122     		movne	r2, #1
+ 1037 0122 9CE7     		b	.L157
+ 1038              	.L158:
+ 1039 0124 0F4B     		ldr	r3, .L170
+ 1040 0126 1A7F     		ldrb	r2, [r3, #28]	@ zero_extendqisi2
+ 1041 0128 013A     		subs	r2, r2, #1
+ 1042 012a 18BF     		it	ne
+ 1043 012c 0122     		movne	r2, #1
+ 1044 012e A2E7     		b	.L159
+ 1045              	.L160:
+ 1046 0130 0C4B     		ldr	r3, .L170
+ 1047 0132 1A7F     		ldrb	r2, [r3, #28]	@ zero_extendqisi2
+ 1048 0134 013A     		subs	r2, r2, #1
+ 1049 0136 18BF     		it	ne
+ 1050 0138 0122     		movne	r2, #1
+ 1051 013a A8E7     		b	.L161
+ 1052              	.L162:
+ 1053 013c 094B     		ldr	r3, .L170
+ 1054 013e 1A7F     		ldrb	r2, [r3, #28]	@ zero_extendqisi2
+ 1055 0140 013A     		subs	r2, r2, #1
+ 1056 0142 18BF     		it	ne
+ 1057 0144 0122     		movne	r2, #1
+ 1058 0146 AEE7     		b	.L163
+ 1059              	.L164:
+ 1060 0148 064B     		ldr	r3, .L170
+ 1061 014a 1A7F     		ldrb	r2, [r3, #28]	@ zero_extendqisi2
+ 1062 014c 013A     		subs	r2, r2, #1
+ 1063 014e 18BF     		it	ne
+ 1064 0150 0122     		movne	r2, #1
+ 1065 0152 B4E7     		b	.L165
+ 1066              	.L166:
+ 1067 0154 034B     		ldr	r3, .L170
+ 1068 0156 1A7F     		ldrb	r2, [r3, #28]	@ zero_extendqisi2
+ 1069 0158 013A     		subs	r2, r2, #1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 19
+
+
+ 1070 015a 18BF     		it	ne
+ 1071 015c 0122     		movne	r2, #1
+ 1072 015e BAE7     		b	.L167
+ 1073              	.L141:
+ 1074 0160 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 1075              	.L171:
+ 1076              		.align	2
+ 1077              	.L170:
+ 1078 0164 00000000 		.word	GUI_Context
+ 1080              		.section	.text.LCD_L0_DrawBitmap1BPP,"ax",%progbits
+ 1081              		.align	1
+ 1082              		.global	LCD_L0_DrawBitmap1BPP
+ 1083              		.syntax unified
+ 1084              		.thumb
+ 1085              		.thumb_func
+ 1087              	LCD_L0_DrawBitmap1BPP:
+ 1088              		@ args = 12, pretend = 0, frame = 0
+ 1089              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1090 0000 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 1091 0004 83B0     		sub	sp, sp, #12
+ 1092 0006 8146     		mov	r9, r0
+ 1093 0008 8846     		mov	r8, r1
+ 1094 000a 1746     		mov	r7, r2
+ 1095 000c 1E46     		mov	r6, r3
+ 1096 000e DDF830B0 		ldr	fp, [sp, #48]
+ 1097 0012 0D9D     		ldr	r5, [sp, #52]
+ 1098 0014 DDF838A0 		ldr	r10, [sp, #56]
+ 1099 0018 0024     		movs	r4, #0
+ 1100 001a 09E0     		b	.L173
+ 1101              	.L174:
+ 1102 001c 0097     		str	r7, [sp]
+ 1103 001e 5346     		mov	r3, r10
+ 1104 0020 2A46     		mov	r2, r5
+ 1105 0022 04EB0801 		add	r1, r4, r8
+ 1106 0026 4846     		mov	r0, r9
+ 1107 0028 FFF7FEFF 		bl	DrawBitLine1BPP
+ 1108 002c 5D44     		add	r5, r5, fp
+ 1109 002e 0134     		adds	r4, r4, #1
+ 1110              	.L173:
+ 1111 0030 B442     		cmp	r4, r6
+ 1112 0032 F3DB     		blt	.L174
+ 1113 0034 03B0     		add	sp, sp, #12
+ 1114              		@ sp needed
+ 1115 0036 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 1117              		.section	.text.LCD_DrawBitmap1BPP,"ax",%progbits
+ 1118              		.align	1
+ 1119              		.global	LCD_DrawBitmap1BPP
+ 1120              		.syntax unified
+ 1121              		.thumb
+ 1122              		.thumb_func
+ 1124              	LCD_DrawBitmap1BPP:
+ 1125              		@ args = 8, pretend = 0, frame = 0
+ 1126              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1127 0000 70B5     		push	{r4, r5, r6, lr}
+ 1128 0002 84B0     		sub	sp, sp, #16
+ 1129 0004 01EB030C 		add	ip, r1, r3
+ 1130 0008 0CF1FF3C 		add	ip, ip, #-1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 20
+
+
+ 1131 000c 8418     		adds	r4, r0, r2
+ 1132 000e 013C     		subs	r4, r4, #1
+ 1133 0010 2646     		mov	r6, r4
+ 1134 0012 234C     		ldr	r4, .L184
+ 1135 0014 B4F90240 		ldrsh	r4, [r4, #2]
+ 1136 0018 A4EB010E 		sub	lr, r4, r1
+ 1137 001c BEF1000F 		cmp	lr, #0
+ 1138 0020 09DD     		ble	.L177
+ 1139 0022 A3EB0E03 		sub	r3, r3, lr
+ 1140 0026 002B     		cmp	r3, #0
+ 1141 0028 36DD     		ble	.L176
+ 1142 002a 0999     		ldr	r1, [sp, #36]
+ 1143 002c 089D     		ldr	r5, [sp, #32]
+ 1144 002e 05FB0E11 		mla	r1, r5, lr, r1
+ 1145 0032 0991     		str	r1, [sp, #36]
+ 1146 0034 2146     		mov	r1, r4
+ 1147              	.L177:
+ 1148 0036 1A4C     		ldr	r4, .L184
+ 1149 0038 B4F90640 		ldrsh	r4, [r4, #6]
+ 1150 003c ACEB040C 		sub	ip, ip, r4
+ 1151 0040 BCF1000F 		cmp	ip, #0
+ 1152 0044 03DD     		ble	.L179
+ 1153 0046 A3EB0C03 		sub	r3, r3, ip
+ 1154 004a 002B     		cmp	r3, #0
+ 1155 004c 24DD     		ble	.L176
+ 1156              	.L179:
+ 1157 004e 144C     		ldr	r4, .L184
+ 1158 0050 B4F90440 		ldrsh	r4, [r4, #4]
+ 1159 0054 A6EB040C 		sub	ip, r6, r4
+ 1160 0058 BCF1000F 		cmp	ip, #0
+ 1161 005c 01DD     		ble	.L180
+ 1162 005e A2EB0C02 		sub	r2, r2, ip
+ 1163              	.L180:
+ 1164 0062 0F4C     		ldr	r4, .L184
+ 1165 0064 B4F900C0 		ldrsh	ip, [r4]
+ 1166 0068 8445     		cmp	ip, r0
+ 1167 006a 17DD     		ble	.L182
+ 1168 006c ACEB000C 		sub	ip, ip, r0
+ 1169 0070 A2EB0C02 		sub	r2, r2, ip
+ 1170 0074 099C     		ldr	r4, [sp, #36]
+ 1171 0076 04EBEC04 		add	r4, r4, ip, asr #3
+ 1172 007a 0994     		str	r4, [sp, #36]
+ 1173 007c 2CF00704 		bic	r4, ip, #7
+ 1174 0080 2044     		add	r0, r0, r4
+ 1175 0082 0CF00704 		and	r4, ip, #7
+ 1176              	.L181:
+ 1177 0086 002A     		cmp	r2, #0
+ 1178 0088 06DD     		ble	.L176
+ 1179 008a 0294     		str	r4, [sp, #8]
+ 1180 008c 099C     		ldr	r4, [sp, #36]
+ 1181 008e 0194     		str	r4, [sp, #4]
+ 1182 0090 089C     		ldr	r4, [sp, #32]
+ 1183 0092 0094     		str	r4, [sp]
+ 1184 0094 FFF7FEFF 		bl	LCD_L0_DrawBitmap1BPP
+ 1185              	.L176:
+ 1186 0098 04B0     		add	sp, sp, #16
+ 1187              		@ sp needed
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 21
+
+
+ 1188 009a 70BD     		pop	{r4, r5, r6, pc}
+ 1189              	.L182:
+ 1190 009c 0024     		movs	r4, #0
+ 1191 009e F2E7     		b	.L181
+ 1192              	.L185:
+ 1193              		.align	2
+ 1194              	.L184:
+ 1195 00a0 00000000 		.word	GUI_Context
+ 1197              		.section	.text.GUIPROP_DispChar,"ax",%progbits
+ 1198              		.align	1
+ 1199              		.global	GUIPROP_DispChar
+ 1200              		.syntax unified
+ 1201              		.thumb
+ 1202              		.thumb_func
+ 1204              	GUIPROP_DispChar:
+ 1205              		@ args = 0, pretend = 0, frame = 0
+ 1206              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1207 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 1208 0002 83B0     		sub	sp, sp, #12
+ 1209 0004 0546     		mov	r5, r0
+ 1210 0006 214B     		ldr	r3, .L191
+ 1211 0008 1C69     		ldr	r4, [r3, #16]
+ 1212 000a 0146     		mov	r1, r0
+ 1213 000c A069     		ldr	r0, [r4, #24]
+ 1214 000e FFF7FEFF 		bl	GUIPROP_FindChar
+ 1215 0012 18B3     		cbz	r0, .L186
+ 1216 0014 4268     		ldr	r2, [r0, #4]
+ 1217 0016 1646     		mov	r6, r2
+ 1218 0018 0388     		ldrh	r3, [r0]
+ 1219 001a EB1A     		subs	r3, r5, r3
+ 1220 001c 1F46     		mov	r7, r3
+ 1221 001e 02EBC305 		add	r5, r2, r3, lsl #3
+ 1222 0022 A978     		ldrb	r1, [r5, #2]	@ zero_extendqisi2
+ 1223 0024 12F83320 		ldrb	r2, [r2, r3, lsl #3]	@ zero_extendqisi2
+ 1224 0028 237D     		ldrb	r3, [r4, #20]	@ zero_extendqisi2
+ 1225 002a 6868     		ldr	r0, [r5, #4]
+ 1226 002c 0190     		str	r0, [sp, #4]
+ 1227 002e 0091     		str	r1, [sp]
+ 1228 0030 1649     		ldr	r1, .L191
+ 1229 0032 0846     		mov	r0, r1
+ 1230 0034 B1F91610 		ldrsh	r1, [r1, #22]
+ 1231 0038 0446     		mov	r4, r0
+ 1232 003a B0F91400 		ldrsh	r0, [r0, #20]
+ 1233 003e FFF7FEFF 		bl	LCD_DrawBitmap1BPP
+ 1234 0042 2269     		ldr	r2, [r4, #16]
+ 1235 0044 537D     		ldrb	r3, [r2, #21]	@ zero_extendqisi2
+ 1236 0046 117D     		ldrb	r1, [r2, #20]	@ zero_extendqisi2
+ 1237 0048 8B42     		cmp	r3, r1
+ 1238 004a 09D8     		bhi	.L190
+ 1239              	.L188:
+ 1240 004c 0F4B     		ldr	r3, .L191
+ 1241 004e 9A8A     		ldrh	r2, [r3, #20]
+ 1242 0050 6878     		ldrb	r0, [r5, #1]	@ zero_extendqisi2
+ 1243 0052 1969     		ldr	r1, [r3, #16]
+ 1244 0054 897D     		ldrb	r1, [r1, #22]	@ zero_extendqisi2
+ 1245 0056 00FB0122 		mla	r2, r0, r1, r2
+ 1246 005a 9A82     		strh	r2, [r3, #20]	@ movhi
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 22
+
+
+ 1247              	.L186:
+ 1248 005c 03B0     		add	sp, sp, #12
+ 1249              		@ sp needed
+ 1250 005e F0BD     		pop	{r4, r5, r6, r7, pc}
+ 1251              	.L190:
+ 1252 0060 B4F91400 		ldrsh	r0, [r4, #20]
+ 1253 0064 80B2     		uxth	r0, r0
+ 1254 0066 B4F816C0 		ldrh	ip, [r4, #22]
+ 1255 006a 16F83720 		ldrb	r2, [r6, r7, lsl #3]	@ zero_extendqisi2
+ 1256 006e 247F     		ldrb	r4, [r4, #28]	@ zero_extendqisi2
+ 1257 0070 6344     		add	r3, r3, ip
+ 1258 0072 0244     		add	r2, r2, r0
+ 1259 0074 6144     		add	r1, r1, ip
+ 1260 0076 013C     		subs	r4, r4, #1
+ 1261 0078 18BF     		it	ne
+ 1262 007a 0124     		movne	r4, #1
+ 1263 007c 0094     		str	r4, [sp]
+ 1264 007e 9BB2     		uxth	r3, r3
+ 1265 0080 92B2     		uxth	r2, r2
+ 1266 0082 89B2     		uxth	r1, r1
+ 1267 0084 FFF7FEFF 		bl	SSD1306_DrawFilledRectangle
+ 1268 0088 E0E7     		b	.L188
+ 1269              	.L192:
+ 1270 008a 00BF     		.align	2
+ 1271              	.L191:
+ 1272 008c 00000000 		.word	GUI_Context
+ 1274              		.section	.text.GUIPROP_GetCharDistX,"ax",%progbits
+ 1275              		.align	1
+ 1276              		.global	GUIPROP_GetCharDistX
+ 1277              		.syntax unified
+ 1278              		.thumb
+ 1279              		.thumb_func
+ 1281              	GUIPROP_GetCharDistX:
+ 1282              		@ args = 0, pretend = 0, frame = 0
+ 1283              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1284 0000 38B5     		push	{r3, r4, r5, lr}
+ 1285 0002 0546     		mov	r5, r0
+ 1286 0004 074B     		ldr	r3, .L197
+ 1287 0006 1C69     		ldr	r4, [r3, #16]
+ 1288 0008 0146     		mov	r1, r0
+ 1289 000a A069     		ldr	r0, [r4, #24]
+ 1290 000c FFF7FEFF 		bl	GUIPROP_FindChar
+ 1291 0010 38B1     		cbz	r0, .L193
+ 1292 0012 4268     		ldr	r2, [r0, #4]
+ 1293 0014 0388     		ldrh	r3, [r0]
+ 1294 0016 E81A     		subs	r0, r5, r3
+ 1295 0018 12F83000 		ldrb	r0, [r2, r0, lsl #3]	@ zero_extendqisi2
+ 1296 001c A37D     		ldrb	r3, [r4, #22]	@ zero_extendqisi2
+ 1297 001e 03FB00F0 		mul	r0, r3, r0
+ 1298              	.L193:
+ 1299 0022 38BD     		pop	{r3, r4, r5, pc}
+ 1300              	.L198:
+ 1301              		.align	2
+ 1302              	.L197:
+ 1303 0024 00000000 		.word	GUI_Context
+ 1305              		.section	.text.GUIPROP_GetFontInfo,"ax",%progbits
+ 1306              		.align	1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 23
+
+
+ 1307              		.global	GUIPROP_GetFontInfo
+ 1308              		.syntax unified
+ 1309              		.thumb
+ 1310              		.thumb_func
+ 1312              	GUIPROP_GetFontInfo:
+ 1313              		@ args = 0, pretend = 0, frame = 0
+ 1314              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1315              		@ link register save eliminated.
+ 1316 0000 0123     		movs	r3, #1
+ 1317 0002 0B80     		strh	r3, [r1]	@ movhi
+ 1318 0004 7047     		bx	lr
+ 1320              		.section	.text.GUIPROP_IsInFont,"ax",%progbits
+ 1321              		.align	1
+ 1322              		.global	GUIPROP_IsInFont
+ 1323              		.syntax unified
+ 1324              		.thumb
+ 1325              		.thumb_func
+ 1327              	GUIPROP_IsInFont:
+ 1328              		@ args = 0, pretend = 0, frame = 0
+ 1329              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1330 0000 08B5     		push	{r3, lr}
+ 1331 0002 8069     		ldr	r0, [r0, #24]
+ 1332 0004 FFF7FEFF 		bl	GUIPROP_FindChar
+ 1333 0008 0038     		subs	r0, r0, #0
+ 1334 000a 18BF     		it	ne
+ 1335 000c 0120     		movne	r0, #1
+ 1336 000e 08BD     		pop	{r3, pc}
+ 1338              		.section	.text.GUI_GetFontDistY,"ax",%progbits
+ 1339              		.align	1
+ 1340              		.global	GUI_GetFontDistY
+ 1341              		.syntax unified
+ 1342              		.thumb
+ 1343              		.thumb_func
+ 1345              	GUI_GetFontDistY:
+ 1346              		@ args = 0, pretend = 0, frame = 0
+ 1347              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1348              		@ link register save eliminated.
+ 1349 0000 014B     		ldr	r3, .L203
+ 1350 0002 1B69     		ldr	r3, [r3, #16]
+ 1351 0004 587D     		ldrb	r0, [r3, #21]	@ zero_extendqisi2
+ 1352 0006 7047     		bx	lr
+ 1353              	.L204:
+ 1354              		.align	2
+ 1355              	.L203:
+ 1356 0008 00000000 		.word	GUI_Context
+ 1358              		.section	.text.GUI_GetCharDistX,"ax",%progbits
+ 1359              		.align	1
+ 1360              		.global	GUI_GetCharDistX
+ 1361              		.syntax unified
+ 1362              		.thumb
+ 1363              		.thumb_func
+ 1365              	GUI_GetCharDistX:
+ 1366              		@ args = 0, pretend = 0, frame = 0
+ 1367              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1368 0000 08B5     		push	{r3, lr}
+ 1369 0002 024B     		ldr	r3, .L207
+ 1370 0004 1B69     		ldr	r3, [r3, #16]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 24
+
+
+ 1371 0006 5B68     		ldr	r3, [r3, #4]
+ 1372 0008 9847     		blx	r3
+ 1373 000a 08BD     		pop	{r3, pc}
+ 1374              	.L208:
+ 1375              		.align	2
+ 1376              	.L207:
+ 1377 000c 00000000 		.word	GUI_Context
+ 1379              		.section	.text._GetLineDistX_SJIS,"ax",%progbits
+ 1380              		.align	1
+ 1381              		.syntax unified
+ 1382              		.thumb
+ 1383              		.thumb_func
+ 1385              	_GetLineDistX_SJIS:
+ 1386              		@ args = 0, pretend = 0, frame = 0
+ 1387              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1388 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 1389 0004 18B1     		cbz	r0, .L217
+ 1390 0006 0C46     		mov	r4, r1
+ 1391 0008 0546     		mov	r5, r0
+ 1392 000a 0026     		movs	r6, #0
+ 1393 000c 0BE0     		b	.L210
+ 1394              	.L217:
+ 1395 000e 0646     		mov	r6, r0
+ 1396              	.L209:
+ 1397 0010 3046     		mov	r0, r6
+ 1398 0012 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 1399              	.L218:
+ 1400 0016 0235     		adds	r5, r5, #2
+ 1401 0018 023C     		subs	r4, r4, #2
+ 1402 001a 3978     		ldrb	r1, [r7]	@ zero_extendqisi2
+ 1403 001c FFF7FEFF 		bl	DB2SJIS
+ 1404 0020 FFF7FEFF 		bl	GUI_GetCharDistX
+ 1405 0024 0644     		add	r6, r6, r0
+ 1406              	.L210:
+ 1407 0026 2878     		ldrb	r0, [r5]	@ zero_extendqisi2
+ 1408 0028 0028     		cmp	r0, #0
+ 1409 002a F1D0     		beq	.L209
+ 1410 002c 002C     		cmp	r4, #0
+ 1411 002e EFDB     		blt	.L209
+ 1412 0030 6F1C     		adds	r7, r5, #1
+ 1413 0032 04F1FF38 		add	r8, r4, #-1
+ 1414 0036 10F0800F 		tst	r0, #128
+ 1415 003a ECD1     		bne	.L218
+ 1416 003c FFF7FEFF 		bl	GUI_GetCharDistX
+ 1417 0040 0644     		add	r6, r6, r0
+ 1418 0042 4446     		mov	r4, r8
+ 1419 0044 3D46     		mov	r5, r7
+ 1420 0046 EEE7     		b	.L210
+ 1422              		.section	.text.GUI_DispNextLine,"ax",%progbits
+ 1423              		.align	1
+ 1424              		.global	GUI_DispNextLine
+ 1425              		.syntax unified
+ 1426              		.thumb
+ 1427              		.thumb_func
+ 1429              	GUI_DispNextLine:
+ 1430              		@ args = 0, pretend = 0, frame = 0
+ 1431              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 25
+
+
+ 1432 0000 08B5     		push	{r3, lr}
+ 1433 0002 FFF7FEFF 		bl	GUI_GetFontDistY
+ 1434 0006 024A     		ldr	r2, .L221
+ 1435 0008 D38A     		ldrh	r3, [r2, #22]
+ 1436 000a 0344     		add	r3, r3, r0
+ 1437 000c D382     		strh	r3, [r2, #22]	@ movhi
+ 1438 000e 08BD     		pop	{r3, pc}
+ 1439              	.L222:
+ 1440              		.align	2
+ 1441              	.L221:
+ 1442 0010 00000000 		.word	GUI_Context
+ 1444              		.section	.text.GL_DispChar,"ax",%progbits
+ 1445              		.align	1
+ 1446              		.global	GL_DispChar
+ 1447              		.syntax unified
+ 1448              		.thumb
+ 1449              		.thumb_func
+ 1451              	GL_DispChar:
+ 1452              		@ args = 0, pretend = 0, frame = 0
+ 1453              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1454 0000 08B5     		push	{r3, lr}
+ 1455 0002 0A28     		cmp	r0, #10
+ 1456 0004 06D0     		beq	.L227
+ 1457 0006 0D28     		cmp	r0, #13
+ 1458 0008 03D0     		beq	.L223
+ 1459 000a 044B     		ldr	r3, .L228
+ 1460 000c 1B69     		ldr	r3, [r3, #16]
+ 1461 000e 1B68     		ldr	r3, [r3]
+ 1462 0010 9847     		blx	r3
+ 1463              	.L223:
+ 1464 0012 08BD     		pop	{r3, pc}
+ 1465              	.L227:
+ 1466 0014 FFF7FEFF 		bl	GUI_DispNextLine
+ 1467 0018 FBE7     		b	.L223
+ 1468              	.L229:
+ 1469 001a 00BF     		.align	2
+ 1470              	.L228:
+ 1471 001c 00000000 		.word	GUI_Context
+ 1473              		.section	.text._DispLine_SJIS,"ax",%progbits
+ 1474              		.align	1
+ 1475              		.syntax unified
+ 1476              		.thumb
+ 1477              		.thumb_func
+ 1479              	_DispLine_SJIS:
+ 1480              		@ args = 0, pretend = 0, frame = 0
+ 1481              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1482 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 1483 0002 0646     		mov	r6, r0
+ 1484 0004 0C46     		mov	r4, r1
+ 1485 0006 06E0     		b	.L231
+ 1486              	.L237:
+ 1487 0008 0236     		adds	r6, r6, #2
+ 1488 000a 023C     		subs	r4, r4, #2
+ 1489 000c 2978     		ldrb	r1, [r5]	@ zero_extendqisi2
+ 1490 000e FFF7FEFF 		bl	DB2SJIS
+ 1491 0012 FFF7FEFF 		bl	GL_DispChar
+ 1492              	.L231:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 26
+
+
+ 1493 0016 671E     		subs	r7, r4, #1
+ 1494 0018 0AD4     		bmi	.L236
+ 1495 001a 3546     		mov	r5, r6
+ 1496 001c 15F8010B 		ldrb	r0, [r5], #1	@ zero_extendqisi2
+ 1497 0020 10F0800F 		tst	r0, #128
+ 1498 0024 F0D1     		bne	.L237
+ 1499 0026 FFF7FEFF 		bl	GL_DispChar
+ 1500 002a 3C46     		mov	r4, r7
+ 1501 002c 2E46     		mov	r6, r5
+ 1502 002e F2E7     		b	.L231
+ 1503              	.L236:
+ 1504 0030 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 1506              		.section	.text._DispLine,"ax",%progbits
+ 1507              		.align	1
+ 1508              		.syntax unified
+ 1509              		.thumb
+ 1510              		.thumb_func
+ 1512              	_DispLine:
+ 1513              		@ args = 0, pretend = 0, frame = 0
+ 1514              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1515 0000 08B5     		push	{r3, lr}
+ 1516 0002 FFF7FEFF 		bl	_DispLine_SJIS
+ 1517 0006 08BD     		pop	{r3, pc}
+ 1519              		.section	.text.GUI_GetYAdjust,"ax",%progbits
+ 1520              		.align	1
+ 1521              		.global	GUI_GetYAdjust
+ 1522              		.syntax unified
+ 1523              		.thumb
+ 1524              		.thumb_func
+ 1526              	GUI_GetYAdjust:
+ 1527              		@ args = 0, pretend = 0, frame = 0
+ 1528              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1529              		@ link register save eliminated.
+ 1530 0000 0D4B     		ldr	r3, .L245
+ 1531 0002 B3F91A30 		ldrsh	r3, [r3, #26]
+ 1532 0006 03F00C03 		and	r3, r3, #12
+ 1533 000a 082B     		cmp	r3, #8
+ 1534 000c 0DD0     		beq	.L241
+ 1535 000e 0C2B     		cmp	r3, #12
+ 1536 0010 06D0     		beq	.L242
+ 1537 0012 042B     		cmp	r3, #4
+ 1538 0014 0ED1     		bne	.L244
+ 1539 0016 084B     		ldr	r3, .L245
+ 1540 0018 1B69     		ldr	r3, [r3, #16]
+ 1541 001a 187D     		ldrb	r0, [r3, #20]	@ zero_extendqisi2
+ 1542 001c 0138     		subs	r0, r0, #1
+ 1543 001e 7047     		bx	lr
+ 1544              	.L242:
+ 1545 0020 054B     		ldr	r3, .L245
+ 1546 0022 1B69     		ldr	r3, [r3, #16]
+ 1547 0024 187D     		ldrb	r0, [r3, #20]	@ zero_extendqisi2
+ 1548 0026 4008     		lsrs	r0, r0, #1
+ 1549 0028 7047     		bx	lr
+ 1550              	.L241:
+ 1551 002a 034B     		ldr	r3, .L245
+ 1552 002c 1B69     		ldr	r3, [r3, #16]
+ 1553 002e 187D     		ldrb	r0, [r3, #20]	@ zero_extendqisi2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 27
+
+
+ 1554 0030 4008     		lsrs	r0, r0, #1
+ 1555 0032 7047     		bx	lr
+ 1556              	.L244:
+ 1557 0034 0020     		movs	r0, #0
+ 1558 0036 7047     		bx	lr
+ 1559              	.L246:
+ 1560              		.align	2
+ 1561              	.L245:
+ 1562 0038 00000000 		.word	GUI_Context
+ 1564              		.section	.text.GUI_GotoY,"ax",%progbits
+ 1565              		.align	1
+ 1566              		.global	GUI_GotoY
+ 1567              		.syntax unified
+ 1568              		.thumb
+ 1569              		.thumb_func
+ 1571              	GUI_GotoY:
+ 1572              		@ args = 0, pretend = 0, frame = 0
+ 1573              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1574 0000 08B5     		push	{r3, lr}
+ 1575 0002 FFF7FEFF 		bl	_GotoY
+ 1576 0006 08BD     		pop	{r3, pc}
+ 1578              		.section	.text.GUI_GotoX,"ax",%progbits
+ 1579              		.align	1
+ 1580              		.global	GUI_GotoX
+ 1581              		.syntax unified
+ 1582              		.thumb
+ 1583              		.thumb_func
+ 1585              	GUI_GotoX:
+ 1586              		@ args = 0, pretend = 0, frame = 0
+ 1587              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1588 0000 08B5     		push	{r3, lr}
+ 1589 0002 FFF7FEFF 		bl	_GotoX
+ 1590 0006 08BD     		pop	{r3, pc}
+ 1592              		.section	.text.GUI_GotoXY,"ax",%progbits
+ 1593              		.align	1
+ 1594              		.global	GUI_GotoXY
+ 1595              		.syntax unified
+ 1596              		.thumb
+ 1597              		.thumb_func
+ 1599              	GUI_GotoXY:
+ 1600              		@ args = 0, pretend = 0, frame = 0
+ 1601              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1602 0000 38B5     		push	{r3, r4, r5, lr}
+ 1603 0002 0D46     		mov	r5, r1
+ 1604 0004 FFF7FEFF 		bl	_GotoX
+ 1605 0008 0446     		mov	r4, r0
+ 1606 000a 2846     		mov	r0, r5
+ 1607 000c FFF7FEFF 		bl	_GotoY
+ 1608 0010 2346     		mov	r3, r4
+ 1609 0012 0343     		orrs	r3, r3, r0
+ 1610 0014 D8B2     		uxtb	r0, r3
+ 1611 0016 38BD     		pop	{r3, r4, r5, pc}
+ 1613              		.section	.text.GUI_ClearRect,"ax",%progbits
+ 1614              		.align	1
+ 1615              		.global	GUI_ClearRect
+ 1616              		.syntax unified
+ 1617              		.thumb
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 28
+
+
+ 1618              		.thumb_func
+ 1620              	GUI_ClearRect:
+ 1621              		@ args = 0, pretend = 0, frame = 0
+ 1622              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1623 0000 00B5     		push	{lr}
+ 1624 0002 83B0     		sub	sp, sp, #12
+ 1625 0004 4FF0000C 		mov	ip, #0
+ 1626 0008 CDF800C0 		str	ip, [sp]
+ 1627 000c 9BB2     		uxth	r3, r3
+ 1628 000e 92B2     		uxth	r2, r2
+ 1629 0010 89B2     		uxth	r1, r1
+ 1630 0012 80B2     		uxth	r0, r0
+ 1631 0014 FFF7FEFF 		bl	SSD1306_DrawFilledRectangle
+ 1632 0018 03B0     		add	sp, sp, #12
+ 1633              		@ sp needed
+ 1634 001a 00BD     		pop	{pc}
+ 1636              		.section	.text.GUI_Clear,"ax",%progbits
+ 1637              		.align	1
+ 1638              		.global	GUI_Clear
+ 1639              		.syntax unified
+ 1640              		.thumb
+ 1641              		.thumb_func
+ 1643              	GUI_Clear:
+ 1644              		@ args = 0, pretend = 0, frame = 0
+ 1645              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1646 0000 10B5     		push	{r4, lr}
+ 1647 0002 0021     		movs	r1, #0
+ 1648 0004 0846     		mov	r0, r1
+ 1649 0006 FFF7FEFF 		bl	GUI_GotoXY
+ 1650 000a FFF7FEFF 		bl	GUI_GetXSize
+ 1651 000e 0446     		mov	r4, r0
+ 1652 0010 FFF7FEFF 		bl	GUI_GetYSize
+ 1653 0014 0346     		mov	r3, r0
+ 1654 0016 2246     		mov	r2, r4
+ 1655 0018 0021     		movs	r1, #0
+ 1656 001a 0846     		mov	r0, r1
+ 1657 001c FFF7FEFF 		bl	GUI_ClearRect
+ 1658 0020 10BD     		pop	{r4, pc}
+ 1660              		.section	.text.GUI_DispCEOL,"ax",%progbits
+ 1661              		.align	1
+ 1662              		.global	GUI_DispCEOL
+ 1663              		.syntax unified
+ 1664              		.thumb
+ 1665              		.thumb_func
+ 1667              	GUI_DispCEOL:
+ 1668              		@ args = 0, pretend = 0, frame = 0
+ 1669              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1670 0000 38B5     		push	{r3, r4, r5, lr}
+ 1671 0002 084D     		ldr	r5, .L259
+ 1672 0004 B5F91640 		ldrsh	r4, [r5, #22]
+ 1673 0008 FFF7FEFF 		bl	GUI_GetYAdjust
+ 1674 000c 211A     		subs	r1, r4, r0
+ 1675 000e 2B69     		ldr	r3, [r5, #16]
+ 1676 0010 5B7D     		ldrb	r3, [r3, #21]	@ zero_extendqisi2
+ 1677 0012 0B44     		add	r3, r3, r1
+ 1678 0014 013B     		subs	r3, r3, #1
+ 1679 0016 4FF47A62 		mov	r2, #4000
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 29
+
+
+ 1680 001a B5F91400 		ldrsh	r0, [r5, #20]
+ 1681 001e FFF7FEFF 		bl	GUI_ClearRect
+ 1682 0022 38BD     		pop	{r3, r4, r5, pc}
+ 1683              	.L260:
+ 1684              		.align	2
+ 1685              	.L259:
+ 1686 0024 00000000 		.word	GUI_Context
+ 1688              		.section	.text.GUI_DispChar,"ax",%progbits
+ 1689              		.align	1
+ 1690              		.global	GUI_DispChar
+ 1691              		.syntax unified
+ 1692              		.thumb
+ 1693              		.thumb_func
+ 1695              	GUI_DispChar:
+ 1696              		@ args = 0, pretend = 0, frame = 0
+ 1697              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1698 0000 08B5     		push	{r3, lr}
+ 1699 0002 FFF7FEFF 		bl	GL_DispChar
+ 1700 0006 08BD     		pop	{r3, pc}
+ 1702              		.section	.text.GUI_DispCharAt,"ax",%progbits
+ 1703              		.align	1
+ 1704              		.global	GUI_DispCharAt
+ 1705              		.syntax unified
+ 1706              		.thumb
+ 1707              		.thumb_func
+ 1709              	GUI_DispCharAt:
+ 1710              		@ args = 0, pretend = 0, frame = 0
+ 1711              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1712 0000 08B5     		push	{r3, lr}
+ 1713 0002 034B     		ldr	r3, .L265
+ 1714 0004 9982     		strh	r1, [r3, #20]	@ movhi
+ 1715 0006 DA82     		strh	r2, [r3, #22]	@ movhi
+ 1716 0008 FFF7FEFF 		bl	GL_DispChar
+ 1717 000c 08BD     		pop	{r3, pc}
+ 1718              	.L266:
+ 1719 000e 00BF     		.align	2
+ 1720              	.L265:
+ 1721 0010 00000000 		.word	GUI_Context
+ 1723              		.section	.text.GUI_UC_GetCharSize,"ax",%progbits
+ 1724              		.align	1
+ 1725              		.global	GUI_UC_GetCharSize
+ 1726              		.syntax unified
+ 1727              		.thumb
+ 1728              		.thumb_func
+ 1730              	GUI_UC_GetCharSize:
+ 1731              		@ args = 0, pretend = 0, frame = 0
+ 1732              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1733 0000 08B5     		push	{r3, lr}
+ 1734 0002 FFF7FEFF 		bl	_GetCharSize
+ 1735 0006 08BD     		pop	{r3, pc}
+ 1737              		.section	.text.GUI_UC_GetCharCode,"ax",%progbits
+ 1738              		.align	1
+ 1739              		.global	GUI_UC_GetCharCode
+ 1740              		.syntax unified
+ 1741              		.thumb
+ 1742              		.thumb_func
+ 1744              	GUI_UC_GetCharCode:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 30
+
+
+ 1745              		@ args = 0, pretend = 0, frame = 0
+ 1746              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1747 0000 08B5     		push	{r3, lr}
+ 1748 0002 FFF7FEFF 		bl	_GetCharCode
+ 1749 0006 08BD     		pop	{r3, pc}
+ 1751              		.section	.text.GUI_UC__GetCharCodeInc,"ax",%progbits
+ 1752              		.align	1
+ 1753              		.global	GUI_UC__GetCharCodeInc
+ 1754              		.syntax unified
+ 1755              		.thumb
+ 1756              		.thumb_func
+ 1758              	GUI_UC__GetCharCodeInc:
+ 1759              		@ args = 0, pretend = 0, frame = 0
+ 1760              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1761 0000 70B5     		push	{r4, r5, r6, lr}
+ 1762 0002 0546     		mov	r5, r0
+ 1763 0004 0468     		ldr	r4, [r0]
+ 1764 0006 2046     		mov	r0, r4
+ 1765 0008 FFF7FEFF 		bl	_GetCharCode
+ 1766 000c 0646     		mov	r6, r0
+ 1767 000e 2046     		mov	r0, r4
+ 1768 0010 FFF7FEFF 		bl	_GetCharSize
+ 1769 0014 0444     		add	r4, r4, r0
+ 1770 0016 2C60     		str	r4, [r5]
+ 1771 0018 3046     		mov	r0, r6
+ 1772 001a 70BD     		pop	{r4, r5, r6, pc}
+ 1774              		.section	.text.GUI_UC__NumChars2NumBytes,"ax",%progbits
+ 1775              		.align	1
+ 1776              		.global	GUI_UC__NumChars2NumBytes
+ 1777              		.syntax unified
+ 1778              		.thumb
+ 1779              		.thumb_func
+ 1781              	GUI_UC__NumChars2NumBytes:
+ 1782              		@ args = 0, pretend = 0, frame = 0
+ 1783              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1784 0000 70B5     		push	{r4, r5, r6, lr}
+ 1785 0002 0446     		mov	r4, r0
+ 1786 0004 0025     		movs	r5, #0
+ 1787 0006 05E0     		b	.L274
+ 1788              	.L275:
+ 1789 0008 2046     		mov	r0, r4
+ 1790 000a FFF7FEFF 		bl	_GetCharSize
+ 1791 000e 0444     		add	r4, r4, r0
+ 1792 0010 0544     		add	r5, r5, r0
+ 1793 0012 3146     		mov	r1, r6
+ 1794              	.L274:
+ 1795 0014 4E1E     		subs	r6, r1, #1
+ 1796 0016 0029     		cmp	r1, #0
+ 1797 0018 F6D1     		bne	.L275
+ 1798 001a 2846     		mov	r0, r5
+ 1799 001c 70BD     		pop	{r4, r5, r6, pc}
+ 1801              		.section	.text.GUI_UC__NumBytes2NumChars,"ax",%progbits
+ 1802              		.align	1
+ 1803              		.global	GUI_UC__NumBytes2NumChars
+ 1804              		.syntax unified
+ 1805              		.thumb
+ 1806              		.thumb_func
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 31
+
+
+ 1808              	GUI_UC__NumBytes2NumChars:
+ 1809              		@ args = 0, pretend = 0, frame = 0
+ 1810              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1811 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 1812 0002 0746     		mov	r7, r0
+ 1813 0004 0E46     		mov	r6, r1
+ 1814 0006 0024     		movs	r4, #0
+ 1815 0008 2546     		mov	r5, r4
+ 1816 000a 04E0     		b	.L278
+ 1817              	.L279:
+ 1818 000c 3819     		adds	r0, r7, r4
+ 1819 000e FFF7FEFF 		bl	_GetCharSize
+ 1820 0012 0444     		add	r4, r4, r0
+ 1821 0014 0135     		adds	r5, r5, #1
+ 1822              	.L278:
+ 1823 0016 B442     		cmp	r4, r6
+ 1824 0018 F8DB     		blt	.L279
+ 1825 001a 2846     		mov	r0, r5
+ 1826 001c F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 1828              		.section	.text.GUI__GetLineNumChars,"ax",%progbits
+ 1829              		.align	1
+ 1830              		.global	GUI__GetLineNumChars
+ 1831              		.syntax unified
+ 1832              		.thumb
+ 1833              		.thumb_func
+ 1835              	GUI__GetLineNumChars:
+ 1836              		@ args = 0, pretend = 0, frame = 0
+ 1837              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1838 0000 08B5     		push	{r3, lr}
+ 1839 0002 FFF7FEFF 		bl	_GetLineLen_SJIS
+ 1840 0006 08BD     		pop	{r3, pc}
+ 1842              		.section	.text.GUI__GetLineDistX,"ax",%progbits
+ 1843              		.align	1
+ 1844              		.global	GUI__GetLineDistX
+ 1845              		.syntax unified
+ 1846              		.thumb
+ 1847              		.thumb_func
+ 1849              	GUI__GetLineDistX:
+ 1850              		@ args = 0, pretend = 0, frame = 0
+ 1851              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1852 0000 08B5     		push	{r3, lr}
+ 1853 0002 FFF7FEFF 		bl	_GetLineDistX_SJIS
+ 1854 0006 08BD     		pop	{r3, pc}
+ 1856              		.section	.text.GUI__DispLine,"ax",%progbits
+ 1857              		.align	1
+ 1858              		.global	GUI__DispLine
+ 1859              		.syntax unified
+ 1860              		.thumb
+ 1861              		.thumb_func
+ 1863              	GUI__DispLine:
+ 1864              		@ args = 0, pretend = 0, frame = 8
+ 1865              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1866 0000 00B5     		push	{lr}
+ 1867 0002 83B0     		sub	sp, sp, #12
+ 1868 0004 8446     		mov	ip, r0
+ 1869 0006 8E46     		mov	lr, r1
+ 1870 0008 6B46     		mov	r3, sp
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 32
+
+
+ 1871 000a 1068     		ldr	r0, [r2]	@ unaligned
+ 1872 000c 5168     		ldr	r1, [r2, #4]	@ unaligned
+ 1873 000e 03C3     		stmia	r3!, {r0, r1}
+ 1874 0010 BDF90020 		ldrsh	r2, [sp]
+ 1875 0014 054B     		ldr	r3, .L287
+ 1876 0016 9A82     		strh	r2, [r3, #20]	@ movhi
+ 1877 0018 BDF90220 		ldrsh	r2, [sp, #2]
+ 1878 001c DA82     		strh	r2, [r3, #22]	@ movhi
+ 1879 001e 6A46     		mov	r2, sp
+ 1880 0020 7146     		mov	r1, lr
+ 1881 0022 6046     		mov	r0, ip
+ 1882 0024 FFF7FEFF 		bl	_DispLine
+ 1883 0028 03B0     		add	sp, sp, #12
+ 1884              		@ sp needed
+ 1885 002a 00BD     		pop	{pc}
+ 1886              	.L288:
+ 1887              		.align	2
+ 1888              	.L287:
+ 1889 002c 00000000 		.word	GUI_Context
+ 1891              		.section	.text.GUI_SetTextAlign,"ax",%progbits
+ 1892              		.align	1
+ 1893              		.global	GUI_SetTextAlign
+ 1894              		.syntax unified
+ 1895              		.thumb
+ 1896              		.thumb_func
+ 1898              	GUI_SetTextAlign:
+ 1899              		@ args = 0, pretend = 0, frame = 0
+ 1900              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1901              		@ link register save eliminated.
+ 1902 0000 024B     		ldr	r3, .L290
+ 1903 0002 B3F91A20 		ldrsh	r2, [r3, #26]
+ 1904 0006 5883     		strh	r0, [r3, #26]	@ movhi
+ 1905 0008 1046     		mov	r0, r2
+ 1906 000a 7047     		bx	lr
+ 1907              	.L291:
+ 1908              		.align	2
+ 1909              	.L290:
+ 1910 000c 00000000 		.word	GUI_Context
+ 1912              		.section	.text.GUI_GetFontSizeY,"ax",%progbits
+ 1913              		.align	1
+ 1914              		.global	GUI_GetFontSizeY
+ 1915              		.syntax unified
+ 1916              		.thumb
+ 1917              		.thumb_func
+ 1919              	GUI_GetFontSizeY:
+ 1920              		@ args = 0, pretend = 0, frame = 0
+ 1921              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1922              		@ link register save eliminated.
+ 1923 0000 014B     		ldr	r3, .L293
+ 1924 0002 1B69     		ldr	r3, [r3, #16]
+ 1925 0004 187D     		ldrb	r0, [r3, #20]	@ zero_extendqisi2
+ 1926 0006 7047     		bx	lr
+ 1927              	.L294:
+ 1928              		.align	2
+ 1929              	.L293:
+ 1930 0008 00000000 		.word	GUI_Context
+ 1932              		.section	.text.GUI_GetClientRect,"ax",%progbits
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 33
+
+
+ 1933              		.align	1
+ 1934              		.global	GUI_GetClientRect
+ 1935              		.syntax unified
+ 1936              		.thumb
+ 1937              		.thumb_func
+ 1939              	GUI_GetClientRect:
+ 1940              		@ args = 0, pretend = 0, frame = 0
+ 1941              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1942 0000 58B1     		cbz	r0, .L298
+ 1943 0002 10B5     		push	{r4, lr}
+ 1944 0004 0446     		mov	r4, r0
+ 1945 0006 0023     		movs	r3, #0
+ 1946 0008 0380     		strh	r3, [r0]	@ movhi
+ 1947 000a 4380     		strh	r3, [r0, #2]	@ movhi
+ 1948 000c FFF7FEFF 		bl	LCD_GetXSize
+ 1949 0010 A080     		strh	r0, [r4, #4]	@ movhi
+ 1950 0012 FFF7FEFF 		bl	LCD_GetYSize
+ 1951 0016 E080     		strh	r0, [r4, #6]	@ movhi
+ 1952 0018 10BD     		pop	{r4, pc}
+ 1953              	.L298:
+ 1954 001a 7047     		bx	lr
+ 1956              		.section	.text.GUI__HandleEOLine,"ax",%progbits
+ 1957              		.align	1
+ 1958              		.global	GUI__HandleEOLine
+ 1959              		.syntax unified
+ 1960              		.thumb
+ 1961              		.thumb_func
+ 1963              	GUI__HandleEOLine:
+ 1964              		@ args = 0, pretend = 0, frame = 0
+ 1965              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1966              		@ link register save eliminated.
+ 1967 0000 0368     		ldr	r3, [r0]
+ 1968 0002 13F8012B 		ldrb	r2, [r3], #1	@ zero_extendqisi2
+ 1969 0006 32B1     		cbz	r2, .L303
+ 1970 0008 0A2A     		cmp	r2, #10
+ 1971 000a 01D0     		beq	.L305
+ 1972 000c 0020     		movs	r0, #0
+ 1973 000e 7047     		bx	lr
+ 1974              	.L305:
+ 1975 0010 0360     		str	r3, [r0]
+ 1976 0012 0020     		movs	r0, #0
+ 1977 0014 7047     		bx	lr
+ 1978              	.L303:
+ 1979 0016 0120     		movs	r0, #1
+ 1980 0018 7047     		bx	lr
+ 1982              		.section	.text.GUI__IntersectRects,"ax",%progbits
+ 1983              		.align	1
+ 1984              		.global	GUI__IntersectRects
+ 1985              		.syntax unified
+ 1986              		.thumb
+ 1987              		.thumb_func
+ 1989              	GUI__IntersectRects:
+ 1990              		@ args = 0, pretend = 0, frame = 0
+ 1991              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1992 0000 10B5     		push	{r4, lr}
+ 1993 0002 B2F900C0 		ldrsh	ip, [r2]
+ 1994 0006 B1F90030 		ldrsh	r3, [r1]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 34
+
+
+ 1995 000a 9C45     		cmp	ip, r3
+ 1996 000c B8BF     		it	lt
+ 1997 000e 9C46     		movlt	ip, r3
+ 1998 0010 A0F800C0 		strh	ip, [r0]	@ movhi
+ 1999 0014 B2F902E0 		ldrsh	lr, [r2, #2]
+ 2000 0018 B1F90230 		ldrsh	r3, [r1, #2]
+ 2001 001c 9E45     		cmp	lr, r3
+ 2002 001e B8BF     		it	lt
+ 2003 0020 9E46     		movlt	lr, r3
+ 2004 0022 A0F802E0 		strh	lr, [r0, #2]	@ movhi
+ 2005 0026 B1F90430 		ldrsh	r3, [r1, #4]
+ 2006 002a B2F90440 		ldrsh	r4, [r2, #4]
+ 2007 002e A342     		cmp	r3, r4
+ 2008 0030 A8BF     		it	ge
+ 2009 0032 2346     		movge	r3, r4
+ 2010 0034 8380     		strh	r3, [r0, #4]	@ movhi
+ 2011 0036 B1F90610 		ldrsh	r1, [r1, #6]
+ 2012 003a B2F90620 		ldrsh	r2, [r2, #6]
+ 2013 003e 8A42     		cmp	r2, r1
+ 2014 0040 A8BF     		it	ge
+ 2015 0042 0A46     		movge	r2, r1
+ 2016 0044 C280     		strh	r2, [r0, #6]	@ movhi
+ 2017 0046 9C45     		cmp	ip, r3
+ 2018 0048 03DC     		bgt	.L308
+ 2019 004a 9645     		cmp	lr, r2
+ 2020 004c 03DC     		bgt	.L309
+ 2021 004e 0120     		movs	r0, #1
+ 2022              	.L306:
+ 2023 0050 10BD     		pop	{r4, pc}
+ 2024              	.L308:
+ 2025 0052 0020     		movs	r0, #0
+ 2026 0054 FCE7     		b	.L306
+ 2027              	.L309:
+ 2028 0056 0020     		movs	r0, #0
+ 2029 0058 FAE7     		b	.L306
+ 2031              		.section	.text.LCD_SetClipRectEx,"ax",%progbits
+ 2032              		.align	1
+ 2033              		.global	LCD_SetClipRectEx
+ 2034              		.syntax unified
+ 2035              		.thumb
+ 2036              		.thumb_func
+ 2038              	LCD_SetClipRectEx:
+ 2039              		@ args = 0, pretend = 0, frame = 8
+ 2040              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2041 0000 30B5     		push	{r4, r5, lr}
+ 2042 0002 83B0     		sub	sp, sp, #12
+ 2043 0004 0546     		mov	r5, r0
+ 2044 0006 6846     		mov	r0, sp
+ 2045 0008 FFF7FEFF 		bl	LCD_GetRect
+ 2046 000c 6A46     		mov	r2, sp
+ 2047 000e 2946     		mov	r1, r5
+ 2048 0010 0248     		ldr	r0, .L313
+ 2049 0012 FFF7FEFF 		bl	GUI__IntersectRects
+ 2050 0016 03B0     		add	sp, sp, #12
+ 2051              		@ sp needed
+ 2052 0018 30BD     		pop	{r4, r5, pc}
+ 2053              	.L314:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 35
+
+
+ 2054 001a 00BF     		.align	2
+ 2055              	.L313:
+ 2056 001c 00000000 		.word	GUI_Context
+ 2058              		.section	.text.GUI_GetDispPosX,"ax",%progbits
+ 2059              		.align	1
+ 2060              		.global	GUI_GetDispPosX
+ 2061              		.syntax unified
+ 2062              		.thumb
+ 2063              		.thumb_func
+ 2065              	GUI_GetDispPosX:
+ 2066              		@ args = 0, pretend = 0, frame = 0
+ 2067              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2068              		@ link register save eliminated.
+ 2069 0000 014B     		ldr	r3, .L316
+ 2070 0002 B3F91400 		ldrsh	r0, [r3, #20]
+ 2071 0006 7047     		bx	lr
+ 2072              	.L317:
+ 2073              		.align	2
+ 2074              	.L316:
+ 2075 0008 00000000 		.word	GUI_Context
+ 2077              		.section	.text.GUI_GetDispPosY,"ax",%progbits
+ 2078              		.align	1
+ 2079              		.global	GUI_GetDispPosY
+ 2080              		.syntax unified
+ 2081              		.thumb
+ 2082              		.thumb_func
+ 2084              	GUI_GetDispPosY:
+ 2085              		@ args = 0, pretend = 0, frame = 0
+ 2086              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2087              		@ link register save eliminated.
+ 2088 0000 014B     		ldr	r3, .L319
+ 2089 0002 B3F91600 		ldrsh	r0, [r3, #22]
+ 2090 0006 7047     		bx	lr
+ 2091              	.L320:
+ 2092              		.align	2
+ 2093              	.L319:
+ 2094 0008 00000000 		.word	GUI_Context
+ 2096              		.section	.text.GUI__strlen,"ax",%progbits
+ 2097              		.align	1
+ 2098              		.global	GUI__strlen
+ 2099              		.syntax unified
+ 2100              		.thumb
+ 2101              		.thumb_func
+ 2103              	GUI__strlen:
+ 2104              		@ args = 0, pretend = 0, frame = 0
+ 2105              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2106              		@ link register save eliminated.
+ 2107 0000 0246     		mov	r2, r0
+ 2108 0002 38B1     		cbz	r0, .L324
+ 2109 0004 4FF0FF30 		mov	r0, #-1
+ 2110              	.L323:
+ 2111 0008 0130     		adds	r0, r0, #1
+ 2112 000a 1378     		ldrb	r3, [r2]	@ zero_extendqisi2
+ 2113 000c 0132     		adds	r2, r2, #1
+ 2114 000e 002B     		cmp	r3, #0
+ 2115 0010 FAD1     		bne	.L323
+ 2116 0012 7047     		bx	lr
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 36
+
+
+ 2117              	.L324:
+ 2118 0014 4FF0FF30 		mov	r0, #-1
+ 2119 0018 7047     		bx	lr
+ 2121              		.section	.text.GUI_GetFontInfo,"ax",%progbits
+ 2122              		.align	1
+ 2123              		.global	GUI_GetFontInfo
+ 2124              		.syntax unified
+ 2125              		.thumb
+ 2126              		.thumb_func
+ 2128              	GUI_GetFontInfo:
+ 2129              		@ args = 0, pretend = 0, frame = 0
+ 2130              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2131 0000 08B5     		push	{r3, lr}
+ 2132 0002 0346     		mov	r3, r0
+ 2133 0004 18B1     		cbz	r0, .L328
+ 2134              	.L326:
+ 2135 0006 9A68     		ldr	r2, [r3, #8]
+ 2136 0008 1846     		mov	r0, r3
+ 2137 000a 9047     		blx	r2
+ 2138 000c 08BD     		pop	{r3, pc}
+ 2139              	.L328:
+ 2140 000e 014B     		ldr	r3, .L329
+ 2141 0010 1B69     		ldr	r3, [r3, #16]
+ 2142 0012 F8E7     		b	.L326
+ 2143              	.L330:
+ 2144              		.align	2
+ 2145              	.L329:
+ 2146 0014 00000000 		.word	GUI_Context
+ 2148              		.section	.text.GUI_GetYSizeOfFont,"ax",%progbits
+ 2149              		.align	1
+ 2150              		.global	GUI_GetYSizeOfFont
+ 2151              		.syntax unified
+ 2152              		.thumb
+ 2153              		.thumb_func
+ 2155              	GUI_GetYSizeOfFont:
+ 2156              		@ args = 0, pretend = 0, frame = 0
+ 2157              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2158              		@ link register save eliminated.
+ 2159 0000 007D     		ldrb	r0, [r0, #20]	@ zero_extendqisi2
+ 2160 0002 7047     		bx	lr
+ 2162              		.section	.text.GUI_GetYDistOfFont,"ax",%progbits
+ 2163              		.align	1
+ 2164              		.global	GUI_GetYDistOfFont
+ 2165              		.syntax unified
+ 2166              		.thumb
+ 2167              		.thumb_func
+ 2169              	GUI_GetYDistOfFont:
+ 2170              		@ args = 0, pretend = 0, frame = 0
+ 2171              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2172              		@ link register save eliminated.
+ 2173 0000 407D     		ldrb	r0, [r0, #21]	@ zero_extendqisi2
+ 2174 0002 7047     		bx	lr
+ 2176              		.section	.text.GUI_GetTextAlign,"ax",%progbits
+ 2177              		.align	1
+ 2178              		.global	GUI_GetTextAlign
+ 2179              		.syntax unified
+ 2180              		.thumb
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 37
+
+
+ 2181              		.thumb_func
+ 2183              	GUI_GetTextAlign:
+ 2184              		@ args = 0, pretend = 0, frame = 0
+ 2185              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2186              		@ link register save eliminated.
+ 2187 0000 014B     		ldr	r3, .L334
+ 2188 0002 B3F91A00 		ldrsh	r0, [r3, #26]
+ 2189 0006 7047     		bx	lr
+ 2190              	.L335:
+ 2191              		.align	2
+ 2192              	.L334:
+ 2193 0008 00000000 		.word	GUI_Context
+ 2195              		.section	.text.GUI_IsInFont,"ax",%progbits
+ 2196              		.align	1
+ 2197              		.global	GUI_IsInFont
+ 2198              		.syntax unified
+ 2199              		.thumb
+ 2200              		.thumb_func
+ 2202              	GUI_IsInFont:
+ 2203              		@ args = 0, pretend = 0, frame = 0
+ 2204              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2205 0000 08B5     		push	{r3, lr}
+ 2206 0002 0346     		mov	r3, r0
+ 2207 0004 18B1     		cbz	r0, .L339
+ 2208              	.L337:
+ 2209 0006 DA68     		ldr	r2, [r3, #12]
+ 2210 0008 1846     		mov	r0, r3
+ 2211 000a 9047     		blx	r2
+ 2212 000c 08BD     		pop	{r3, pc}
+ 2213              	.L339:
+ 2214 000e 014B     		ldr	r3, .L340
+ 2215 0010 1B69     		ldr	r3, [r3, #16]
+ 2216 0012 F8E7     		b	.L337
+ 2217              	.L341:
+ 2218              		.align	2
+ 2219              	.L340:
+ 2220 0014 00000000 		.word	GUI_Context
+ 2222              		.section	.text.GUI_Update,"ax",%progbits
+ 2223              		.align	1
+ 2224              		.global	GUI_Update
+ 2225              		.syntax unified
+ 2226              		.thumb
+ 2227              		.thumb_func
+ 2229              	GUI_Update:
+ 2230              		@ args = 0, pretend = 0, frame = 0
+ 2231              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2232 0000 08B5     		push	{r3, lr}
+ 2233 0002 FFF7FEFF 		bl	SSD1306_UpdateScreen
+ 2234 0006 08BD     		pop	{r3, pc}
+ 2236              		.section	.text.GL_DrawBitmap,"ax",%progbits
+ 2237              		.align	1
+ 2238              		.global	GL_DrawBitmap
+ 2239              		.syntax unified
+ 2240              		.thumb
+ 2241              		.thumb_func
+ 2243              	GL_DrawBitmap:
+ 2244              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 38
+
+
+ 2245              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2246 0000 00B5     		push	{lr}
+ 2247 0002 83B0     		sub	sp, sp, #12
+ 2248 0004 8446     		mov	ip, r0
+ 2249 0006 0846     		mov	r0, r1
+ 2250 0008 1146     		mov	r1, r2
+ 2251 000a BCF80430 		ldrh	r3, [ip, #4]
+ 2252 000e DCF80820 		ldr	r2, [ip, #8]
+ 2253 0012 0192     		str	r2, [sp, #4]
+ 2254 0014 0093     		str	r3, [sp]
+ 2255 0016 BCF80230 		ldrh	r3, [ip, #2]
+ 2256 001a BCF80020 		ldrh	r2, [ip]
+ 2257 001e FFF7FEFF 		bl	LCD_DrawBitmap1BPP
+ 2258 0022 03B0     		add	sp, sp, #12
+ 2259              		@ sp needed
+ 2260 0024 00BD     		pop	{pc}
+ 2262              		.section	.text.GUI_DrawBitmap,"ax",%progbits
+ 2263              		.align	1
+ 2264              		.global	GUI_DrawBitmap
+ 2265              		.syntax unified
+ 2266              		.thumb
+ 2267              		.thumb_func
+ 2269              	GUI_DrawBitmap:
+ 2270              		@ args = 0, pretend = 0, frame = 0
+ 2271              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2272 0000 08B5     		push	{r3, lr}
+ 2273 0002 FFF7FEFF 		bl	GL_DrawBitmap
+ 2274 0006 08BD     		pop	{r3, pc}
+ 2276              		.section	.text.LCD_DrawPixel,"ax",%progbits
+ 2277              		.align	1
+ 2278              		.global	LCD_DrawPixel
+ 2279              		.syntax unified
+ 2280              		.thumb
+ 2281              		.thumb_func
+ 2283              	LCD_DrawPixel:
+ 2284              		@ args = 0, pretend = 0, frame = 0
+ 2285              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2286 0000 08B5     		push	{r3, lr}
+ 2287 0002 0E4B     		ldr	r3, .L352
+ 2288 0004 B3F90230 		ldrsh	r3, [r3, #2]
+ 2289 0008 8B42     		cmp	r3, r1
+ 2290 000a 0EDC     		bgt	.L348
+ 2291 000c 0B4B     		ldr	r3, .L352
+ 2292 000e B3F90630 		ldrsh	r3, [r3, #6]
+ 2293 0012 8B42     		cmp	r3, r1
+ 2294 0014 09DB     		blt	.L348
+ 2295 0016 094B     		ldr	r3, .L352
+ 2296 0018 B3F90030 		ldrsh	r3, [r3]
+ 2297 001c 8342     		cmp	r3, r0
+ 2298 001e 04DC     		bgt	.L348
+ 2299 0020 064B     		ldr	r3, .L352
+ 2300 0022 B3F90430 		ldrsh	r3, [r3, #4]
+ 2301 0026 8342     		cmp	r3, r0
+ 2302 0028 00DA     		bge	.L351
+ 2303              	.L348:
+ 2304 002a 08BD     		pop	{r3, pc}
+ 2305              	.L351:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 39
+
+
+ 2306 002c 034B     		ldr	r3, .L352
+ 2307 002e 1A7F     		ldrb	r2, [r3, #28]	@ zero_extendqisi2
+ 2308 0030 89B2     		uxth	r1, r1
+ 2309 0032 80B2     		uxth	r0, r0
+ 2310 0034 FFF7FEFF 		bl	SSD1306_DrawPixel
+ 2311 0038 F7E7     		b	.L348
+ 2312              	.L353:
+ 2313 003a 00BF     		.align	2
+ 2314              	.L352:
+ 2315 003c 00000000 		.word	GUI_Context
+ 2317              		.section	.text.Draw8Point,"ax",%progbits
+ 2318              		.align	1
+ 2319              		.syntax unified
+ 2320              		.thumb
+ 2321              		.thumb_func
+ 2323              	Draw8Point:
+ 2324              		@ args = 0, pretend = 0, frame = 0
+ 2325              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2326 0000 2DE9F84F 		push	{r3, r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 2327 0004 0546     		mov	r5, r0
+ 2328 0006 0E46     		mov	r6, r1
+ 2329 0008 1446     		mov	r4, r2
+ 2330 000a 1F46     		mov	r7, r3
+ 2331 000c 00EB020B 		add	fp, r0, r2
+ 2332 0010 01EB0308 		add	r8, r1, r3
+ 2333 0014 4146     		mov	r1, r8
+ 2334 0016 5846     		mov	r0, fp
+ 2335 0018 FFF7FEFF 		bl	LCD_DrawPixel
+ 2336 001c A5EB040A 		sub	r10, r5, r4
+ 2337 0020 4146     		mov	r1, r8
+ 2338 0022 5046     		mov	r0, r10
+ 2339 0024 FFF7FEFF 		bl	LCD_DrawPixel
+ 2340 0028 05EB0708 		add	r8, r5, r7
+ 2341 002c 04EB0609 		add	r9, r4, r6
+ 2342 0030 4946     		mov	r1, r9
+ 2343 0032 4046     		mov	r0, r8
+ 2344 0034 FFF7FEFF 		bl	LCD_DrawPixel
+ 2345 0038 341B     		subs	r4, r6, r4
+ 2346 003a 2146     		mov	r1, r4
+ 2347 003c 4046     		mov	r0, r8
+ 2348 003e FFF7FEFF 		bl	LCD_DrawPixel
+ 2349 0042 0FB9     		cbnz	r7, .L357
+ 2350              	.L354:
+ 2351 0044 BDE8F88F 		pop	{r3, r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 2352              	.L357:
+ 2353 0048 F61B     		subs	r6, r6, r7
+ 2354 004a 3146     		mov	r1, r6
+ 2355 004c 5846     		mov	r0, fp
+ 2356 004e FFF7FEFF 		bl	LCD_DrawPixel
+ 2357 0052 3146     		mov	r1, r6
+ 2358 0054 5046     		mov	r0, r10
+ 2359 0056 FFF7FEFF 		bl	LCD_DrawPixel
+ 2360 005a ED1B     		subs	r5, r5, r7
+ 2361 005c 4946     		mov	r1, r9
+ 2362 005e 2846     		mov	r0, r5
+ 2363 0060 FFF7FEFF 		bl	LCD_DrawPixel
+ 2364 0064 2146     		mov	r1, r4
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 40
+
+
+ 2365 0066 2846     		mov	r0, r5
+ 2366 0068 FFF7FEFF 		bl	LCD_DrawPixel
+ 2367 006c EAE7     		b	.L354
+ 2369              		.section	.text.LCD_DrawHLine,"ax",%progbits
+ 2370              		.align	1
+ 2371              		.global	LCD_DrawHLine
+ 2372              		.syntax unified
+ 2373              		.thumb
+ 2374              		.thumb_func
+ 2376              	LCD_DrawHLine:
+ 2377              		@ args = 0, pretend = 0, frame = 0
+ 2378              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2379 0000 134B     		ldr	r3, .L367
+ 2380 0002 B3F90230 		ldrsh	r3, [r3, #2]
+ 2381 0006 8B42     		cmp	r3, r1
+ 2382 0008 12DC     		bgt	.L363
+ 2383 000a 114B     		ldr	r3, .L367
+ 2384 000c B3F90630 		ldrsh	r3, [r3, #6]
+ 2385 0010 8B42     		cmp	r3, r1
+ 2386 0012 0DDB     		blt	.L363
+ 2387 0014 0E4B     		ldr	r3, .L367
+ 2388 0016 B3F900C0 		ldrsh	ip, [r3]
+ 2389 001a 8445     		cmp	ip, r0
+ 2390 001c 00DC     		bgt	.L360
+ 2391 001e 8446     		mov	ip, r0
+ 2392              	.L360:
+ 2393 0020 0B4B     		ldr	r3, .L367
+ 2394 0022 B3F90400 		ldrsh	r0, [r3, #4]
+ 2395 0026 9042     		cmp	r0, r2
+ 2396 0028 00DB     		blt	.L361
+ 2397 002a 1046     		mov	r0, r2
+ 2398              	.L361:
+ 2399 002c 8445     		cmp	ip, r0
+ 2400 002e 00DD     		ble	.L366
+ 2401              	.L363:
+ 2402 0030 7047     		bx	lr
+ 2403              	.L366:
+ 2404 0032 00B5     		push	{lr}
+ 2405 0034 83B0     		sub	sp, sp, #12
+ 2406 0036 89B2     		uxth	r1, r1
+ 2407 0038 054B     		ldr	r3, .L367
+ 2408 003a 1B7F     		ldrb	r3, [r3, #28]	@ zero_extendqisi2
+ 2409 003c 0093     		str	r3, [sp]
+ 2410 003e 0B46     		mov	r3, r1
+ 2411 0040 82B2     		uxth	r2, r0
+ 2412 0042 1FFA8CF0 		uxth	r0, ip
+ 2413 0046 FFF7FEFF 		bl	SSD1306_DrawLine
+ 2414 004a 03B0     		add	sp, sp, #12
+ 2415              		@ sp needed
+ 2416 004c 00BD     		pop	{pc}
+ 2417              	.L368:
+ 2418 004e 00BF     		.align	2
+ 2419              	.L367:
+ 2420 0050 00000000 		.word	GUI_Context
+ 2422              		.section	.text.LCD_DrawVLine,"ax",%progbits
+ 2423              		.align	1
+ 2424              		.global	LCD_DrawVLine
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 41
+
+
+ 2425              		.syntax unified
+ 2426              		.thumb
+ 2427              		.thumb_func
+ 2429              	LCD_DrawVLine:
+ 2430              		@ args = 0, pretend = 0, frame = 0
+ 2431              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2432 0000 134B     		ldr	r3, .L378
+ 2433 0002 B3F90030 		ldrsh	r3, [r3]
+ 2434 0006 8342     		cmp	r3, r0
+ 2435 0008 12DC     		bgt	.L374
+ 2436 000a 114B     		ldr	r3, .L378
+ 2437 000c B3F90430 		ldrsh	r3, [r3, #4]
+ 2438 0010 8342     		cmp	r3, r0
+ 2439 0012 0DDB     		blt	.L374
+ 2440 0014 0E4B     		ldr	r3, .L378
+ 2441 0016 B3F902C0 		ldrsh	ip, [r3, #2]
+ 2442 001a 8C45     		cmp	ip, r1
+ 2443 001c 00DC     		bgt	.L371
+ 2444 001e 8C46     		mov	ip, r1
+ 2445              	.L371:
+ 2446 0020 0B4B     		ldr	r3, .L378
+ 2447 0022 B3F90630 		ldrsh	r3, [r3, #6]
+ 2448 0026 9342     		cmp	r3, r2
+ 2449 0028 00DB     		blt	.L372
+ 2450 002a 1346     		mov	r3, r2
+ 2451              	.L372:
+ 2452 002c 9C45     		cmp	ip, r3
+ 2453 002e 00DD     		ble	.L377
+ 2454              	.L374:
+ 2455 0030 7047     		bx	lr
+ 2456              	.L377:
+ 2457 0032 00B5     		push	{lr}
+ 2458 0034 83B0     		sub	sp, sp, #12
+ 2459 0036 80B2     		uxth	r0, r0
+ 2460 0038 054A     		ldr	r2, .L378
+ 2461 003a 127F     		ldrb	r2, [r2, #28]	@ zero_extendqisi2
+ 2462 003c 0092     		str	r2, [sp]
+ 2463 003e 9BB2     		uxth	r3, r3
+ 2464 0040 0246     		mov	r2, r0
+ 2465 0042 1FFA8CF1 		uxth	r1, ip
+ 2466 0046 FFF7FEFF 		bl	SSD1306_DrawLine
+ 2467 004a 03B0     		add	sp, sp, #12
+ 2468              		@ sp needed
+ 2469 004c 00BD     		pop	{pc}
+ 2470              	.L379:
+ 2471 004e 00BF     		.align	2
+ 2472              	.L378:
+ 2473 0050 00000000 		.word	GUI_Context
+ 2475              		.section	.text._DrawRect,"ax",%progbits
+ 2476              		.align	1
+ 2477              		.syntax unified
+ 2478              		.thumb
+ 2479              		.thumb_func
+ 2481              	_DrawRect:
+ 2482              		@ args = 0, pretend = 0, frame = 0
+ 2483              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2484 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 42
+
+
+ 2485 0002 0646     		mov	r6, r0
+ 2486 0004 0D46     		mov	r5, r1
+ 2487 0006 1746     		mov	r7, r2
+ 2488 0008 1C46     		mov	r4, r3
+ 2489 000a FFF7FEFF 		bl	LCD_DrawHLine
+ 2490 000e 3A46     		mov	r2, r7
+ 2491 0010 2146     		mov	r1, r4
+ 2492 0012 3046     		mov	r0, r6
+ 2493 0014 FFF7FEFF 		bl	LCD_DrawHLine
+ 2494 0018 0135     		adds	r5, r5, #1
+ 2495 001a 013C     		subs	r4, r4, #1
+ 2496 001c 2246     		mov	r2, r4
+ 2497 001e 2946     		mov	r1, r5
+ 2498 0020 3046     		mov	r0, r6
+ 2499 0022 FFF7FEFF 		bl	LCD_DrawVLine
+ 2500 0026 2246     		mov	r2, r4
+ 2501 0028 2946     		mov	r1, r5
+ 2502 002a 3846     		mov	r0, r7
+ 2503 002c FFF7FEFF 		bl	LCD_DrawVLine
+ 2504 0030 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 2506              		.section	.text.GL_DrawCircle,"ax",%progbits
+ 2507              		.align	1
+ 2508              		.global	GL_DrawCircle
+ 2509              		.syntax unified
+ 2510              		.thumb
+ 2511              		.thumb_func
+ 2513              	GL_DrawCircle:
+ 2514              		@ args = 0, pretend = 0, frame = 0
+ 2515              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2516 0000 2DE9F843 		push	{r3, r4, r5, r6, r7, r8, r9, lr}
+ 2517 0004 8046     		mov	r8, r0
+ 2518 0006 0F46     		mov	r7, r1
+ 2519 0008 1546     		mov	r5, r2
+ 2520 000a 40F2C326 		movw	r6, #707
+ 2521 000e 02FB06F6 		mul	r6, r2, r6
+ 2522 0012 154B     		ldr	r3, .L388
+ 2523 0014 83FB0643 		smull	r4, r3, r3, r6
+ 2524 0018 F617     		asrs	r6, r6, #31
+ 2525 001a C6EBA316 		rsb	r6, r6, r3, asr #6
+ 2526 001e 0136     		adds	r6, r6, #1
+ 2527 0020 02EBD279 		add	r9, r2, r2, lsr #31
+ 2528 0024 4FEA6909 		asr	r9, r9, #1
+ 2529 0028 02FB0299 		mla	r9, r2, r2, r9
+ 2530 002c 0023     		movs	r3, #0
+ 2531 002e FFF7FEFF 		bl	Draw8Point
+ 2532 0032 0124     		movs	r4, #1
+ 2533 0034 06E0     		b	.L383
+ 2534              	.L384:
+ 2535 0036 2B46     		mov	r3, r5
+ 2536 0038 2246     		mov	r2, r4
+ 2537 003a 3946     		mov	r1, r7
+ 2538 003c 4046     		mov	r0, r8
+ 2539 003e FFF7FEFF 		bl	Draw8Point
+ 2540 0042 0134     		adds	r4, r4, #1
+ 2541              	.L383:
+ 2542 0044 B442     		cmp	r4, r6
+ 2543 0046 0DDC     		bgt	.L387
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 43
+
+
+ 2544 0048 05FB05F3 		mul	r3, r5, r5
+ 2545 004c 04FB0433 		mla	r3, r4, r4, r3
+ 2546 0050 4B45     		cmp	r3, r9
+ 2547 0052 F0DD     		ble	.L384
+ 2548 0054 2B46     		mov	r3, r5
+ 2549 0056 2246     		mov	r2, r4
+ 2550 0058 3946     		mov	r1, r7
+ 2551 005a 4046     		mov	r0, r8
+ 2552 005c FFF7FEFF 		bl	Draw8Point
+ 2553 0060 013D     		subs	r5, r5, #1
+ 2554 0062 E8E7     		b	.L384
+ 2555              	.L387:
+ 2556 0064 BDE8F883 		pop	{r3, r4, r5, r6, r7, r8, r9, pc}
+ 2557              	.L389:
+ 2558              		.align	2
+ 2559              	.L388:
+ 2560 0068 D34D6210 		.word	274877907
+ 2562              		.section	.text.GUI_DrawCircle,"ax",%progbits
+ 2563              		.align	1
+ 2564              		.global	GUI_DrawCircle
+ 2565              		.syntax unified
+ 2566              		.thumb
+ 2567              		.thumb_func
+ 2569              	GUI_DrawCircle:
+ 2570              		@ args = 0, pretend = 0, frame = 0
+ 2571              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2572 0000 08B5     		push	{r3, lr}
+ 2573 0002 FFF7FEFF 		bl	GL_DrawCircle
+ 2574 0006 08BD     		pop	{r3, pc}
+ 2576              		.section	.text.GL_FillCircle,"ax",%progbits
+ 2577              		.align	1
+ 2578              		.global	GL_FillCircle
+ 2579              		.syntax unified
+ 2580              		.thumb
+ 2581              		.thumb_func
+ 2583              	GL_FillCircle:
+ 2584              		@ args = 0, pretend = 0, frame = 0
+ 2585              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2586 0000 2DE9F84F 		push	{r3, r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 2587 0004 8046     		mov	r8, r0
+ 2588 0006 8A46     		mov	r10, r1
+ 2589 0008 1546     		mov	r5, r2
+ 2590 000a 40F2C329 		movw	r9, #707
+ 2591 000e 09FB02F9 		mul	r9, r9, r2
+ 2592 0012 234B     		ldr	r3, .L399
+ 2593 0014 83FB0923 		smull	r2, r3, r3, r9
+ 2594 0018 4FEAE979 		asr	r9, r9, #31
+ 2595 001c C9EBA319 		rsb	r9, r9, r3, asr #6
+ 2596 0020 09F10109 		add	r9, r9, #1
+ 2597 0024 05EBD57B 		add	fp, r5, r5, lsr #31
+ 2598 0028 4FEA6B0B 		asr	fp, fp, #1
+ 2599 002c 05FB05BB 		mla	fp, r5, r5, fp
+ 2600 0030 2A18     		adds	r2, r5, r0
+ 2601 0032 401B     		subs	r0, r0, r5
+ 2602 0034 FFF7FEFF 		bl	LCD_DrawHLine
+ 2603 0038 0124     		movs	r4, #1
+ 2604 003a 11E0     		b	.L393
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 44
+
+
+ 2605              	.L395:
+ 2606 003c 013D     		subs	r5, r5, #1
+ 2607              	.L394:
+ 2608 003e A8EB0506 		sub	r6, r8, r5
+ 2609 0042 05EB0807 		add	r7, r5, r8
+ 2610 0046 3A46     		mov	r2, r7
+ 2611 0048 04EB0A01 		add	r1, r4, r10
+ 2612 004c 3046     		mov	r0, r6
+ 2613 004e FFF7FEFF 		bl	LCD_DrawHLine
+ 2614 0052 3A46     		mov	r2, r7
+ 2615 0054 AAEB0401 		sub	r1, r10, r4
+ 2616 0058 3046     		mov	r0, r6
+ 2617 005a FFF7FEFF 		bl	LCD_DrawHLine
+ 2618 005e 0134     		adds	r4, r4, #1
+ 2619              	.L393:
+ 2620 0060 4C45     		cmp	r4, r9
+ 2621 0062 1ADC     		bgt	.L398
+ 2622 0064 05FB05F3 		mul	r3, r5, r5
+ 2623 0068 04FB0433 		mla	r3, r4, r4, r3
+ 2624 006c 5B45     		cmp	r3, fp
+ 2625 006e E6DD     		ble	.L394
+ 2626 0070 4D45     		cmp	r5, r9
+ 2627 0072 E3DD     		ble	.L395
+ 2628 0074 A8EB0406 		sub	r6, r8, r4
+ 2629 0078 0136     		adds	r6, r6, #1
+ 2630 007a 04EB0807 		add	r7, r4, r8
+ 2631 007e 013F     		subs	r7, r7, #1
+ 2632 0080 3A46     		mov	r2, r7
+ 2633 0082 05EB0A01 		add	r1, r5, r10
+ 2634 0086 3046     		mov	r0, r6
+ 2635 0088 FFF7FEFF 		bl	LCD_DrawHLine
+ 2636 008c 3A46     		mov	r2, r7
+ 2637 008e AAEB0501 		sub	r1, r10, r5
+ 2638 0092 3046     		mov	r0, r6
+ 2639 0094 FFF7FEFF 		bl	LCD_DrawHLine
+ 2640 0098 D0E7     		b	.L395
+ 2641              	.L398:
+ 2642 009a BDE8F88F 		pop	{r3, r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 2643              	.L400:
+ 2644 009e 00BF     		.align	2
+ 2645              	.L399:
+ 2646 00a0 D34D6210 		.word	274877907
+ 2648              		.section	.text.GUI_FillCircle,"ax",%progbits
+ 2649              		.align	1
+ 2650              		.global	GUI_FillCircle
+ 2651              		.syntax unified
+ 2652              		.thumb
+ 2653              		.thumb_func
+ 2655              	GUI_FillCircle:
+ 2656              		@ args = 0, pretend = 0, frame = 0
+ 2657              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2658 0000 08B5     		push	{r3, lr}
+ 2659 0002 FFF7FEFF 		bl	GL_FillCircle
+ 2660 0006 08BD     		pop	{r3, pc}
+ 2662              		.section	.text.GL_FillEllipse,"ax",%progbits
+ 2663              		.align	1
+ 2664              		.global	GL_FillEllipse
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 45
+
+
+ 2665              		.syntax unified
+ 2666              		.thumb
+ 2667              		.thumb_func
+ 2669              	GL_FillEllipse:
+ 2670              		@ args = 0, pretend = 0, frame = 8
+ 2671              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2672 0000 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 2673 0004 83B0     		sub	sp, sp, #12
+ 2674 0006 8346     		mov	fp, r0
+ 2675 0008 0191     		str	r1, [sp, #4]
+ 2676 000a 9046     		mov	r8, r2
+ 2677 000c 1D46     		mov	r5, r3
+ 2678 000e 02FB02F3 		mul	r3, r2, r2
+ 2679 0012 05FB03F3 		mul	r3, r5, r3
+ 2680 0016 5E08     		lsrs	r6, r3, #1
+ 2681 0018 05FB0366 		mla	r6, r5, r3, r6
+ 2682 001c 1446     		mov	r4, r2
+ 2683 001e 0027     		movs	r7, #0
+ 2684 0020 0BE0     		b	.L404
+ 2685              	.L405:
+ 2686 0022 ABEB0409 		sub	r9, fp, r4
+ 2687 0026 04EB0B0A 		add	r10, r4, fp
+ 2688 002a 5246     		mov	r2, r10
+ 2689 002c 019B     		ldr	r3, [sp, #4]
+ 2690 002e F918     		adds	r1, r7, r3
+ 2691 0030 4846     		mov	r0, r9
+ 2692 0032 FFF7FEFF 		bl	LCD_DrawHLine
+ 2693 0036 A7B9     		cbnz	r7, .L410
+ 2694              	.L407:
+ 2695 0038 0137     		adds	r7, r7, #1
+ 2696              	.L404:
+ 2697 003a AF42     		cmp	r7, r5
+ 2698 003c 18DC     		bgt	.L411
+ 2699 003e 08FB08F1 		mul	r1, r8, r8
+ 2700 0042 07FB07F3 		mul	r3, r7, r7
+ 2701 0046 03FB01F1 		mul	r1, r3, r1
+ 2702              	.L406:
+ 2703 004a 05FB05F3 		mul	r3, r5, r5
+ 2704 004e 04FB04F2 		mul	r2, r4, r4
+ 2705 0052 02FB0313 		mla	r3, r2, r3, r1
+ 2706 0056 002C     		cmp	r4, #0
+ 2707 0058 E3DD     		ble	.L405
+ 2708 005a 9E42     		cmp	r6, r3
+ 2709 005c E1DA     		bge	.L405
+ 2710 005e 013C     		subs	r4, r4, #1
+ 2711 0060 F3E7     		b	.L406
+ 2712              	.L410:
+ 2713 0062 5246     		mov	r2, r10
+ 2714 0064 019B     		ldr	r3, [sp, #4]
+ 2715 0066 D91B     		subs	r1, r3, r7
+ 2716 0068 4846     		mov	r0, r9
+ 2717 006a FFF7FEFF 		bl	LCD_DrawHLine
+ 2718 006e E3E7     		b	.L407
+ 2719              	.L411:
+ 2720 0070 03B0     		add	sp, sp, #12
+ 2721              		@ sp needed
+ 2722 0072 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 46
+
+
+ 2724              		.section	.text.GUI_FillEllipse,"ax",%progbits
+ 2725              		.align	1
+ 2726              		.global	GUI_FillEllipse
+ 2727              		.syntax unified
+ 2728              		.thumb
+ 2729              		.thumb_func
+ 2731              	GUI_FillEllipse:
+ 2732              		@ args = 0, pretend = 0, frame = 0
+ 2733              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2734 0000 08B5     		push	{r3, lr}
+ 2735 0002 FFF7FEFF 		bl	GL_FillEllipse
+ 2736 0006 08BD     		pop	{r3, pc}
+ 2738              		.section	.text.GL_DrawEllipse,"ax",%progbits
+ 2739              		.align	1
+ 2740              		.global	GL_DrawEllipse
+ 2741              		.syntax unified
+ 2742              		.thumb
+ 2743              		.thumb_func
+ 2745              	GL_DrawEllipse:
+ 2746              		@ args = 0, pretend = 0, frame = 40
+ 2747              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2748 0000 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 2749 0004 8DB0     		sub	sp, sp, #52
+ 2750 0006 0A90     		str	r0, [sp, #40]
+ 2751 0008 0B91     		str	r1, [sp, #44]
+ 2752 000a 1646     		mov	r6, r2
+ 2753 000c 0992     		str	r2, [sp, #36]
+ 2754 000e 9846     		mov	r8, r3
+ 2755 0010 02FB02F3 		mul	r3, r2, r2
+ 2756 0014 08FB03F3 		mul	r3, r8, r3
+ 2757 0018 5A08     		lsrs	r2, r3, #1
+ 2758 001a 08FB032A 		mla	r10, r8, r3, r2
+ 2759 001e 4FF0000B 		mov	fp, #0
+ 2760 0022 5D46     		mov	r5, fp
+ 2761 0024 03E0     		b	.L415
+ 2762              	.L420:
+ 2763 0026 0024     		movs	r4, #0
+ 2764              	.L416:
+ 2765 0028 CDB9     		cbnz	r5, .L424
+ 2766              	.L418:
+ 2767 002a 0135     		adds	r5, r5, #1
+ 2768 002c 2646     		mov	r6, r4
+ 2769              	.L415:
+ 2770 002e 4545     		cmp	r5, r8
+ 2771 0030 60DC     		bgt	.L425
+ 2772 0032 4545     		cmp	r5, r8
+ 2773 0034 F7D0     		beq	.L420
+ 2774 0036 099B     		ldr	r3, [sp, #36]
+ 2775 0038 03FB03F1 		mul	r1, r3, r3
+ 2776 003c 05FB05F3 		mul	r3, r5, r5
+ 2777 0040 03FB01F1 		mul	r1, r3, r1
+ 2778 0044 3446     		mov	r4, r6
+ 2779              	.L417:
+ 2780 0046 08FB08F3 		mul	r3, r8, r8
+ 2781 004a 04FB04F2 		mul	r2, r4, r4
+ 2782 004e 02FB0313 		mla	r3, r2, r3, r1
+ 2783 0052 002C     		cmp	r4, #0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 47
+
+
+ 2784 0054 E8DD     		ble	.L416
+ 2785 0056 9A45     		cmp	r10, r3
+ 2786 0058 E6DA     		bge	.L416
+ 2787 005a 013C     		subs	r4, r4, #1
+ 2788 005c F3E7     		b	.L417
+ 2789              	.L424:
+ 2790 005e BDF82830 		ldrh	r3, [sp, #40]
+ 2791 0062 1FFA86F9 		uxth	r9, r6
+ 2792 0066 1F46     		mov	r7, r3
+ 2793 0068 A3EB0903 		sub	r3, r3, r9
+ 2794 006c 98B2     		uxth	r0, r3
+ 2795 006e BDF82C60 		ldrh	r6, [sp, #44]
+ 2796 0072 ABB2     		uxth	r3, r5
+ 2797 0074 0493     		str	r3, [sp, #16]
+ 2798 0076 F31A     		subs	r3, r6, r3
+ 2799 0078 9AB2     		uxth	r2, r3
+ 2800 007a 531C     		adds	r3, r2, #1
+ 2801 007c 99B2     		uxth	r1, r3
+ 2802 007e 0691     		str	r1, [sp, #24]
+ 2803 0080 A1B2     		uxth	r1, r4
+ 2804 0082 0791     		str	r1, [sp, #28]
+ 2805 0084 7B1A     		subs	r3, r7, r1
+ 2806 0086 99B2     		uxth	r1, r3
+ 2807 0088 DFF870B0 		ldr	fp, .L426
+ 2808 008c 9BF81C30 		ldrb	r3, [fp, #28]	@ zero_extendqisi2
+ 2809 0090 0093     		str	r3, [sp]
+ 2810 0092 0592     		str	r2, [sp, #20]
+ 2811 0094 1346     		mov	r3, r2
+ 2812 0096 0891     		str	r1, [sp, #32]
+ 2813 0098 0A46     		mov	r2, r1
+ 2814 009a 0699     		ldr	r1, [sp, #24]
+ 2815 009c 0390     		str	r0, [sp, #12]
+ 2816 009e FFF7FEFF 		bl	SSD1306_DrawLine
+ 2817 00a2 049B     		ldr	r3, [sp, #16]
+ 2818 00a4 1E44     		add	r6, r6, r3
+ 2819 00a6 B6B2     		uxth	r6, r6
+ 2820 00a8 731E     		subs	r3, r6, #1
+ 2821 00aa 9BB2     		uxth	r3, r3
+ 2822 00ac 1846     		mov	r0, r3
+ 2823 00ae 9BF81C30 		ldrb	r3, [fp, #28]	@ zero_extendqisi2
+ 2824 00b2 0093     		str	r3, [sp]
+ 2825 00b4 3346     		mov	r3, r6
+ 2826 00b6 089A     		ldr	r2, [sp, #32]
+ 2827 00b8 0490     		str	r0, [sp, #16]
+ 2828 00ba 0146     		mov	r1, r0
+ 2829 00bc 0398     		ldr	r0, [sp, #12]
+ 2830 00be FFF7FEFF 		bl	SSD1306_DrawLine
+ 2831 00c2 B944     		add	r9, r9, r7
+ 2832 00c4 1FFA89F9 		uxth	r9, r9
+ 2833 00c8 0798     		ldr	r0, [sp, #28]
+ 2834 00ca 0744     		add	r7, r7, r0
+ 2835 00cc BFB2     		uxth	r7, r7
+ 2836 00ce 9BF81C30 		ldrb	r3, [fp, #28]	@ zero_extendqisi2
+ 2837 00d2 0093     		str	r3, [sp]
+ 2838 00d4 059B     		ldr	r3, [sp, #20]
+ 2839 00d6 3A46     		mov	r2, r7
+ 2840 00d8 0699     		ldr	r1, [sp, #24]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 48
+
+
+ 2841 00da 4846     		mov	r0, r9
+ 2842 00dc FFF7FEFF 		bl	SSD1306_DrawLine
+ 2843 00e0 9BF81C30 		ldrb	r3, [fp, #28]	@ zero_extendqisi2
+ 2844 00e4 0093     		str	r3, [sp]
+ 2845 00e6 3346     		mov	r3, r6
+ 2846 00e8 3A46     		mov	r2, r7
+ 2847 00ea 0499     		ldr	r1, [sp, #16]
+ 2848 00ec 4846     		mov	r0, r9
+ 2849 00ee FFF7FEFF 		bl	SSD1306_DrawLine
+ 2850 00f2 9AE7     		b	.L418
+ 2851              	.L425:
+ 2852 00f4 0DB0     		add	sp, sp, #52
+ 2853              		@ sp needed
+ 2854 00f6 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 2855              	.L427:
+ 2856 00fa 00BF     		.align	2
+ 2857              	.L426:
+ 2858 00fc 00000000 		.word	GUI_Context
+ 2860              		.section	.text.GUI_DrawEllipse,"ax",%progbits
+ 2861              		.align	1
+ 2862              		.global	GUI_DrawEllipse
+ 2863              		.syntax unified
+ 2864              		.thumb
+ 2865              		.thumb_func
+ 2867              	GUI_DrawEllipse:
+ 2868              		@ args = 0, pretend = 0, frame = 0
+ 2869              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2870 0000 08B5     		push	{r3, lr}
+ 2871 0002 FFF7FEFF 		bl	GL_DrawEllipse
+ 2872 0006 08BD     		pop	{r3, pc}
+ 2874              		.section	.text.GUI_DrawHLine,"ax",%progbits
+ 2875              		.align	1
+ 2876              		.global	GUI_DrawHLine
+ 2877              		.syntax unified
+ 2878              		.thumb
+ 2879              		.thumb_func
+ 2881              	GUI_DrawHLine:
+ 2882              		@ args = 0, pretend = 0, frame = 0
+ 2883              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2884 0000 08B5     		push	{r3, lr}
+ 2885 0002 0B46     		mov	r3, r1
+ 2886 0004 0146     		mov	r1, r0
+ 2887 0006 1846     		mov	r0, r3
+ 2888 0008 FFF7FEFF 		bl	LCD_DrawHLine
+ 2889 000c 08BD     		pop	{r3, pc}
+ 2891              		.section	.text.GUI_DrawVLine,"ax",%progbits
+ 2892              		.align	1
+ 2893              		.global	GUI_DrawVLine
+ 2894              		.syntax unified
+ 2895              		.thumb
+ 2896              		.thumb_func
+ 2898              	GUI_DrawVLine:
+ 2899              		@ args = 0, pretend = 0, frame = 0
+ 2900              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2901 0000 08B5     		push	{r3, lr}
+ 2902 0002 FFF7FEFF 		bl	LCD_DrawVLine
+ 2903 0006 08BD     		pop	{r3, pc}
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 49
+
+
+ 2905              		.section	.text.GUI_DrawLine,"ax",%progbits
+ 2906              		.align	1
+ 2907              		.global	GUI_DrawLine
+ 2908              		.syntax unified
+ 2909              		.thumb
+ 2910              		.thumb_func
+ 2912              	GUI_DrawLine:
+ 2913              		@ args = 0, pretend = 0, frame = 0
+ 2914              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2915 0000 00B5     		push	{lr}
+ 2916 0002 83B0     		sub	sp, sp, #12
+ 2917 0004 DFF818C0 		ldr	ip, .L436
+ 2918 0008 9CF81CC0 		ldrb	ip, [ip, #28]	@ zero_extendqisi2
+ 2919 000c CDF800C0 		str	ip, [sp]
+ 2920 0010 9BB2     		uxth	r3, r3
+ 2921 0012 92B2     		uxth	r2, r2
+ 2922 0014 89B2     		uxth	r1, r1
+ 2923 0016 80B2     		uxth	r0, r0
+ 2924 0018 FFF7FEFF 		bl	SSD1306_DrawLine
+ 2925 001c 03B0     		add	sp, sp, #12
+ 2926              		@ sp needed
+ 2927 001e 00BD     		pop	{pc}
+ 2928              	.L437:
+ 2929              		.align	2
+ 2930              	.L436:
+ 2931 0020 00000000 		.word	GUI_Context
+ 2933              		.section	.text.GUI_DrawPixel,"ax",%progbits
+ 2934              		.align	1
+ 2935              		.global	GUI_DrawPixel
+ 2936              		.syntax unified
+ 2937              		.thumb
+ 2938              		.thumb_func
+ 2940              	GUI_DrawPixel:
+ 2941              		@ args = 0, pretend = 0, frame = 0
+ 2942              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2943 0000 08B5     		push	{r3, lr}
+ 2944 0002 FFF7FEFF 		bl	LCD_DrawPixel
+ 2945 0006 08BD     		pop	{r3, pc}
+ 2947              		.section	.text.GUI_DrawPoint,"ax",%progbits
+ 2948              		.align	1
+ 2949              		.global	GUI_DrawPoint
+ 2950              		.syntax unified
+ 2951              		.thumb
+ 2952              		.thumb_func
+ 2954              	GUI_DrawPoint:
+ 2955              		@ args = 0, pretend = 0, frame = 0
+ 2956              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2957 0000 08B5     		push	{r3, lr}
+ 2958 0002 0D4B     		ldr	r3, .L444
+ 2959 0004 B3F90230 		ldrsh	r3, [r3, #2]
+ 2960 0008 8B42     		cmp	r3, r1
+ 2961 000a 0EDC     		bgt	.L440
+ 2962 000c 0A4B     		ldr	r3, .L444
+ 2963 000e B3F90630 		ldrsh	r3, [r3, #6]
+ 2964 0012 8B42     		cmp	r3, r1
+ 2965 0014 09DB     		blt	.L440
+ 2966 0016 084B     		ldr	r3, .L444
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 50
+
+
+ 2967 0018 B3F90030 		ldrsh	r3, [r3]
+ 2968 001c 8342     		cmp	r3, r0
+ 2969 001e 04DC     		bgt	.L440
+ 2970 0020 054B     		ldr	r3, .L444
+ 2971 0022 B3F90430 		ldrsh	r3, [r3, #4]
+ 2972 0026 8342     		cmp	r3, r0
+ 2973 0028 00DA     		bge	.L443
+ 2974              	.L440:
+ 2975 002a 08BD     		pop	{r3, pc}
+ 2976              	.L443:
+ 2977 002c 89B2     		uxth	r1, r1
+ 2978 002e 80B2     		uxth	r0, r0
+ 2979 0030 FFF7FEFF 		bl	SSD1306_DrawPixel
+ 2980 0034 F9E7     		b	.L440
+ 2981              	.L445:
+ 2982 0036 00BF     		.align	2
+ 2983              	.L444:
+ 2984 0038 00000000 		.word	GUI_Context
+ 2986              		.section	.text.GUI_DrawRect,"ax",%progbits
+ 2987              		.align	1
+ 2988              		.global	GUI_DrawRect
+ 2989              		.syntax unified
+ 2990              		.thumb
+ 2991              		.thumb_func
+ 2993              	GUI_DrawRect:
+ 2994              		@ args = 0, pretend = 0, frame = 0
+ 2995              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2996 0000 08B5     		push	{r3, lr}
+ 2997 0002 FFF7FEFF 		bl	_DrawRect
+ 2998 0006 08BD     		pop	{r3, pc}
+ 3000              		.section	.text.GUI_FillRect,"ax",%progbits
+ 3001              		.align	1
+ 3002              		.global	GUI_FillRect
+ 3003              		.syntax unified
+ 3004              		.thumb
+ 3005              		.thumb_func
+ 3007              	GUI_FillRect:
+ 3008              		@ args = 0, pretend = 0, frame = 0
+ 3009              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3010 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 3011 0002 0746     		mov	r7, r0
+ 3012 0004 0C46     		mov	r4, r1
+ 3013 0006 1646     		mov	r6, r2
+ 3014 0008 1D46     		mov	r5, r3
+ 3015 000a 05E0     		b	.L449
+ 3016              	.L450:
+ 3017 000c 3246     		mov	r2, r6
+ 3018 000e 2146     		mov	r1, r4
+ 3019 0010 3846     		mov	r0, r7
+ 3020 0012 FFF7FEFF 		bl	LCD_DrawHLine
+ 3021 0016 0134     		adds	r4, r4, #1
+ 3022              	.L449:
+ 3023 0018 AC42     		cmp	r4, r5
+ 3024 001a F7DB     		blt	.L450
+ 3025 001c F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 3027              		.section	.text.GUI_SetColor,"ax",%progbits
+ 3028              		.align	1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 51
+
+
+ 3029              		.global	GUI_SetColor
+ 3030              		.syntax unified
+ 3031              		.thumb
+ 3032              		.thumb_func
+ 3034              	GUI_SetColor:
+ 3035              		@ args = 0, pretend = 0, frame = 0
+ 3036              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3037              		@ link register save eliminated.
+ 3038 0000 034B     		ldr	r3, .L454
+ 3039 0002 1B7F     		ldrb	r3, [r3, #28]	@ zero_extendqisi2
+ 3040 0004 8342     		cmp	r3, r0
+ 3041 0006 01D0     		beq	.L452
+ 3042 0008 014B     		ldr	r3, .L454
+ 3043 000a 1877     		strb	r0, [r3, #28]
+ 3044              	.L452:
+ 3045 000c 7047     		bx	lr
+ 3046              	.L455:
+ 3047 000e 00BF     		.align	2
+ 3048              	.L454:
+ 3049 0010 00000000 		.word	GUI_Context
+ 3051              		.section	.text.GUI_GetColor,"ax",%progbits
+ 3052              		.align	1
+ 3053              		.global	GUI_GetColor
+ 3054              		.syntax unified
+ 3055              		.thumb
+ 3056              		.thumb_func
+ 3058              	GUI_GetColor:
+ 3059              		@ args = 0, pretend = 0, frame = 0
+ 3060              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3061              		@ link register save eliminated.
+ 3062 0000 014B     		ldr	r3, .L457
+ 3063 0002 187F     		ldrb	r0, [r3, #28]	@ zero_extendqisi2
+ 3064 0004 7047     		bx	lr
+ 3065              	.L458:
+ 3066 0006 00BF     		.align	2
+ 3067              	.L457:
+ 3068 0008 00000000 		.word	GUI_Context
+ 3070              		.section	.text.utf8_string_to_gbk_with_table,"ax",%progbits
+ 3071              		.align	1
+ 3072              		.global	utf8_string_to_gbk_with_table
+ 3073              		.syntax unified
+ 3074              		.thumb
+ 3075              		.thumb_func
+ 3077              	utf8_string_to_gbk_with_table:
+ 3078              		@ args = 0, pretend = 0, frame = 16
+ 3079              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3080 0000 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 3081 0004 85B0     		sub	sp, sp, #20
+ 3082 0006 8246     		mov	r10, r0
+ 3083 0008 0028     		cmp	r0, #0
+ 3084 000a 74D0     		beq	.L459
+ 3085 000c FFF7FEFF 		bl	strlen
+ 3086 0010 0290     		str	r0, [sp, #8]
+ 3087 0012 B0F5807F 		cmp	r0, #256
+ 3088 0016 71D8     		bhi	.L475
+ 3089 0018 394B     		ldr	r3, .L482
+ 3090 001a 1B69     		ldr	r3, [r3, #16]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 52
+
+
+ 3091 001c 5A6A     		ldr	r2, [r3, #36]
+ 3092 001e 0392     		str	r2, [sp, #12]
+ 3093 0020 D3F820B0 		ldr	fp, [r3, #32]
+ 3094 0024 4FF00008 		mov	r8, #0
+ 3095 0028 364B     		ldr	r3, .L482+4
+ 3096 002a 0193     		str	r3, [sp, #4]
+ 3097 002c 0DE0     		b	.L461
+ 3098              	.L462:
+ 3099 002e 03F0E002 		and	r2, r3, #224
+ 3100 0032 C02A     		cmp	r2, #192
+ 3101 0034 1CD0     		beq	.L476
+ 3102 0036 03F0F002 		and	r2, r3, #240
+ 3103 003a E02A     		cmp	r2, #224
+ 3104 003c 1BD0     		beq	.L477
+ 3105 003e 03F0F803 		and	r3, r3, #248
+ 3106 0042 F02B     		cmp	r3, #240
+ 3107 0044 1AD0     		beq	.L478
+ 3108 0046 08F10108 		add	r8, r8, #1
+ 3109              	.L461:
+ 3110 004a 029B     		ldr	r3, [sp, #8]
+ 3111 004c 9845     		cmp	r8, r3
+ 3112 004e 4ED2     		bcs	.L465
+ 3113 0050 0AEB0803 		add	r3, r10, r8
+ 3114 0054 0093     		str	r3, [sp]
+ 3115 0056 1AF80830 		ldrb	r3, [r10, r8]	@ zero_extendqisi2
+ 3116 005a 1AF90820 		ldrsb	r2, [r10, r8]
+ 3117 005e 002A     		cmp	r2, #0
+ 3118 0060 E5DB     		blt	.L462
+ 3119 0062 019A     		ldr	r2, [sp, #4]
+ 3120 0064 02F8013B 		strb	r3, [r2], #1
+ 3121 0068 08F10108 		add	r8, r8, #1
+ 3122 006c 0192     		str	r2, [sp, #4]
+ 3123 006e ECE7     		b	.L461
+ 3124              	.L476:
+ 3125 0070 4FF00209 		mov	r9, #2
+ 3126 0074 04E0     		b	.L464
+ 3127              	.L477:
+ 3128 0076 4FF00309 		mov	r9, #3
+ 3129 007a 01E0     		b	.L464
+ 3130              	.L478:
+ 3131 007c 4FF00409 		mov	r9, #4
+ 3132              	.L464:
+ 3133 0080 C844     		add	r8, r8, r9
+ 3134 0082 029B     		ldr	r3, [sp, #8]
+ 3135 0084 9845     		cmp	r8, r3
+ 3136 0086 32D8     		bhi	.L465
+ 3137 0088 039B     		ldr	r3, [sp, #12]
+ 3138 008a 5E1E     		subs	r6, r3, #1
+ 3139 008c 0025     		movs	r5, #0
+ 3140 008e 02E0     		b	.L466
+ 3141              	.L467:
+ 3142 0090 4B45     		cmp	r3, r9
+ 3143 0092 0ED9     		bls	.L469
+ 3144 0094 661E     		subs	r6, r4, #1
+ 3145              	.L466:
+ 3146 0096 B542     		cmp	r5, r6
+ 3147 0098 23DC     		bgt	.L480
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 53
+
+
+ 3148 009a 731B     		subs	r3, r6, r5
+ 3149 009c 03EBD373 		add	r3, r3, r3, lsr #31
+ 3150 00a0 05EB6304 		add	r4, r5, r3, asr #1
+ 3151 00a4 0BEBC407 		add	r7, fp, r4, lsl #3
+ 3152 00a8 3B79     		ldrb	r3, [r7, #4]	@ zero_extendqisi2
+ 3153 00aa 4B45     		cmp	r3, r9
+ 3154 00ac F0D2     		bcs	.L467
+ 3155 00ae 651C     		adds	r5, r4, #1
+ 3156 00b0 F1E7     		b	.L466
+ 3157              	.L469:
+ 3158 00b2 4A46     		mov	r2, r9
+ 3159 00b4 0099     		ldr	r1, [sp]
+ 3160 00b6 3846     		mov	r0, r7
+ 3161 00b8 FFF7FEFF 		bl	memcmp
+ 3162 00bc 0028     		cmp	r0, #0
+ 3163 00be 03DB     		blt	.L481
+ 3164 00c0 0028     		cmp	r0, #0
+ 3165 00c2 03DD     		ble	.L471
+ 3166 00c4 661E     		subs	r6, r4, #1
+ 3167 00c6 E6E7     		b	.L466
+ 3168              	.L481:
+ 3169 00c8 651C     		adds	r5, r4, #1
+ 3170 00ca E4E7     		b	.L466
+ 3171              	.L471:
+ 3172 00cc FA79     		ldrb	r2, [r7, #7]	@ zero_extendqisi2
+ 3173 00ce 791D     		adds	r1, r7, #5
+ 3174 00d0 019C     		ldr	r4, [sp, #4]
+ 3175 00d2 2046     		mov	r0, r4
+ 3176 00d4 FFF7FEFF 		bl	memcpy
+ 3177 00d8 FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 3178 00da 2246     		mov	r2, r4
+ 3179 00dc 1A44     		add	r2, r2, r3
+ 3180 00de 0192     		str	r2, [sp, #4]
+ 3181 00e0 B3E7     		b	.L461
+ 3182              	.L480:
+ 3183 00e2 019B     		ldr	r3, [sp, #4]
+ 3184 00e4 3F22     		movs	r2, #63
+ 3185 00e6 03F8012B 		strb	r2, [r3], #1
+ 3186 00ea 0193     		str	r3, [sp, #4]
+ 3187 00ec ADE7     		b	.L461
+ 3188              	.L465:
+ 3189 00ee 0023     		movs	r3, #0
+ 3190 00f0 019A     		ldr	r2, [sp, #4]
+ 3191 00f2 1370     		strb	r3, [r2]
+ 3192 00f4 0348     		ldr	r0, .L482+4
+ 3193              	.L459:
+ 3194 00f6 05B0     		add	sp, sp, #20
+ 3195              		@ sp needed
+ 3196 00f8 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 3197              	.L475:
+ 3198 00fc 0020     		movs	r0, #0
+ 3199 00fe FAE7     		b	.L459
+ 3200              	.L483:
+ 3201              		.align	2
+ 3202              	.L482:
+ 3203 0100 00000000 		.word	GUI_Context
+ 3204 0104 00000000 		.word	output_buf.1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 54
+
+
+ 3206              		.section	.text.mixed_string_to_gbk,"ax",%progbits
+ 3207              		.align	1
+ 3208              		.global	mixed_string_to_gbk
+ 3209              		.syntax unified
+ 3210              		.thumb
+ 3211              		.thumb_func
+ 3213              	mixed_string_to_gbk:
+ 3214              		@ args = 0, pretend = 0, frame = 24
+ 3215              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3216 0000 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 3217 0004 87B0     		sub	sp, sp, #28
+ 3218 0006 0646     		mov	r6, r0
+ 3219 0008 0028     		cmp	r0, #0
+ 3220 000a 00F0DB80 		beq	.L484
+ 3221 000e FFF7FEFF 		bl	strlen
+ 3222 0012 0446     		mov	r4, r0
+ 3223 0014 B0F5007F 		cmp	r0, #512
+ 3224 0018 00F2D780 		bhi	.L512
+ 3225 001c 6C4B     		ldr	r3, .L521
+ 3226 001e 1B69     		ldr	r3, [r3, #16]
+ 3227 0020 5A6A     		ldr	r2, [r3, #36]
+ 3228 0022 0392     		str	r2, [sp, #12]
+ 3229 0024 1B6A     		ldr	r3, [r3, #32]
+ 3230 0026 0293     		str	r3, [sp, #8]
+ 3231 0028 0025     		movs	r5, #0
+ 3232 002a 6A4B     		ldr	r3, .L521+4
+ 3233 002c 0093     		str	r3, [sp]
+ 3234 002e 19E0     		b	.L486
+ 3235              	.L487:
+ 3236 0030 0123     		movs	r3, #1
+ 3237 0032 0493     		str	r3, [sp, #16]
+ 3238 0034 0593     		str	r3, [sp, #20]
+ 3239 0036 671B     		subs	r7, r4, r5
+ 3240 0038 04AA     		add	r2, sp, #16
+ 3241 003a 3946     		mov	r1, r7
+ 3242 003c 5846     		mov	r0, fp
+ 3243 003e FFF7FEFF 		bl	is_valid_utf8_sequence
+ 3244 0042 8046     		mov	r8, r0
+ 3245 0044 05AA     		add	r2, sp, #20
+ 3246 0046 3946     		mov	r1, r7
+ 3247 0048 5846     		mov	r0, fp
+ 3248 004a FFF7FEFF 		bl	is_valid_gbk_sequence
+ 3249 004e B8F1010F 		cmp	r8, #1
+ 3250 0052 16D0     		beq	.L514
+ 3251 0054 0128     		cmp	r0, #1
+ 3252 0056 16D0     		beq	.L490
+ 3253              	.L500:
+ 3254 0058 009B     		ldr	r3, [sp]
+ 3255 005a 3F22     		movs	r2, #63
+ 3256 005c 03F8012B 		strb	r2, [r3], #1
+ 3257 0060 0135     		adds	r5, r5, #1
+ 3258 0062 0093     		str	r3, [sp]
+ 3259              	.L486:
+ 3260 0064 A542     		cmp	r5, r4
+ 3261 0066 80F0A980 		bcs	.L515
+ 3262 006a 06EB050B 		add	fp, r6, r5
+ 3263 006e 725D     		ldrb	r2, [r6, r5]	@ zero_extendqisi2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 55
+
+
+ 3264 0070 7357     		ldrsb	r3, [r6, r5]
+ 3265 0072 002B     		cmp	r3, #0
+ 3266 0074 DCDB     		blt	.L487
+ 3267 0076 009B     		ldr	r3, [sp]
+ 3268 0078 03F8012B 		strb	r2, [r3], #1
+ 3269 007c 0135     		adds	r5, r5, #1
+ 3270 007e 0093     		str	r3, [sp]
+ 3271 0080 F0E7     		b	.L486
+ 3272              	.L514:
+ 3273 0082 0128     		cmp	r0, #1
+ 3274 0084 0ED1     		bne	.L516
+ 3275              	.L490:
+ 3276 0086 B8F1010F 		cmp	r8, #1
+ 3277 008a 50D0     		beq	.L501
+ 3278 008c 9BF80020 		ldrb	r2, [fp]	@ zero_extendqisi2
+ 3279 0090 0099     		ldr	r1, [sp]
+ 3280 0092 0B46     		mov	r3, r1
+ 3281 0094 03F8022B 		strb	r2, [r3], #2
+ 3282 0098 6A1C     		adds	r2, r5, #1
+ 3283 009a B25C     		ldrb	r2, [r6, r2]	@ zero_extendqisi2
+ 3284 009c 4A70     		strb	r2, [r1, #1]
+ 3285 009e 0235     		adds	r5, r5, #2
+ 3286 00a0 0093     		str	r3, [sp]
+ 3287 00a2 DFE7     		b	.L486
+ 3288              	.L516:
+ 3289 00a4 049B     		ldr	r3, [sp, #16]
+ 3290 00a6 0193     		str	r3, [sp, #4]
+ 3291 00a8 039B     		ldr	r3, [sp, #12]
+ 3292 00aa 03F1FF39 		add	r9, r3, #-1
+ 3293 00ae 4FF00008 		mov	r8, #0
+ 3294 00b2 04E0     		b	.L491
+ 3295              	.L492:
+ 3296 00b4 019A     		ldr	r2, [sp, #4]
+ 3297 00b6 9342     		cmp	r3, r2
+ 3298 00b8 14D9     		bls	.L494
+ 3299 00ba 07F1FF39 		add	r9, r7, #-1
+ 3300              	.L491:
+ 3301 00be C845     		cmp	r8, r9
+ 3302 00c0 2DDC     		bgt	.L517
+ 3303 00c2 A9EB0807 		sub	r7, r9, r8
+ 3304 00c6 07EBD777 		add	r7, r7, r7, lsr #31
+ 3305 00ca 08EB6707 		add	r7, r8, r7, asr #1
+ 3306 00ce 029B     		ldr	r3, [sp, #8]
+ 3307 00d0 03EBC70A 		add	r10, r3, r7, lsl #3
+ 3308 00d4 9AF80430 		ldrb	r3, [r10, #4]	@ zero_extendqisi2
+ 3309 00d8 019A     		ldr	r2, [sp, #4]
+ 3310 00da 9342     		cmp	r3, r2
+ 3311 00dc EAD2     		bcs	.L492
+ 3312 00de 07F10108 		add	r8, r7, #1
+ 3313 00e2 ECE7     		b	.L491
+ 3314              	.L494:
+ 3315 00e4 019A     		ldr	r2, [sp, #4]
+ 3316 00e6 5946     		mov	r1, fp
+ 3317 00e8 5046     		mov	r0, r10
+ 3318 00ea FFF7FEFF 		bl	memcmp
+ 3319 00ee 0028     		cmp	r0, #0
+ 3320 00f0 04DB     		blt	.L518
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 56
+
+
+ 3321 00f2 0028     		cmp	r0, #0
+ 3322 00f4 05DD     		ble	.L496
+ 3323 00f6 07F1FF39 		add	r9, r7, #-1
+ 3324 00fa E0E7     		b	.L491
+ 3325              	.L518:
+ 3326 00fc 07F10108 		add	r8, r7, #1
+ 3327 0100 DDE7     		b	.L491
+ 3328              	.L496:
+ 3329 0102 9AF80720 		ldrb	r2, [r10, #7]	@ zero_extendqisi2
+ 3330 0106 0AF10501 		add	r1, r10, #5
+ 3331 010a 009F     		ldr	r7, [sp]
+ 3332 010c 3846     		mov	r0, r7
+ 3333 010e FFF7FEFF 		bl	memcpy
+ 3334 0112 9AF80730 		ldrb	r3, [r10, #7]	@ zero_extendqisi2
+ 3335 0116 3A46     		mov	r2, r7
+ 3336 0118 1A44     		add	r2, r2, r3
+ 3337 011a 0092     		str	r2, [sp]
+ 3338 011c 04E0     		b	.L497
+ 3339              	.L517:
+ 3340 011e 009B     		ldr	r3, [sp]
+ 3341 0120 3F22     		movs	r2, #63
+ 3342 0122 03F8012B 		strb	r2, [r3], #1
+ 3343 0126 0093     		str	r3, [sp]
+ 3344              	.L497:
+ 3345 0128 019B     		ldr	r3, [sp, #4]
+ 3346 012a 1D44     		add	r5, r5, r3
+ 3347 012c 9AE7     		b	.L486
+ 3348              	.L501:
+ 3349 012e 0128     		cmp	r0, #1
+ 3350 0130 92D1     		bne	.L500
+ 3351 0132 049B     		ldr	r3, [sp, #16]
+ 3352 0134 0193     		str	r3, [sp, #4]
+ 3353 0136 039B     		ldr	r3, [sp, #12]
+ 3354 0138 03F1FF39 		add	r9, r3, #-1
+ 3355 013c 4FF00008 		mov	r8, #0
+ 3356 0140 04E0     		b	.L502
+ 3357              	.L503:
+ 3358 0142 019A     		ldr	r2, [sp, #4]
+ 3359 0144 9342     		cmp	r3, r2
+ 3360 0146 14D9     		bls	.L505
+ 3361 0148 07F1FF39 		add	r9, r7, #-1
+ 3362              	.L502:
+ 3363 014c C845     		cmp	r8, r9
+ 3364 014e 2DDC     		bgt	.L519
+ 3365 0150 A9EB0807 		sub	r7, r9, r8
+ 3366 0154 07EBD777 		add	r7, r7, r7, lsr #31
+ 3367 0158 08EB6707 		add	r7, r8, r7, asr #1
+ 3368 015c 029B     		ldr	r3, [sp, #8]
+ 3369 015e 03EBC70A 		add	r10, r3, r7, lsl #3
+ 3370 0162 9AF80430 		ldrb	r3, [r10, #4]	@ zero_extendqisi2
+ 3371 0166 019A     		ldr	r2, [sp, #4]
+ 3372 0168 9342     		cmp	r3, r2
+ 3373 016a EAD2     		bcs	.L503
+ 3374 016c 07F10108 		add	r8, r7, #1
+ 3375 0170 ECE7     		b	.L502
+ 3376              	.L505:
+ 3377 0172 019A     		ldr	r2, [sp, #4]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 57
+
+
+ 3378 0174 5946     		mov	r1, fp
+ 3379 0176 5046     		mov	r0, r10
+ 3380 0178 FFF7FEFF 		bl	memcmp
+ 3381 017c 0028     		cmp	r0, #0
+ 3382 017e 04DB     		blt	.L520
+ 3383 0180 0028     		cmp	r0, #0
+ 3384 0182 05DD     		ble	.L507
+ 3385 0184 07F1FF39 		add	r9, r7, #-1
+ 3386 0188 E0E7     		b	.L502
+ 3387              	.L520:
+ 3388 018a 07F10108 		add	r8, r7, #1
+ 3389 018e DDE7     		b	.L502
+ 3390              	.L507:
+ 3391 0190 9AF80720 		ldrb	r2, [r10, #7]	@ zero_extendqisi2
+ 3392 0194 0AF10501 		add	r1, r10, #5
+ 3393 0198 009F     		ldr	r7, [sp]
+ 3394 019a 3846     		mov	r0, r7
+ 3395 019c FFF7FEFF 		bl	memcpy
+ 3396 01a0 9AF80730 		ldrb	r3, [r10, #7]	@ zero_extendqisi2
+ 3397 01a4 3A46     		mov	r2, r7
+ 3398 01a6 1A44     		add	r2, r2, r3
+ 3399 01a8 0092     		str	r2, [sp]
+ 3400 01aa 04E0     		b	.L508
+ 3401              	.L519:
+ 3402 01ac 009B     		ldr	r3, [sp]
+ 3403 01ae 3F22     		movs	r2, #63
+ 3404 01b0 03F8012B 		strb	r2, [r3], #1
+ 3405 01b4 0093     		str	r3, [sp]
+ 3406              	.L508:
+ 3407 01b6 019B     		ldr	r3, [sp, #4]
+ 3408 01b8 1D44     		add	r5, r5, r3
+ 3409 01ba 53E7     		b	.L486
+ 3410              	.L515:
+ 3411 01bc 0023     		movs	r3, #0
+ 3412 01be 009A     		ldr	r2, [sp]
+ 3413 01c0 1370     		strb	r3, [r2]
+ 3414 01c2 0448     		ldr	r0, .L521+4
+ 3415              	.L484:
+ 3416 01c4 07B0     		add	sp, sp, #28
+ 3417              		@ sp needed
+ 3418 01c6 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 3419              	.L512:
+ 3420 01ca 0020     		movs	r0, #0
+ 3421 01cc FAE7     		b	.L484
+ 3422              	.L522:
+ 3423 01ce 00BF     		.align	2
+ 3424              	.L521:
+ 3425 01d0 00000000 		.word	GUI_Context
+ 3426 01d4 00000000 		.word	output_buf.0
+ 3428              		.section	.text.GUI_DispString,"ax",%progbits
+ 3429              		.align	1
+ 3430              		.global	GUI_DispString
+ 3431              		.syntax unified
+ 3432              		.thumb
+ 3433              		.thumb_func
+ 3435              	GUI_DispString:
+ 3436              		@ args = 0, pretend = 0, frame = 16
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 58
+
+
+ 3437              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3438 0000 0028     		cmp	r0, #0
+ 3439 0002 00F09D80 		beq	.L540
+ 3440 0006 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 3441 000a 85B0     		sub	sp, sp, #20
+ 3442 000c 0446     		mov	r4, r0
+ 3443 000e FFF7FEFF 		bl	GUI_GetFontDistY
+ 3444 0012 8346     		mov	fp, r0
+ 3445 0014 4B4D     		ldr	r5, .L547
+ 3446 0016 B5F91430 		ldrsh	r3, [r5, #20]
+ 3447 001a 0193     		str	r3, [sp, #4]
+ 3448 001c FFF7FEFF 		bl	GUI_GetYAdjust
+ 3449 0020 EB8A     		ldrh	r3, [r5, #22]
+ 3450 0022 1FFA80FA 		uxth	r10, r0
+ 3451 0026 A3EB0A03 		sub	r3, r3, r10
+ 3452 002a EB82     		strh	r3, [r5, #22]	@ movhi
+ 3453 002c 2046     		mov	r0, r4
+ 3454 002e FFF7FEFF 		bl	detect_encoding_by_sequence
+ 3455 0032 0128     		cmp	r0, #1
+ 3456 0034 04D0     		beq	.L543
+ 3457 0036 0328     		cmp	r0, #3
+ 3458 0038 07D0     		beq	.L544
+ 3459              	.L526:
+ 3460 003a 002C     		cmp	r4, #0
+ 3461 003c 42D1     		bne	.L527
+ 3462 003e 7CE0     		b	.L523
+ 3463              	.L543:
+ 3464 0040 2046     		mov	r0, r4
+ 3465 0042 FFF7FEFF 		bl	utf8_string_to_gbk_with_table
+ 3466 0046 0446     		mov	r4, r0
+ 3467 0048 F7E7     		b	.L526
+ 3468              	.L544:
+ 3469 004a 2046     		mov	r0, r4
+ 3470 004c FFF7FEFF 		bl	mixed_string_to_gbk
+ 3471 0050 0446     		mov	r4, r0
+ 3472 0052 F2E7     		b	.L526
+ 3473              	.L545:
+ 3474 0054 00EBD072 		add	r2, r0, r0, lsr #31
+ 3475 0058 5210     		asrs	r2, r2, #1
+ 3476              	.L528:
+ 3477 005a 3A4F     		ldr	r7, .L547
+ 3478 005c BB8A     		ldrh	r3, [r7, #20]
+ 3479 005e 9B1A     		subs	r3, r3, r2
+ 3480 0060 1AB2     		sxth	r2, r3
+ 3481 0062 BA82     		strh	r2, [r7, #20]	@ movhi
+ 3482 0064 ADF80820 		strh	r2, [sp, #8]	@ movhi
+ 3483 0068 85B2     		uxth	r5, r0
+ 3484 006a 15FA83F3 		uxtah	r3, r5, r3
+ 3485 006e 9BB2     		uxth	r3, r3
+ 3486 0070 013B     		subs	r3, r3, #1
+ 3487 0072 ADF80C30 		strh	r3, [sp, #12]	@ movhi
+ 3488 0076 B7F91630 		ldrsh	r3, [r7, #22]
+ 3489 007a ADF80A30 		strh	r3, [sp, #10]	@ movhi
+ 3490 007e 1FFA8BF9 		uxth	r9, fp
+ 3491 0082 19FA83F3 		uxtah	r3, r9, r3
+ 3492 0086 9BB2     		uxth	r3, r3
+ 3493 0088 013B     		subs	r3, r3, #1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 59
+
+
+ 3494 008a ADF80E30 		strh	r3, [sp, #14]	@ movhi
+ 3495 008e 02AA     		add	r2, sp, #8
+ 3496 0090 3146     		mov	r1, r6
+ 3497 0092 2046     		mov	r0, r4
+ 3498 0094 FFF7FEFF 		bl	GUI__DispLine
+ 3499 0098 BDF90A80 		ldrsh	r8, [sp, #10]
+ 3500 009c A7F81680 		strh	r8, [r7, #22]	@ movhi
+ 3501 00a0 3146     		mov	r1, r6
+ 3502 00a2 2046     		mov	r0, r4
+ 3503 00a4 FFF7FEFF 		bl	GUI_UC__NumChars2NumBytes
+ 3504 00a8 2318     		adds	r3, r4, r0
+ 3505 00aa 225C     		ldrb	r2, [r4, r0]	@ zero_extendqisi2
+ 3506 00ac 0A2A     		cmp	r2, #10
+ 3507 00ae 22D0     		beq	.L529
+ 3508 00b0 0D2A     		cmp	r2, #13
+ 3509 00b2 20D0     		beq	.L529
+ 3510 00b4 BDF80820 		ldrh	r2, [sp, #8]
+ 3511 00b8 1544     		add	r5, r5, r2
+ 3512 00ba 224A     		ldr	r2, .L547
+ 3513 00bc 9582     		strh	r5, [r2, #20]	@ movhi
+ 3514              	.L533:
+ 3515 00be 1A78     		ldrb	r2, [r3]	@ zero_extendqisi2
+ 3516 00c0 8AB3     		cbz	r2, .L535
+ 3517 00c2 5C1C     		adds	r4, r3, #1
+ 3518              	.L527:
+ 3519 00c4 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 3520 00c6 73B3     		cbz	r3, .L535
+ 3521 00c8 47F6FF71 		movw	r1, #32767
+ 3522 00cc 2046     		mov	r0, r4
+ 3523 00ce FFF7FEFF 		bl	GUI__GetLineNumChars
+ 3524 00d2 0646     		mov	r6, r0
+ 3525 00d4 0146     		mov	r1, r0
+ 3526 00d6 2046     		mov	r0, r4
+ 3527 00d8 FFF7FEFF 		bl	GUI__GetLineDistX
+ 3528 00dc 194B     		ldr	r3, .L547
+ 3529 00de B3F91A30 		ldrsh	r3, [r3, #26]
+ 3530 00e2 03F00303 		and	r3, r3, #3
+ 3531 00e6 012B     		cmp	r3, #1
+ 3532 00e8 03D0     		beq	.L537
+ 3533 00ea 022B     		cmp	r3, #2
+ 3534 00ec B2D0     		beq	.L545
+ 3535 00ee 0022     		movs	r2, #0
+ 3536 00f0 B3E7     		b	.L528
+ 3537              	.L537:
+ 3538 00f2 0246     		mov	r2, r0
+ 3539 00f4 B1E7     		b	.L528
+ 3540              	.L529:
+ 3541 00f6 134A     		ldr	r2, .L547
+ 3542 00f8 B2F91A20 		ldrsh	r2, [r2, #26]
+ 3543 00fc 02F00302 		and	r2, r2, #3
+ 3544 0100 013A     		subs	r2, r2, #1
+ 3545 0102 012A     		cmp	r2, #1
+ 3546 0104 0BD9     		bls	.L546
+ 3547 0106 0F4A     		ldr	r2, .L547
+ 3548 0108 0021     		movs	r1, #0
+ 3549 010a 9182     		strh	r1, [r2, #20]	@ movhi
+ 3550              	.L532:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 60
+
+
+ 3551 010c 1A78     		ldrb	r2, [r3]	@ zero_extendqisi2
+ 3552 010e 0A2A     		cmp	r2, #10
+ 3553 0110 D5D1     		bne	.L533
+ 3554 0112 19FA88F8 		uxtah	r8, r9, r8
+ 3555 0116 0B4A     		ldr	r2, .L547
+ 3556 0118 A2F81680 		strh	r8, [r2, #22]	@ movhi
+ 3557 011c CFE7     		b	.L533
+ 3558              	.L546:
+ 3559 011e 094A     		ldr	r2, .L547
+ 3560 0120 0199     		ldr	r1, [sp, #4]
+ 3561 0122 9182     		strh	r1, [r2, #20]	@ movhi
+ 3562 0124 F2E7     		b	.L532
+ 3563              	.L535:
+ 3564 0126 074B     		ldr	r3, .L547
+ 3565 0128 DA8A     		ldrh	r2, [r3, #22]
+ 3566 012a 9244     		add	r10, r10, r2
+ 3567 012c A3F816A0 		strh	r10, [r3, #22]	@ movhi
+ 3568 0130 B3F91A20 		ldrsh	r2, [r3, #26]
+ 3569 0134 22F00302 		bic	r2, r2, #3
+ 3570 0138 5A83     		strh	r2, [r3, #26]	@ movhi
+ 3571              	.L523:
+ 3572 013a 05B0     		add	sp, sp, #20
+ 3573              		@ sp needed
+ 3574 013c BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 3575              	.L540:
+ 3576 0140 7047     		bx	lr
+ 3577              	.L548:
+ 3578 0142 00BF     		.align	2
+ 3579              	.L547:
+ 3580 0144 00000000 		.word	GUI_Context
+ 3582              		.section	.text.GUI_DispStringAt,"ax",%progbits
+ 3583              		.align	1
+ 3584              		.global	GUI_DispStringAt
+ 3585              		.syntax unified
+ 3586              		.thumb
+ 3587              		.thumb_func
+ 3589              	GUI_DispStringAt:
+ 3590              		@ args = 0, pretend = 0, frame = 0
+ 3591              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3592 0000 08B5     		push	{r3, lr}
+ 3593 0002 034B     		ldr	r3, .L551
+ 3594 0004 9982     		strh	r1, [r3, #20]	@ movhi
+ 3595 0006 DA82     		strh	r2, [r3, #22]	@ movhi
+ 3596 0008 FFF7FEFF 		bl	GUI_DispString
+ 3597 000c 08BD     		pop	{r3, pc}
+ 3598              	.L552:
+ 3599 000e 00BF     		.align	2
+ 3600              	.L551:
+ 3601 0010 00000000 		.word	GUI_Context
+ 3603              		.section	.text.GUI_DispStringHCenterAt,"ax",%progbits
+ 3604              		.align	1
+ 3605              		.global	GUI_DispStringHCenterAt
+ 3606              		.syntax unified
+ 3607              		.thumb
+ 3608              		.thumb_func
+ 3610              	GUI_DispStringHCenterAt:
+ 3611              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 61
+
+
+ 3612              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3613 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 3614 0002 0746     		mov	r7, r0
+ 3615 0004 0E46     		mov	r6, r1
+ 3616 0006 1546     		mov	r5, r2
+ 3617 0008 084B     		ldr	r3, .L555
+ 3618 000a 588B     		ldrh	r0, [r3, #26]
+ 3619 000c 40F00200 		orr	r0, r0, #2
+ 3620 0010 00B2     		sxth	r0, r0
+ 3621 0012 FFF7FEFF 		bl	GUI_SetTextAlign
+ 3622 0016 0446     		mov	r4, r0
+ 3623 0018 2A46     		mov	r2, r5
+ 3624 001a 3146     		mov	r1, r6
+ 3625 001c 3846     		mov	r0, r7
+ 3626 001e FFF7FEFF 		bl	GUI_DispStringAt
+ 3627 0022 2046     		mov	r0, r4
+ 3628 0024 FFF7FEFF 		bl	GUI_SetTextAlign
+ 3629 0028 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 3630              	.L556:
+ 3631 002a 00BF     		.align	2
+ 3632              	.L555:
+ 3633 002c 00000000 		.word	GUI_Context
+ 3635              		.section	.text.GUI__DispStringInRect,"ax",%progbits
+ 3636              		.align	1
+ 3637              		.global	GUI__DispStringInRect
+ 3638              		.syntax unified
+ 3639              		.thumb
+ 3640              		.thumb_func
+ 3642              	GUI__DispStringInRect:
+ 3643              		@ args = 0, pretend = 0, frame = 24
+ 3644              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3645 0000 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 3646 0004 87B0     		sub	sp, sp, #28
+ 3647 0006 0546     		mov	r5, r0
+ 3648 0008 0C46     		mov	r4, r1
+ 3649 000a 9046     		mov	r8, r2
+ 3650 000c 1E46     		mov	r6, r3
+ 3651 000e 0190     		str	r0, [sp, #4]
+ 3652 0010 FFF7FEFF 		bl	detect_encoding_by_sequence
+ 3653 0014 0128     		cmp	r0, #1
+ 3654 0016 18D0     		beq	.L580
+ 3655 0018 0328     		cmp	r0, #3
+ 3656 001a 1BD0     		beq	.L581
+ 3657              	.L559:
+ 3658 001c DDF804B0 		ldr	fp, [sp, #4]
+ 3659 0020 BBF1000F 		cmp	fp, #0
+ 3660 0024 00F0A480 		beq	.L557
+ 3661 0028 FFF7FEFF 		bl	GUI_GetFontSizeY
+ 3662 002c 8146     		mov	r9, r0
+ 3663 002e B4B1     		cbz	r4, .L562
+ 3664 0030 04AB     		add	r3, sp, #16
+ 3665 0032 2068     		ldr	r0, [r4]	@ unaligned
+ 3666 0034 6168     		ldr	r1, [r4, #4]	@ unaligned
+ 3667 0036 03C3     		stmia	r3!, {r0, r1}
+ 3668              	.L563:
+ 3669 0038 18F00C07 		ands	r7, r8, #12
+ 3670 003c 13D1     		bne	.L577
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 62
+
+
+ 3671 003e BDF91270 		ldrsh	r7, [sp, #18]
+ 3672              	.L565:
+ 3673 0042 CDF804B0 		str	fp, [sp, #4]
+ 3674 0046 0025     		movs	r5, #0
+ 3675 0048 74E0     		b	.L570
+ 3676              	.L580:
+ 3677 004a 2846     		mov	r0, r5
+ 3678 004c FFF7FEFF 		bl	utf8_string_to_gbk_with_table
+ 3679 0050 0190     		str	r0, [sp, #4]
+ 3680 0052 E3E7     		b	.L559
+ 3681              	.L581:
+ 3682 0054 2846     		mov	r0, r5
+ 3683 0056 FFF7FEFF 		bl	mixed_string_to_gbk
+ 3684 005a 0190     		str	r0, [sp, #4]
+ 3685 005c DEE7     		b	.L559
+ 3686              	.L562:
+ 3687 005e 04A8     		add	r0, sp, #16
+ 3688 0060 FFF7FEFF 		bl	GUI_GetClientRect
+ 3689 0064 E8E7     		b	.L563
+ 3690              	.L577:
+ 3691 0066 3546     		mov	r5, r6
+ 3692 0068 4FF0010A 		mov	r10, #1
+ 3693              	.L564:
+ 3694 006c 95B1     		cbz	r5, .L566
+ 3695 006e 019C     		ldr	r4, [sp, #4]
+ 3696 0070 2946     		mov	r1, r5
+ 3697 0072 2046     		mov	r0, r4
+ 3698 0074 FFF7FEFF 		bl	GUI__GetLineNumChars
+ 3699 0078 0146     		mov	r1, r0
+ 3700 007a 2D1A     		subs	r5, r5, r0
+ 3701 007c 2046     		mov	r0, r4
+ 3702 007e FFF7FEFF 		bl	GUI_UC__NumChars2NumBytes
+ 3703 0082 0444     		add	r4, r4, r0
+ 3704 0084 0194     		str	r4, [sp, #4]
+ 3705 0086 01A8     		add	r0, sp, #4
+ 3706 0088 FFF7FEFF 		bl	GUI__HandleEOLine
+ 3707 008c 10B9     		cbnz	r0, .L566
+ 3708 008e 0AF1010A 		add	r10, r10, #1
+ 3709 0092 EBE7     		b	.L564
+ 3710              	.L566:
+ 3711 0094 082F     		cmp	r7, #8
+ 3712 0096 05D0     		beq	.L568
+ 3713 0098 0C2F     		cmp	r7, #12
+ 3714 009a 09D0     		beq	.L569
+ 3715 009c 042F     		cmp	r7, #4
+ 3716 009e 01D0     		beq	.L568
+ 3717 00a0 0027     		movs	r7, #0
+ 3718 00a2 CEE7     		b	.L565
+ 3719              	.L568:
+ 3720 00a4 BDF91670 		ldrsh	r7, [sp, #22]
+ 3721 00a8 09FB1A77 		mls	r7, r9, r10, r7
+ 3722 00ac 0137     		adds	r7, r7, #1
+ 3723 00ae C8E7     		b	.L565
+ 3724              	.L569:
+ 3725 00b0 BDF91270 		ldrsh	r7, [sp, #18]
+ 3726 00b4 BDF91630 		ldrsh	r3, [sp, #22]
+ 3727 00b8 DB1B     		subs	r3, r3, r7
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 63
+
+
+ 3728 00ba 0133     		adds	r3, r3, #1
+ 3729 00bc 09FB1A33 		mls	r3, r9, r10, r3
+ 3730 00c0 03EBD373 		add	r3, r3, r3, lsr #31
+ 3731 00c4 07EB6307 		add	r7, r7, r3, asr #1
+ 3732 00c8 BBE7     		b	.L565
+ 3733              	.L572:
+ 3734 00ca BDF91050 		ldrsh	r5, [sp, #16]
+ 3735 00ce BDF91430 		ldrsh	r3, [sp, #20]
+ 3736 00d2 5B1B     		subs	r3, r3, r5
+ 3737 00d4 1B1A     		subs	r3, r3, r0
+ 3738 00d6 03EBD373 		add	r3, r3, r3, lsr #31
+ 3739 00da 05EB6305 		add	r5, r5, r3, asr #1
+ 3740              	.L574:
+ 3741 00de 2BB2     		sxth	r3, r5
+ 3742 00e0 254A     		ldr	r2, .L582
+ 3743 00e2 9382     		strh	r3, [r2, #20]	@ movhi
+ 3744 00e4 ADF80830 		strh	r3, [sp, #8]	@ movhi
+ 3745 00e8 1CFA85FC 		uxtah	ip, ip, r5
+ 3746 00ec 1FFA8CFC 		uxth	ip, ip
+ 3747 00f0 0CF1FF3C 		add	ip, ip, #-1
+ 3748 00f4 ADF80CC0 		strh	ip, [sp, #12]	@ movhi
+ 3749 00f8 3BB2     		sxth	r3, r7
+ 3750 00fa D382     		strh	r3, [r2, #22]	@ movhi
+ 3751 00fc ADF80A30 		strh	r3, [sp, #10]	@ movhi
+ 3752 0100 07EB0903 		add	r3, r7, r9
+ 3753 0104 9BB2     		uxth	r3, r3
+ 3754 0106 013B     		subs	r3, r3, #1
+ 3755 0108 ADF80E30 		strh	r3, [sp, #14]	@ movhi
+ 3756 010c 02AA     		add	r2, sp, #8
+ 3757 010e 2146     		mov	r1, r4
+ 3758 0110 0198     		ldr	r0, [sp, #4]
+ 3759 0112 FFF7FEFF 		bl	GUI__DispLine
+ 3760 0116 DDF804A0 		ldr	r10, [sp, #4]
+ 3761 011a 2146     		mov	r1, r4
+ 3762 011c 5046     		mov	r0, r10
+ 3763 011e FFF7FEFF 		bl	GUI_UC__NumChars2NumBytes
+ 3764 0122 5044     		add	r0, r0, r10
+ 3765 0124 0190     		str	r0, [sp, #4]
+ 3766 0126 FFF7FEFF 		bl	GUI_GetFontDistY
+ 3767 012a 0744     		add	r7, r7, r0
+ 3768 012c 01A8     		add	r0, sp, #4
+ 3769 012e FFF7FEFF 		bl	GUI__HandleEOLine
+ 3770 0132 E8B9     		cbnz	r0, .L557
+ 3771              	.L570:
+ 3772 0134 E6B1     		cbz	r6, .L557
+ 3773 0136 DDF804A0 		ldr	r10, [sp, #4]
+ 3774 013a 3146     		mov	r1, r6
+ 3775 013c 5046     		mov	r0, r10
+ 3776 013e FFF7FEFF 		bl	GUI__GetLineNumChars
+ 3777 0142 0446     		mov	r4, r0
+ 3778 0144 361A     		subs	r6, r6, r0
+ 3779 0146 0146     		mov	r1, r0
+ 3780 0148 5046     		mov	r0, r10
+ 3781 014a FFF7FEFF 		bl	GUI__GetLineDistX
+ 3782 014e 8446     		mov	ip, r0
+ 3783 0150 08F00303 		and	r3, r8, #3
+ 3784 0154 012B     		cmp	r3, #1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 64
+
+
+ 3785 0156 06D0     		beq	.L571
+ 3786 0158 022B     		cmp	r3, #2
+ 3787 015a B6D0     		beq	.L572
+ 3788 015c 002B     		cmp	r3, #0
+ 3789 015e BED1     		bne	.L574
+ 3790 0160 BDF91050 		ldrsh	r5, [sp, #16]
+ 3791 0164 BBE7     		b	.L574
+ 3792              	.L571:
+ 3793 0166 BDF91450 		ldrsh	r5, [sp, #20]
+ 3794 016a 2D1A     		subs	r5, r5, r0
+ 3795 016c 0135     		adds	r5, r5, #1
+ 3796 016e B6E7     		b	.L574
+ 3797              	.L557:
+ 3798 0170 07B0     		add	sp, sp, #28
+ 3799              		@ sp needed
+ 3800 0172 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 3801              	.L583:
+ 3802 0176 00BF     		.align	2
+ 3803              	.L582:
+ 3804 0178 00000000 		.word	GUI_Context
+ 3806              		.section	.text.GUI_DispStringInRectMax,"ax",%progbits
+ 3807              		.align	1
+ 3808              		.global	GUI_DispStringInRectMax
+ 3809              		.syntax unified
+ 3810              		.thumb
+ 3811              		.thumb_func
+ 3813              	GUI_DispStringInRectMax:
+ 3814              		@ args = 0, pretend = 0, frame = 16
+ 3815              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3816 0000 F8B1     		cbz	r0, .L587
+ 3817 0002 F0B5     		push	{r4, r5, r6, r7, lr}
+ 3818 0004 85B0     		sub	sp, sp, #20
+ 3819 0006 0C46     		mov	r4, r1
+ 3820 0008 1746     		mov	r7, r2
+ 3821 000a 1E46     		mov	r6, r3
+ 3822 000c 0546     		mov	r5, r0
+ 3823 000e B1B1     		cbz	r1, .L584
+ 3824 0010 0C4B     		ldr	r3, .L590
+ 3825 0012 93E80300 		ldm	r3, {r0, r1}
+ 3826 0016 02AB     		add	r3, sp, #8
+ 3827 0018 83E80300 		stm	r3, {r0, r1}
+ 3828 001c 1A46     		mov	r2, r3
+ 3829 001e 2146     		mov	r1, r4
+ 3830 0020 6846     		mov	r0, sp
+ 3831 0022 FFF7FEFF 		bl	GUI__IntersectRects
+ 3832 0026 6846     		mov	r0, sp
+ 3833 0028 FFF7FEFF 		bl	LCD_SetClipRectEx
+ 3834 002c 3346     		mov	r3, r6
+ 3835 002e 3A46     		mov	r2, r7
+ 3836 0030 2146     		mov	r1, r4
+ 3837 0032 2846     		mov	r0, r5
+ 3838 0034 FFF7FEFF 		bl	GUI__DispStringInRect
+ 3839 0038 02A8     		add	r0, sp, #8
+ 3840 003a FFF7FEFF 		bl	LCD_SetClipRectEx
+ 3841              	.L584:
+ 3842 003e 05B0     		add	sp, sp, #20
+ 3843              		@ sp needed
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 65
+
+
+ 3844 0040 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 3845              	.L587:
+ 3846 0042 7047     		bx	lr
+ 3847              	.L591:
+ 3848              		.align	2
+ 3849              	.L590:
+ 3850 0044 00000000 		.word	GUI_Context
+ 3852              		.section	.text.GUI_DispStringInRect,"ax",%progbits
+ 3853              		.align	1
+ 3854              		.global	GUI_DispStringInRect
+ 3855              		.syntax unified
+ 3856              		.thumb
+ 3857              		.thumb_func
+ 3859              	GUI_DispStringInRect:
+ 3860              		@ args = 0, pretend = 0, frame = 0
+ 3861              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3862 0000 08B5     		push	{r3, lr}
+ 3863 0002 47F6FF73 		movw	r3, #32767
+ 3864 0006 FFF7FEFF 		bl	GUI_DispStringInRectMax
+ 3865 000a 08BD     		pop	{r3, pc}
+ 3867              		.section	.text.GUI_DispStringLen,"ax",%progbits
+ 3868              		.align	1
+ 3869              		.global	GUI_DispStringLen
+ 3870              		.syntax unified
+ 3871              		.thumb
+ 3872              		.thumb_func
+ 3874              	GUI_DispStringLen:
+ 3875              		@ args = 0, pretend = 0, frame = 8
+ 3876              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3877 0000 30B5     		push	{r4, r5, lr}
+ 3878 0002 83B0     		sub	sp, sp, #12
+ 3879 0004 0546     		mov	r5, r0
+ 3880 0006 0C46     		mov	r4, r1
+ 3881 0008 0190     		str	r0, [sp, #4]
+ 3882 000a FFF7FEFF 		bl	detect_encoding_by_sequence
+ 3883 000e 0128     		cmp	r0, #1
+ 3884 0010 04D0     		beq	.L604
+ 3885 0012 0328     		cmp	r0, #3
+ 3886 0014 07D0     		beq	.L605
+ 3887              	.L596:
+ 3888 0016 019B     		ldr	r3, [sp, #4]
+ 3889 0018 73B9     		cbnz	r3, .L597
+ 3890 001a 1CE0     		b	.L594
+ 3891              	.L604:
+ 3892 001c 2846     		mov	r0, r5
+ 3893 001e FFF7FEFF 		bl	utf8_string_to_gbk_with_table
+ 3894 0022 0190     		str	r0, [sp, #4]
+ 3895 0024 F7E7     		b	.L596
+ 3896              	.L605:
+ 3897 0026 2846     		mov	r0, r5
+ 3898 0028 FFF7FEFF 		bl	mixed_string_to_gbk
+ 3899 002c 0190     		str	r0, [sp, #4]
+ 3900 002e F2E7     		b	.L596
+ 3901              	.L600:
+ 3902 0030 1846     		mov	r0, r3
+ 3903 0032 FFF7FEFF 		bl	GUI_DispChar
+ 3904 0036 013C     		subs	r4, r4, #1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 66
+
+
+ 3905              	.L597:
+ 3906 0038 54B1     		cbz	r4, .L601
+ 3907 003a 01A8     		add	r0, sp, #4
+ 3908 003c FFF7FEFF 		bl	GUI_UC__GetCharCodeInc
+ 3909 0040 0346     		mov	r3, r0
+ 3910 0042 0028     		cmp	r0, #0
+ 3911 0044 F4D1     		bne	.L600
+ 3912 0046 03E0     		b	.L601
+ 3913              	.L602:
+ 3914 0048 2020     		movs	r0, #32
+ 3915 004a FFF7FEFF 		bl	GUI_DispChar
+ 3916 004e 2C46     		mov	r4, r5
+ 3917              	.L601:
+ 3918 0050 651E     		subs	r5, r4, #1
+ 3919 0052 002C     		cmp	r4, #0
+ 3920 0054 F8D1     		bne	.L602
+ 3921              	.L594:
+ 3922 0056 03B0     		add	sp, sp, #12
+ 3923              		@ sp needed
+ 3924 0058 30BD     		pop	{r4, r5, pc}
+ 3926              		.section	.text.GUI_GetTextExtend,"ax",%progbits
+ 3927              		.align	1
+ 3928              		.global	GUI_GetTextExtend
+ 3929              		.syntax unified
+ 3930              		.thumb
+ 3931              		.thumb_func
+ 3933              	GUI_GetTextExtend:
+ 3934              		@ args = 0, pretend = 0, frame = 8
+ 3935              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3936 0000 2DE9F043 		push	{r4, r5, r6, r7, r8, r9, lr}
+ 3937 0004 83B0     		sub	sp, sp, #12
+ 3938 0006 8146     		mov	r9, r0
+ 3939 0008 0D46     		mov	r5, r1
+ 3940 000a 1446     		mov	r4, r2
+ 3941 000c 274B     		ldr	r3, .L626
+ 3942 000e B3F91420 		ldrsh	r2, [r3, #20]
+ 3943 0012 0280     		strh	r2, [r0]	@ movhi
+ 3944 0014 B3F91630 		ldrsh	r3, [r3, #22]
+ 3945 0018 4380     		strh	r3, [r0, #2]	@ movhi
+ 3946 001a 0191     		str	r1, [sp, #4]
+ 3947 001c 0846     		mov	r0, r1
+ 3948 001e FFF7FEFF 		bl	detect_encoding_by_sequence
+ 3949 0022 0128     		cmp	r0, #1
+ 3950 0024 08D0     		beq	.L624
+ 3951 0026 0328     		cmp	r0, #3
+ 3952 0028 0BD0     		beq	.L625
+ 3953              	.L608:
+ 3954 002a 019B     		ldr	r3, [sp, #4]
+ 3955 002c 002B     		cmp	r3, #0
+ 3956 002e 3AD0     		beq	.L606
+ 3957 0030 0025     		movs	r5, #0
+ 3958 0032 2F46     		mov	r7, r5
+ 3959 0034 A846     		mov	r8, r5
+ 3960 0036 0DE0     		b	.L609
+ 3961              	.L624:
+ 3962 0038 2846     		mov	r0, r5
+ 3963 003a FFF7FEFF 		bl	utf8_string_to_gbk_with_table
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 67
+
+
+ 3964 003e 0190     		str	r0, [sp, #4]
+ 3965 0040 F3E7     		b	.L608
+ 3966              	.L625:
+ 3967 0042 2846     		mov	r0, r5
+ 3968 0044 FFF7FEFF 		bl	mixed_string_to_gbk
+ 3969 0048 0190     		str	r0, [sp, #4]
+ 3970 004a EEE7     		b	.L608
+ 3971              	.L613:
+ 3972 004c 0137     		adds	r7, r7, #1
+ 3973 004e 88B1     		cbz	r0, .L621
+ 3974 0050 0025     		movs	r5, #0
+ 3975              	.L615:
+ 3976 0052 3446     		mov	r4, r6
+ 3977              	.L609:
+ 3978 0054 661E     		subs	r6, r4, #1
+ 3979 0056 74B1     		cbz	r4, .L614
+ 3980 0058 01A8     		add	r0, sp, #4
+ 3981 005a FFF7FEFF 		bl	GUI_UC__GetCharCodeInc
+ 3982 005e 0A28     		cmp	r0, #10
+ 3983 0060 00D0     		beq	.L611
+ 3984 0062 18B9     		cbnz	r0, .L612
+ 3985              	.L611:
+ 3986 0064 A845     		cmp	r8, r5
+ 3987 0066 F1DA     		bge	.L613
+ 3988 0068 A846     		mov	r8, r5
+ 3989 006a EFE7     		b	.L613
+ 3990              	.L612:
+ 3991 006c FFF7FEFF 		bl	GUI_GetCharDistX
+ 3992 0070 0544     		add	r5, r5, r0
+ 3993 0072 EEE7     		b	.L615
+ 3994              	.L621:
+ 3995 0074 0546     		mov	r5, r0
+ 3996              	.L614:
+ 3997 0076 A845     		cmp	r8, r5
+ 3998 0078 00DB     		blt	.L617
+ 3999 007a 4546     		mov	r5, r8
+ 4000              	.L617:
+ 4001 007c 07B9     		cbnz	r7, .L618
+ 4002 007e 0127     		movs	r7, #1
+ 4003              	.L618:
+ 4004 0080 B9F80030 		ldrh	r3, [r9]
+ 4005 0084 2B44     		add	r3, r3, r5
+ 4006 0086 9BB2     		uxth	r3, r3
+ 4007 0088 013B     		subs	r3, r3, #1
+ 4008 008a A9F80430 		strh	r3, [r9, #4]	@ movhi
+ 4009 008e B9F80230 		ldrh	r3, [r9, #2]
+ 4010 0092 064A     		ldr	r2, .L626
+ 4011 0094 1269     		ldr	r2, [r2, #16]
+ 4012 0096 127D     		ldrb	r2, [r2, #20]	@ zero_extendqisi2
+ 4013 0098 12FB07F2 		smulbb	r2, r2, r7
+ 4014 009c 1344     		add	r3, r3, r2
+ 4015 009e 9BB2     		uxth	r3, r3
+ 4016 00a0 013B     		subs	r3, r3, #1
+ 4017 00a2 A9F80630 		strh	r3, [r9, #6]	@ movhi
+ 4018              	.L606:
+ 4019 00a6 03B0     		add	sp, sp, #12
+ 4020              		@ sp needed
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 68
+
+
+ 4021 00a8 BDE8F083 		pop	{r4, r5, r6, r7, r8, r9, pc}
+ 4022              	.L627:
+ 4023              		.align	2
+ 4024              	.L626:
+ 4025 00ac 00000000 		.word	GUI_Context
+ 4027              		.section	.text.GUI_GetStringDistX,"ax",%progbits
+ 4028              		.align	1
+ 4029              		.global	GUI_GetStringDistX
+ 4030              		.syntax unified
+ 4031              		.thumb
+ 4032              		.thumb_func
+ 4034              	GUI_GetStringDistX:
+ 4035              		@ args = 0, pretend = 0, frame = 0
+ 4036              		@ frame_needed = 0, uses_anonymous_args = 0
+ 4037 0000 10B5     		push	{r4, lr}
+ 4038 0002 0446     		mov	r4, r0
+ 4039 0004 FFF7FEFF 		bl	detect_encoding_by_sequence
+ 4040 0008 0128     		cmp	r0, #1
+ 4041 000a 0AD0     		beq	.L635
+ 4042 000c 0328     		cmp	r0, #3
+ 4043 000e 0CD0     		beq	.L636
+ 4044 0010 2046     		mov	r0, r4
+ 4045              	.L630:
+ 4046 0012 28B1     		cbz	r0, .L628
+ 4047 0014 FFF7FEFF 		bl	GUI__strlen
+ 4048 0018 0146     		mov	r1, r0
+ 4049 001a 2046     		mov	r0, r4
+ 4050 001c FFF7FEFF 		bl	GUI__GetLineDistX
+ 4051              	.L628:
+ 4052 0020 10BD     		pop	{r4, pc}
+ 4053              	.L635:
+ 4054 0022 2046     		mov	r0, r4
+ 4055 0024 FFF7FEFF 		bl	utf8_string_to_gbk_with_table
+ 4056 0028 F3E7     		b	.L630
+ 4057              	.L636:
+ 4058 002a 2046     		mov	r0, r4
+ 4059 002c FFF7FEFF 		bl	mixed_string_to_gbk
+ 4060 0030 EFE7     		b	.L630
+ 4062              		.section	.bss.output_buf.0,"aw",%nobits
+ 4063              		.align	2
+ 4066              	output_buf.0:
+ 4067 0000 00000000 		.space	1024
+ 4067      00000000 
+ 4067      00000000 
+ 4067      00000000 
+ 4067      00000000 
+ 4068              		.section	.bss.output_buf.1,"aw",%nobits
+ 4069              		.align	2
+ 4072              	output_buf.1:
+ 4073 0000 00000000 		.space	1024
+ 4073      00000000 
+ 4073      00000000 
+ 4073      00000000 
+ 4073      00000000 
+ 4074              		.global	GUI_DecChar
+ 4075              		.section	.bss.GUI_DecChar,"aw",%nobits
+ 4078              	GUI_DecChar:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 69
+
+
+ 4079 0000 00       		.space	1
+ 4080              		.global	GUI_Context
+ 4081              		.section	.bss.GUI_Context,"aw",%nobits
+ 4082              		.align	2
+ 4085              	GUI_Context:
+ 4086 0000 00000000 		.space	32
+ 4086      00000000 
+ 4086      00000000 
+ 4086      00000000 
+ 4086      00000000 
+ 4087              		.ident	"GCC: (xPack GNU Arm Embedded GCC x86_64) 15.2.1 20251203"
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 70
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 GUISlim.c
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:18     .text.is_valid_utf8_sequence:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:23     .text.is_valid_utf8_sequence:00000000 is_valid_utf8_sequence
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:169    .text.is_valid_gbk_sequence:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:174    .text.is_valid_gbk_sequence:00000000 is_valid_gbk_sequence
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:216    .text.get_gbk_char_frequency_score:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:221    .text.get_gbk_char_frequency_score:00000000 get_gbk_char_frequency_score
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:270    .text.get_utf8_char_frequency_score:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:275    .text.get_utf8_char_frequency_score:00000000 get_utf8_char_frequency_score
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:322    .text.GUIPROP_FindChar:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:327    .text.GUIPROP_FindChar:00000000 GUIPROP_FindChar
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:346    .text._GotoY:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:351    .text._GotoY:00000000 _GotoY
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:362    .text._GotoY:00000008 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:4085   .bss.GUI_Context:00000000 GUI_Context
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:365    .text._GotoX:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:370    .text._GotoX:00000000 _GotoX
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:381    .text._GotoX:00000008 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:384    .text.DB2SJIS:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:389    .text.DB2SJIS:00000000 DB2SJIS
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:397    .text._GetLineLen_SJIS:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:402    .text._GetLineLen_SJIS:00000000 _GetLineLen_SJIS
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:429    .text._GetCharCode:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:434    .text._GetCharCode:00000000 _GetCharCode
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:442    .text._GetCharSize:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:447    .text._GetCharSize:00000000 _GetCharSize
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:455    .text.LCD_GetXSize:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:461    .text.LCD_GetXSize:00000000 LCD_GetXSize
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:469    .text.LCD_GetYSize:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:475    .text.LCD_GetYSize:00000000 LCD_GetYSize
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:483    .text.GUI_GetXSize:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:489    .text.GUI_GetXSize:00000000 GUI_GetXSize
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:497    .text.GUI_GetYSize:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:503    .text.GUI_GetYSize:00000000 GUI_GetYSize
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:511    .text.LCD_GetRect:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:517    .text.LCD_GetRect:00000000 LCD_GetRect
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:534    .text.GUI_Init:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:540    .text.GUI_Init:00000000 GUI_Init
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:570    .text.GUI_Init:00000038 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:4078   .bss.GUI_DecChar:00000000 GUI_DecChar
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:575    .text.GUI_SetFont:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:581    .text.GUI_SetFont:00000000 GUI_SetFont
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:597    .text.GUI_SetFont:00000010 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:600    .text.GUI_GetFont:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:606    .text.GUI_GetFont:00000000 GUI_GetFont
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:616    .text.GUI_GetFont:00000008 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:619    .text.detect_encoding_comprehensive:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:625    .text.detect_encoding_comprehensive:00000000 detect_encoding_comprehensive
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:866    .text.detect_encoding_comprehensive:000001bc $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:869    .text.detect_encoding_by_sequence:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:875    .text.detect_encoding_by_sequence:00000000 detect_encoding_by_sequence
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:883    .text.DrawBitLine1BPP:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:889    .text.DrawBitLine1BPP:00000000 DrawBitLine1BPP
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1078   .text.DrawBitLine1BPP:00000164 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1081   .text.LCD_L0_DrawBitmap1BPP:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1087   .text.LCD_L0_DrawBitmap1BPP:00000000 LCD_L0_DrawBitmap1BPP
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 71
+
+
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1118   .text.LCD_DrawBitmap1BPP:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1124   .text.LCD_DrawBitmap1BPP:00000000 LCD_DrawBitmap1BPP
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1195   .text.LCD_DrawBitmap1BPP:000000a0 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1198   .text.GUIPROP_DispChar:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1204   .text.GUIPROP_DispChar:00000000 GUIPROP_DispChar
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1272   .text.GUIPROP_DispChar:0000008c $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1275   .text.GUIPROP_GetCharDistX:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1281   .text.GUIPROP_GetCharDistX:00000000 GUIPROP_GetCharDistX
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1303   .text.GUIPROP_GetCharDistX:00000024 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1306   .text.GUIPROP_GetFontInfo:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1312   .text.GUIPROP_GetFontInfo:00000000 GUIPROP_GetFontInfo
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1321   .text.GUIPROP_IsInFont:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1327   .text.GUIPROP_IsInFont:00000000 GUIPROP_IsInFont
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1339   .text.GUI_GetFontDistY:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1345   .text.GUI_GetFontDistY:00000000 GUI_GetFontDistY
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1356   .text.GUI_GetFontDistY:00000008 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1359   .text.GUI_GetCharDistX:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1365   .text.GUI_GetCharDistX:00000000 GUI_GetCharDistX
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1377   .text.GUI_GetCharDistX:0000000c $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1380   .text._GetLineDistX_SJIS:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1385   .text._GetLineDistX_SJIS:00000000 _GetLineDistX_SJIS
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1423   .text.GUI_DispNextLine:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1429   .text.GUI_DispNextLine:00000000 GUI_DispNextLine
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1442   .text.GUI_DispNextLine:00000010 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1445   .text.GL_DispChar:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1451   .text.GL_DispChar:00000000 GL_DispChar
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1471   .text.GL_DispChar:0000001c $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1474   .text._DispLine_SJIS:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1479   .text._DispLine_SJIS:00000000 _DispLine_SJIS
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1507   .text._DispLine:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1512   .text._DispLine:00000000 _DispLine
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1520   .text.GUI_GetYAdjust:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1526   .text.GUI_GetYAdjust:00000000 GUI_GetYAdjust
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1562   .text.GUI_GetYAdjust:00000038 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1565   .text.GUI_GotoY:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1571   .text.GUI_GotoY:00000000 GUI_GotoY
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1579   .text.GUI_GotoX:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1585   .text.GUI_GotoX:00000000 GUI_GotoX
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1593   .text.GUI_GotoXY:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1599   .text.GUI_GotoXY:00000000 GUI_GotoXY
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1614   .text.GUI_ClearRect:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1620   .text.GUI_ClearRect:00000000 GUI_ClearRect
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1637   .text.GUI_Clear:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1643   .text.GUI_Clear:00000000 GUI_Clear
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1661   .text.GUI_DispCEOL:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1667   .text.GUI_DispCEOL:00000000 GUI_DispCEOL
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1686   .text.GUI_DispCEOL:00000024 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1689   .text.GUI_DispChar:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1695   .text.GUI_DispChar:00000000 GUI_DispChar
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1703   .text.GUI_DispCharAt:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1709   .text.GUI_DispCharAt:00000000 GUI_DispCharAt
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1721   .text.GUI_DispCharAt:00000010 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1724   .text.GUI_UC_GetCharSize:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1730   .text.GUI_UC_GetCharSize:00000000 GUI_UC_GetCharSize
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1738   .text.GUI_UC_GetCharCode:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1744   .text.GUI_UC_GetCharCode:00000000 GUI_UC_GetCharCode
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1752   .text.GUI_UC__GetCharCodeInc:00000000 $t
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 72
+
+
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1758   .text.GUI_UC__GetCharCodeInc:00000000 GUI_UC__GetCharCodeInc
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1775   .text.GUI_UC__NumChars2NumBytes:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1781   .text.GUI_UC__NumChars2NumBytes:00000000 GUI_UC__NumChars2NumBytes
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1802   .text.GUI_UC__NumBytes2NumChars:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1808   .text.GUI_UC__NumBytes2NumChars:00000000 GUI_UC__NumBytes2NumChars
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1829   .text.GUI__GetLineNumChars:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1835   .text.GUI__GetLineNumChars:00000000 GUI__GetLineNumChars
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1843   .text.GUI__GetLineDistX:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1849   .text.GUI__GetLineDistX:00000000 GUI__GetLineDistX
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1857   .text.GUI__DispLine:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1863   .text.GUI__DispLine:00000000 GUI__DispLine
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1889   .text.GUI__DispLine:0000002c $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1892   .text.GUI_SetTextAlign:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1898   .text.GUI_SetTextAlign:00000000 GUI_SetTextAlign
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1910   .text.GUI_SetTextAlign:0000000c $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1913   .text.GUI_GetFontSizeY:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1919   .text.GUI_GetFontSizeY:00000000 GUI_GetFontSizeY
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1930   .text.GUI_GetFontSizeY:00000008 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1933   .text.GUI_GetClientRect:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1939   .text.GUI_GetClientRect:00000000 GUI_GetClientRect
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1957   .text.GUI__HandleEOLine:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1963   .text.GUI__HandleEOLine:00000000 GUI__HandleEOLine
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1983   .text.GUI__IntersectRects:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:1989   .text.GUI__IntersectRects:00000000 GUI__IntersectRects
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2032   .text.LCD_SetClipRectEx:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2038   .text.LCD_SetClipRectEx:00000000 LCD_SetClipRectEx
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2056   .text.LCD_SetClipRectEx:0000001c $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2059   .text.GUI_GetDispPosX:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2065   .text.GUI_GetDispPosX:00000000 GUI_GetDispPosX
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2075   .text.GUI_GetDispPosX:00000008 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2078   .text.GUI_GetDispPosY:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2084   .text.GUI_GetDispPosY:00000000 GUI_GetDispPosY
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2094   .text.GUI_GetDispPosY:00000008 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2097   .text.GUI__strlen:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2103   .text.GUI__strlen:00000000 GUI__strlen
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2122   .text.GUI_GetFontInfo:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2128   .text.GUI_GetFontInfo:00000000 GUI_GetFontInfo
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2146   .text.GUI_GetFontInfo:00000014 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2149   .text.GUI_GetYSizeOfFont:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2155   .text.GUI_GetYSizeOfFont:00000000 GUI_GetYSizeOfFont
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2163   .text.GUI_GetYDistOfFont:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2169   .text.GUI_GetYDistOfFont:00000000 GUI_GetYDistOfFont
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2177   .text.GUI_GetTextAlign:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2183   .text.GUI_GetTextAlign:00000000 GUI_GetTextAlign
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2193   .text.GUI_GetTextAlign:00000008 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2196   .text.GUI_IsInFont:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2202   .text.GUI_IsInFont:00000000 GUI_IsInFont
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2220   .text.GUI_IsInFont:00000014 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2223   .text.GUI_Update:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2229   .text.GUI_Update:00000000 GUI_Update
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2237   .text.GL_DrawBitmap:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2243   .text.GL_DrawBitmap:00000000 GL_DrawBitmap
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2263   .text.GUI_DrawBitmap:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2269   .text.GUI_DrawBitmap:00000000 GUI_DrawBitmap
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2277   .text.LCD_DrawPixel:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2283   .text.LCD_DrawPixel:00000000 LCD_DrawPixel
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2315   .text.LCD_DrawPixel:0000003c $d
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 73
+
+
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2318   .text.Draw8Point:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2323   .text.Draw8Point:00000000 Draw8Point
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2370   .text.LCD_DrawHLine:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2376   .text.LCD_DrawHLine:00000000 LCD_DrawHLine
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2420   .text.LCD_DrawHLine:00000050 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2423   .text.LCD_DrawVLine:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2429   .text.LCD_DrawVLine:00000000 LCD_DrawVLine
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2473   .text.LCD_DrawVLine:00000050 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2476   .text._DrawRect:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2481   .text._DrawRect:00000000 _DrawRect
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2507   .text.GL_DrawCircle:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2513   .text.GL_DrawCircle:00000000 GL_DrawCircle
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2560   .text.GL_DrawCircle:00000068 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2563   .text.GUI_DrawCircle:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2569   .text.GUI_DrawCircle:00000000 GUI_DrawCircle
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2577   .text.GL_FillCircle:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2583   .text.GL_FillCircle:00000000 GL_FillCircle
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2646   .text.GL_FillCircle:000000a0 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2649   .text.GUI_FillCircle:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2655   .text.GUI_FillCircle:00000000 GUI_FillCircle
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2663   .text.GL_FillEllipse:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2669   .text.GL_FillEllipse:00000000 GL_FillEllipse
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2725   .text.GUI_FillEllipse:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2731   .text.GUI_FillEllipse:00000000 GUI_FillEllipse
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2739   .text.GL_DrawEllipse:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2745   .text.GL_DrawEllipse:00000000 GL_DrawEllipse
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2858   .text.GL_DrawEllipse:000000fc $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2861   .text.GUI_DrawEllipse:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2867   .text.GUI_DrawEllipse:00000000 GUI_DrawEllipse
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2875   .text.GUI_DrawHLine:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2881   .text.GUI_DrawHLine:00000000 GUI_DrawHLine
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2892   .text.GUI_DrawVLine:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2898   .text.GUI_DrawVLine:00000000 GUI_DrawVLine
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2906   .text.GUI_DrawLine:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2912   .text.GUI_DrawLine:00000000 GUI_DrawLine
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2931   .text.GUI_DrawLine:00000020 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2934   .text.GUI_DrawPixel:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2940   .text.GUI_DrawPixel:00000000 GUI_DrawPixel
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2948   .text.GUI_DrawPoint:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2954   .text.GUI_DrawPoint:00000000 GUI_DrawPoint
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2984   .text.GUI_DrawPoint:00000038 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2987   .text.GUI_DrawRect:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:2993   .text.GUI_DrawRect:00000000 GUI_DrawRect
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3001   .text.GUI_FillRect:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3007   .text.GUI_FillRect:00000000 GUI_FillRect
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3028   .text.GUI_SetColor:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3034   .text.GUI_SetColor:00000000 GUI_SetColor
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3049   .text.GUI_SetColor:00000010 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3052   .text.GUI_GetColor:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3058   .text.GUI_GetColor:00000000 GUI_GetColor
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3068   .text.GUI_GetColor:00000008 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3071   .text.utf8_string_to_gbk_with_table:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3077   .text.utf8_string_to_gbk_with_table:00000000 utf8_string_to_gbk_with_table
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3203   .text.utf8_string_to_gbk_with_table:00000100 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:4072   .bss.output_buf.1:00000000 output_buf.1
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3207   .text.mixed_string_to_gbk:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3213   .text.mixed_string_to_gbk:00000000 mixed_string_to_gbk
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cckRvOHE.s 			page 74
+
+
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3425   .text.mixed_string_to_gbk:000001d0 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:4066   .bss.output_buf.0:00000000 output_buf.0
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3429   .text.GUI_DispString:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3435   .text.GUI_DispString:00000000 GUI_DispString
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3580   .text.GUI_DispString:00000144 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3583   .text.GUI_DispStringAt:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3589   .text.GUI_DispStringAt:00000000 GUI_DispStringAt
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3601   .text.GUI_DispStringAt:00000010 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3604   .text.GUI_DispStringHCenterAt:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3610   .text.GUI_DispStringHCenterAt:00000000 GUI_DispStringHCenterAt
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3633   .text.GUI_DispStringHCenterAt:0000002c $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3636   .text.GUI__DispStringInRect:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3642   .text.GUI__DispStringInRect:00000000 GUI__DispStringInRect
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3804   .text.GUI__DispStringInRect:00000178 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3807   .text.GUI_DispStringInRectMax:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3813   .text.GUI_DispStringInRectMax:00000000 GUI_DispStringInRectMax
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3850   .text.GUI_DispStringInRectMax:00000044 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3853   .text.GUI_DispStringInRect:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3859   .text.GUI_DispStringInRect:00000000 GUI_DispStringInRect
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3868   .text.GUI_DispStringLen:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3874   .text.GUI_DispStringLen:00000000 GUI_DispStringLen
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3927   .text.GUI_GetTextExtend:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:3933   .text.GUI_GetTextExtend:00000000 GUI_GetTextExtend
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:4025   .text.GUI_GetTextExtend:000000ac $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:4028   .text.GUI_GetStringDistX:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:4034   .text.GUI_GetStringDistX:00000000 GUI_GetStringDistX
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:4063   .bss.output_buf.0:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:4069   .bss.output_buf.1:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:4079   .bss.GUI_DecChar:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cckRvOHE.s:4082   .bss.GUI_Context:00000000 $d
+
+UNDEFINED SYMBOLS
+SSD1306_init
+GUI_Font8_ASCII
+strlen
+SSD1306_DrawPixel
+SSD1306_DrawFilledRectangle
+SSD1306_UpdateScreen
+SSD1306_DrawLine
+memcmp
+memcpy

@@ -1,0 +1,773 @@
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"F08_ASCII.c"
+  16              		.text
+  17              		.global	GUI_Font8_ASCII
+  18              		.section	.rodata.GUI_Font8_ASCII,"a"
+  19              		.align	2
+  22              	GUI_Font8_ASCII:
+  23 0000 00000000 		.word	GUIPROP_DispChar
+  24 0004 00000000 		.word	GUIPROP_GetCharDistX
+  25 0008 00000000 		.word	GUIPROP_GetFontInfo
+  26 000c 00000000 		.word	GUIPROP_IsInFont
+  27 0010 00000000 		.word	0
+  28 0014 08       		.byte	8
+  29 0015 08       		.byte	8
+  30 0016 01       		.byte	1
+  31 0017 01       		.byte	1
+  32 0018 00000000 		.word	GUI_Font8ASCII_Prop
+  33 001c 00000000 		.space	12
+  33      00000000 
+  33      00000000 
+  34              		.global	GUI_Font8ASCII_Prop
+  35              		.section	.rodata.GUI_Font8ASCII_Prop,"a"
+  36              		.align	2
+  39              	GUI_Font8ASCII_Prop:
+  40 0000 2000     		.short	32
+  41 0002 7E00     		.short	126
+  42 0004 00000000 		.word	GUI_Font8_ASCII_CharInfo
+  43 0008 00000000 		.word	0
+  44              		.global	GUI_Font8_ASCII_CharInfo
+  45              		.section	.rodata.GUI_Font8_ASCII_CharInfo,"a"
+  46              		.align	2
+  49              	GUI_Font8_ASCII_CharInfo:
+  50 0000 03       		.byte	3
+  51 0001 03       		.byte	3
+  52 0002 01       		.byte	1
+  53 0003 00       		.space	1
+  54 0004 00000000 		.word	acFont8ASCII
+  55 0008 02       		.byte	2
+  56 0009 02       		.byte	2
+  57 000a 01       		.byte	1
+  58 000b 00       		.space	1
+  59 000c 08000000 		.word	acFont8ASCII+8
+  60 0010 04       		.byte	4
+  61 0011 04       		.byte	4
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s 			page 2
+
+
+  62 0012 01       		.byte	1
+  63 0013 00       		.space	1
+  64 0014 10000000 		.word	acFont8ASCII+16
+  65 0018 06       		.byte	6
+  66 0019 06       		.byte	6
+  67 001a 01       		.byte	1
+  68 001b 00       		.space	1
+  69 001c 18000000 		.word	acFont8ASCII+24
+  70 0020 06       		.byte	6
+  71 0021 06       		.byte	6
+  72 0022 01       		.byte	1
+  73 0023 00       		.space	1
+  74 0024 20000000 		.word	acFont8ASCII+32
+  75 0028 06       		.byte	6
+  76 0029 06       		.byte	6
+  77 002a 01       		.byte	1
+  78 002b 00       		.space	1
+  79 002c 28000000 		.word	acFont8ASCII+40
+  80 0030 06       		.byte	6
+  81 0031 06       		.byte	6
+  82 0032 01       		.byte	1
+  83 0033 00       		.space	1
+  84 0034 30000000 		.word	acFont8ASCII+48
+  85 0038 03       		.byte	3
+  86 0039 03       		.byte	3
+  87 003a 01       		.byte	1
+  88 003b 00       		.space	1
+  89 003c 38000000 		.word	acFont8ASCII+56
+  90 0040 04       		.byte	4
+  91 0041 04       		.byte	4
+  92 0042 01       		.byte	1
+  93 0043 00       		.space	1
+  94 0044 40000000 		.word	acFont8ASCII+64
+  95 0048 04       		.byte	4
+  96 0049 04       		.byte	4
+  97 004a 01       		.byte	1
+  98 004b 00       		.space	1
+  99 004c 48000000 		.word	acFont8ASCII+72
+ 100 0050 06       		.byte	6
+ 101 0051 06       		.byte	6
+ 102 0052 01       		.byte	1
+ 103 0053 00       		.space	1
+ 104 0054 50000000 		.word	acFont8ASCII+80
+ 105 0058 06       		.byte	6
+ 106 0059 06       		.byte	6
+ 107 005a 01       		.byte	1
+ 108 005b 00       		.space	1
+ 109 005c 58000000 		.word	acFont8ASCII+88
+ 110 0060 03       		.byte	3
+ 111 0061 03       		.byte	3
+ 112 0062 01       		.byte	1
+ 113 0063 00       		.space	1
+ 114 0064 60000000 		.word	acFont8ASCII+96
+ 115 0068 06       		.byte	6
+ 116 0069 06       		.byte	6
+ 117 006a 01       		.byte	1
+ 118 006b 00       		.space	1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s 			page 3
+
+
+ 119 006c 68000000 		.word	acFont8ASCII+104
+ 120 0070 03       		.byte	3
+ 121 0071 03       		.byte	3
+ 122 0072 01       		.byte	1
+ 123 0073 00       		.space	1
+ 124 0074 70000000 		.word	acFont8ASCII+112
+ 125 0078 06       		.byte	6
+ 126 0079 06       		.byte	6
+ 127 007a 01       		.byte	1
+ 128 007b 00       		.space	1
+ 129 007c 78000000 		.word	acFont8ASCII+120
+ 130 0080 06       		.byte	6
+ 131 0081 06       		.byte	6
+ 132 0082 01       		.byte	1
+ 133 0083 00       		.space	1
+ 134 0084 80000000 		.word	acFont8ASCII+128
+ 135 0088 06       		.byte	6
+ 136 0089 06       		.byte	6
+ 137 008a 01       		.byte	1
+ 138 008b 00       		.space	1
+ 139 008c 88000000 		.word	acFont8ASCII+136
+ 140 0090 06       		.byte	6
+ 141 0091 06       		.byte	6
+ 142 0092 01       		.byte	1
+ 143 0093 00       		.space	1
+ 144 0094 90000000 		.word	acFont8ASCII+144
+ 145 0098 06       		.byte	6
+ 146 0099 06       		.byte	6
+ 147 009a 01       		.byte	1
+ 148 009b 00       		.space	1
+ 149 009c 98000000 		.word	acFont8ASCII+152
+ 150 00a0 06       		.byte	6
+ 151 00a1 06       		.byte	6
+ 152 00a2 01       		.byte	1
+ 153 00a3 00       		.space	1
+ 154 00a4 A0000000 		.word	acFont8ASCII+160
+ 155 00a8 06       		.byte	6
+ 156 00a9 06       		.byte	6
+ 157 00aa 01       		.byte	1
+ 158 00ab 00       		.space	1
+ 159 00ac A8000000 		.word	acFont8ASCII+168
+ 160 00b0 06       		.byte	6
+ 161 00b1 06       		.byte	6
+ 162 00b2 01       		.byte	1
+ 163 00b3 00       		.space	1
+ 164 00b4 B0000000 		.word	acFont8ASCII+176
+ 165 00b8 06       		.byte	6
+ 166 00b9 06       		.byte	6
+ 167 00ba 01       		.byte	1
+ 168 00bb 00       		.space	1
+ 169 00bc B8000000 		.word	acFont8ASCII+184
+ 170 00c0 06       		.byte	6
+ 171 00c1 06       		.byte	6
+ 172 00c2 01       		.byte	1
+ 173 00c3 00       		.space	1
+ 174 00c4 C0000000 		.word	acFont8ASCII+192
+ 175 00c8 06       		.byte	6
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s 			page 4
+
+
+ 176 00c9 06       		.byte	6
+ 177 00ca 01       		.byte	1
+ 178 00cb 00       		.space	1
+ 179 00cc C8000000 		.word	acFont8ASCII+200
+ 180 00d0 03       		.byte	3
+ 181 00d1 03       		.byte	3
+ 182 00d2 01       		.byte	1
+ 183 00d3 00       		.space	1
+ 184 00d4 D0000000 		.word	acFont8ASCII+208
+ 185 00d8 03       		.byte	3
+ 186 00d9 03       		.byte	3
+ 187 00da 01       		.byte	1
+ 188 00db 00       		.space	1
+ 189 00dc D8000000 		.word	acFont8ASCII+216
+ 190 00e0 05       		.byte	5
+ 191 00e1 05       		.byte	5
+ 192 00e2 01       		.byte	1
+ 193 00e3 00       		.space	1
+ 194 00e4 E0000000 		.word	acFont8ASCII+224
+ 195 00e8 06       		.byte	6
+ 196 00e9 06       		.byte	6
+ 197 00ea 01       		.byte	1
+ 198 00eb 00       		.space	1
+ 199 00ec E8000000 		.word	acFont8ASCII+232
+ 200 00f0 05       		.byte	5
+ 201 00f1 05       		.byte	5
+ 202 00f2 01       		.byte	1
+ 203 00f3 00       		.space	1
+ 204 00f4 F0000000 		.word	acFont8ASCII+240
+ 205 00f8 06       		.byte	6
+ 206 00f9 06       		.byte	6
+ 207 00fa 01       		.byte	1
+ 208 00fb 00       		.space	1
+ 209 00fc F8000000 		.word	acFont8ASCII+248
+ 210 0100 06       		.byte	6
+ 211 0101 06       		.byte	6
+ 212 0102 01       		.byte	1
+ 213 0103 00       		.space	1
+ 214 0104 00010000 		.word	acFont8ASCII+256
+ 215 0108 06       		.byte	6
+ 216 0109 06       		.byte	6
+ 217 010a 01       		.byte	1
+ 218 010b 00       		.space	1
+ 219 010c 08010000 		.word	acFont8ASCII+264
+ 220 0110 06       		.byte	6
+ 221 0111 06       		.byte	6
+ 222 0112 01       		.byte	1
+ 223 0113 00       		.space	1
+ 224 0114 10010000 		.word	acFont8ASCII+272
+ 225 0118 06       		.byte	6
+ 226 0119 06       		.byte	6
+ 227 011a 01       		.byte	1
+ 228 011b 00       		.space	1
+ 229 011c 18010000 		.word	acFont8ASCII+280
+ 230 0120 06       		.byte	6
+ 231 0121 06       		.byte	6
+ 232 0122 01       		.byte	1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s 			page 5
+
+
+ 233 0123 00       		.space	1
+ 234 0124 20010000 		.word	acFont8ASCII+288
+ 235 0128 06       		.byte	6
+ 236 0129 06       		.byte	6
+ 237 012a 01       		.byte	1
+ 238 012b 00       		.space	1
+ 239 012c 28010000 		.word	acFont8ASCII+296
+ 240 0130 06       		.byte	6
+ 241 0131 06       		.byte	6
+ 242 0132 01       		.byte	1
+ 243 0133 00       		.space	1
+ 244 0134 30010000 		.word	acFont8ASCII+304
+ 245 0138 06       		.byte	6
+ 246 0139 06       		.byte	6
+ 247 013a 01       		.byte	1
+ 248 013b 00       		.space	1
+ 249 013c 38010000 		.word	acFont8ASCII+312
+ 250 0140 06       		.byte	6
+ 251 0141 06       		.byte	6
+ 252 0142 01       		.byte	1
+ 253 0143 00       		.space	1
+ 254 0144 40010000 		.word	acFont8ASCII+320
+ 255 0148 04       		.byte	4
+ 256 0149 04       		.byte	4
+ 257 014a 01       		.byte	1
+ 258 014b 00       		.space	1
+ 259 014c 48010000 		.word	acFont8ASCII+328
+ 260 0150 06       		.byte	6
+ 261 0151 06       		.byte	6
+ 262 0152 01       		.byte	1
+ 263 0153 00       		.space	1
+ 264 0154 50010000 		.word	acFont8ASCII+336
+ 265 0158 06       		.byte	6
+ 266 0159 06       		.byte	6
+ 267 015a 01       		.byte	1
+ 268 015b 00       		.space	1
+ 269 015c 58010000 		.word	acFont8ASCII+344
+ 270 0160 06       		.byte	6
+ 271 0161 06       		.byte	6
+ 272 0162 01       		.byte	1
+ 273 0163 00       		.space	1
+ 274 0164 60010000 		.word	acFont8ASCII+352
+ 275 0168 06       		.byte	6
+ 276 0169 06       		.byte	6
+ 277 016a 01       		.byte	1
+ 278 016b 00       		.space	1
+ 279 016c 68010000 		.word	acFont8ASCII+360
+ 280 0170 06       		.byte	6
+ 281 0171 06       		.byte	6
+ 282 0172 01       		.byte	1
+ 283 0173 00       		.space	1
+ 284 0174 70010000 		.word	acFont8ASCII+368
+ 285 0178 06       		.byte	6
+ 286 0179 06       		.byte	6
+ 287 017a 01       		.byte	1
+ 288 017b 00       		.space	1
+ 289 017c 78010000 		.word	acFont8ASCII+376
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s 			page 6
+
+
+ 290 0180 06       		.byte	6
+ 291 0181 06       		.byte	6
+ 292 0182 01       		.byte	1
+ 293 0183 00       		.space	1
+ 294 0184 80010000 		.word	acFont8ASCII+384
+ 295 0188 06       		.byte	6
+ 296 0189 06       		.byte	6
+ 297 018a 01       		.byte	1
+ 298 018b 00       		.space	1
+ 299 018c 88010000 		.word	acFont8ASCII+392
+ 300 0190 06       		.byte	6
+ 301 0191 06       		.byte	6
+ 302 0192 01       		.byte	1
+ 303 0193 00       		.space	1
+ 304 0194 90010000 		.word	acFont8ASCII+400
+ 305 0198 06       		.byte	6
+ 306 0199 06       		.byte	6
+ 307 019a 01       		.byte	1
+ 308 019b 00       		.space	1
+ 309 019c 98010000 		.word	acFont8ASCII+408
+ 310 01a0 06       		.byte	6
+ 311 01a1 06       		.byte	6
+ 312 01a2 01       		.byte	1
+ 313 01a3 00       		.space	1
+ 314 01a4 A0010000 		.word	acFont8ASCII+416
+ 315 01a8 06       		.byte	6
+ 316 01a9 06       		.byte	6
+ 317 01aa 01       		.byte	1
+ 318 01ab 00       		.space	1
+ 319 01ac A8010000 		.word	acFont8ASCII+424
+ 320 01b0 06       		.byte	6
+ 321 01b1 06       		.byte	6
+ 322 01b2 01       		.byte	1
+ 323 01b3 00       		.space	1
+ 324 01b4 B0010000 		.word	acFont8ASCII+432
+ 325 01b8 06       		.byte	6
+ 326 01b9 06       		.byte	6
+ 327 01ba 01       		.byte	1
+ 328 01bb 00       		.space	1
+ 329 01bc B8010000 		.word	acFont8ASCII+440
+ 330 01c0 06       		.byte	6
+ 331 01c1 06       		.byte	6
+ 332 01c2 01       		.byte	1
+ 333 01c3 00       		.space	1
+ 334 01c4 C0010000 		.word	acFont8ASCII+448
+ 335 01c8 06       		.byte	6
+ 336 01c9 06       		.byte	6
+ 337 01ca 01       		.byte	1
+ 338 01cb 00       		.space	1
+ 339 01cc C8010000 		.word	acFont8ASCII+456
+ 340 01d0 06       		.byte	6
+ 341 01d1 06       		.byte	6
+ 342 01d2 01       		.byte	1
+ 343 01d3 00       		.space	1
+ 344 01d4 D0010000 		.word	acFont8ASCII+464
+ 345 01d8 04       		.byte	4
+ 346 01d9 04       		.byte	4
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s 			page 7
+
+
+ 347 01da 01       		.byte	1
+ 348 01db 00       		.space	1
+ 349 01dc D8010000 		.word	acFont8ASCII+472
+ 350 01e0 06       		.byte	6
+ 351 01e1 06       		.byte	6
+ 352 01e2 01       		.byte	1
+ 353 01e3 00       		.space	1
+ 354 01e4 E0010000 		.word	acFont8ASCII+480
+ 355 01e8 04       		.byte	4
+ 356 01e9 04       		.byte	4
+ 357 01ea 01       		.byte	1
+ 358 01eb 00       		.space	1
+ 359 01ec E8010000 		.word	acFont8ASCII+488
+ 360 01f0 06       		.byte	6
+ 361 01f1 06       		.byte	6
+ 362 01f2 01       		.byte	1
+ 363 01f3 00       		.space	1
+ 364 01f4 F0010000 		.word	acFont8ASCII+496
+ 365 01f8 06       		.byte	6
+ 366 01f9 06       		.byte	6
+ 367 01fa 01       		.byte	1
+ 368 01fb 00       		.space	1
+ 369 01fc F8010000 		.word	acFont8ASCII+504
+ 370 0200 06       		.byte	6
+ 371 0201 06       		.byte	6
+ 372 0202 01       		.byte	1
+ 373 0203 00       		.space	1
+ 374 0204 00020000 		.word	acFont8ASCII+512
+ 375 0208 06       		.byte	6
+ 376 0209 06       		.byte	6
+ 377 020a 01       		.byte	1
+ 378 020b 00       		.space	1
+ 379 020c 08020000 		.word	acFont8ASCII+520
+ 380 0210 06       		.byte	6
+ 381 0211 06       		.byte	6
+ 382 0212 01       		.byte	1
+ 383 0213 00       		.space	1
+ 384 0214 10020000 		.word	acFont8ASCII+528
+ 385 0218 05       		.byte	5
+ 386 0219 05       		.byte	5
+ 387 021a 01       		.byte	1
+ 388 021b 00       		.space	1
+ 389 021c 18020000 		.word	acFont8ASCII+536
+ 390 0220 06       		.byte	6
+ 391 0221 06       		.byte	6
+ 392 0222 01       		.byte	1
+ 393 0223 00       		.space	1
+ 394 0224 20020000 		.word	acFont8ASCII+544
+ 395 0228 06       		.byte	6
+ 396 0229 06       		.byte	6
+ 397 022a 01       		.byte	1
+ 398 022b 00       		.space	1
+ 399 022c 28020000 		.word	acFont8ASCII+552
+ 400 0230 05       		.byte	5
+ 401 0231 05       		.byte	5
+ 402 0232 01       		.byte	1
+ 403 0233 00       		.space	1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s 			page 8
+
+
+ 404 0234 30020000 		.word	acFont8ASCII+560
+ 405 0238 06       		.byte	6
+ 406 0239 06       		.byte	6
+ 407 023a 01       		.byte	1
+ 408 023b 00       		.space	1
+ 409 023c 38020000 		.word	acFont8ASCII+568
+ 410 0240 06       		.byte	6
+ 411 0241 06       		.byte	6
+ 412 0242 01       		.byte	1
+ 413 0243 00       		.space	1
+ 414 0244 40020000 		.word	acFont8ASCII+576
+ 415 0248 02       		.byte	2
+ 416 0249 02       		.byte	2
+ 417 024a 01       		.byte	1
+ 418 024b 00       		.space	1
+ 419 024c 48020000 		.word	acFont8ASCII+584
+ 420 0250 04       		.byte	4
+ 421 0251 04       		.byte	4
+ 422 0252 01       		.byte	1
+ 423 0253 00       		.space	1
+ 424 0254 50020000 		.word	acFont8ASCII+592
+ 425 0258 05       		.byte	5
+ 426 0259 05       		.byte	5
+ 427 025a 01       		.byte	1
+ 428 025b 00       		.space	1
+ 429 025c 58020000 		.word	acFont8ASCII+600
+ 430 0260 04       		.byte	4
+ 431 0261 04       		.byte	4
+ 432 0262 01       		.byte	1
+ 433 0263 00       		.space	1
+ 434 0264 60020000 		.word	acFont8ASCII+608
+ 435 0268 06       		.byte	6
+ 436 0269 06       		.byte	6
+ 437 026a 01       		.byte	1
+ 438 026b 00       		.space	1
+ 439 026c 68020000 		.word	acFont8ASCII+616
+ 440 0270 05       		.byte	5
+ 441 0271 05       		.byte	5
+ 442 0272 01       		.byte	1
+ 443 0273 00       		.space	1
+ 444 0274 70020000 		.word	acFont8ASCII+624
+ 445 0278 05       		.byte	5
+ 446 0279 05       		.byte	5
+ 447 027a 01       		.byte	1
+ 448 027b 00       		.space	1
+ 449 027c 78020000 		.word	acFont8ASCII+632
+ 450 0280 05       		.byte	5
+ 451 0281 05       		.byte	5
+ 452 0282 01       		.byte	1
+ 453 0283 00       		.space	1
+ 454 0284 80020000 		.word	acFont8ASCII+640
+ 455 0288 05       		.byte	5
+ 456 0289 05       		.byte	5
+ 457 028a 01       		.byte	1
+ 458 028b 00       		.space	1
+ 459 028c 88020000 		.word	acFont8ASCII+648
+ 460 0290 04       		.byte	4
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s 			page 9
+
+
+ 461 0291 04       		.byte	4
+ 462 0292 01       		.byte	1
+ 463 0293 00       		.space	1
+ 464 0294 90020000 		.word	acFont8ASCII+656
+ 465 0298 05       		.byte	5
+ 466 0299 05       		.byte	5
+ 467 029a 01       		.byte	1
+ 468 029b 00       		.space	1
+ 469 029c 98020000 		.word	acFont8ASCII+664
+ 470 02a0 04       		.byte	4
+ 471 02a1 04       		.byte	4
+ 472 02a2 01       		.byte	1
+ 473 02a3 00       		.space	1
+ 474 02a4 A0020000 		.word	acFont8ASCII+672
+ 475 02a8 05       		.byte	5
+ 476 02a9 05       		.byte	5
+ 477 02aa 01       		.byte	1
+ 478 02ab 00       		.space	1
+ 479 02ac A8020000 		.word	acFont8ASCII+680
+ 480 02b0 06       		.byte	6
+ 481 02b1 06       		.byte	6
+ 482 02b2 01       		.byte	1
+ 483 02b3 00       		.space	1
+ 484 02b4 B0020000 		.word	acFont8ASCII+688
+ 485 02b8 06       		.byte	6
+ 486 02b9 06       		.byte	6
+ 487 02ba 01       		.byte	1
+ 488 02bb 00       		.space	1
+ 489 02bc B8020000 		.word	acFont8ASCII+696
+ 490 02c0 06       		.byte	6
+ 491 02c1 06       		.byte	6
+ 492 02c2 01       		.byte	1
+ 493 02c3 00       		.space	1
+ 494 02c4 C0020000 		.word	acFont8ASCII+704
+ 495 02c8 05       		.byte	5
+ 496 02c9 05       		.byte	5
+ 497 02ca 01       		.byte	1
+ 498 02cb 00       		.space	1
+ 499 02cc C8020000 		.word	acFont8ASCII+712
+ 500 02d0 06       		.byte	6
+ 501 02d1 06       		.byte	6
+ 502 02d2 01       		.byte	1
+ 503 02d3 00       		.space	1
+ 504 02d4 D0020000 		.word	acFont8ASCII+720
+ 505 02d8 04       		.byte	4
+ 506 02d9 04       		.byte	4
+ 507 02da 01       		.byte	1
+ 508 02db 00       		.space	1
+ 509 02dc D8020000 		.word	acFont8ASCII+728
+ 510 02e0 03       		.byte	3
+ 511 02e1 03       		.byte	3
+ 512 02e2 01       		.byte	1
+ 513 02e3 00       		.space	1
+ 514 02e4 E0020000 		.word	acFont8ASCII+736
+ 515 02e8 04       		.byte	4
+ 516 02e9 04       		.byte	4
+ 517 02ea 01       		.byte	1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s 			page 10
+
+
+ 518 02eb 00       		.space	1
+ 519 02ec E8020000 		.word	acFont8ASCII+744
+ 520 02f0 06       		.byte	6
+ 521 02f1 06       		.byte	6
+ 522 02f2 01       		.byte	1
+ 523 02f3 00       		.space	1
+ 524 02f4 F0020000 		.word	acFont8ASCII+752
+ 525              		.global	acFont8ASCII
+ 526              		.section	.rodata.acFont8ASCII,"a"
+ 527              		.align	2
+ 530              	acFont8ASCII:
+ 531 0000 00000000 		.ascii	"\000\000\000\000\000\000\000\000"
+ 531      00000000 
+ 532 0008 80808080 		.ascii	"\200\200\200\200\200\000\200\000"
+ 532      80008000 
+ 533 0010 A0A0A000 		.ascii	"\240\240\240\000\000\000\000\000"
+ 533      00000000 
+ 534 0018 5050F850 		.ascii	"PP\370P\370PP\000"
+ 534      F8505000 
+ 535 0020 2078A070 		.ascii	" x\240p(\360 \000"
+ 535      28F02000 
+ 536 0028 C0C81020 		.ascii	"\300\310\020 @\230\030\000"
+ 536      40981800 
+ 537 0030 6090A040 		.ascii	"`\220\240@\250\220h\000"
+ 537      A8906800 
+ 538 0038 C0408000 		.ascii	"\300@\200\000\000\000\000\000"
+ 538      00000000 
+ 539 0040 20408080 		.ascii	" @\200\200\200@ \000"
+ 539      80402000 
+ 540 0048 80402020 		.ascii	"\200@   @\200\000"
+ 540      20408000 
+ 541 0050 005020F8 		.ascii	"\000P \370 P\000\000"
+ 541      20500000 
+ 542 0058 002020F8 		.ascii	"\000  \370  \000\000"
+ 542      20200000 
+ 543 0060 00000000 		.ascii	"\000\000\000\000\000\300@\200"
+ 543      00C04080 
+ 544 0068 000000F8 		.ascii	"\000\000\000\370\000\000\000\000"
+ 544      00000000 
+ 545 0070 00000000 		.ascii	"\000\000\000\000\000\300\300\000"
+ 545      00C0C000 
+ 546 0078 00081020 		.ascii	"\000\010\020 @\200\000\000"
+ 546      40800000 
+ 547 0080 708898A8 		.ascii	"p\210\230\250\310\210p\000"
+ 547      C8887000 
+ 548 0088 20602020 		.ascii	" `    p\000"
+ 548      20207000 
+ 549 0090 70880830 		.ascii	"p\210\0100@\200\370\000"
+ 549      4080F800 
+ 550 0098 70880830 		.ascii	"p\210\0100\010\210p\000"
+ 550      08887000 
+ 551 00a0 10305090 		.ascii	"\0200P\220\370\020\020\000"
+ 551      F8101000 
+ 552 00a8 F880F008 		.ascii	"\370\200\360\010\010\210p\000"
+ 552      08887000 
+ 553 00b0 304080F0 		.ascii	"0@\200\360\210\210p\000"
+ 553      88887000 
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s 			page 11
+
+
+ 554 00b8 F8081020 		.ascii	"\370\010\020 @@@\000"
+ 554      40404000 
+ 555 00c0 70888870 		.ascii	"p\210\210p\210\210p\000"
+ 555      88887000 
+ 556 00c8 70888878 		.ascii	"p\210\210x\010\020`\000"
+ 556      08106000 
+ 557 00d0 00C0C000 		.ascii	"\000\300\300\000\300\300\000\000"
+ 557      C0C00000 
+ 558 00d8 0000C0C0 		.ascii	"\000\000\300\300\000\300@\200"
+ 558      00C04080 
+ 559 00e0 10204080 		.ascii	"\020 @\200@ \020\000"
+ 559      40201000 
+ 560 00e8 0000F800 		.ascii	"\000\000\370\000\370\000\000\000"
+ 560      F8000000 
+ 561 00f0 80402010 		.ascii	"\200@ \020 @\200\000"
+ 561      20408000 
+ 562 00f8 70880810 		.ascii	"p\210\010\020 \000 \000"
+ 562      20002000 
+ 563 0100 70880868 		.ascii	"p\210\010h\250\250p\000"
+ 563      A8A87000 
+ 564 0108 708888F8 		.ascii	"p\210\210\370\210\210\210\000"
+ 564      88888800 
+ 565 0110 F08888F0 		.ascii	"\360\210\210\360\210\210\360\000"
+ 565      8888F000 
+ 566 0118 70888080 		.ascii	"p\210\200\200\200\210p\000"
+ 566      80887000 
+ 567 0120 E0908888 		.ascii	"\340\220\210\210\210\220\340\000"
+ 567      8890E000 
+ 568 0128 F88080F0 		.ascii	"\370\200\200\360\200\200\370\000"
+ 568      8080F800 
+ 569 0130 F88080F0 		.ascii	"\370\200\200\360\200\200\200\000"
+ 569      80808000 
+ 570 0138 70888080 		.ascii	"p\210\200\200\230\210x\000"
+ 570      98887800 
+ 571 0140 888888F8 		.ascii	"\210\210\210\370\210\210\210\000"
+ 571      88888800 
+ 572 0148 E0404040 		.ascii	"\340@@@@@\340\000"
+ 572      4040E000 
+ 573 0150 38101010 		.ascii	"8\020\020\020\020\220`\000"
+ 573      10906000 
+ 574 0158 8890A0C0 		.ascii	"\210\220\240\300\240\220\210\000"
+ 574      A0908800 
+ 575 0160 80808080 		.ascii	"\200\200\200\200\200\200\370\000"
+ 575      8080F800 
+ 576 0168 88D8A8A8 		.ascii	"\210\330\250\250\210\210\210\000"
+ 576      88888800 
+ 577 0170 8888C8A8 		.ascii	"\210\210\310\250\230\210\210\000"
+ 577      98888800 
+ 578 0178 70888888 		.ascii	"p\210\210\210\210\210p\000"
+ 578      88887000 
+ 579 0180 F08888F0 		.ascii	"\360\210\210\360\200\200\200\000"
+ 579      80808000 
+ 580 0188 70888888 		.ascii	"p\210\210\210\250\220h\000"
+ 580      A8906800 
+ 581 0190 F08888F0 		.ascii	"\360\210\210\360\240\220\210\000"
+ 581      A0908800 
+ 582 0198 70888070 		.ascii	"p\210\200p\010\210p\000"
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s 			page 12
+
+
+ 582      08887000 
+ 583 01a0 F8202020 		.ascii	"\370      \000"
+ 583      20202000 
+ 584 01a8 88888888 		.ascii	"\210\210\210\210\210\210p\000"
+ 584      88887000 
+ 585 01b0 88888888 		.ascii	"\210\210\210\210\210P \000"
+ 585      88502000 
+ 586 01b8 888888A8 		.ascii	"\210\210\210\250\250\250P\000"
+ 586      A8A85000 
+ 587 01c0 88885020 		.ascii	"\210\210P P\210\210\000"
+ 587      50888800 
+ 588 01c8 88885020 		.ascii	"\210\210P    \000"
+ 588      20202000 
+ 589 01d0 F8081020 		.ascii	"\370\010\020 @\200\370\000"
+ 589      4080F800 
+ 590 01d8 E0808080 		.ascii	"\340\200\200\200\200\200\340\000"
+ 590      8080E000 
+ 591 01e0 00804020 		.ascii	"\000\200@ \020\010\000\000"
+ 591      10080000 
+ 592 01e8 E0202020 		.ascii	"\340     \340\000"
+ 592      2020E000 
+ 593 01f0 20508800 		.ascii	" P\210\000\000\000\000\000"
+ 593      00000000 
+ 594 01f8 00000000 		.ascii	"\000\000\000\000\000\000\000\370"
+ 594      000000F8 
+ 595 0200 80402000 		.ascii	"\200@ \000\000\000\000\000"
+ 595      00000000 
+ 596 0208 00007008 		.ascii	"\000\000p\010x\210x\000"
+ 596      78887800 
+ 597 0210 8080B0C8 		.ascii	"\200\200\260\310\210\210\360\000"
+ 597      8888F000 
+ 598 0218 00006090 		.ascii	"\000\000`\220\200\220`\000"
+ 598      80906000 
+ 599 0220 08086898 		.ascii	"\010\010h\230\210\210x\000"
+ 599      88887800 
+ 600 0228 00007088 		.ascii	"\000\000p\210\370\200p\000"
+ 600      F8807000 
+ 601 0230 205040E0 		.ascii	" P@\340@@@\000"
+ 601      40404000 
+ 602 0238 00007888 		.ascii	"\000\000x\210\210x\010p"
+ 602      88780870 
+ 603 0240 8080B0C8 		.ascii	"\200\200\260\310\210\210\210\000"
+ 603      88888800 
+ 604 0248 80008080 		.ascii	"\200\000\200\200\200\200\200\000"
+ 604      80808000 
+ 605 0250 20006020 		.ascii	" \000`    \300"
+ 605      202020C0 
+ 606 0258 808090A0 		.ascii	"\200\200\220\240\300\240\220\000"
+ 606      C0A09000 
+ 607 0260 C0404040 		.ascii	"\300@@@@@\340\000"
+ 607      4040E000 
+ 608 0268 0000D0A8 		.ascii	"\000\000\320\250\210\210\210\000"
+ 608      88888800 
+ 609 0270 0000B0D0 		.ascii	"\000\000\260\320\220\220\220\000"
+ 609      90909000 
+ 610 0278 00006090 		.ascii	"\000\000`\220\220\220`\000"
+ 610      90906000 
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s 			page 13
+
+
+ 611 0280 0000E090 		.ascii	"\000\000\340\220\220\340\200\200"
+ 611      90E08080 
+ 612 0288 00007090 		.ascii	"\000\000p\220\220p\020\020"
+ 612      90701010 
+ 613 0290 0000A0C0 		.ascii	"\000\000\240\300\200\200\200\000"
+ 613      80808000 
+ 614 0298 00007080 		.ascii	"\000\000p\200`\020\340\000"
+ 614      6010E000 
+ 615 02a0 4040E040 		.ascii	"@@\340@@@@\000"
+ 615      40404000 
+ 616 02a8 00009090 		.ascii	"\000\000\220\220\220\220p\000"
+ 616      90907000 
+ 617 02b0 00008888 		.ascii	"\000\000\210\210\210P \000"
+ 617      88502000 
+ 618 02b8 00008888 		.ascii	"\000\000\210\210\250\250P\000"
+ 618      A8A85000 
+ 619 02c0 00008850 		.ascii	"\000\000\210P P\210\000"
+ 619      20508800 
+ 620 02c8 00009090 		.ascii	"\000\000\220\220\220p\020`"
+ 620      90701060 
+ 621 02d0 0000F810 		.ascii	"\000\000\370\020 @\370\000"
+ 621      2040F800 
+ 622 02d8 20404080 		.ascii	" @@\200@@ \000"
+ 622      40402000 
+ 623 02e0 40404040 		.ascii	"@@@@@@@\000"
+ 623      40404000 
+ 624 02e8 80404020 		.ascii	"\200@@ @@\200\000"
+ 624      40408000 
+ 625 02f0 68900000 		.ascii	"h\220\000\000\000\000\000\000"
+ 625      00000000 
+ 626              		.ident	"GCC: (xPack GNU Arm Embedded GCC x86_64) 15.2.1 20251203"
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s 			page 14
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 F08_ASCII.c
+C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s:22     .rodata.GUI_Font8_ASCII:00000000 GUI_Font8_ASCII
+C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s:19     .rodata.GUI_Font8_ASCII:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s:39     .rodata.GUI_Font8ASCII_Prop:00000000 GUI_Font8ASCII_Prop
+C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s:36     .rodata.GUI_Font8ASCII_Prop:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s:49     .rodata.GUI_Font8_ASCII_CharInfo:00000000 GUI_Font8_ASCII_CharInfo
+C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s:46     .rodata.GUI_Font8_ASCII_CharInfo:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s:530    .rodata.acFont8ASCII:00000000 acFont8ASCII
+C:\Users\34494\AppData\Local\Temp\ccIXKpFE.s:527    .rodata.acFont8ASCII:00000000 $d
+
+UNDEFINED SYMBOLS
+GUIPROP_DispChar
+GUIPROP_GetCharDistX
+GUIPROP_GetFontInfo
+GUIPROP_IsInFont
