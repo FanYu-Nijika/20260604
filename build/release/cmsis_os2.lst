@@ -1,0 +1,4085 @@
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"cmsis_os2.c"
+  16              		.text
+  17              		.section	.text.OS_Tick_GetCount,"ax",%progbits
+  18              		.align	1
+  19              		.syntax unified
+  20              		.thumb
+  21              		.thumb_func
+  23              	OS_Tick_GetCount:
+  24              		@ args = 0, pretend = 0, frame = 0
+  25              		@ frame_needed = 0, uses_anonymous_args = 0
+  26              		@ link register save eliminated.
+  27 0000 4FF0E023 		mov	r3, #-536813568
+  28 0004 5869     		ldr	r0, [r3, #20]
+  29 0006 9B69     		ldr	r3, [r3, #24]
+  30 0008 C01A     		subs	r0, r0, r3
+  31 000a 7047     		bx	lr
+  33              		.section	.text.OS_Tick_GetOverflow,"ax",%progbits
+  34              		.align	1
+  35              		.syntax unified
+  36              		.thumb
+  37              		.thumb_func
+  39              	OS_Tick_GetOverflow:
+  40              		@ args = 0, pretend = 0, frame = 0
+  41              		@ frame_needed = 0, uses_anonymous_args = 0
+  42              		@ link register save eliminated.
+  43 0000 4FF0E023 		mov	r3, #-536813568
+  44 0004 1869     		ldr	r0, [r3, #16]
+  45 0006 C0F30040 		ubfx	r0, r0, #16, #1
+  46 000a 7047     		bx	lr
+  48              		.section	.text.OS_Tick_GetInterval,"ax",%progbits
+  49              		.align	1
+  50              		.syntax unified
+  51              		.thumb
+  52              		.thumb_func
+  54              	OS_Tick_GetInterval:
+  55              		@ args = 0, pretend = 0, frame = 0
+  56              		@ frame_needed = 0, uses_anonymous_args = 0
+  57              		@ link register save eliminated.
+  58 0000 4FF0E023 		mov	r3, #-536813568
+  59 0004 5869     		ldr	r0, [r3, #20]
+  60 0006 0130     		adds	r0, r0, #1
+  61 0008 7047     		bx	lr
+  63              		.section	.text.CreateBlock,"ax",%progbits
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 2
+
+
+  64              		.align	1
+  65              		.syntax unified
+  66              		.thumb
+  67              		.thumb_func
+  69              	CreateBlock:
+  70              		@ args = 0, pretend = 0, frame = 0
+  71              		@ frame_needed = 0, uses_anonymous_args = 0
+  72              		@ link register save eliminated.
+  73 0000 0346     		mov	r3, r0
+  74 0002 C269     		ldr	r2, [r0, #28]
+  75 0004 8169     		ldr	r1, [r0, #24]
+  76 0006 8A42     		cmp	r2, r1
+  77 0008 06D2     		bcs	.L6
+  78 000a 8068     		ldr	r0, [r0, #8]
+  79 000c 5969     		ldr	r1, [r3, #20]
+  80 000e 01FB0200 		mla	r0, r1, r2, r0
+  81 0012 0132     		adds	r2, r2, #1
+  82 0014 DA61     		str	r2, [r3, #28]
+  83 0016 7047     		bx	lr
+  84              	.L6:
+  85 0018 0020     		movs	r0, #0
+  86 001a 7047     		bx	lr
+  88              		.section	.text.AllocBlock,"ax",%progbits
+  89              		.align	1
+  90              		.syntax unified
+  91              		.thumb
+  92              		.thumb_func
+  94              	AllocBlock:
+  95              		@ args = 0, pretend = 0, frame = 0
+  96              		@ frame_needed = 0, uses_anonymous_args = 0
+  97              		@ link register save eliminated.
+  98 0000 0346     		mov	r3, r0
+  99 0002 0068     		ldr	r0, [r0]
+ 100 0004 08B1     		cbz	r0, .L7
+ 101 0006 0268     		ldr	r2, [r0]
+ 102 0008 1A60     		str	r2, [r3]
+ 103              	.L7:
+ 104 000a 7047     		bx	lr
+ 106              		.section	.text.FreeBlock,"ax",%progbits
+ 107              		.align	1
+ 108              		.syntax unified
+ 109              		.thumb
+ 110              		.thumb_func
+ 112              	FreeBlock:
+ 113              		@ args = 0, pretend = 0, frame = 0
+ 114              		@ frame_needed = 0, uses_anonymous_args = 0
+ 115              		@ link register save eliminated.
+ 116 0000 0368     		ldr	r3, [r0]
+ 117 0002 0B60     		str	r3, [r1]
+ 118 0004 0160     		str	r1, [r0]
+ 119 0006 7047     		bx	lr
+ 121              		.section	.text.TimerCallback,"ax",%progbits
+ 122              		.align	1
+ 123              		.syntax unified
+ 124              		.thumb
+ 125              		.thumb_func
+ 127              	TimerCallback:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 3
+
+
+ 128              		@ args = 0, pretend = 0, frame = 0
+ 129              		@ frame_needed = 0, uses_anonymous_args = 0
+ 130 0000 08B5     		push	{r3, lr}
+ 131 0002 FFF7FEFF 		bl	pvTimerGetTimerID
+ 132 0006 10B1     		cbz	r0, .L10
+ 133 0008 0268     		ldr	r2, [r0]
+ 134 000a 4068     		ldr	r0, [r0, #4]
+ 135 000c 9047     		blx	r2
+ 136              	.L10:
+ 137 000e 08BD     		pop	{r3, pc}
+ 139              		.section	.text.SysTick_Handler,"ax",%progbits
+ 140              		.align	1
+ 141              		.global	SysTick_Handler
+ 142              		.syntax unified
+ 143              		.thumb
+ 144              		.thumb_func
+ 146              	SysTick_Handler:
+ 147              		@ args = 0, pretend = 0, frame = 0
+ 148              		@ frame_needed = 0, uses_anonymous_args = 0
+ 149 0000 08B5     		push	{r3, lr}
+ 150 0002 4FF0E023 		mov	r3, #-536813568
+ 151 0006 1B69     		ldr	r3, [r3, #16]
+ 152 0008 FFF7FEFF 		bl	xTaskGetSchedulerState
+ 153 000c 0128     		cmp	r0, #1
+ 154 000e 00D1     		bne	.L16
+ 155              	.L13:
+ 156 0010 08BD     		pop	{r3, pc}
+ 157              	.L16:
+ 158 0012 FFF7FEFF 		bl	xPortSysTickHandler
+ 159 0016 FBE7     		b	.L13
+ 161              		.section	.text.osKernelInitialize,"ax",%progbits
+ 162              		.align	1
+ 163              		.global	osKernelInitialize
+ 164              		.syntax unified
+ 165              		.thumb
+ 166              		.thumb_func
+ 168              	osKernelInitialize:
+ 169              		@ args = 0, pretend = 0, frame = 0
+ 170              		@ frame_needed = 0, uses_anonymous_args = 0
+ 171              		@ link register save eliminated.
+ 172              		.syntax unified
+ 173              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 174 0000 EFF30583 		MRS r3, ipsr
+ 175              	@ 0 "" 2
+ 176              		.thumb
+ 177              		.syntax unified
+ 178 0004 2BB9     		cbnz	r3, .L19
+ 179 0006 064B     		ldr	r3, .L21
+ 180 0008 1868     		ldr	r0, [r3]
+ 181 000a 28B9     		cbnz	r0, .L20
+ 182 000c 0122     		movs	r2, #1
+ 183 000e 1A60     		str	r2, [r3]
+ 184 0010 7047     		bx	lr
+ 185              	.L19:
+ 186 0012 6FF00500 		mvn	r0, #5
+ 187 0016 7047     		bx	lr
+ 188              	.L20:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 4
+
+
+ 189 0018 4FF0FF30 		mov	r0, #-1
+ 190 001c 7047     		bx	lr
+ 191              	.L22:
+ 192 001e 00BF     		.align	2
+ 193              	.L21:
+ 194 0020 00000000 		.word	KernelState
+ 196              		.section	.rodata.osKernelGetInfo.str1.4,"aMS",%progbits,1
+ 197              		.align	2
+ 198              	.LC0:
+ 199 0000 46726565 		.ascii	"FreeRTOS V10.3.1\000"
+ 199      52544F53 
+ 199      20563130 
+ 199      2E332E31 
+ 199      00
+ 200              		.section	.text.osKernelGetInfo,"ax",%progbits
+ 201              		.align	1
+ 202              		.global	osKernelGetInfo
+ 203              		.syntax unified
+ 204              		.thumb
+ 205              		.thumb_func
+ 207              	osKernelGetInfo:
+ 208              		@ args = 0, pretend = 0, frame = 0
+ 209              		@ frame_needed = 0, uses_anonymous_args = 0
+ 210 0000 08B5     		push	{r3, lr}
+ 211 0002 0B46     		mov	r3, r1
+ 212 0004 18B1     		cbz	r0, .L24
+ 213 0006 0146     		mov	r1, r0
+ 214 0008 0648     		ldr	r0, .L29
+ 215 000a 0860     		str	r0, [r1]
+ 216 000c 4860     		str	r0, [r1, #4]
+ 217              	.L24:
+ 218 000e 3BB1     		cbz	r3, .L25
+ 219 0010 32B1     		cbz	r2, .L25
+ 220 0012 112A     		cmp	r2, #17
+ 221 0014 00D9     		bls	.L26
+ 222 0016 1122     		movs	r2, #17
+ 223              	.L26:
+ 224 0018 0349     		ldr	r1, .L29+4
+ 225 001a 1846     		mov	r0, r3
+ 226 001c FFF7FEFF 		bl	memcpy
+ 227              	.L25:
+ 228 0020 0020     		movs	r0, #0
+ 229 0022 08BD     		pop	{r3, pc}
+ 230              	.L30:
+ 231              		.align	2
+ 232              	.L29:
+ 233 0024 31F5F505 		.word	100005169
+ 234 0028 00000000 		.word	.LC0
+ 236              		.section	.text.osKernelGetState,"ax",%progbits
+ 237              		.align	1
+ 238              		.global	osKernelGetState
+ 239              		.syntax unified
+ 240              		.thumb
+ 241              		.thumb_func
+ 243              	osKernelGetState:
+ 244              		@ args = 0, pretend = 0, frame = 0
+ 245              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 5
+
+
+ 246 0000 08B5     		push	{r3, lr}
+ 247 0002 FFF7FEFF 		bl	xTaskGetSchedulerState
+ 248 0006 40B1     		cbz	r0, .L33
+ 249 0008 0346     		mov	r3, r0
+ 250 000a 0228     		cmp	r0, #2
+ 251 000c 06D0     		beq	.L31
+ 252 000e 044B     		ldr	r3, .L36
+ 253 0010 1B68     		ldr	r3, [r3]
+ 254 0012 012B     		cmp	r3, #1
+ 255 0014 02D0     		beq	.L31
+ 256 0016 0023     		movs	r3, #0
+ 257 0018 00E0     		b	.L31
+ 258              	.L33:
+ 259 001a 0323     		movs	r3, #3
+ 260              	.L31:
+ 261 001c 1846     		mov	r0, r3
+ 262 001e 08BD     		pop	{r3, pc}
+ 263              	.L37:
+ 264              		.align	2
+ 265              	.L36:
+ 266 0020 00000000 		.word	KernelState
+ 268              		.section	.text.osKernelStart,"ax",%progbits
+ 269              		.align	1
+ 270              		.global	osKernelStart
+ 271              		.syntax unified
+ 272              		.thumb
+ 273              		.thumb_func
+ 275              	osKernelStart:
+ 276              		@ args = 0, pretend = 0, frame = 0
+ 277              		@ frame_needed = 0, uses_anonymous_args = 0
+ 278 0000 08B5     		push	{r3, lr}
+ 279              		.syntax unified
+ 280              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 281 0002 EFF30583 		MRS r3, ipsr
+ 282              	@ 0 "" 2
+ 283              		.thumb
+ 284              		.syntax unified
+ 285 0006 73B9     		cbnz	r3, .L40
+ 286 0008 0A4B     		ldr	r3, .L43
+ 287 000a 1B68     		ldr	r3, [r3]
+ 288 000c 012B     		cmp	r3, #1
+ 289 000e 0DD1     		bne	.L41
+ 290 0010 094B     		ldr	r3, .L43+4
+ 291 0012 4FF00002 		mov	r2, #0
+ 292 0016 DA77     		strb	r2, [r3, #31]
+ 293 0018 064B     		ldr	r3, .L43
+ 294 001a 0222     		movs	r2, #2
+ 295 001c 1A60     		str	r2, [r3]
+ 296 001e FFF7FEFF 		bl	vTaskStartScheduler
+ 297 0022 0020     		movs	r0, #0
+ 298              	.L38:
+ 299 0024 08BD     		pop	{r3, pc}
+ 300              	.L40:
+ 301 0026 6FF00500 		mvn	r0, #5
+ 302 002a FBE7     		b	.L38
+ 303              	.L41:
+ 304 002c 4FF0FF30 		mov	r0, #-1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 6
+
+
+ 305 0030 F8E7     		b	.L38
+ 306              	.L44:
+ 307 0032 00BF     		.align	2
+ 308              	.L43:
+ 309 0034 00000000 		.word	KernelState
+ 310 0038 00ED00E0 		.word	-536810240
+ 312              		.section	.text.osKernelLock,"ax",%progbits
+ 313              		.align	1
+ 314              		.global	osKernelLock
+ 315              		.syntax unified
+ 316              		.thumb
+ 317              		.thumb_func
+ 319              	osKernelLock:
+ 320              		@ args = 0, pretend = 0, frame = 0
+ 321              		@ frame_needed = 0, uses_anonymous_args = 0
+ 322 0000 08B5     		push	{r3, lr}
+ 323              		.syntax unified
+ 324              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 325 0002 EFF30583 		MRS r3, ipsr
+ 326              	@ 0 "" 2
+ 327              		.thumb
+ 328              		.syntax unified
+ 329 0006 43B9     		cbnz	r3, .L47
+ 330 0008 FFF7FEFF 		bl	xTaskGetSchedulerState
+ 331 000c 40B1     		cbz	r0, .L48
+ 332 000e 0228     		cmp	r0, #2
+ 333 0010 08D1     		bne	.L49
+ 334 0012 FFF7FEFF 		bl	vTaskSuspendAll
+ 335 0016 0020     		movs	r0, #0
+ 336              	.L45:
+ 337 0018 08BD     		pop	{r3, pc}
+ 338              	.L47:
+ 339 001a 6FF00500 		mvn	r0, #5
+ 340 001e FBE7     		b	.L45
+ 341              	.L48:
+ 342 0020 0120     		movs	r0, #1
+ 343 0022 F9E7     		b	.L45
+ 344              	.L49:
+ 345 0024 4FF0FF30 		mov	r0, #-1
+ 346 0028 F6E7     		b	.L45
+ 348              		.section	.text.osKernelUnlock,"ax",%progbits
+ 349              		.align	1
+ 350              		.global	osKernelUnlock
+ 351              		.syntax unified
+ 352              		.thumb
+ 353              		.thumb_func
+ 355              	osKernelUnlock:
+ 356              		@ args = 0, pretend = 0, frame = 0
+ 357              		@ frame_needed = 0, uses_anonymous_args = 0
+ 358 0000 08B5     		push	{r3, lr}
+ 359              		.syntax unified
+ 360              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 361 0002 EFF30583 		MRS r3, ipsr
+ 362              	@ 0 "" 2
+ 363              		.thumb
+ 364              		.syntax unified
+ 365 0006 7BB9     		cbnz	r3, .L54
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 7
+
+
+ 366 0008 FFF7FEFF 		bl	xTaskGetSchedulerState
+ 367 000c 18B1     		cbz	r0, .L53
+ 368 000e 0228     		cmp	r0, #2
+ 369 0010 0DD1     		bne	.L55
+ 370 0012 0020     		movs	r0, #0
+ 371              	.L51:
+ 372 0014 08BD     		pop	{r3, pc}
+ 373              	.L53:
+ 374 0016 FFF7FEFF 		bl	xTaskResumeAll
+ 375 001a 0128     		cmp	r0, #1
+ 376 001c FAD0     		beq	.L51
+ 377 001e FFF7FEFF 		bl	xTaskGetSchedulerState
+ 378 0022 38B1     		cbz	r0, .L56
+ 379 0024 0120     		movs	r0, #1
+ 380 0026 F5E7     		b	.L51
+ 381              	.L54:
+ 382 0028 6FF00500 		mvn	r0, #5
+ 383 002c F2E7     		b	.L51
+ 384              	.L55:
+ 385 002e 4FF0FF30 		mov	r0, #-1
+ 386 0032 EFE7     		b	.L51
+ 387              	.L56:
+ 388 0034 4FF0FF30 		mov	r0, #-1
+ 389 0038 ECE7     		b	.L51
+ 391              		.section	.text.osKernelRestoreLock,"ax",%progbits
+ 392              		.align	1
+ 393              		.global	osKernelRestoreLock
+ 394              		.syntax unified
+ 395              		.thumb
+ 396              		.thumb_func
+ 398              	osKernelRestoreLock:
+ 399              		@ args = 0, pretend = 0, frame = 0
+ 400              		@ frame_needed = 0, uses_anonymous_args = 0
+ 401 0000 10B5     		push	{r4, lr}
+ 402              		.syntax unified
+ 403              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 404 0002 EFF30583 		MRS r3, ipsr
+ 405              	@ 0 "" 2
+ 406              		.thumb
+ 407              		.syntax unified
+ 408 0006 C3B9     		cbnz	r3, .L62
+ 409 0008 0446     		mov	r4, r0
+ 410 000a FFF7FEFF 		bl	xTaskGetSchedulerState
+ 411 000e 08B1     		cbz	r0, .L60
+ 412 0010 0228     		cmp	r0, #2
+ 413 0012 15D1     		bne	.L63
+ 414              	.L60:
+ 415 0014 012C     		cmp	r4, #1
+ 416 0016 06D0     		beq	.L67
+ 417 0018 ACB9     		cbnz	r4, .L64
+ 418 001a FFF7FEFF 		bl	xTaskResumeAll
+ 419 001e 0128     		cmp	r0, #1
+ 420 0020 04D1     		bne	.L68
+ 421              	.L59:
+ 422 0022 2046     		mov	r0, r4
+ 423 0024 10BD     		pop	{r4, pc}
+ 424              	.L67:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 8
+
+
+ 425 0026 FFF7FEFF 		bl	vTaskSuspendAll
+ 426 002a FAE7     		b	.L59
+ 427              	.L68:
+ 428 002c FFF7FEFF 		bl	xTaskGetSchedulerState
+ 429 0030 0228     		cmp	r0, #2
+ 430 0032 F6D0     		beq	.L59
+ 431 0034 4FF0FF34 		mov	r4, #-1
+ 432 0038 F3E7     		b	.L59
+ 433              	.L62:
+ 434 003a 6FF00504 		mvn	r4, #5
+ 435 003e F0E7     		b	.L59
+ 436              	.L63:
+ 437 0040 4FF0FF34 		mov	r4, #-1
+ 438 0044 EDE7     		b	.L59
+ 439              	.L64:
+ 440 0046 4FF0FF34 		mov	r4, #-1
+ 441 004a EAE7     		b	.L59
+ 443              		.section	.text.osKernelGetTickCount,"ax",%progbits
+ 444              		.align	1
+ 445              		.global	osKernelGetTickCount
+ 446              		.syntax unified
+ 447              		.thumb
+ 448              		.thumb_func
+ 450              	osKernelGetTickCount:
+ 451              		@ args = 0, pretend = 0, frame = 0
+ 452              		@ frame_needed = 0, uses_anonymous_args = 0
+ 453 0000 08B5     		push	{r3, lr}
+ 454              		.syntax unified
+ 455              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 456 0002 EFF30583 		MRS r3, ipsr
+ 457              	@ 0 "" 2
+ 458              		.thumb
+ 459              		.syntax unified
+ 460 0006 13B1     		cbz	r3, .L70
+ 461 0008 FFF7FEFF 		bl	xTaskGetTickCountFromISR
+ 462              	.L69:
+ 463 000c 08BD     		pop	{r3, pc}
+ 464              	.L70:
+ 465 000e FFF7FEFF 		bl	xTaskGetTickCount
+ 466 0012 FBE7     		b	.L69
+ 468              		.section	.text.osKernelGetTickFreq,"ax",%progbits
+ 469              		.align	1
+ 470              		.global	osKernelGetTickFreq
+ 471              		.syntax unified
+ 472              		.thumb
+ 473              		.thumb_func
+ 475              	osKernelGetTickFreq:
+ 476              		@ args = 0, pretend = 0, frame = 0
+ 477              		@ frame_needed = 0, uses_anonymous_args = 0
+ 478              		@ link register save eliminated.
+ 479 0000 4FF47A70 		mov	r0, #1000
+ 480 0004 7047     		bx	lr
+ 482              		.section	.text.osKernelGetSysTimerCount,"ax",%progbits
+ 483              		.align	1
+ 484              		.global	osKernelGetSysTimerCount
+ 485              		.syntax unified
+ 486              		.thumb
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 9
+
+
+ 487              		.thumb_func
+ 489              	osKernelGetSysTimerCount:
+ 490              		@ args = 0, pretend = 0, frame = 0
+ 491              		@ frame_needed = 0, uses_anonymous_args = 0
+ 492 0000 70B5     		push	{r4, r5, r6, lr}
+ 493              		.syntax unified
+ 494              	@ 1208 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 495 0002 EFF31083 		MRS r3, primask
+ 496              	@ 0 "" 2
+ 497              		.thumb
+ 498              		.syntax unified
+ 499 0006 23B9     		cbnz	r3, .L78
+ 500              		.syntax unified
+ 501              	@ 1287 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 502 0008 EFF31183 		MRS r3, basepri
+ 503              	@ 0 "" 2
+ 504              		.thumb
+ 505              		.syntax unified
+ 506 000c A3B9     		cbnz	r3, .L79
+ 507 000e 1E46     		mov	r6, r3
+ 508 0010 01E0     		b	.L75
+ 509              	.L78:
+ 510 0012 0123     		movs	r3, #1
+ 511 0014 1E46     		mov	r6, r3
+ 512              	.L75:
+ 513              		.syntax unified
+ 514              	@ 962 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 515 0016 72B6     		cpsid i
+ 516              	@ 0 "" 2
+ 517              		.thumb
+ 518              		.syntax unified
+ 519 0018 FFF7FEFF 		bl	xTaskGetTickCount
+ 520 001c 0446     		mov	r4, r0
+ 521 001e FFF7FEFF 		bl	OS_Tick_GetCount
+ 522 0022 0546     		mov	r5, r0
+ 523 0024 FFF7FEFF 		bl	OS_Tick_GetOverflow
+ 524 0028 48B9     		cbnz	r0, .L81
+ 525              	.L76:
+ 526 002a FFF7FEFF 		bl	OS_Tick_GetInterval
+ 527 002e 04FB0050 		mla	r0, r4, r0, r5
+ 528 0032 06B9     		cbnz	r6, .L74
+ 529              		.syntax unified
+ 530              	@ 951 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 531 0034 62B6     		cpsie i
+ 532              	@ 0 "" 2
+ 533              		.thumb
+ 534              		.syntax unified
+ 535              	.L74:
+ 536 0036 70BD     		pop	{r4, r5, r6, pc}
+ 537              	.L79:
+ 538 0038 0123     		movs	r3, #1
+ 539 003a 1E46     		mov	r6, r3
+ 540 003c EBE7     		b	.L75
+ 541              	.L81:
+ 542 003e FFF7FEFF 		bl	OS_Tick_GetCount
+ 543 0042 0546     		mov	r5, r0
+ 544 0044 2346     		mov	r3, r4
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 10
+
+
+ 545 0046 0133     		adds	r3, r3, #1
+ 546 0048 1C46     		mov	r4, r3
+ 547 004a EEE7     		b	.L76
+ 549              		.section	.text.osKernelGetSysTimerFreq,"ax",%progbits
+ 550              		.align	1
+ 551              		.global	osKernelGetSysTimerFreq
+ 552              		.syntax unified
+ 553              		.thumb
+ 554              		.thumb_func
+ 556              	osKernelGetSysTimerFreq:
+ 557              		@ args = 0, pretend = 0, frame = 0
+ 558              		@ frame_needed = 0, uses_anonymous_args = 0
+ 559              		@ link register save eliminated.
+ 560 0000 014B     		ldr	r3, .L83
+ 561 0002 1868     		ldr	r0, [r3]
+ 562 0004 7047     		bx	lr
+ 563              	.L84:
+ 564 0006 00BF     		.align	2
+ 565              	.L83:
+ 566 0008 00000000 		.word	SystemCoreClock
+ 568              		.section	.text.osThreadNew,"ax",%progbits
+ 569              		.align	1
+ 570              		.global	osThreadNew
+ 571              		.syntax unified
+ 572              		.thumb
+ 573              		.thumb_func
+ 575              	osThreadNew:
+ 576              		@ args = 0, pretend = 0, frame = 8
+ 577              		@ frame_needed = 0, uses_anonymous_args = 0
+ 578 0000 70B5     		push	{r4, r5, r6, lr}
+ 579 0002 86B0     		sub	sp, sp, #24
+ 580 0004 0023     		movs	r3, #0
+ 581 0006 0593     		str	r3, [sp, #20]
+ 582              		.syntax unified
+ 583              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 584 0008 EFF30583 		MRS r3, ipsr
+ 585              	@ 0 "" 2
+ 586              		.thumb
+ 587              		.syntax unified
+ 588 000c 43BB     		cbnz	r3, .L86
+ 589 000e 38B3     		cbz	r0, .L86
+ 590 0010 002A     		cmp	r2, #0
+ 591 0012 3DD0     		beq	.L93
+ 592 0014 D2F800E0 		ldr	lr, [r2]
+ 593 0018 9369     		ldr	r3, [r2, #24]
+ 594 001a 2BB1     		cbz	r3, .L94
+ 595 001c 1D46     		mov	r5, r3
+ 596 001e 013B     		subs	r3, r3, #1
+ 597 0020 372B     		cmp	r3, #55
+ 598 0022 03D9     		bls	.L88
+ 599 0024 0020     		movs	r0, #0
+ 600 0026 1CE0     		b	.L85
+ 601              	.L94:
+ 602 0028 1823     		movs	r3, #24
+ 603 002a 1D46     		mov	r5, r3
+ 604              	.L88:
+ 605 002c 5368     		ldr	r3, [r2, #4]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 11
+
+
+ 606 002e 13F0010F 		tst	r3, #1
+ 607 0032 44D1     		bne	.L96
+ 608 0034 D2F814C0 		ldr	ip, [r2, #20]
+ 609 0038 BCF1000F 		cmp	ip, #0
+ 610 003c 13D0     		beq	.L97
+ 611 003e 4FEA9C03 		lsr	r3, ip, #2
+ 612 0042 1E46     		mov	r6, r3
+ 613              	.L90:
+ 614 0044 9368     		ldr	r3, [r2, #8]
+ 615 0046 3BB1     		cbz	r3, .L91
+ 616 0048 D468     		ldr	r4, [r2, #12]
+ 617 004a 5B2C     		cmp	r4, #91
+ 618 004c 04D9     		bls	.L91
+ 619 004e 1469     		ldr	r4, [r2, #16]
+ 620 0050 14B1     		cbz	r4, .L91
+ 621 0052 BCF1000F 		cmp	ip, #0
+ 622 0056 11D1     		bne	.L92
+ 623              	.L91:
+ 624 0058 43B1     		cbz	r3, .L102
+ 625 005a 4FF0FF33 		mov	r3, #-1
+ 626              	.L87:
+ 627 005e 0BB3     		cbz	r3, .L103
+ 628              	.L86:
+ 629 0060 0598     		ldr	r0, [sp, #20]
+ 630              	.L85:
+ 631 0062 06B0     		add	sp, sp, #24
+ 632              		@ sp needed
+ 633 0064 70BD     		pop	{r4, r5, r6, pc}
+ 634              	.L97:
+ 635 0066 8023     		movs	r3, #128
+ 636 0068 1E46     		mov	r6, r3
+ 637 006a EBE7     		b	.L90
+ 638              	.L102:
+ 639 006c D368     		ldr	r3, [r2, #12]
+ 640 006e B3B9     		cbnz	r3, .L99
+ 641 0070 1369     		ldr	r3, [r2, #16]
+ 642 0072 002B     		cmp	r3, #0
+ 643 0074 F3D0     		beq	.L87
+ 644 0076 4FF0FF33 		mov	r3, #-1
+ 645 007a F0E7     		b	.L87
+ 646              	.L92:
+ 647 007c 0293     		str	r3, [sp, #8]
+ 648 007e 0194     		str	r4, [sp, #4]
+ 649 0080 0095     		str	r5, [sp]
+ 650 0082 0B46     		mov	r3, r1
+ 651 0084 3246     		mov	r2, r6
+ 652 0086 7146     		mov	r1, lr
+ 653 0088 FFF7FEFF 		bl	xTaskCreateStatic
+ 654 008c 0590     		str	r0, [sp, #20]
+ 655 008e E7E7     		b	.L86
+ 656              	.L93:
+ 657 0090 9646     		mov	lr, r2
+ 658 0092 1346     		mov	r3, r2
+ 659 0094 1822     		movs	r2, #24
+ 660 0096 1546     		mov	r5, r2
+ 661 0098 8022     		movs	r2, #128
+ 662 009a 1646     		mov	r6, r2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 12
+
+
+ 663 009c DFE7     		b	.L87
+ 664              	.L99:
+ 665 009e 4FF0FF33 		mov	r3, #-1
+ 666 00a2 DCE7     		b	.L87
+ 667              	.L103:
+ 668 00a4 05AB     		add	r3, sp, #20
+ 669 00a6 0193     		str	r3, [sp, #4]
+ 670 00a8 0095     		str	r5, [sp]
+ 671 00aa 0B46     		mov	r3, r1
+ 672 00ac B2B2     		uxth	r2, r6
+ 673 00ae 7146     		mov	r1, lr
+ 674 00b0 FFF7FEFF 		bl	xTaskCreate
+ 675 00b4 0128     		cmp	r0, #1
+ 676 00b6 D3D0     		beq	.L86
+ 677 00b8 0023     		movs	r3, #0
+ 678 00ba 0593     		str	r3, [sp, #20]
+ 679 00bc D0E7     		b	.L86
+ 680              	.L96:
+ 681 00be 0020     		movs	r0, #0
+ 682 00c0 CFE7     		b	.L85
+ 684              		.section	.text.osThreadGetName,"ax",%progbits
+ 685              		.align	1
+ 686              		.global	osThreadGetName
+ 687              		.syntax unified
+ 688              		.thumb
+ 689              		.thumb_func
+ 691              	osThreadGetName:
+ 692              		@ args = 0, pretend = 0, frame = 0
+ 693              		@ frame_needed = 0, uses_anonymous_args = 0
+ 694 0000 08B5     		push	{r3, lr}
+ 695              		.syntax unified
+ 696              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 697 0002 EFF30583 		MRS r3, ipsr
+ 698              	@ 0 "" 2
+ 699              		.thumb
+ 700              		.syntax unified
+ 701 0006 1BB9     		cbnz	r3, .L106
+ 702 0008 08B1     		cbz	r0, .L104
+ 703 000a FFF7FEFF 		bl	pcTaskGetName
+ 704              	.L104:
+ 705 000e 08BD     		pop	{r3, pc}
+ 706              	.L106:
+ 707 0010 0020     		movs	r0, #0
+ 708 0012 FCE7     		b	.L104
+ 710              		.section	.text.osThreadGetId,"ax",%progbits
+ 711              		.align	1
+ 712              		.global	osThreadGetId
+ 713              		.syntax unified
+ 714              		.thumb
+ 715              		.thumb_func
+ 717              	osThreadGetId:
+ 718              		@ args = 0, pretend = 0, frame = 0
+ 719              		@ frame_needed = 0, uses_anonymous_args = 0
+ 720 0000 08B5     		push	{r3, lr}
+ 721 0002 FFF7FEFF 		bl	xTaskGetCurrentTaskHandle
+ 722 0006 08BD     		pop	{r3, pc}
+ 724              		.section	.text.osThreadGetState,"ax",%progbits
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 13
+
+
+ 725              		.align	1
+ 726              		.global	osThreadGetState
+ 727              		.syntax unified
+ 728              		.thumb
+ 729              		.thumb_func
+ 731              	osThreadGetState:
+ 732              		@ args = 0, pretend = 0, frame = 0
+ 733              		@ frame_needed = 0, uses_anonymous_args = 0
+ 734 0000 08B5     		push	{r3, lr}
+ 735              		.syntax unified
+ 736              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 737 0002 EFF30583 		MRS r3, ipsr
+ 738              	@ 0 "" 2
+ 739              		.thumb
+ 740              		.syntax unified
+ 741 0006 7BB9     		cbnz	r3, .L114
+ 742 0008 88B1     		cbz	r0, .L115
+ 743 000a FFF7FEFF 		bl	eTaskGetState
+ 744 000e 0328     		cmp	r0, #3
+ 745 0010 07D8     		bhi	.L113
+ 746 0012 0228     		cmp	r0, #2
+ 747 0014 0ED2     		bcs	.L116
+ 748 0016 78B1     		cbz	r0, .L117
+ 749 0018 0128     		cmp	r0, #1
+ 750 001a 04D0     		beq	.L111
+ 751 001c 4FF0FF30 		mov	r0, #-1
+ 752 0020 01E0     		b	.L111
+ 753              	.L113:
+ 754 0022 0428     		cmp	r0, #4
+ 755 0024 0AD1     		bne	.L119
+ 756              	.L111:
+ 757 0026 08BD     		pop	{r3, pc}
+ 758              	.L114:
+ 759 0028 4FF0FF30 		mov	r0, #-1
+ 760 002c FBE7     		b	.L111
+ 761              	.L115:
+ 762 002e 4FF0FF30 		mov	r0, #-1
+ 763 0032 F8E7     		b	.L111
+ 764              	.L116:
+ 765 0034 0320     		movs	r0, #3
+ 766 0036 F6E7     		b	.L111
+ 767              	.L117:
+ 768 0038 0220     		movs	r0, #2
+ 769 003a F4E7     		b	.L111
+ 770              	.L119:
+ 771 003c 4FF0FF30 		mov	r0, #-1
+ 772 0040 F1E7     		b	.L111
+ 774              		.section	.text.osThreadGetStackSpace,"ax",%progbits
+ 775              		.align	1
+ 776              		.global	osThreadGetStackSpace
+ 777              		.syntax unified
+ 778              		.thumb
+ 779              		.thumb_func
+ 781              	osThreadGetStackSpace:
+ 782              		@ args = 0, pretend = 0, frame = 0
+ 783              		@ frame_needed = 0, uses_anonymous_args = 0
+ 784 0000 08B5     		push	{r3, lr}
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 14
+
+
+ 785 0002 0346     		mov	r3, r0
+ 786              		.syntax unified
+ 787              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 788 0004 EFF30580 		MRS r0, ipsr
+ 789              	@ 0 "" 2
+ 790              		.thumb
+ 791              		.syntax unified
+ 792 0008 28B9     		cbnz	r0, .L123
+ 793 000a 2BB1     		cbz	r3, .L121
+ 794 000c 1846     		mov	r0, r3
+ 795 000e FFF7FEFF 		bl	uxTaskGetStackHighWaterMark
+ 796 0012 8000     		lsls	r0, r0, #2
+ 797 0014 00E0     		b	.L121
+ 798              	.L123:
+ 799 0016 0020     		movs	r0, #0
+ 800              	.L121:
+ 801 0018 08BD     		pop	{r3, pc}
+ 803              		.section	.text.osThreadSetPriority,"ax",%progbits
+ 804              		.align	1
+ 805              		.global	osThreadSetPriority
+ 806              		.syntax unified
+ 807              		.thumb
+ 808              		.thumb_func
+ 810              	osThreadSetPriority:
+ 811              		@ args = 0, pretend = 0, frame = 0
+ 812              		@ frame_needed = 0, uses_anonymous_args = 0
+ 813 0000 08B5     		push	{r3, lr}
+ 814              		.syntax unified
+ 815              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 816 0002 EFF30583 		MRS r3, ipsr
+ 817              	@ 0 "" 2
+ 818              		.thumb
+ 819              		.syntax unified
+ 820 0006 43B9     		cbnz	r3, .L127
+ 821 0008 50B1     		cbz	r0, .L128
+ 822 000a 9942     		cmp	r1, r3
+ 823 000c 0BDD     		ble	.L129
+ 824 000e 3829     		cmp	r1, #56
+ 825 0010 0CDC     		bgt	.L130
+ 826 0012 FFF7FEFF 		bl	vTaskPrioritySet
+ 827 0016 0020     		movs	r0, #0
+ 828              	.L125:
+ 829 0018 08BD     		pop	{r3, pc}
+ 830              	.L127:
+ 831 001a 6FF00500 		mvn	r0, #5
+ 832 001e FBE7     		b	.L125
+ 833              	.L128:
+ 834 0020 6FF00300 		mvn	r0, #3
+ 835 0024 F8E7     		b	.L125
+ 836              	.L129:
+ 837 0026 6FF00300 		mvn	r0, #3
+ 838 002a F5E7     		b	.L125
+ 839              	.L130:
+ 840 002c 6FF00300 		mvn	r0, #3
+ 841 0030 F2E7     		b	.L125
+ 843              		.section	.text.osThreadGetPriority,"ax",%progbits
+ 844              		.align	1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 15
+
+
+ 845              		.global	osThreadGetPriority
+ 846              		.syntax unified
+ 847              		.thumb
+ 848              		.thumb_func
+ 850              	osThreadGetPriority:
+ 851              		@ args = 0, pretend = 0, frame = 0
+ 852              		@ frame_needed = 0, uses_anonymous_args = 0
+ 853 0000 08B5     		push	{r3, lr}
+ 854              		.syntax unified
+ 855              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 856 0002 EFF30583 		MRS r3, ipsr
+ 857              	@ 0 "" 2
+ 858              		.thumb
+ 859              		.syntax unified
+ 860 0006 1BB9     		cbnz	r3, .L134
+ 861 0008 28B1     		cbz	r0, .L135
+ 862 000a FFF7FEFF 		bl	uxTaskPriorityGet
+ 863              	.L132:
+ 864 000e 08BD     		pop	{r3, pc}
+ 865              	.L134:
+ 866 0010 4FF0FF30 		mov	r0, #-1
+ 867 0014 FBE7     		b	.L132
+ 868              	.L135:
+ 869 0016 4FF0FF30 		mov	r0, #-1
+ 870 001a F8E7     		b	.L132
+ 872              		.section	.text.osThreadYield,"ax",%progbits
+ 873              		.align	1
+ 874              		.global	osThreadYield
+ 875              		.syntax unified
+ 876              		.thumb
+ 877              		.thumb_func
+ 879              	osThreadYield:
+ 880              		@ args = 0, pretend = 0, frame = 0
+ 881              		@ frame_needed = 0, uses_anonymous_args = 0
+ 882              		@ link register save eliminated.
+ 883              		.syntax unified
+ 884              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 885 0000 EFF30583 		MRS r3, ipsr
+ 886              	@ 0 "" 2
+ 887              		.thumb
+ 888              		.syntax unified
+ 889 0004 5BB9     		cbnz	r3, .L139
+ 890 0006 4FF0E023 		mov	r3, #-536813568
+ 891 000a 4FF08052 		mov	r2, #268435456
+ 892 000e C3F8042D 		str	r2, [r3, #3332]
+ 893              		.syntax unified
+ 894              	@ 606 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c" 1
+ 895 0012 BFF34F8F 		dsb
+ 896              	@ 0 "" 2
+ 897              	@ 606 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c" 1
+ 898 0016 BFF36F8F 		isb
+ 899              	@ 0 "" 2
+ 900              		.thumb
+ 901              		.syntax unified
+ 902 001a 0020     		movs	r0, #0
+ 903 001c 7047     		bx	lr
+ 904              	.L139:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 16
+
+
+ 905 001e 6FF00500 		mvn	r0, #5
+ 906 0022 7047     		bx	lr
+ 908              		.section	.text.osThreadSuspend,"ax",%progbits
+ 909              		.align	1
+ 910              		.global	osThreadSuspend
+ 911              		.syntax unified
+ 912              		.thumb
+ 913              		.thumb_func
+ 915              	osThreadSuspend:
+ 916              		@ args = 0, pretend = 0, frame = 0
+ 917              		@ frame_needed = 0, uses_anonymous_args = 0
+ 918 0000 08B5     		push	{r3, lr}
+ 919              		.syntax unified
+ 920              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 921 0002 EFF30583 		MRS r3, ipsr
+ 922              	@ 0 "" 2
+ 923              		.thumb
+ 924              		.syntax unified
+ 925 0006 23B9     		cbnz	r3, .L142
+ 926 0008 30B1     		cbz	r0, .L143
+ 927 000a FFF7FEFF 		bl	vTaskSuspend
+ 928 000e 0020     		movs	r0, #0
+ 929              	.L140:
+ 930 0010 08BD     		pop	{r3, pc}
+ 931              	.L142:
+ 932 0012 6FF00500 		mvn	r0, #5
+ 933 0016 FBE7     		b	.L140
+ 934              	.L143:
+ 935 0018 6FF00300 		mvn	r0, #3
+ 936 001c F8E7     		b	.L140
+ 938              		.section	.text.osThreadResume,"ax",%progbits
+ 939              		.align	1
+ 940              		.global	osThreadResume
+ 941              		.syntax unified
+ 942              		.thumb
+ 943              		.thumb_func
+ 945              	osThreadResume:
+ 946              		@ args = 0, pretend = 0, frame = 0
+ 947              		@ frame_needed = 0, uses_anonymous_args = 0
+ 948 0000 08B5     		push	{r3, lr}
+ 949              		.syntax unified
+ 950              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 951 0002 EFF30583 		MRS r3, ipsr
+ 952              	@ 0 "" 2
+ 953              		.thumb
+ 954              		.syntax unified
+ 955 0006 23B9     		cbnz	r3, .L147
+ 956 0008 30B1     		cbz	r0, .L148
+ 957 000a FFF7FEFF 		bl	vTaskResume
+ 958 000e 0020     		movs	r0, #0
+ 959              	.L145:
+ 960 0010 08BD     		pop	{r3, pc}
+ 961              	.L147:
+ 962 0012 6FF00500 		mvn	r0, #5
+ 963 0016 FBE7     		b	.L145
+ 964              	.L148:
+ 965 0018 6FF00300 		mvn	r0, #3
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 17
+
+
+ 966 001c F8E7     		b	.L145
+ 968              		.section	.text.osThreadExit,"ax",%progbits
+ 969              		.align	1
+ 970              		.global	osThreadExit
+ 971              		.syntax unified
+ 972              		.thumb
+ 973              		.thumb_func
+ 975              	osThreadExit:
+ 976              		@ Volatile: function does not return.
+ 977              		@ args = 0, pretend = 0, frame = 0
+ 978              		@ frame_needed = 0, uses_anonymous_args = 0
+ 979 0000 08B5     		push	{r3, lr}
+ 980 0002 0020     		movs	r0, #0
+ 981 0004 FFF7FEFF 		bl	vTaskDelete
+ 982              	.L151:
+ 983 0008 FEE7     		b	.L151
+ 985              		.section	.text.osThreadTerminate,"ax",%progbits
+ 986              		.align	1
+ 987              		.global	osThreadTerminate
+ 988              		.syntax unified
+ 989              		.thumb
+ 990              		.thumb_func
+ 992              	osThreadTerminate:
+ 993              		@ args = 0, pretend = 0, frame = 0
+ 994              		@ frame_needed = 0, uses_anonymous_args = 0
+ 995              		.syntax unified
+ 996              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 997 0000 EFF30583 		MRS r3, ipsr
+ 998              	@ 0 "" 2
+ 999              		.thumb
+ 1000              		.syntax unified
+ 1001 0004 5BB9     		cbnz	r3, .L155
+ 1002 0006 10B5     		push	{r4, lr}
+ 1003 0008 0446     		mov	r4, r0
+ 1004 000a 58B1     		cbz	r0, .L156
+ 1005 000c FFF7FEFF 		bl	eTaskGetState
+ 1006 0010 0428     		cmp	r0, #4
+ 1007 0012 0AD0     		beq	.L157
+ 1008 0014 2046     		mov	r0, r4
+ 1009 0016 FFF7FEFF 		bl	vTaskDelete
+ 1010 001a 0020     		movs	r0, #0
+ 1011              	.L153:
+ 1012 001c 10BD     		pop	{r4, pc}
+ 1013              	.L155:
+ 1014 001e 6FF00500 		mvn	r0, #5
+ 1015 0022 7047     		bx	lr
+ 1016              	.L156:
+ 1017 0024 6FF00300 		mvn	r0, #3
+ 1018 0028 F8E7     		b	.L153
+ 1019              	.L157:
+ 1020 002a 6FF00200 		mvn	r0, #2
+ 1021 002e F5E7     		b	.L153
+ 1023              		.section	.text.osThreadGetCount,"ax",%progbits
+ 1024              		.align	1
+ 1025              		.global	osThreadGetCount
+ 1026              		.syntax unified
+ 1027              		.thumb
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 18
+
+
+ 1028              		.thumb_func
+ 1030              	osThreadGetCount:
+ 1031              		@ args = 0, pretend = 0, frame = 0
+ 1032              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1033 0000 08B5     		push	{r3, lr}
+ 1034              		.syntax unified
+ 1035              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1036 0002 EFF30583 		MRS r3, ipsr
+ 1037              	@ 0 "" 2
+ 1038              		.thumb
+ 1039              		.syntax unified
+ 1040 0006 0BB1     		cbz	r3, .L166
+ 1041 0008 0020     		movs	r0, #0
+ 1042              	.L162:
+ 1043 000a 08BD     		pop	{r3, pc}
+ 1044              	.L166:
+ 1045 000c FFF7FEFF 		bl	uxTaskGetNumberOfTasks
+ 1046 0010 FBE7     		b	.L162
+ 1048              		.section	.text.osThreadEnumerate,"ax",%progbits
+ 1049              		.align	1
+ 1050              		.global	osThreadEnumerate
+ 1051              		.syntax unified
+ 1052              		.thumb
+ 1053              		.thumb_func
+ 1055              	osThreadEnumerate:
+ 1056              		@ args = 0, pretend = 0, frame = 0
+ 1057              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1058 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 1059              		.syntax unified
+ 1060              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1061 0004 EFF30584 		MRS r4, ipsr
+ 1062              	@ 0 "" 2
+ 1063              		.thumb
+ 1064              		.syntax unified
+ 1065 0008 4CBB     		cbnz	r4, .L172
+ 1066 000a 0746     		mov	r7, r0
+ 1067 000c 0E46     		mov	r6, r1
+ 1068 000e 38B3     		cbz	r0, .L167
+ 1069 0010 09B9     		cbnz	r1, .L176
+ 1070 0012 0C46     		mov	r4, r1
+ 1071 0014 24E0     		b	.L167
+ 1072              	.L176:
+ 1073 0016 FFF7FEFF 		bl	vTaskSuspendAll
+ 1074 001a FFF7FEFF 		bl	uxTaskGetNumberOfTasks
+ 1075 001e 0546     		mov	r5, r0
+ 1076 0020 00EBC000 		add	r0, r0, r0, lsl #3
+ 1077 0024 8000     		lsls	r0, r0, #2
+ 1078 0026 FFF7FEFF 		bl	pvPortMalloc
+ 1079 002a 8046     		mov	r8, r0
+ 1080 002c 80B1     		cbz	r0, .L174
+ 1081 002e 2246     		mov	r2, r4
+ 1082 0030 2946     		mov	r1, r5
+ 1083 0032 FFF7FEFF 		bl	uxTaskGetSystemState
+ 1084 0036 06E0     		b	.L170
+ 1085              	.L171:
+ 1086 0038 04EBC403 		add	r3, r4, r4, lsl #3
+ 1087 003c 58F82330 		ldr	r3, [r8, r3, lsl #2]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 19
+
+
+ 1088 0040 47F82430 		str	r3, [r7, r4, lsl #2]
+ 1089 0044 0134     		adds	r4, r4, #1
+ 1090              	.L170:
+ 1091 0046 8442     		cmp	r4, r0
+ 1092 0048 03D2     		bcs	.L169
+ 1093 004a B442     		cmp	r4, r6
+ 1094 004c F4D3     		bcc	.L171
+ 1095 004e 00E0     		b	.L169
+ 1096              	.L174:
+ 1097 0050 2C46     		mov	r4, r5
+ 1098              	.L169:
+ 1099 0052 FFF7FEFF 		bl	xTaskResumeAll
+ 1100 0056 4046     		mov	r0, r8
+ 1101 0058 FFF7FEFF 		bl	vPortFree
+ 1102 005c 00E0     		b	.L167
+ 1103              	.L172:
+ 1104 005e 0024     		movs	r4, #0
+ 1105              	.L167:
+ 1106 0060 2046     		mov	r0, r4
+ 1107 0062 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 1109              		.section	.text.osThreadFlagsSet,"ax",%progbits
+ 1110              		.align	1
+ 1111              		.global	osThreadFlagsSet
+ 1112              		.syntax unified
+ 1113              		.thumb
+ 1114              		.thumb_func
+ 1116              	osThreadFlagsSet:
+ 1117              		@ args = 0, pretend = 0, frame = 8
+ 1118              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1119 0000 30B5     		push	{r4, r5, lr}
+ 1120 0002 85B0     		sub	sp, sp, #20
+ 1121 0004 20B3     		cbz	r0, .L178
+ 1122 0006 0546     		mov	r5, r0
+ 1123 0008 0029     		cmp	r1, #0
+ 1124 000a 21DB     		blt	.L178
+ 1125 000c 4FF0FF33 		mov	r3, #-1
+ 1126 0010 0393     		str	r3, [sp, #12]
+ 1127              		.syntax unified
+ 1128              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1129 0012 EFF30583 		MRS r3, ipsr
+ 1130              	@ 0 "" 2
+ 1131              		.thumb
+ 1132              		.syntax unified
+ 1133 0016 0BB3     		cbz	r3, .L181
+ 1134 0018 0024     		movs	r4, #0
+ 1135 001a 0294     		str	r4, [sp, #8]
+ 1136 001c 02AB     		add	r3, sp, #8
+ 1137 001e 0093     		str	r3, [sp]
+ 1138 0020 2346     		mov	r3, r4
+ 1139 0022 0122     		movs	r2, #1
+ 1140 0024 FFF7FEFF 		bl	xTaskGenericNotifyFromISR
+ 1141 0028 0094     		str	r4, [sp]
+ 1142 002a 03AB     		add	r3, sp, #12
+ 1143 002c 2246     		mov	r2, r4
+ 1144 002e 2146     		mov	r1, r4
+ 1145 0030 2846     		mov	r0, r5
+ 1146 0032 FFF7FEFF 		bl	xTaskGenericNotifyFromISR
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 20
+
+
+ 1147 0036 029B     		ldr	r3, [sp, #8]
+ 1148 0038 6BB1     		cbz	r3, .L180
+ 1149 003a 4FF0E023 		mov	r3, #-536813568
+ 1150 003e 4FF08052 		mov	r2, #268435456
+ 1151 0042 C3F8042D 		str	r2, [r3, #3332]
+ 1152              		.syntax unified
+ 1153              	@ 746 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c" 1
+ 1154 0046 BFF34F8F 		dsb
+ 1155              	@ 0 "" 2
+ 1156              	@ 746 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c" 1
+ 1157 004a BFF36F8F 		isb
+ 1158              	@ 0 "" 2
+ 1159              		.thumb
+ 1160              		.syntax unified
+ 1161 004e 02E0     		b	.L180
+ 1162              	.L178:
+ 1163 0050 6FF00303 		mvn	r3, #3
+ 1164 0054 0393     		str	r3, [sp, #12]
+ 1165              	.L180:
+ 1166 0056 0398     		ldr	r0, [sp, #12]
+ 1167 0058 05B0     		add	sp, sp, #20
+ 1168              		@ sp needed
+ 1169 005a 30BD     		pop	{r4, r5, pc}
+ 1170              	.L181:
+ 1171 005c 0122     		movs	r2, #1
+ 1172 005e FFF7FEFF 		bl	xTaskGenericNotify
+ 1173 0062 03AB     		add	r3, sp, #12
+ 1174 0064 0022     		movs	r2, #0
+ 1175 0066 1146     		mov	r1, r2
+ 1176 0068 2846     		mov	r0, r5
+ 1177 006a FFF7FEFF 		bl	xTaskGenericNotify
+ 1178 006e F2E7     		b	.L180
+ 1180              		.section	.text.osThreadFlagsClear,"ax",%progbits
+ 1181              		.align	1
+ 1182              		.global	osThreadFlagsClear
+ 1183              		.syntax unified
+ 1184              		.thumb
+ 1185              		.thumb_func
+ 1187              	osThreadFlagsClear:
+ 1188              		@ args = 0, pretend = 0, frame = 8
+ 1189              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1190 0000 70B5     		push	{r4, r5, r6, lr}
+ 1191 0002 82B0     		sub	sp, sp, #8
+ 1192              		.syntax unified
+ 1193              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1194 0004 EFF30583 		MRS r3, ipsr
+ 1195              	@ 0 "" 2
+ 1196              		.thumb
+ 1197              		.syntax unified
+ 1198 0008 03BB     		cbnz	r3, .L185
+ 1199 000a 0546     		mov	r5, r0
+ 1200 000c 0028     		cmp	r0, #0
+ 1201 000e 23DB     		blt	.L186
+ 1202 0010 FFF7FEFF 		bl	xTaskGetCurrentTaskHandle
+ 1203 0014 0646     		mov	r6, r0
+ 1204 0016 01AB     		add	r3, sp, #4
+ 1205 0018 0022     		movs	r2, #0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 21
+
+
+ 1206 001a 1146     		mov	r1, r2
+ 1207 001c FFF7FEFF 		bl	xTaskGenericNotify
+ 1208 0020 0128     		cmp	r0, #1
+ 1209 0022 03D0     		beq	.L190
+ 1210 0024 4FF0FF33 		mov	r3, #-1
+ 1211 0028 1C46     		mov	r4, r3
+ 1212 002a 12E0     		b	.L183
+ 1213              	.L190:
+ 1214 002c 019B     		ldr	r3, [sp, #4]
+ 1215 002e 1C46     		mov	r4, r3
+ 1216 0030 23EA0501 		bic	r1, r3, r5
+ 1217 0034 0191     		str	r1, [sp, #4]
+ 1218 0036 0023     		movs	r3, #0
+ 1219 0038 0322     		movs	r2, #3
+ 1220 003a 3046     		mov	r0, r6
+ 1221 003c FFF7FEFF 		bl	xTaskGenericNotify
+ 1222 0040 0128     		cmp	r0, #1
+ 1223 0042 06D0     		beq	.L183
+ 1224 0044 4FF0FF33 		mov	r3, #-1
+ 1225 0048 1C46     		mov	r4, r3
+ 1226 004a 02E0     		b	.L183
+ 1227              	.L185:
+ 1228 004c 6FF00503 		mvn	r3, #5
+ 1229 0050 1C46     		mov	r4, r3
+ 1230              	.L183:
+ 1231 0052 2046     		mov	r0, r4
+ 1232 0054 02B0     		add	sp, sp, #8
+ 1233              		@ sp needed
+ 1234 0056 70BD     		pop	{r4, r5, r6, pc}
+ 1235              	.L186:
+ 1236 0058 6FF00303 		mvn	r3, #3
+ 1237 005c 1C46     		mov	r4, r3
+ 1238 005e F8E7     		b	.L183
+ 1240              		.section	.text.osThreadFlagsGet,"ax",%progbits
+ 1241              		.align	1
+ 1242              		.global	osThreadFlagsGet
+ 1243              		.syntax unified
+ 1244              		.thumb
+ 1245              		.thumb_func
+ 1247              	osThreadFlagsGet:
+ 1248              		@ args = 0, pretend = 0, frame = 8
+ 1249              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1250 0000 00B5     		push	{lr}
+ 1251 0002 83B0     		sub	sp, sp, #12
+ 1252              		.syntax unified
+ 1253              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1254 0004 EFF30583 		MRS r3, ipsr
+ 1255              	@ 0 "" 2
+ 1256              		.thumb
+ 1257              		.syntax unified
+ 1258 0008 2BB1     		cbz	r3, .L192
+ 1259 000a 6FF00503 		mvn	r3, #5
+ 1260 000e 0193     		str	r3, [sp, #4]
+ 1261              	.L193:
+ 1262 0010 0198     		ldr	r0, [sp, #4]
+ 1263 0012 03B0     		add	sp, sp, #12
+ 1264              		@ sp needed
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 22
+
+
+ 1265 0014 00BD     		pop	{pc}
+ 1266              	.L192:
+ 1267 0016 FFF7FEFF 		bl	xTaskGetCurrentTaskHandle
+ 1268 001a 01AB     		add	r3, sp, #4
+ 1269 001c 0022     		movs	r2, #0
+ 1270 001e 1146     		mov	r1, r2
+ 1271 0020 FFF7FEFF 		bl	xTaskGenericNotify
+ 1272 0024 0128     		cmp	r0, #1
+ 1273 0026 F3D0     		beq	.L193
+ 1274 0028 4FF0FF33 		mov	r3, #-1
+ 1275 002c 0193     		str	r3, [sp, #4]
+ 1276 002e EFE7     		b	.L193
+ 1278              		.section	.text.osThreadFlagsWait,"ax",%progbits
+ 1279              		.align	1
+ 1280              		.global	osThreadFlagsWait
+ 1281              		.syntax unified
+ 1282              		.thumb
+ 1283              		.thumb_func
+ 1285              	osThreadFlagsWait:
+ 1286              		@ args = 0, pretend = 0, frame = 16
+ 1287              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1288 0000 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 1289 0004 85B0     		sub	sp, sp, #20
+ 1290              		.syntax unified
+ 1291              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1292 0006 EFF30583 		MRS r3, ipsr
+ 1293              	@ 0 "" 2
+ 1294              		.thumb
+ 1295              		.syntax unified
+ 1296 000a 0193     		str	r3, [sp, #4]
+ 1297 000c 002B     		cmp	r3, #0
+ 1298 000e 40D1     		bne	.L203
+ 1299 0010 8146     		mov	r9, r0
+ 1300 0012 8A46     		mov	r10, r1
+ 1301 0014 1746     		mov	r7, r2
+ 1302 0016 9842     		cmp	r0, r3
+ 1303 0018 41DB     		blt	.L204
+ 1304 001a 11F0020F 		tst	r1, #2
+ 1305 001e 06D0     		beq	.L205
+ 1306 0020 9846     		mov	r8, r3
+ 1307              	.L197:
+ 1308 0022 FFF7FEFF 		bl	xTaskGetTickCount
+ 1309 0026 8346     		mov	fp, r0
+ 1310 0028 3E46     		mov	r6, r7
+ 1311 002a 019D     		ldr	r5, [sp, #4]
+ 1312 002c 23E0     		b	.L202
+ 1313              	.L205:
+ 1314 002e 8046     		mov	r8, r0
+ 1315 0030 F7E7     		b	.L197
+ 1316              	.L212:
+ 1317 0032 05EA0905 		and	r5, r5, r9
+ 1318 0036 039B     		ldr	r3, [sp, #12]
+ 1319 0038 1D43     		orrs	r5, r5, r3
+ 1320 003a 1AF0010F 		tst	r10, #1
+ 1321 003e 0DD0     		beq	.L199
+ 1322 0040 39EA0503 		bics	r3, r9, r5
+ 1323 0044 27D0     		beq	.L195
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 23
+
+
+ 1324 0046 6FB3     		cbz	r7, .L211
+ 1325              	.L200:
+ 1326 0048 FFF7FEFF 		bl	xTaskGetTickCount
+ 1327 004c A0EB0B03 		sub	r3, r0, fp
+ 1328 0050 9E42     		cmp	r6, r3
+ 1329 0052 0BD3     		bcc	.L208
+ 1330 0054 ABEB0000 		sub	r0, fp, r0
+ 1331 0058 0644     		add	r6, r6, r0
+ 1332 005a 0BE0     		b	.L201
+ 1333              	.L199:
+ 1334 005c 19EA050F 		tst	r9, r5
+ 1335 0060 19D1     		bne	.L195
+ 1336 0062 002F     		cmp	r7, #0
+ 1337 0064 F0D1     		bne	.L200
+ 1338 0066 6FF00205 		mvn	r5, #2
+ 1339 006a 14E0     		b	.L195
+ 1340              	.L208:
+ 1341 006c 019E     		ldr	r6, [sp, #4]
+ 1342 006e 01E0     		b	.L201
+ 1343              	.L209:
+ 1344 0070 6FF00105 		mvn	r5, #1
+ 1345              	.L201:
+ 1346 0074 7CB1     		cbz	r4, .L195
+ 1347              	.L202:
+ 1348 0076 3346     		mov	r3, r6
+ 1349 0078 03AA     		add	r2, sp, #12
+ 1350 007a 4146     		mov	r1, r8
+ 1351 007c 0020     		movs	r0, #0
+ 1352 007e FFF7FEFF 		bl	xTaskNotifyWait
+ 1353 0082 0446     		mov	r4, r0
+ 1354 0084 0128     		cmp	r0, #1
+ 1355 0086 D4D0     		beq	.L212
+ 1356 0088 002F     		cmp	r7, #0
+ 1357 008a F1D1     		bne	.L209
+ 1358 008c 6FF00205 		mvn	r5, #2
+ 1359 0090 F0E7     		b	.L201
+ 1360              	.L203:
+ 1361 0092 6FF00505 		mvn	r5, #5
+ 1362              	.L195:
+ 1363 0096 2846     		mov	r0, r5
+ 1364 0098 05B0     		add	sp, sp, #20
+ 1365              		@ sp needed
+ 1366 009a BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 1367              	.L204:
+ 1368 009e 6FF00305 		mvn	r5, #3
+ 1369 00a2 F8E7     		b	.L195
+ 1370              	.L211:
+ 1371 00a4 6FF00205 		mvn	r5, #2
+ 1372 00a8 F5E7     		b	.L195
+ 1374              		.section	.text.osDelay,"ax",%progbits
+ 1375              		.align	1
+ 1376              		.global	osDelay
+ 1377              		.syntax unified
+ 1378              		.thumb
+ 1379              		.thumb_func
+ 1381              	osDelay:
+ 1382              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 24
+
+
+ 1383              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1384 0000 08B5     		push	{r3, lr}
+ 1385              		.syntax unified
+ 1386              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1387 0002 EFF30583 		MRS r3, ipsr
+ 1388              	@ 0 "" 2
+ 1389              		.thumb
+ 1390              		.syntax unified
+ 1391 0006 2BB9     		cbnz	r3, .L215
+ 1392 0008 00B9     		cbnz	r0, .L218
+ 1393              	.L213:
+ 1394 000a 08BD     		pop	{r3, pc}
+ 1395              	.L218:
+ 1396 000c FFF7FEFF 		bl	vTaskDelay
+ 1397 0010 0020     		movs	r0, #0
+ 1398 0012 FAE7     		b	.L213
+ 1399              	.L215:
+ 1400 0014 6FF00500 		mvn	r0, #5
+ 1401 0018 F7E7     		b	.L213
+ 1403              		.section	.text.osDelayUntil,"ax",%progbits
+ 1404              		.align	1
+ 1405              		.global	osDelayUntil
+ 1406              		.syntax unified
+ 1407              		.thumb
+ 1408              		.thumb_func
+ 1410              	osDelayUntil:
+ 1411              		@ args = 0, pretend = 0, frame = 8
+ 1412              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1413              		.syntax unified
+ 1414              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1415 0000 EFF30583 		MRS r3, ipsr
+ 1416              	@ 0 "" 2
+ 1417              		.thumb
+ 1418              		.syntax unified
+ 1419 0004 73B9     		cbnz	r3, .L221
+ 1420 0006 10B5     		push	{r4, lr}
+ 1421 0008 82B0     		sub	sp, sp, #8
+ 1422 000a 0446     		mov	r4, r0
+ 1423 000c FFF7FEFF 		bl	xTaskGetTickCount
+ 1424 0010 0190     		str	r0, [sp, #4]
+ 1425 0012 211A     		subs	r1, r4, r0
+ 1426 0014 0029     		cmp	r1, #0
+ 1427 0016 08DD     		ble	.L222
+ 1428 0018 01A8     		add	r0, sp, #4
+ 1429 001a FFF7FEFF 		bl	vTaskDelayUntil
+ 1430 001e 0020     		movs	r0, #0
+ 1431              	.L219:
+ 1432 0020 02B0     		add	sp, sp, #8
+ 1433              		@ sp needed
+ 1434 0022 10BD     		pop	{r4, pc}
+ 1435              	.L221:
+ 1436 0024 6FF00500 		mvn	r0, #5
+ 1437 0028 7047     		bx	lr
+ 1438              	.L222:
+ 1439 002a 6FF00300 		mvn	r0, #3
+ 1440 002e F7E7     		b	.L219
+ 1442              		.section	.text.osTimerNew,"ax",%progbits
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 25
+
+
+ 1443              		.align	1
+ 1444              		.global	osTimerNew
+ 1445              		.syntax unified
+ 1446              		.thumb
+ 1447              		.thumb_func
+ 1449              	osTimerNew:
+ 1450              		@ args = 0, pretend = 0, frame = 0
+ 1451              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1452 0000 2DE9F043 		push	{r4, r5, r6, r7, r8, r9, lr}
+ 1453 0004 83B0     		sub	sp, sp, #12
+ 1454              		.syntax unified
+ 1455              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1456 0006 EFF30584 		MRS r4, ipsr
+ 1457              	@ 0 "" 2
+ 1458              		.thumb
+ 1459              		.syntax unified
+ 1460 000a 002C     		cmp	r4, #0
+ 1461 000c 45D1     		bne	.L235
+ 1462 000e 0546     		mov	r5, r0
+ 1463 0010 0F46     		mov	r7, r1
+ 1464 0012 1646     		mov	r6, r2
+ 1465 0014 9846     		mov	r8, r3
+ 1466 0016 0028     		cmp	r0, #0
+ 1467 0018 41D0     		beq	.L236
+ 1468 001a 0820     		movs	r0, #8
+ 1469 001c FFF7FEFF 		bl	pvPortMalloc
+ 1470 0020 8146     		mov	r9, r0
+ 1471 0022 0028     		cmp	r0, #0
+ 1472 0024 3DD0     		beq	.L237
+ 1473 0026 0560     		str	r5, [r0]
+ 1474 0028 4660     		str	r6, [r0, #4]
+ 1475 002a 07B1     		cbz	r7, .L229
+ 1476 002c 0124     		movs	r4, #1
+ 1477              	.L229:
+ 1478 002e 4246     		mov	r2, r8
+ 1479 0030 2AB3     		cbz	r2, .L239
+ 1480 0032 D8F80000 		ldr	r0, [r8]
+ 1481 0036 D8F80830 		ldr	r3, [r8, #8]
+ 1482 003a 1BB1     		cbz	r3, .L231
+ 1483 003c D8F80C20 		ldr	r2, [r8, #12]
+ 1484 0040 2B2A     		cmp	r2, #43
+ 1485 0042 12D8     		bhi	.L232
+ 1486              	.L231:
+ 1487 0044 53B1     		cbz	r3, .L244
+ 1488 0046 4FF0FF33 		mov	r3, #-1
+ 1489              	.L230:
+ 1490 004a DBB1     		cbz	r3, .L245
+ 1491 004c 0024     		movs	r4, #0
+ 1492              	.L234:
+ 1493 004e 4846     		mov	r0, r9
+ 1494 0050 FFF7FEFF 		bl	vPortFree
+ 1495              	.L227:
+ 1496 0054 2046     		mov	r0, r4
+ 1497 0056 03B0     		add	sp, sp, #12
+ 1498              		@ sp needed
+ 1499 0058 BDE8F083 		pop	{r4, r5, r6, r7, r8, r9, pc}
+ 1500              	.L244:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 26
+
+
+ 1501 005c D8F80C30 		ldr	r3, [r8, #12]
+ 1502 0060 002B     		cmp	r3, #0
+ 1503 0062 F2D0     		beq	.L230
+ 1504 0064 4FF0FF33 		mov	r3, #-1
+ 1505 0068 EFE7     		b	.L230
+ 1506              	.L232:
+ 1507 006a 0193     		str	r3, [sp, #4]
+ 1508 006c 0E4B     		ldr	r3, .L246
+ 1509 006e 0093     		str	r3, [sp]
+ 1510 0070 4B46     		mov	r3, r9
+ 1511 0072 2246     		mov	r2, r4
+ 1512 0074 0121     		movs	r1, #1
+ 1513 0076 FFF7FEFF 		bl	xTimerCreateStatic
+ 1514 007a 0446     		mov	r4, r0
+ 1515 007c 0AE0     		b	.L233
+ 1516              	.L239:
+ 1517 007e 4046     		mov	r0, r8
+ 1518 0080 4346     		mov	r3, r8
+ 1519 0082 E2E7     		b	.L230
+ 1520              	.L245:
+ 1521 0084 084B     		ldr	r3, .L246
+ 1522 0086 0093     		str	r3, [sp]
+ 1523 0088 4B46     		mov	r3, r9
+ 1524 008a 2246     		mov	r2, r4
+ 1525 008c 0121     		movs	r1, #1
+ 1526 008e FFF7FEFF 		bl	xTimerCreate
+ 1527 0092 0446     		mov	r4, r0
+ 1528              	.L233:
+ 1529 0094 002C     		cmp	r4, #0
+ 1530 0096 DDD1     		bne	.L227
+ 1531 0098 D9E7     		b	.L234
+ 1532              	.L235:
+ 1533 009a 0024     		movs	r4, #0
+ 1534 009c DAE7     		b	.L227
+ 1535              	.L236:
+ 1536 009e 0446     		mov	r4, r0
+ 1537 00a0 D8E7     		b	.L227
+ 1538              	.L237:
+ 1539 00a2 0446     		mov	r4, r0
+ 1540 00a4 D6E7     		b	.L227
+ 1541              	.L247:
+ 1542 00a6 00BF     		.align	2
+ 1543              	.L246:
+ 1544 00a8 00000000 		.word	TimerCallback
+ 1546              		.section	.text.osTimerGetName,"ax",%progbits
+ 1547              		.align	1
+ 1548              		.global	osTimerGetName
+ 1549              		.syntax unified
+ 1550              		.thumb
+ 1551              		.thumb_func
+ 1553              	osTimerGetName:
+ 1554              		@ args = 0, pretend = 0, frame = 0
+ 1555              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1556 0000 08B5     		push	{r3, lr}
+ 1557              		.syntax unified
+ 1558              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1559 0002 EFF30583 		MRS r3, ipsr
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 27
+
+
+ 1560              	@ 0 "" 2
+ 1561              		.thumb
+ 1562              		.syntax unified
+ 1563 0006 1BB9     		cbnz	r3, .L250
+ 1564 0008 08B1     		cbz	r0, .L248
+ 1565 000a FFF7FEFF 		bl	pcTimerGetName
+ 1566              	.L248:
+ 1567 000e 08BD     		pop	{r3, pc}
+ 1568              	.L250:
+ 1569 0010 0020     		movs	r0, #0
+ 1570 0012 FCE7     		b	.L248
+ 1572              		.section	.text.osTimerStart,"ax",%progbits
+ 1573              		.align	1
+ 1574              		.global	osTimerStart
+ 1575              		.syntax unified
+ 1576              		.thumb
+ 1577              		.thumb_func
+ 1579              	osTimerStart:
+ 1580              		@ args = 0, pretend = 0, frame = 0
+ 1581              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1582              		.syntax unified
+ 1583              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1584 0000 EFF30583 		MRS r3, ipsr
+ 1585              	@ 0 "" 2
+ 1586              		.thumb
+ 1587              		.syntax unified
+ 1588 0004 63B9     		cbnz	r3, .L255
+ 1589 0006 0A46     		mov	r2, r1
+ 1590 0008 68B1     		cbz	r0, .L256
+ 1591 000a 00B5     		push	{lr}
+ 1592 000c 83B0     		sub	sp, sp, #12
+ 1593 000e 0093     		str	r3, [sp]
+ 1594 0010 0421     		movs	r1, #4
+ 1595 0012 FFF7FEFF 		bl	xTimerGenericCommand
+ 1596 0016 0128     		cmp	r0, #1
+ 1597 0018 08D1     		bne	.L257
+ 1598 001a 0020     		movs	r0, #0
+ 1599              	.L253:
+ 1600 001c 03B0     		add	sp, sp, #12
+ 1601              		@ sp needed
+ 1602 001e 00BD     		pop	{pc}
+ 1603              	.L255:
+ 1604 0020 6FF00500 		mvn	r0, #5
+ 1605 0024 7047     		bx	lr
+ 1606              	.L256:
+ 1607 0026 6FF00300 		mvn	r0, #3
+ 1608 002a 7047     		bx	lr
+ 1609              	.L257:
+ 1610 002c 6FF00200 		mvn	r0, #2
+ 1611 0030 F4E7     		b	.L253
+ 1613              		.section	.text.osTimerStop,"ax",%progbits
+ 1614              		.align	1
+ 1615              		.global	osTimerStop
+ 1616              		.syntax unified
+ 1617              		.thumb
+ 1618              		.thumb_func
+ 1620              	osTimerStop:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 28
+
+
+ 1621              		@ args = 0, pretend = 0, frame = 0
+ 1622              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1623              		.syntax unified
+ 1624              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1625 0000 EFF30583 		MRS r3, ipsr
+ 1626              	@ 0 "" 2
+ 1627              		.thumb
+ 1628              		.syntax unified
+ 1629 0004 93B9     		cbnz	r3, .L264
+ 1630 0006 10B5     		push	{r4, lr}
+ 1631 0008 82B0     		sub	sp, sp, #8
+ 1632 000a 0446     		mov	r4, r0
+ 1633 000c 88B1     		cbz	r0, .L265
+ 1634 000e FFF7FEFF 		bl	xTimerIsTimerActive
+ 1635 0012 88B1     		cbz	r0, .L266
+ 1636 0014 0022     		movs	r2, #0
+ 1637 0016 0092     		str	r2, [sp]
+ 1638 0018 1346     		mov	r3, r2
+ 1639 001a 0321     		movs	r1, #3
+ 1640 001c 2046     		mov	r0, r4
+ 1641 001e FFF7FEFF 		bl	xTimerGenericCommand
+ 1642 0022 0128     		cmp	r0, #1
+ 1643 0024 0BD1     		bne	.L267
+ 1644 0026 0020     		movs	r0, #0
+ 1645              	.L262:
+ 1646 0028 02B0     		add	sp, sp, #8
+ 1647              		@ sp needed
+ 1648 002a 10BD     		pop	{r4, pc}
+ 1649              	.L264:
+ 1650 002c 6FF00500 		mvn	r0, #5
+ 1651 0030 7047     		bx	lr
+ 1652              	.L265:
+ 1653 0032 6FF00300 		mvn	r0, #3
+ 1654 0036 F7E7     		b	.L262
+ 1655              	.L266:
+ 1656 0038 6FF00200 		mvn	r0, #2
+ 1657 003c F4E7     		b	.L262
+ 1658              	.L267:
+ 1659 003e 4FF0FF30 		mov	r0, #-1
+ 1660 0042 F1E7     		b	.L262
+ 1662              		.section	.text.osTimerIsRunning,"ax",%progbits
+ 1663              		.align	1
+ 1664              		.global	osTimerIsRunning
+ 1665              		.syntax unified
+ 1666              		.thumb
+ 1667              		.thumb_func
+ 1669              	osTimerIsRunning:
+ 1670              		@ args = 0, pretend = 0, frame = 0
+ 1671              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1672 0000 08B5     		push	{r3, lr}
+ 1673 0002 0346     		mov	r3, r0
+ 1674              		.syntax unified
+ 1675              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1676 0004 EFF30580 		MRS r0, ipsr
+ 1677              	@ 0 "" 2
+ 1678              		.thumb
+ 1679              		.syntax unified
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 29
+
+
+ 1680 0008 20B9     		cbnz	r0, .L274
+ 1681 000a 23B1     		cbz	r3, .L272
+ 1682 000c 1846     		mov	r0, r3
+ 1683 000e FFF7FEFF 		bl	xTimerIsTimerActive
+ 1684 0012 00E0     		b	.L272
+ 1685              	.L274:
+ 1686 0014 0020     		movs	r0, #0
+ 1687              	.L272:
+ 1688 0016 08BD     		pop	{r3, pc}
+ 1690              		.section	.text.osTimerDelete,"ax",%progbits
+ 1691              		.align	1
+ 1692              		.global	osTimerDelete
+ 1693              		.syntax unified
+ 1694              		.thumb
+ 1695              		.thumb_func
+ 1697              	osTimerDelete:
+ 1698              		@ args = 0, pretend = 0, frame = 0
+ 1699              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1700              		.syntax unified
+ 1701              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1702 0000 EFF30583 		MRS r3, ipsr
+ 1703              	@ 0 "" 2
+ 1704              		.thumb
+ 1705              		.syntax unified
+ 1706 0004 ABB9     		cbnz	r3, .L278
+ 1707 0006 30B5     		push	{r4, r5, lr}
+ 1708 0008 83B0     		sub	sp, sp, #12
+ 1709 000a 0446     		mov	r4, r0
+ 1710 000c A0B1     		cbz	r0, .L279
+ 1711 000e FFF7FEFF 		bl	pvTimerGetTimerID
+ 1712 0012 0546     		mov	r5, r0
+ 1713 0014 0022     		movs	r2, #0
+ 1714 0016 0092     		str	r2, [sp]
+ 1715 0018 1346     		mov	r3, r2
+ 1716 001a 0521     		movs	r1, #5
+ 1717 001c 2046     		mov	r0, r4
+ 1718 001e FFF7FEFF 		bl	xTimerGenericCommand
+ 1719 0022 0128     		cmp	r0, #1
+ 1720 0024 0BD1     		bne	.L280
+ 1721 0026 2846     		mov	r0, r5
+ 1722 0028 FFF7FEFF 		bl	vPortFree
+ 1723 002c 0020     		movs	r0, #0
+ 1724              	.L276:
+ 1725 002e 03B0     		add	sp, sp, #12
+ 1726              		@ sp needed
+ 1727 0030 30BD     		pop	{r4, r5, pc}
+ 1728              	.L278:
+ 1729 0032 6FF00500 		mvn	r0, #5
+ 1730 0036 7047     		bx	lr
+ 1731              	.L279:
+ 1732 0038 6FF00300 		mvn	r0, #3
+ 1733 003c F7E7     		b	.L276
+ 1734              	.L280:
+ 1735 003e 6FF00200 		mvn	r0, #2
+ 1736 0042 F4E7     		b	.L276
+ 1738              		.section	.text.osEventFlagsNew,"ax",%progbits
+ 1739              		.align	1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 30
+
+
+ 1740              		.global	osEventFlagsNew
+ 1741              		.syntax unified
+ 1742              		.thumb
+ 1743              		.thumb_func
+ 1745              	osEventFlagsNew:
+ 1746              		@ args = 0, pretend = 0, frame = 0
+ 1747              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1748 0000 08B5     		push	{r3, lr}
+ 1749              		.syntax unified
+ 1750              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1751 0002 EFF30583 		MRS r3, ipsr
+ 1752              	@ 0 "" 2
+ 1753              		.thumb
+ 1754              		.syntax unified
+ 1755 0006 C3B9     		cbnz	r3, .L290
+ 1756 0008 A8B1     		cbz	r0, .L291
+ 1757 000a 8368     		ldr	r3, [r0, #8]
+ 1758 000c 13B1     		cbz	r3, .L288
+ 1759 000e C268     		ldr	r2, [r0, #12]
+ 1760 0010 1F2A     		cmp	r2, #31
+ 1761 0012 0CD8     		bhi	.L289
+ 1762              	.L288:
+ 1763 0014 2BB1     		cbz	r3, .L296
+ 1764 0016 4FF0FF33 		mov	r3, #-1
+ 1765              	.L287:
+ 1766 001a 83B9     		cbnz	r3, .L294
+ 1767 001c FFF7FEFF 		bl	xEventGroupCreate
+ 1768              	.L285:
+ 1769 0020 08BD     		pop	{r3, pc}
+ 1770              	.L296:
+ 1771 0022 C368     		ldr	r3, [r0, #12]
+ 1772 0024 002B     		cmp	r3, #0
+ 1773 0026 F8D0     		beq	.L287
+ 1774 0028 4FF0FF33 		mov	r3, #-1
+ 1775 002c F5E7     		b	.L287
+ 1776              	.L289:
+ 1777 002e 1846     		mov	r0, r3
+ 1778 0030 FFF7FEFF 		bl	xEventGroupCreateStatic
+ 1779 0034 F4E7     		b	.L285
+ 1780              	.L291:
+ 1781 0036 0346     		mov	r3, r0
+ 1782 0038 EFE7     		b	.L287
+ 1783              	.L290:
+ 1784 003a 0020     		movs	r0, #0
+ 1785 003c F0E7     		b	.L285
+ 1786              	.L294:
+ 1787 003e 0020     		movs	r0, #0
+ 1788 0040 EEE7     		b	.L285
+ 1790              		.section	.text.osEventFlagsSet,"ax",%progbits
+ 1791              		.align	1
+ 1792              		.global	osEventFlagsSet
+ 1793              		.syntax unified
+ 1794              		.thumb
+ 1795              		.thumb_func
+ 1797              	osEventFlagsSet:
+ 1798              		@ args = 0, pretend = 0, frame = 8
+ 1799              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 31
+
+
+ 1800 0000 F8B1     		cbz	r0, .L300
+ 1801 0002 10B5     		push	{r4, lr}
+ 1802 0004 82B0     		sub	sp, sp, #8
+ 1803 0006 0C46     		mov	r4, r1
+ 1804 0008 B1F1807F 		cmp	r1, #16777216
+ 1805 000c 1CD2     		bcs	.L301
+ 1806              		.syntax unified
+ 1807              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1808 000e EFF30582 		MRS r2, ipsr
+ 1809              	@ 0 "" 2
+ 1810              		.thumb
+ 1811              		.syntax unified
+ 1812 0012 9AB1     		cbz	r2, .L299
+ 1813 0014 0022     		movs	r2, #0
+ 1814 0016 0192     		str	r2, [sp, #4]
+ 1815 0018 01AA     		add	r2, sp, #4
+ 1816 001a FFF7FEFF 		bl	xEventGroupSetBitsFromISR
+ 1817 001e B8B1     		cbz	r0, .L302
+ 1818 0020 019B     		ldr	r3, [sp, #4]
+ 1819 0022 C3B1     		cbz	r3, .L303
+ 1820 0024 4FF0E023 		mov	r3, #-536813568
+ 1821 0028 4FF08052 		mov	r2, #268435456
+ 1822 002c C3F8042D 		str	r2, [r3, #3332]
+ 1823              		.syntax unified
+ 1824              	@ 1170 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c" 1
+ 1825 0030 BFF34F8F 		dsb
+ 1826              	@ 0 "" 2
+ 1827              	@ 1170 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c" 1
+ 1828 0034 BFF36F8F 		isb
+ 1829              	@ 0 "" 2
+ 1830              		.thumb
+ 1831              		.syntax unified
+ 1832 0038 2046     		mov	r0, r4
+ 1833 003a 07E0     		b	.L297
+ 1834              	.L299:
+ 1835 003c FFF7FEFF 		bl	xEventGroupSetBits
+ 1836 0040 04E0     		b	.L297
+ 1837              	.L300:
+ 1838 0042 6FF00300 		mvn	r0, #3
+ 1839 0046 7047     		bx	lr
+ 1840              	.L301:
+ 1841 0048 6FF00300 		mvn	r0, #3
+ 1842              	.L297:
+ 1843 004c 02B0     		add	sp, sp, #8
+ 1844              		@ sp needed
+ 1845 004e 10BD     		pop	{r4, pc}
+ 1846              	.L302:
+ 1847 0050 6FF00200 		mvn	r0, #2
+ 1848 0054 FAE7     		b	.L297
+ 1849              	.L303:
+ 1850 0056 2046     		mov	r0, r4
+ 1851 0058 F8E7     		b	.L297
+ 1853              		.section	.text.osEventFlagsClear,"ax",%progbits
+ 1854              		.align	1
+ 1855              		.global	osEventFlagsClear
+ 1856              		.syntax unified
+ 1857              		.thumb
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 32
+
+
+ 1858              		.thumb_func
+ 1860              	osEventFlagsClear:
+ 1861              		@ args = 0, pretend = 0, frame = 0
+ 1862              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1863 0000 70B5     		push	{r4, r5, r6, lr}
+ 1864 0002 B8B1     		cbz	r0, .L311
+ 1865 0004 0C46     		mov	r4, r1
+ 1866 0006 0546     		mov	r5, r0
+ 1867 0008 B1F1807F 		cmp	r1, #16777216
+ 1868 000c 16D2     		bcs	.L312
+ 1869              		.syntax unified
+ 1870              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1871 000e EFF30583 		MRS r3, ipsr
+ 1872              	@ 0 "" 2
+ 1873              		.thumb
+ 1874              		.syntax unified
+ 1875 0012 5BB1     		cbz	r3, .L310
+ 1876 0014 FFF7FEFF 		bl	xEventGroupGetBitsFromISR
+ 1877 0018 0646     		mov	r6, r0
+ 1878 001a 2146     		mov	r1, r4
+ 1879 001c 2846     		mov	r0, r5
+ 1880 001e FFF7FEFF 		bl	xEventGroupClearBitsFromISR
+ 1881 0022 70B9     		cbnz	r0, .L308
+ 1882 0024 6FF00203 		mvn	r3, #2
+ 1883 0028 1E46     		mov	r6, r3
+ 1884 002a 0AE0     		b	.L308
+ 1885              	.L310:
+ 1886 002c FFF7FEFF 		bl	xEventGroupClearBits
+ 1887 0030 0646     		mov	r6, r0
+ 1888 0032 06E0     		b	.L308
+ 1889              	.L311:
+ 1890 0034 6FF00303 		mvn	r3, #3
+ 1891 0038 1E46     		mov	r6, r3
+ 1892 003a 02E0     		b	.L308
+ 1893              	.L312:
+ 1894 003c 6FF00303 		mvn	r3, #3
+ 1895 0040 1E46     		mov	r6, r3
+ 1896              	.L308:
+ 1897 0042 3046     		mov	r0, r6
+ 1898 0044 70BD     		pop	{r4, r5, r6, pc}
+ 1900              		.section	.text.osEventFlagsGet,"ax",%progbits
+ 1901              		.align	1
+ 1902              		.global	osEventFlagsGet
+ 1903              		.syntax unified
+ 1904              		.thumb
+ 1905              		.thumb_func
+ 1907              	osEventFlagsGet:
+ 1908              		@ args = 0, pretend = 0, frame = 0
+ 1909              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1910 0000 50B1     		cbz	r0, .L320
+ 1911 0002 08B5     		push	{r3, lr}
+ 1912              		.syntax unified
+ 1913              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1914 0004 EFF30582 		MRS r2, ipsr
+ 1915              	@ 0 "" 2
+ 1916              		.thumb
+ 1917              		.syntax unified
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 33
+
+
+ 1918 0008 12B1     		cbz	r2, .L317
+ 1919 000a FFF7FEFF 		bl	xEventGroupGetBitsFromISR
+ 1920              	.L315:
+ 1921 000e 08BD     		pop	{r3, pc}
+ 1922              	.L317:
+ 1923 0010 1146     		mov	r1, r2
+ 1924 0012 FFF7FEFF 		bl	xEventGroupClearBits
+ 1925 0016 FAE7     		b	.L315
+ 1926              	.L320:
+ 1927 0018 7047     		bx	lr
+ 1929              		.section	.text.osEventFlagsWait,"ax",%progbits
+ 1930              		.align	1
+ 1931              		.global	osEventFlagsWait
+ 1932              		.syntax unified
+ 1933              		.thumb
+ 1934              		.thumb_func
+ 1936              	osEventFlagsWait:
+ 1937              		@ args = 0, pretend = 0, frame = 0
+ 1938              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1939 0000 50B3     		cbz	r0, .L328
+ 1940 0002 70B5     		push	{r4, r5, r6, lr}
+ 1941 0004 82B0     		sub	sp, sp, #8
+ 1942 0006 0D46     		mov	r5, r1
+ 1943 0008 1C46     		mov	r4, r3
+ 1944 000a 8446     		mov	ip, r0
+ 1945 000c B1F1807F 		cmp	r1, #16777216
+ 1946 0010 25D2     		bcs	.L329
+ 1947              		.syntax unified
+ 1948              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 1949 0012 EFF30583 		MRS r3, ipsr
+ 1950              	@ 0 "" 2
+ 1951              		.thumb
+ 1952              		.syntax unified
+ 1953 0016 33BB     		cbnz	r3, .L330
+ 1954 0018 12F00103 		ands	r3, r2, #1
+ 1955 001c 1E46     		mov	r6, r3
+ 1956 001e 11D0     		beq	.L331
+ 1957 0020 0123     		movs	r3, #1
+ 1958              	.L325:
+ 1959 0022 12F0020F 		tst	r2, #2
+ 1960 0026 0FD0     		beq	.L332
+ 1961 0028 0022     		movs	r2, #0
+ 1962              	.L326:
+ 1963 002a 0094     		str	r4, [sp]
+ 1964 002c 2946     		mov	r1, r5
+ 1965 002e 6046     		mov	r0, ip
+ 1966 0030 FFF7FEFF 		bl	xEventGroupWaitBits
+ 1967 0034 56B1     		cbz	r6, .L327
+ 1968 0036 2B46     		mov	r3, r5
+ 1969 0038 8343     		bics	r3, r3, r0
+ 1970 003a 12D0     		beq	.L323
+ 1971 003c B4B1     		cbz	r4, .L333
+ 1972 003e 6FF00100 		mvn	r0, #1
+ 1973 0042 0EE0     		b	.L323
+ 1974              	.L331:
+ 1975 0044 0023     		movs	r3, #0
+ 1976 0046 ECE7     		b	.L325
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 34
+
+
+ 1977              	.L332:
+ 1978 0048 0122     		movs	r2, #1
+ 1979 004a EEE7     		b	.L326
+ 1980              	.L327:
+ 1981 004c 0542     		tst	r5, r0
+ 1982 004e 08D1     		bne	.L323
+ 1983 0050 7CB1     		cbz	r4, .L334
+ 1984 0052 6FF00100 		mvn	r0, #1
+ 1985 0056 04E0     		b	.L323
+ 1986              	.L328:
+ 1987 0058 6FF00300 		mvn	r0, #3
+ 1988 005c 7047     		bx	lr
+ 1989              	.L329:
+ 1990 005e 6FF00300 		mvn	r0, #3
+ 1991              	.L323:
+ 1992 0062 02B0     		add	sp, sp, #8
+ 1993              		@ sp needed
+ 1994 0064 70BD     		pop	{r4, r5, r6, pc}
+ 1995              	.L330:
+ 1996 0066 6FF00500 		mvn	r0, #5
+ 1997 006a FAE7     		b	.L323
+ 1998              	.L333:
+ 1999 006c 6FF00200 		mvn	r0, #2
+ 2000 0070 F7E7     		b	.L323
+ 2001              	.L334:
+ 2002 0072 6FF00200 		mvn	r0, #2
+ 2003 0076 F4E7     		b	.L323
+ 2005              		.section	.text.osEventFlagsDelete,"ax",%progbits
+ 2006              		.align	1
+ 2007              		.global	osEventFlagsDelete
+ 2008              		.syntax unified
+ 2009              		.thumb
+ 2010              		.thumb_func
+ 2012              	osEventFlagsDelete:
+ 2013              		@ args = 0, pretend = 0, frame = 0
+ 2014              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2015 0000 08B5     		push	{r3, lr}
+ 2016              		.syntax unified
+ 2017              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 2018 0002 EFF30583 		MRS r3, ipsr
+ 2019              	@ 0 "" 2
+ 2020              		.thumb
+ 2021              		.syntax unified
+ 2022 0006 23B9     		cbnz	r3, .L341
+ 2023 0008 30B1     		cbz	r0, .L342
+ 2024 000a FFF7FEFF 		bl	vEventGroupDelete
+ 2025 000e 0020     		movs	r0, #0
+ 2026              	.L339:
+ 2027 0010 08BD     		pop	{r3, pc}
+ 2028              	.L341:
+ 2029 0012 6FF00500 		mvn	r0, #5
+ 2030 0016 FBE7     		b	.L339
+ 2031              	.L342:
+ 2032 0018 6FF00300 		mvn	r0, #3
+ 2033 001c F8E7     		b	.L339
+ 2035              		.section	.text.osMutexNew,"ax",%progbits
+ 2036              		.align	1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 35
+
+
+ 2037              		.global	osMutexNew
+ 2038              		.syntax unified
+ 2039              		.thumb
+ 2040              		.thumb_func
+ 2042              	osMutexNew:
+ 2043              		@ args = 0, pretend = 0, frame = 0
+ 2044              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2045 0000 70B5     		push	{r4, r5, r6, lr}
+ 2046              		.syntax unified
+ 2047              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 2048 0002 EFF30586 		MRS r6, ipsr
+ 2049              	@ 0 "" 2
+ 2050              		.thumb
+ 2051              		.syntax unified
+ 2052 0006 002E     		cmp	r6, #0
+ 2053 0008 3BD1     		bne	.L354
+ 2054 000a 0446     		mov	r4, r0
+ 2055 000c F8B1     		cbz	r0, .L355
+ 2056 000e 4368     		ldr	r3, [r0, #4]
+ 2057 0010 03F00106 		and	r6, r3, #1
+ 2058              	.L346:
+ 2059 0014 13F0080F 		tst	r3, #8
+ 2060 0018 36D1     		bne	.L356
+ 2061 001a 5CB3     		cbz	r4, .L357
+ 2062 001c A168     		ldr	r1, [r4, #8]
+ 2063 001e 11B1     		cbz	r1, .L348
+ 2064 0020 E368     		ldr	r3, [r4, #12]
+ 2065 0022 4F2B     		cmp	r3, #79
+ 2066 0024 1BD8     		bhi	.L349
+ 2067              	.L348:
+ 2068 0026 A1B1     		cbz	r1, .L362
+ 2069 0028 4FF0FF33 		mov	r3, #-1
+ 2070              	.L347:
+ 2071 002c 73BB     		cbnz	r3, .L360
+ 2072 002e 1EB3     		cbz	r6, .L352
+ 2073 0030 0420     		movs	r0, #4
+ 2074 0032 FFF7FEFF 		bl	xQueueCreateMutex
+ 2075 0036 0546     		mov	r5, r0
+ 2076              	.L351:
+ 2077 0038 25B3     		cbz	r5, .L344
+ 2078 003a 04B1     		cbz	r4, .L353
+ 2079 003c 2468     		ldr	r4, [r4]
+ 2080              	.L353:
+ 2081 003e 2146     		mov	r1, r4
+ 2082 0040 2846     		mov	r0, r5
+ 2083 0042 FFF7FEFF 		bl	vQueueAddToRegistry
+ 2084 0046 EEB1     		cbz	r6, .L344
+ 2085 0048 45F00105 		orr	r5, r5, #1
+ 2086 004c 1AE0     		b	.L344
+ 2087              	.L355:
+ 2088 004e 3346     		mov	r3, r6
+ 2089 0050 E0E7     		b	.L346
+ 2090              	.L362:
+ 2091 0052 E368     		ldr	r3, [r4, #12]
+ 2092 0054 002B     		cmp	r3, #0
+ 2093 0056 E9D0     		beq	.L347
+ 2094 0058 4FF0FF33 		mov	r3, #-1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 36
+
+
+ 2095 005c E6E7     		b	.L347
+ 2096              	.L349:
+ 2097 005e 26B1     		cbz	r6, .L350
+ 2098 0060 0420     		movs	r0, #4
+ 2099 0062 FFF7FEFF 		bl	xQueueCreateMutexStatic
+ 2100 0066 0546     		mov	r5, r0
+ 2101 0068 E6E7     		b	.L351
+ 2102              	.L350:
+ 2103 006a 0120     		movs	r0, #1
+ 2104 006c FFF7FEFF 		bl	xQueueCreateMutexStatic
+ 2105 0070 0546     		mov	r5, r0
+ 2106 0072 E1E7     		b	.L351
+ 2107              	.L357:
+ 2108 0074 2346     		mov	r3, r4
+ 2109 0076 D9E7     		b	.L347
+ 2110              	.L352:
+ 2111 0078 0120     		movs	r0, #1
+ 2112 007a FFF7FEFF 		bl	xQueueCreateMutex
+ 2113 007e 0546     		mov	r5, r0
+ 2114 0080 DAE7     		b	.L351
+ 2115              	.L354:
+ 2116 0082 0025     		movs	r5, #0
+ 2117              	.L344:
+ 2118 0084 2846     		mov	r0, r5
+ 2119 0086 70BD     		pop	{r4, r5, r6, pc}
+ 2120              	.L356:
+ 2121 0088 0025     		movs	r5, #0
+ 2122 008a FBE7     		b	.L344
+ 2123              	.L360:
+ 2124 008c 0025     		movs	r5, #0
+ 2125 008e F9E7     		b	.L344
+ 2127              		.section	.text.osMutexAcquire,"ax",%progbits
+ 2128              		.align	1
+ 2129              		.global	osMutexAcquire
+ 2130              		.syntax unified
+ 2131              		.thumb
+ 2132              		.thumb_func
+ 2134              	osMutexAcquire:
+ 2135              		@ args = 0, pretend = 0, frame = 0
+ 2136              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2137              		.syntax unified
+ 2138              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 2139 0000 EFF30582 		MRS r2, ipsr
+ 2140              	@ 0 "" 2
+ 2141              		.thumb
+ 2142              		.syntax unified
+ 2143 0004 DAB9     		cbnz	r2, .L366
+ 2144 0006 10B5     		push	{r4, lr}
+ 2145 0008 0346     		mov	r3, r0
+ 2146 000a 0C46     		mov	r4, r1
+ 2147 000c 20F00100 		bic	r0, r0, #1
+ 2148 0010 03F00101 		and	r1, r3, #1
+ 2149 0014 012B     		cmp	r3, #1
+ 2150 0016 15D9     		bls	.L367
+ 2151 0018 41B1     		cbz	r1, .L365
+ 2152 001a 2146     		mov	r1, r4
+ 2153 001c FFF7FEFF 		bl	xQueueTakeMutexRecursive
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 37
+
+
+ 2154 0020 0128     		cmp	r0, #1
+ 2155 0022 12D0     		beq	.L368
+ 2156 0024 9CB1     		cbz	r4, .L369
+ 2157 0026 6FF00100 		mvn	r0, #1
+ 2158 002a 0FE0     		b	.L363
+ 2159              	.L365:
+ 2160 002c 2146     		mov	r1, r4
+ 2161 002e FFF7FEFF 		bl	xQueueSemaphoreTake
+ 2162 0032 0128     		cmp	r0, #1
+ 2163 0034 0ED0     		beq	.L370
+ 2164 0036 7CB1     		cbz	r4, .L371
+ 2165 0038 6FF00100 		mvn	r0, #1
+ 2166 003c 06E0     		b	.L363
+ 2167              	.L366:
+ 2168 003e 6FF00500 		mvn	r0, #5
+ 2169 0042 7047     		bx	lr
+ 2170              	.L367:
+ 2171 0044 6FF00300 		mvn	r0, #3
+ 2172 0048 00E0     		b	.L363
+ 2173              	.L368:
+ 2174 004a 0020     		movs	r0, #0
+ 2175              	.L363:
+ 2176 004c 10BD     		pop	{r4, pc}
+ 2177              	.L369:
+ 2178 004e 6FF00200 		mvn	r0, #2
+ 2179 0052 FBE7     		b	.L363
+ 2180              	.L370:
+ 2181 0054 0020     		movs	r0, #0
+ 2182 0056 F9E7     		b	.L363
+ 2183              	.L371:
+ 2184 0058 6FF00200 		mvn	r0, #2
+ 2185 005c F6E7     		b	.L363
+ 2187              		.section	.text.osMutexRelease,"ax",%progbits
+ 2188              		.align	1
+ 2189              		.global	osMutexRelease
+ 2190              		.syntax unified
+ 2191              		.thumb
+ 2192              		.thumb_func
+ 2194              	osMutexRelease:
+ 2195              		@ args = 0, pretend = 0, frame = 0
+ 2196              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2197              		.syntax unified
+ 2198              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 2199 0000 EFF30582 		MRS r2, ipsr
+ 2200              	@ 0 "" 2
+ 2201              		.thumb
+ 2202              		.syntax unified
+ 2203 0004 B2B9     		cbnz	r2, .L379
+ 2204 0006 08B5     		push	{r3, lr}
+ 2205 0008 0346     		mov	r3, r0
+ 2206 000a 20F00100 		bic	r0, r0, #1
+ 2207 000e 03F00101 		and	r1, r3, #1
+ 2208 0012 012B     		cmp	r3, #1
+ 2209 0014 11D9     		bls	.L380
+ 2210 0016 29B1     		cbz	r1, .L378
+ 2211 0018 FFF7FEFF 		bl	xQueueGiveMutexRecursive
+ 2212 001c 0128     		cmp	r0, #1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 38
+
+
+ 2213 001e 0FD1     		bne	.L381
+ 2214 0020 0020     		movs	r0, #0
+ 2215              	.L376:
+ 2216 0022 08BD     		pop	{r3, pc}
+ 2217              	.L378:
+ 2218 0024 0B46     		mov	r3, r1
+ 2219 0026 0A46     		mov	r2, r1
+ 2220 0028 FFF7FEFF 		bl	xQueueGenericSend
+ 2221 002c 0128     		cmp	r0, #1
+ 2222 002e 0AD1     		bne	.L382
+ 2223 0030 0020     		movs	r0, #0
+ 2224 0032 F6E7     		b	.L376
+ 2225              	.L379:
+ 2226 0034 6FF00500 		mvn	r0, #5
+ 2227 0038 7047     		bx	lr
+ 2228              	.L380:
+ 2229 003a 6FF00300 		mvn	r0, #3
+ 2230 003e F0E7     		b	.L376
+ 2231              	.L381:
+ 2232 0040 6FF00200 		mvn	r0, #2
+ 2233 0044 EDE7     		b	.L376
+ 2234              	.L382:
+ 2235 0046 6FF00200 		mvn	r0, #2
+ 2236 004a EAE7     		b	.L376
+ 2238              		.section	.text.osMutexGetOwner,"ax",%progbits
+ 2239              		.align	1
+ 2240              		.global	osMutexGetOwner
+ 2241              		.syntax unified
+ 2242              		.thumb
+ 2243              		.thumb_func
+ 2245              	osMutexGetOwner:
+ 2246              		@ args = 0, pretend = 0, frame = 0
+ 2247              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2248              		.syntax unified
+ 2249              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 2250 0000 EFF30582 		MRS r2, ipsr
+ 2251              	@ 0 "" 2
+ 2252              		.thumb
+ 2253              		.syntax unified
+ 2254 0004 42B9     		cbnz	r2, .L389
+ 2255 0006 08B5     		push	{r3, lr}
+ 2256 0008 0346     		mov	r3, r0
+ 2257 000a 20F00100 		bic	r0, r0, #1
+ 2258 000e 012B     		cmp	r3, #1
+ 2259 0010 04D9     		bls	.L390
+ 2260 0012 FFF7FEFF 		bl	xQueueGetMutexHolder
+ 2261              	.L387:
+ 2262 0016 08BD     		pop	{r3, pc}
+ 2263              	.L389:
+ 2264 0018 0020     		movs	r0, #0
+ 2265 001a 7047     		bx	lr
+ 2266              	.L390:
+ 2267 001c 0020     		movs	r0, #0
+ 2268 001e FAE7     		b	.L387
+ 2270              		.section	.text.osMutexDelete,"ax",%progbits
+ 2271              		.align	1
+ 2272              		.global	osMutexDelete
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 39
+
+
+ 2273              		.syntax unified
+ 2274              		.thumb
+ 2275              		.thumb_func
+ 2277              	osMutexDelete:
+ 2278              		@ args = 0, pretend = 0, frame = 0
+ 2279              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2280              		.syntax unified
+ 2281              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 2282 0000 EFF30583 		MRS r3, ipsr
+ 2283              	@ 0 "" 2
+ 2284              		.thumb
+ 2285              		.syntax unified
+ 2286 0004 63B9     		cbnz	r3, .L397
+ 2287 0006 10B5     		push	{r4, lr}
+ 2288 0008 20F00104 		bic	r4, r0, #1
+ 2289 000c 0128     		cmp	r0, #1
+ 2290 000e 0AD9     		bls	.L398
+ 2291 0010 2046     		mov	r0, r4
+ 2292 0012 FFF7FEFF 		bl	vQueueUnregisterQueue
+ 2293 0016 2046     		mov	r0, r4
+ 2294 0018 FFF7FEFF 		bl	vQueueDelete
+ 2295 001c 0020     		movs	r0, #0
+ 2296              	.L395:
+ 2297 001e 10BD     		pop	{r4, pc}
+ 2298              	.L397:
+ 2299 0020 6FF00500 		mvn	r0, #5
+ 2300 0024 7047     		bx	lr
+ 2301              	.L398:
+ 2302 0026 6FF00300 		mvn	r0, #3
+ 2303 002a F8E7     		b	.L395
+ 2305              		.section	.text.osSemaphoreNew,"ax",%progbits
+ 2306              		.align	1
+ 2307              		.global	osSemaphoreNew
+ 2308              		.syntax unified
+ 2309              		.thumb
+ 2310              		.thumb_func
+ 2312              	osSemaphoreNew:
+ 2313              		@ args = 0, pretend = 0, frame = 0
+ 2314              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2315 0000 70B5     		push	{r4, r5, r6, lr}
+ 2316 0002 82B0     		sub	sp, sp, #8
+ 2317              		.syntax unified
+ 2318              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 2319 0004 EFF30583 		MRS r3, ipsr
+ 2320              	@ 0 "" 2
+ 2321              		.thumb
+ 2322              		.syntax unified
+ 2323 0008 002B     		cmp	r3, #0
+ 2324 000a 48D1     		bne	.L413
+ 2325 000c 0E46     		mov	r6, r1
+ 2326 000e 1546     		mov	r5, r2
+ 2327 0010 0028     		cmp	r0, #0
+ 2328 0012 48D0     		beq	.L414
+ 2329 0014 8842     		cmp	r0, r1
+ 2330 0016 48D3     		bcc	.L415
+ 2331 0018 1346     		mov	r3, r2
+ 2332 001a 52B1     		cbz	r2, .L405
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 40
+
+
+ 2333 001c 9468     		ldr	r4, [r2, #8]
+ 2334 001e 14B1     		cbz	r4, .L406
+ 2335 0020 D368     		ldr	r3, [r2, #12]
+ 2336 0022 4F2B     		cmp	r3, #79
+ 2337 0024 04D8     		bhi	.L417
+ 2338              	.L406:
+ 2339 0026 002C     		cmp	r4, #0
+ 2340 0028 41D1     		bne	.L418
+ 2341 002a EB68     		ldr	r3, [r5, #12]
+ 2342 002c 0BB1     		cbz	r3, .L405
+ 2343 002e 37E0     		b	.L403
+ 2344              	.L417:
+ 2345 0030 0123     		movs	r3, #1
+ 2346              	.L405:
+ 2347 0032 0128     		cmp	r0, #1
+ 2348 0034 0DD0     		beq	.L420
+ 2349 0036 63BB     		cbnz	r3, .L421
+ 2350 0038 3146     		mov	r1, r6
+ 2351 003a FFF7FEFF 		bl	xQueueCreateCountingSemaphore
+ 2352 003e 0446     		mov	r4, r0
+ 2353              	.L410:
+ 2354 0040 74B3     		cbz	r4, .L403
+ 2355 0042 0DB1     		cbz	r5, .L412
+ 2356 0044 2B68     		ldr	r3, [r5]
+ 2357 0046 1D46     		mov	r5, r3
+ 2358              	.L412:
+ 2359 0048 2946     		mov	r1, r5
+ 2360 004a 2046     		mov	r0, r4
+ 2361 004c FFF7FEFF 		bl	vQueueAddToRegistry
+ 2362 0050 26E0     		b	.L403
+ 2363              	.L420:
+ 2364 0052 ABB9     		cbnz	r3, .L422
+ 2365 0054 0322     		movs	r2, #3
+ 2366 0056 1946     		mov	r1, r3
+ 2367 0058 0120     		movs	r0, #1
+ 2368 005a FFF7FEFF 		bl	xQueueGenericCreate
+ 2369 005e 0446     		mov	r4, r0
+ 2370              	.L409:
+ 2371 0060 F4B1     		cbz	r4, .L403
+ 2372 0062 002E     		cmp	r6, #0
+ 2373 0064 ECD0     		beq	.L410
+ 2374 0066 0023     		movs	r3, #0
+ 2375 0068 1A46     		mov	r2, r3
+ 2376 006a 1946     		mov	r1, r3
+ 2377 006c 2046     		mov	r0, r4
+ 2378 006e FFF7FEFF 		bl	xQueueGenericSend
+ 2379 0072 0128     		cmp	r0, #1
+ 2380 0074 E4D0     		beq	.L410
+ 2381 0076 2046     		mov	r0, r4
+ 2382 0078 FFF7FEFF 		bl	vQueueDelete
+ 2383 007c 0024     		movs	r4, #0
+ 2384 007e 0FE0     		b	.L403
+ 2385              	.L422:
+ 2386 0080 AB68     		ldr	r3, [r5, #8]
+ 2387 0082 0322     		movs	r2, #3
+ 2388 0084 0092     		str	r2, [sp]
+ 2389 0086 0022     		movs	r2, #0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 41
+
+
+ 2390 0088 1146     		mov	r1, r2
+ 2391 008a FFF7FEFF 		bl	xQueueGenericCreateStatic
+ 2392 008e 0446     		mov	r4, r0
+ 2393 0090 E6E7     		b	.L409
+ 2394              	.L421:
+ 2395 0092 AA68     		ldr	r2, [r5, #8]
+ 2396 0094 3146     		mov	r1, r6
+ 2397 0096 FFF7FEFF 		bl	xQueueCreateCountingSemaphoreStatic
+ 2398 009a 0446     		mov	r4, r0
+ 2399 009c D0E7     		b	.L410
+ 2400              	.L413:
+ 2401 009e 0024     		movs	r4, #0
+ 2402              	.L403:
+ 2403 00a0 2046     		mov	r0, r4
+ 2404 00a2 02B0     		add	sp, sp, #8
+ 2405              		@ sp needed
+ 2406 00a4 70BD     		pop	{r4, r5, r6, pc}
+ 2407              	.L414:
+ 2408 00a6 0446     		mov	r4, r0
+ 2409 00a8 FAE7     		b	.L403
+ 2410              	.L415:
+ 2411 00aa 0024     		movs	r4, #0
+ 2412 00ac F8E7     		b	.L403
+ 2413              	.L418:
+ 2414 00ae 0024     		movs	r4, #0
+ 2415 00b0 F6E7     		b	.L403
+ 2417              		.section	.text.osSemaphoreAcquire,"ax",%progbits
+ 2418              		.align	1
+ 2419              		.global	osSemaphoreAcquire
+ 2420              		.syntax unified
+ 2421              		.thumb
+ 2422              		.thumb_func
+ 2424              	osSemaphoreAcquire:
+ 2425              		@ args = 0, pretend = 0, frame = 8
+ 2426              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2427 0000 18B3     		cbz	r0, .L426
+ 2428 0002 10B5     		push	{r4, lr}
+ 2429 0004 82B0     		sub	sp, sp, #8
+ 2430              		.syntax unified
+ 2431              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 2432 0006 EFF30583 		MRS r3, ipsr
+ 2433              	@ 0 "" 2
+ 2434              		.thumb
+ 2435              		.syntax unified
+ 2436 000a ABB1     		cbz	r3, .L425
+ 2437 000c 01BB     		cbnz	r1, .L427
+ 2438 000e 0191     		str	r1, [sp, #4]
+ 2439 0010 01AA     		add	r2, sp, #4
+ 2440 0012 FFF7FEFF 		bl	xQueueReceiveFromISR
+ 2441 0016 0128     		cmp	r0, #1
+ 2442 0018 1DD1     		bne	.L428
+ 2443 001a 0198     		ldr	r0, [sp, #4]
+ 2444 001c 50B1     		cbz	r0, .L423
+ 2445 001e 4FF0E023 		mov	r3, #-536813568
+ 2446 0022 4FF08052 		mov	r2, #268435456
+ 2447 0026 C3F8042D 		str	r2, [r3, #3332]
+ 2448              		.syntax unified
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 42
+
+
+ 2449              	@ 1604 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c" 1
+ 2450 002a BFF34F8F 		dsb
+ 2451              	@ 0 "" 2
+ 2452              	@ 1604 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c" 1
+ 2453 002e BFF36F8F 		isb
+ 2454              	@ 0 "" 2
+ 2455              		.thumb
+ 2456              		.syntax unified
+ 2457 0032 0020     		movs	r0, #0
+ 2458              	.L423:
+ 2459 0034 02B0     		add	sp, sp, #8
+ 2460              		@ sp needed
+ 2461 0036 10BD     		pop	{r4, pc}
+ 2462              	.L425:
+ 2463 0038 0C46     		mov	r4, r1
+ 2464 003a FFF7FEFF 		bl	xQueueSemaphoreTake
+ 2465 003e 0128     		cmp	r0, #1
+ 2466 0040 0CD0     		beq	.L429
+ 2467 0042 6CB1     		cbz	r4, .L430
+ 2468 0044 6FF00100 		mvn	r0, #1
+ 2469 0048 F4E7     		b	.L423
+ 2470              	.L426:
+ 2471 004a 6FF00300 		mvn	r0, #3
+ 2472 004e 7047     		bx	lr
+ 2473              	.L427:
+ 2474 0050 6FF00300 		mvn	r0, #3
+ 2475 0054 EEE7     		b	.L423
+ 2476              	.L428:
+ 2477 0056 6FF00200 		mvn	r0, #2
+ 2478 005a EBE7     		b	.L423
+ 2479              	.L429:
+ 2480 005c 0020     		movs	r0, #0
+ 2481 005e E9E7     		b	.L423
+ 2482              	.L430:
+ 2483 0060 6FF00200 		mvn	r0, #2
+ 2484 0064 E6E7     		b	.L423
+ 2486              		.section	.text.osSemaphoreRelease,"ax",%progbits
+ 2487              		.align	1
+ 2488              		.global	osSemaphoreRelease
+ 2489              		.syntax unified
+ 2490              		.thumb
+ 2491              		.thumb_func
+ 2493              	osSemaphoreRelease:
+ 2494              		@ args = 0, pretend = 0, frame = 8
+ 2495              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2496 0000 10B3     		cbz	r0, .L438
+ 2497 0002 00B5     		push	{lr}
+ 2498 0004 83B0     		sub	sp, sp, #12
+ 2499              		.syntax unified
+ 2500              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 2501 0006 EFF30583 		MRS r3, ipsr
+ 2502              	@ 0 "" 2
+ 2503              		.thumb
+ 2504              		.syntax unified
+ 2505 000a A3B1     		cbz	r3, .L437
+ 2506 000c 0023     		movs	r3, #0
+ 2507 000e 0193     		str	r3, [sp, #4]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 43
+
+
+ 2508 0010 01A9     		add	r1, sp, #4
+ 2509 0012 FFF7FEFF 		bl	xQueueGiveFromISR
+ 2510 0016 0128     		cmp	r0, #1
+ 2511 0018 19D1     		bne	.L439
+ 2512 001a 0198     		ldr	r0, [sp, #4]
+ 2513 001c 90B1     		cbz	r0, .L435
+ 2514 001e 4FF0E023 		mov	r3, #-536813568
+ 2515 0022 4FF08052 		mov	r2, #268435456
+ 2516 0026 C3F8042D 		str	r2, [r3, #3332]
+ 2517              		.syntax unified
+ 2518              	@ 1637 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c" 1
+ 2519 002a BFF34F8F 		dsb
+ 2520              	@ 0 "" 2
+ 2521              	@ 1637 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c" 1
+ 2522 002e BFF36F8F 		isb
+ 2523              	@ 0 "" 2
+ 2524              		.thumb
+ 2525              		.syntax unified
+ 2526 0032 0020     		movs	r0, #0
+ 2527 0034 06E0     		b	.L435
+ 2528              	.L437:
+ 2529 0036 1A46     		mov	r2, r3
+ 2530 0038 1946     		mov	r1, r3
+ 2531 003a FFF7FEFF 		bl	xQueueGenericSend
+ 2532 003e 0128     		cmp	r0, #1
+ 2533 0040 08D1     		bne	.L440
+ 2534 0042 0020     		movs	r0, #0
+ 2535              	.L435:
+ 2536 0044 03B0     		add	sp, sp, #12
+ 2537              		@ sp needed
+ 2538 0046 00BD     		pop	{pc}
+ 2539              	.L438:
+ 2540 0048 6FF00300 		mvn	r0, #3
+ 2541 004c 7047     		bx	lr
+ 2542              	.L439:
+ 2543 004e 6FF00200 		mvn	r0, #2
+ 2544 0052 F7E7     		b	.L435
+ 2545              	.L440:
+ 2546 0054 6FF00200 		mvn	r0, #2
+ 2547 0058 F4E7     		b	.L435
+ 2549              		.section	.text.osSemaphoreGetCount,"ax",%progbits
+ 2550              		.align	1
+ 2551              		.global	osSemaphoreGetCount
+ 2552              		.syntax unified
+ 2553              		.thumb
+ 2554              		.thumb_func
+ 2556              	osSemaphoreGetCount:
+ 2557              		@ args = 0, pretend = 0, frame = 0
+ 2558              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2559 0000 48B1     		cbz	r0, .L450
+ 2560 0002 08B5     		push	{r3, lr}
+ 2561              		.syntax unified
+ 2562              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 2563 0004 EFF30582 		MRS r2, ipsr
+ 2564              	@ 0 "" 2
+ 2565              		.thumb
+ 2566              		.syntax unified
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 44
+
+
+ 2567 0008 12B1     		cbz	r2, .L447
+ 2568 000a FFF7FEFF 		bl	uxQueueMessagesWaitingFromISR
+ 2569              	.L445:
+ 2570 000e 08BD     		pop	{r3, pc}
+ 2571              	.L447:
+ 2572 0010 FFF7FEFF 		bl	uxQueueMessagesWaiting
+ 2573 0014 FBE7     		b	.L445
+ 2574              	.L450:
+ 2575 0016 7047     		bx	lr
+ 2577              		.section	.text.osSemaphoreDelete,"ax",%progbits
+ 2578              		.align	1
+ 2579              		.global	osSemaphoreDelete
+ 2580              		.syntax unified
+ 2581              		.thumb
+ 2582              		.thumb_func
+ 2584              	osSemaphoreDelete:
+ 2585              		@ args = 0, pretend = 0, frame = 0
+ 2586              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2587              		.syntax unified
+ 2588              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 2589 0000 EFF30583 		MRS r3, ipsr
+ 2590              	@ 0 "" 2
+ 2591              		.thumb
+ 2592              		.syntax unified
+ 2593 0004 4BB9     		cbnz	r3, .L455
+ 2594 0006 10B5     		push	{r4, lr}
+ 2595 0008 0446     		mov	r4, r0
+ 2596 000a 48B1     		cbz	r0, .L456
+ 2597 000c FFF7FEFF 		bl	vQueueUnregisterQueue
+ 2598 0010 2046     		mov	r0, r4
+ 2599 0012 FFF7FEFF 		bl	vQueueDelete
+ 2600 0016 0020     		movs	r0, #0
+ 2601              	.L453:
+ 2602 0018 10BD     		pop	{r4, pc}
+ 2603              	.L455:
+ 2604 001a 6FF00500 		mvn	r0, #5
+ 2605 001e 7047     		bx	lr
+ 2606              	.L456:
+ 2607 0020 6FF00300 		mvn	r0, #3
+ 2608 0024 F8E7     		b	.L453
+ 2610              		.section	.text.osMessageQueueNew,"ax",%progbits
+ 2611              		.align	1
+ 2612              		.global	osMessageQueueNew
+ 2613              		.syntax unified
+ 2614              		.thumb
+ 2615              		.thumb_func
+ 2617              	osMessageQueueNew:
+ 2618              		@ args = 0, pretend = 0, frame = 0
+ 2619              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2620 0000 30B5     		push	{r4, r5, lr}
+ 2621 0002 83B0     		sub	sp, sp, #12
+ 2622              		.syntax unified
+ 2623              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 2624 0004 EFF30583 		MRS r3, ipsr
+ 2625              	@ 0 "" 2
+ 2626              		.thumb
+ 2627              		.syntax unified
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 45
+
+
+ 2628 0008 002B     		cmp	r3, #0
+ 2629 000a 3BD1     		bne	.L468
+ 2630 000c 1446     		mov	r4, r2
+ 2631 000e 0028     		cmp	r0, #0
+ 2632 0010 3DD0     		beq	.L469
+ 2633 0012 0029     		cmp	r1, #0
+ 2634 0014 3DD0     		beq	.L470
+ 2635 0016 82B3     		cbz	r2, .L471
+ 2636 0018 9368     		ldr	r3, [r2, #8]
+ 2637 001a 4BB1     		cbz	r3, .L464
+ 2638 001c D268     		ldr	r2, [r2, #12]
+ 2639 001e 4F2A     		cmp	r2, #79
+ 2640 0020 06D9     		bls	.L464
+ 2641 0022 2269     		ldr	r2, [r4, #16]
+ 2642 0024 22B1     		cbz	r2, .L464
+ 2643 0026 01FB00FC 		mul	ip, r1, r0
+ 2644 002a 6569     		ldr	r5, [r4, #20]
+ 2645 002c 6545     		cmp	r5, ip
+ 2646 002e 1CD2     		bcs	.L465
+ 2647              	.L464:
+ 2648 0030 73B1     		cbz	r3, .L478
+ 2649 0032 4FF0FF33 		mov	r3, #-1
+ 2650              	.L463:
+ 2651 0036 73BB     		cbnz	r3, .L476
+ 2652 0038 1A46     		mov	r2, r3
+ 2653 003a FFF7FEFF 		bl	xQueueGenericCreate
+ 2654 003e 0546     		mov	r5, r0
+ 2655              	.L466:
+ 2656 0040 15B3     		cbz	r5, .L461
+ 2657 0042 04B1     		cbz	r4, .L467
+ 2658 0044 2468     		ldr	r4, [r4]
+ 2659              	.L467:
+ 2660 0046 2146     		mov	r1, r4
+ 2661 0048 2846     		mov	r0, r5
+ 2662 004a FFF7FEFF 		bl	vQueueAddToRegistry
+ 2663 004e 1BE0     		b	.L461
+ 2664              	.L478:
+ 2665 0050 E368     		ldr	r3, [r4, #12]
+ 2666 0052 A3B9     		cbnz	r3, .L473
+ 2667 0054 2369     		ldr	r3, [r4, #16]
+ 2668 0056 13B1     		cbz	r3, .L479
+ 2669 0058 4FF0FF33 		mov	r3, #-1
+ 2670 005c EBE7     		b	.L463
+ 2671              	.L479:
+ 2672 005e 6369     		ldr	r3, [r4, #20]
+ 2673 0060 002B     		cmp	r3, #0
+ 2674 0062 E8D0     		beq	.L463
+ 2675 0064 4FF0FF33 		mov	r3, #-1
+ 2676 0068 E5E7     		b	.L463
+ 2677              	.L465:
+ 2678 006a 4FF0000C 		mov	ip, #0
+ 2679 006e CDF800C0 		str	ip, [sp]
+ 2680 0072 FFF7FEFF 		bl	xQueueGenericCreateStatic
+ 2681 0076 0546     		mov	r5, r0
+ 2682 0078 E2E7     		b	.L466
+ 2683              	.L471:
+ 2684 007a 1346     		mov	r3, r2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 46
+
+
+ 2685 007c DBE7     		b	.L463
+ 2686              	.L473:
+ 2687 007e 4FF0FF33 		mov	r3, #-1
+ 2688 0082 D8E7     		b	.L463
+ 2689              	.L468:
+ 2690 0084 0023     		movs	r3, #0
+ 2691 0086 1D46     		mov	r5, r3
+ 2692              	.L461:
+ 2693 0088 2846     		mov	r0, r5
+ 2694 008a 03B0     		add	sp, sp, #12
+ 2695              		@ sp needed
+ 2696 008c 30BD     		pop	{r4, r5, pc}
+ 2697              	.L469:
+ 2698 008e 0546     		mov	r5, r0
+ 2699 0090 FAE7     		b	.L461
+ 2700              	.L470:
+ 2701 0092 0D46     		mov	r5, r1
+ 2702 0094 F8E7     		b	.L461
+ 2703              	.L476:
+ 2704 0096 0023     		movs	r3, #0
+ 2705 0098 1D46     		mov	r5, r3
+ 2706 009a F5E7     		b	.L461
+ 2708              		.section	.text.osMessageQueuePut,"ax",%progbits
+ 2709              		.align	1
+ 2710              		.global	osMessageQueuePut
+ 2711              		.syntax unified
+ 2712              		.thumb
+ 2713              		.thumb_func
+ 2715              	osMessageQueuePut:
+ 2716              		@ args = 0, pretend = 0, frame = 8
+ 2717              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2718 0000 10B5     		push	{r4, lr}
+ 2719 0002 82B0     		sub	sp, sp, #8
+ 2720 0004 1A46     		mov	r2, r3
+ 2721              		.syntax unified
+ 2722              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 2723 0006 EFF30583 		MRS r3, ipsr
+ 2724              	@ 0 "" 2
+ 2725              		.thumb
+ 2726              		.syntax unified
+ 2727 000a C3B1     		cbz	r3, .L481
+ 2728 000c 10B3     		cbz	r0, .L483
+ 2729 000e 21B3     		cbz	r1, .L484
+ 2730 0010 1346     		mov	r3, r2
+ 2731 0012 2ABB     		cbnz	r2, .L485
+ 2732 0014 0192     		str	r2, [sp, #4]
+ 2733 0016 01AA     		add	r2, sp, #4
+ 2734 0018 FFF7FEFF 		bl	xQueueGenericSendFromISR
+ 2735 001c 0128     		cmp	r0, #1
+ 2736 001e 22D1     		bne	.L486
+ 2737 0020 0198     		ldr	r0, [sp, #4]
+ 2738 0022 50B1     		cbz	r0, .L480
+ 2739 0024 4FF0E023 		mov	r3, #-536813568
+ 2740 0028 4FF08052 		mov	r2, #268435456
+ 2741 002c C3F8042D 		str	r2, [r3, #3332]
+ 2742              		.syntax unified
+ 2743              	@ 1769 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c" 1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 47
+
+
+ 2744 0030 BFF34F8F 		dsb
+ 2745              	@ 0 "" 2
+ 2746              	@ 1769 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c" 1
+ 2747 0034 BFF36F8F 		isb
+ 2748              	@ 0 "" 2
+ 2749              		.thumb
+ 2750              		.syntax unified
+ 2751 0038 0020     		movs	r0, #0
+ 2752              	.L480:
+ 2753 003a 02B0     		add	sp, sp, #8
+ 2754              		@ sp needed
+ 2755 003c 10BD     		pop	{r4, pc}
+ 2756              	.L481:
+ 2757 003e A8B1     		cbz	r0, .L487
+ 2758 0040 B9B1     		cbz	r1, .L488
+ 2759 0042 1446     		mov	r4, r2
+ 2760 0044 FFF7FEFF 		bl	xQueueGenericSend
+ 2761 0048 0128     		cmp	r0, #1
+ 2762 004a 15D0     		beq	.L489
+ 2763 004c B4B1     		cbz	r4, .L490
+ 2764 004e 6FF00100 		mvn	r0, #1
+ 2765 0052 F2E7     		b	.L480
+ 2766              	.L483:
+ 2767 0054 6FF00300 		mvn	r0, #3
+ 2768 0058 EFE7     		b	.L480
+ 2769              	.L484:
+ 2770 005a 6FF00300 		mvn	r0, #3
+ 2771 005e ECE7     		b	.L480
+ 2772              	.L485:
+ 2773 0060 6FF00300 		mvn	r0, #3
+ 2774 0064 E9E7     		b	.L480
+ 2775              	.L486:
+ 2776 0066 6FF00200 		mvn	r0, #2
+ 2777 006a E6E7     		b	.L480
+ 2778              	.L487:
+ 2779 006c 6FF00300 		mvn	r0, #3
+ 2780 0070 E3E7     		b	.L480
+ 2781              	.L488:
+ 2782 0072 6FF00300 		mvn	r0, #3
+ 2783 0076 E0E7     		b	.L480
+ 2784              	.L489:
+ 2785 0078 0020     		movs	r0, #0
+ 2786 007a DEE7     		b	.L480
+ 2787              	.L490:
+ 2788 007c 6FF00200 		mvn	r0, #2
+ 2789 0080 DBE7     		b	.L480
+ 2791              		.section	.text.osMessageQueueGet,"ax",%progbits
+ 2792              		.align	1
+ 2793              		.global	osMessageQueueGet
+ 2794              		.syntax unified
+ 2795              		.thumb
+ 2796              		.thumb_func
+ 2798              	osMessageQueueGet:
+ 2799              		@ args = 0, pretend = 0, frame = 8
+ 2800              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2801 0000 10B5     		push	{r4, lr}
+ 2802 0002 82B0     		sub	sp, sp, #8
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 48
+
+
+ 2803 0004 1A46     		mov	r2, r3
+ 2804              		.syntax unified
+ 2805              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 2806 0006 EFF30583 		MRS r3, ipsr
+ 2807              	@ 0 "" 2
+ 2808              		.thumb
+ 2809              		.syntax unified
+ 2810 000a BBB1     		cbz	r3, .L493
+ 2811 000c 08B3     		cbz	r0, .L495
+ 2812 000e 19B3     		cbz	r1, .L496
+ 2813 0010 2ABB     		cbnz	r2, .L497
+ 2814 0012 0192     		str	r2, [sp, #4]
+ 2815 0014 01AA     		add	r2, sp, #4
+ 2816 0016 FFF7FEFF 		bl	xQueueReceiveFromISR
+ 2817 001a 0128     		cmp	r0, #1
+ 2818 001c 22D1     		bne	.L498
+ 2819 001e 0198     		ldr	r0, [sp, #4]
+ 2820 0020 50B1     		cbz	r0, .L492
+ 2821 0022 4FF0E023 		mov	r3, #-536813568
+ 2822 0026 4FF08052 		mov	r2, #268435456
+ 2823 002a C3F8042D 		str	r2, [r3, #3332]
+ 2824              		.syntax unified
+ 2825              	@ 1810 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c" 1
+ 2826 002e BFF34F8F 		dsb
+ 2827              	@ 0 "" 2
+ 2828              	@ 1810 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c" 1
+ 2829 0032 BFF36F8F 		isb
+ 2830              	@ 0 "" 2
+ 2831              		.thumb
+ 2832              		.syntax unified
+ 2833 0036 0020     		movs	r0, #0
+ 2834              	.L492:
+ 2835 0038 02B0     		add	sp, sp, #8
+ 2836              		@ sp needed
+ 2837 003a 10BD     		pop	{r4, pc}
+ 2838              	.L493:
+ 2839 003c A8B1     		cbz	r0, .L499
+ 2840 003e B9B1     		cbz	r1, .L500
+ 2841 0040 1446     		mov	r4, r2
+ 2842 0042 FFF7FEFF 		bl	xQueueReceive
+ 2843 0046 0128     		cmp	r0, #1
+ 2844 0048 15D0     		beq	.L501
+ 2845 004a B4B1     		cbz	r4, .L502
+ 2846 004c 6FF00100 		mvn	r0, #1
+ 2847 0050 F2E7     		b	.L492
+ 2848              	.L495:
+ 2849 0052 6FF00300 		mvn	r0, #3
+ 2850 0056 EFE7     		b	.L492
+ 2851              	.L496:
+ 2852 0058 6FF00300 		mvn	r0, #3
+ 2853 005c ECE7     		b	.L492
+ 2854              	.L497:
+ 2855 005e 6FF00300 		mvn	r0, #3
+ 2856 0062 E9E7     		b	.L492
+ 2857              	.L498:
+ 2858 0064 6FF00200 		mvn	r0, #2
+ 2859 0068 E6E7     		b	.L492
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 49
+
+
+ 2860              	.L499:
+ 2861 006a 6FF00300 		mvn	r0, #3
+ 2862 006e E3E7     		b	.L492
+ 2863              	.L500:
+ 2864 0070 6FF00300 		mvn	r0, #3
+ 2865 0074 E0E7     		b	.L492
+ 2866              	.L501:
+ 2867 0076 0020     		movs	r0, #0
+ 2868 0078 DEE7     		b	.L492
+ 2869              	.L502:
+ 2870 007a 6FF00200 		mvn	r0, #2
+ 2871 007e DBE7     		b	.L492
+ 2873              		.section	.text.osMessageQueueGetCapacity,"ax",%progbits
+ 2874              		.align	1
+ 2875              		.global	osMessageQueueGetCapacity
+ 2876              		.syntax unified
+ 2877              		.thumb
+ 2878              		.thumb_func
+ 2880              	osMessageQueueGetCapacity:
+ 2881              		@ args = 0, pretend = 0, frame = 0
+ 2882              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2883              		@ link register save eliminated.
+ 2884 0000 00B1     		cbz	r0, .L504
+ 2885 0002 C06B     		ldr	r0, [r0, #60]
+ 2886              	.L504:
+ 2887 0004 7047     		bx	lr
+ 2889              		.section	.text.osMessageQueueGetMsgSize,"ax",%progbits
+ 2890              		.align	1
+ 2891              		.global	osMessageQueueGetMsgSize
+ 2892              		.syntax unified
+ 2893              		.thumb
+ 2894              		.thumb_func
+ 2896              	osMessageQueueGetMsgSize:
+ 2897              		@ args = 0, pretend = 0, frame = 0
+ 2898              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2899              		@ link register save eliminated.
+ 2900 0000 00B1     		cbz	r0, .L507
+ 2901 0002 006C     		ldr	r0, [r0, #64]
+ 2902              	.L507:
+ 2903 0004 7047     		bx	lr
+ 2905              		.section	.text.osMessageQueueGetCount,"ax",%progbits
+ 2906              		.align	1
+ 2907              		.global	osMessageQueueGetCount
+ 2908              		.syntax unified
+ 2909              		.thumb
+ 2910              		.thumb_func
+ 2912              	osMessageQueueGetCount:
+ 2913              		@ args = 0, pretend = 0, frame = 0
+ 2914              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2915 0000 48B1     		cbz	r0, .L515
+ 2916 0002 08B5     		push	{r3, lr}
+ 2917              		.syntax unified
+ 2918              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 2919 0004 EFF30582 		MRS r2, ipsr
+ 2920              	@ 0 "" 2
+ 2921              		.thumb
+ 2922              		.syntax unified
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 50
+
+
+ 2923 0008 12B1     		cbz	r2, .L512
+ 2924 000a FFF7FEFF 		bl	uxQueueMessagesWaitingFromISR
+ 2925              	.L510:
+ 2926 000e 08BD     		pop	{r3, pc}
+ 2927              	.L512:
+ 2928 0010 FFF7FEFF 		bl	uxQueueMessagesWaiting
+ 2929 0014 FBE7     		b	.L510
+ 2930              	.L515:
+ 2931 0016 7047     		bx	lr
+ 2933              		.section	.text.osMessageQueueGetSpace,"ax",%progbits
+ 2934              		.align	1
+ 2935              		.global	osMessageQueueGetSpace
+ 2936              		.syntax unified
+ 2937              		.thumb
+ 2938              		.thumb_func
+ 2940              	osMessageQueueGetSpace:
+ 2941              		@ args = 0, pretend = 0, frame = 0
+ 2942              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2943 0000 B0B1     		cbz	r0, .L523
+ 2944 0002 08B5     		push	{r3, lr}
+ 2945              		.syntax unified
+ 2946              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 2947 0004 EFF30583 		MRS r3, ipsr
+ 2948              	@ 0 "" 2
+ 2949              		.thumb
+ 2950              		.syntax unified
+ 2951 0008 7BB1     		cbz	r3, .L520
+ 2952              		.syntax unified
+ 2953              	@ 211 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 2954 000a EFF31181 			mrs r1, basepri											
+ 2955 000e 4FF05003 		mov r3, #80												
+ 2956 0012 83F31188 		msr basepri, r3											
+ 2957 0016 BFF36F8F 		isb														
+ 2958 001a BFF34F8F 		dsb														
+ 2959              	
+ 2960              	@ 0 "" 2
+ 2961              		.thumb
+ 2962              		.syntax unified
+ 2963 001e C36B     		ldr	r3, [r0, #60]
+ 2964 0020 806B     		ldr	r0, [r0, #56]
+ 2965 0022 181A     		subs	r0, r3, r0
+ 2966              		.syntax unified
+ 2967              	@ 229 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 2968 0024 81F31188 			msr basepri, r1	
+ 2969              	@ 0 "" 2
+ 2970              		.thumb
+ 2971              		.syntax unified
+ 2972              	.L518:
+ 2973 0028 08BD     		pop	{r3, pc}
+ 2974              	.L520:
+ 2975 002a FFF7FEFF 		bl	uxQueueSpacesAvailable
+ 2976 002e FBE7     		b	.L518
+ 2977              	.L523:
+ 2978 0030 7047     		bx	lr
+ 2980              		.section	.text.osMessageQueueReset,"ax",%progbits
+ 2981              		.align	1
+ 2982              		.global	osMessageQueueReset
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 51
+
+
+ 2983              		.syntax unified
+ 2984              		.thumb
+ 2985              		.thumb_func
+ 2987              	osMessageQueueReset:
+ 2988              		@ args = 0, pretend = 0, frame = 0
+ 2989              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2990 0000 08B5     		push	{r3, lr}
+ 2991              		.syntax unified
+ 2992              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 2993 0002 EFF30583 		MRS r3, ipsr
+ 2994              	@ 0 "" 2
+ 2995              		.thumb
+ 2996              		.syntax unified
+ 2997 0006 2BB9     		cbnz	r3, .L528
+ 2998 0008 38B1     		cbz	r0, .L529
+ 2999 000a 1946     		mov	r1, r3
+ 3000 000c FFF7FEFF 		bl	xQueueGenericReset
+ 3001 0010 0020     		movs	r0, #0
+ 3002              	.L526:
+ 3003 0012 08BD     		pop	{r3, pc}
+ 3004              	.L528:
+ 3005 0014 6FF00500 		mvn	r0, #5
+ 3006 0018 FBE7     		b	.L526
+ 3007              	.L529:
+ 3008 001a 6FF00300 		mvn	r0, #3
+ 3009 001e F8E7     		b	.L526
+ 3011              		.section	.text.osMessageQueueDelete,"ax",%progbits
+ 3012              		.align	1
+ 3013              		.global	osMessageQueueDelete
+ 3014              		.syntax unified
+ 3015              		.thumb
+ 3016              		.thumb_func
+ 3018              	osMessageQueueDelete:
+ 3019              		@ args = 0, pretend = 0, frame = 0
+ 3020              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3021              		.syntax unified
+ 3022              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 3023 0000 EFF30583 		MRS r3, ipsr
+ 3024              	@ 0 "" 2
+ 3025              		.thumb
+ 3026              		.syntax unified
+ 3027 0004 4BB9     		cbnz	r3, .L533
+ 3028 0006 10B5     		push	{r4, lr}
+ 3029 0008 0446     		mov	r4, r0
+ 3030 000a 48B1     		cbz	r0, .L534
+ 3031 000c FFF7FEFF 		bl	vQueueUnregisterQueue
+ 3032 0010 2046     		mov	r0, r4
+ 3033 0012 FFF7FEFF 		bl	vQueueDelete
+ 3034 0016 0020     		movs	r0, #0
+ 3035              	.L531:
+ 3036 0018 10BD     		pop	{r4, pc}
+ 3037              	.L533:
+ 3038 001a 6FF00500 		mvn	r0, #5
+ 3039 001e 7047     		bx	lr
+ 3040              	.L534:
+ 3041 0020 6FF00300 		mvn	r0, #3
+ 3042 0024 F8E7     		b	.L531
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 52
+
+
+ 3044              		.section	.text.osMemoryPoolNew,"ax",%progbits
+ 3045              		.align	1
+ 3046              		.global	osMemoryPoolNew
+ 3047              		.syntax unified
+ 3048              		.thumb
+ 3049              		.thumb_func
+ 3051              	osMemoryPoolNew:
+ 3052              		@ args = 0, pretend = 0, frame = 0
+ 3053              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3054 0000 2DE9F84F 		push	{r3, r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 3055              		.syntax unified
+ 3056              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 3057 0004 EFF30583 		MRS r3, ipsr
+ 3058              	@ 0 "" 2
+ 3059              		.thumb
+ 3060              		.syntax unified
+ 3061 0008 002B     		cmp	r3, #0
+ 3062 000a 7FD1     		bne	.L551
+ 3063 000c 0646     		mov	r6, r0
+ 3064 000e 0F46     		mov	r7, r1
+ 3065 0010 1546     		mov	r5, r2
+ 3066 0012 0028     		cmp	r0, #0
+ 3067 0014 7ED0     		beq	.L552
+ 3068 0016 0029     		cmp	r1, #0
+ 3069 0018 7ED0     		beq	.L553
+ 3070 001a C81C     		adds	r0, r1, #3
+ 3071 001c 20F00300 		bic	r0, r0, #3
+ 3072 0020 06FB00F3 		mul	r3, r6, r0
+ 3073 0024 9A46     		mov	r10, r3
+ 3074 0026 002A     		cmp	r2, #0
+ 3075 0028 5FD0     		beq	.L554
+ 3076 002a 2B68     		ldr	r3, [r5]
+ 3077 002c 9B46     		mov	fp, r3
+ 3078 002e AC68     		ldr	r4, [r5, #8]
+ 3079 0030 14B1     		cbz	r4, .L542
+ 3080 0032 EB68     		ldr	r3, [r5, #12]
+ 3081 0034 732B     		cmp	r3, #115
+ 3082 0036 16D8     		bhi	.L555
+ 3083              	.L542:
+ 3084 0038 7CB1     		cbz	r4, .L564
+ 3085 003a 4FF0FF33 		mov	r3, #-1
+ 3086 003e 9846     		mov	r8, r3
+ 3087              	.L543:
+ 3088 0040 2B69     		ldr	r3, [r5, #16]
+ 3089 0042 ABB1     		cbz	r3, .L565
+ 3090              	.L544:
+ 3091 0044 CBB1     		cbz	r3, .L559
+ 3092 0046 13F0030F 		tst	r3, #3
+ 3093 004a 1AD1     		bne	.L560
+ 3094 004c 6B69     		ldr	r3, [r5, #20]
+ 3095 004e 5345     		cmp	r3, r10
+ 3096 0050 48D2     		bcs	.L561
+ 3097 0052 4FF0FF33 		mov	r3, #-1
+ 3098 0056 9946     		mov	r9, r3
+ 3099 0058 16E0     		b	.L545
+ 3100              	.L564:
+ 3101 005a EB68     		ldr	r3, [r5, #12]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 53
+
+
+ 3102 005c 33B1     		cbz	r3, .L557
+ 3103 005e 4FF0FF33 		mov	r3, #-1
+ 3104 0062 9846     		mov	r8, r3
+ 3105 0064 ECE7     		b	.L543
+ 3106              	.L555:
+ 3107 0066 0123     		movs	r3, #1
+ 3108 0068 9846     		mov	r8, r3
+ 3109 006a E9E7     		b	.L543
+ 3110              	.L557:
+ 3111 006c 9846     		mov	r8, r3
+ 3112 006e E7E7     		b	.L543
+ 3113              	.L565:
+ 3114 0070 6A69     		ldr	r2, [r5, #20]
+ 3115 0072 002A     		cmp	r2, #0
+ 3116 0074 E6D1     		bne	.L544
+ 3117 0076 9146     		mov	r9, r2
+ 3118 0078 06E0     		b	.L545
+ 3119              	.L559:
+ 3120 007a 4FF0FF33 		mov	r3, #-1
+ 3121 007e 9946     		mov	r9, r3
+ 3122 0080 02E0     		b	.L545
+ 3123              	.L560:
+ 3124 0082 4FF0FF33 		mov	r3, #-1
+ 3125 0086 9946     		mov	r9, r3
+ 3126              	.L545:
+ 3127 0088 4346     		mov	r3, r8
+ 3128 008a 1BB9     		cbnz	r3, .L546
+ 3129              	.L541:
+ 3130 008c 7420     		movs	r0, #116
+ 3131 008e FFF7FEFF 		bl	pvPortMalloc
+ 3132 0092 0446     		mov	r4, r0
+ 3133              	.L546:
+ 3134 0094 002C     		cmp	r4, #0
+ 3135 0096 31D0     		beq	.L547
+ 3136 0098 04F12402 		add	r2, r4, #36
+ 3137 009c 3146     		mov	r1, r6
+ 3138 009e 3046     		mov	r0, r6
+ 3139 00a0 FFF7FEFF 		bl	xQueueCreateCountingSemaphoreStatic
+ 3140 00a4 6060     		str	r0, [r4, #4]
+ 3141 00a6 18B1     		cbz	r0, .L548
+ 3142 00a8 4B46     		mov	r3, r9
+ 3143 00aa 13B3     		cbz	r3, .L566
+ 3144 00ac 2B69     		ldr	r3, [r5, #16]
+ 3145 00ae A360     		str	r3, [r4, #8]
+ 3146              	.L548:
+ 3147 00b0 A368     		ldr	r3, [r4, #8]
+ 3148 00b2 1BB3     		cbz	r3, .L547
+ 3149 00b4 0023     		movs	r3, #0
+ 3150 00b6 2360     		str	r3, [r4]
+ 3151 00b8 C4F80CA0 		str	r10, [r4, #12]
+ 3152 00bc C4F810B0 		str	fp, [r4, #16]
+ 3153 00c0 6761     		str	r7, [r4, #20]
+ 3154 00c2 A661     		str	r6, [r4, #24]
+ 3155 00c4 E361     		str	r3, [r4, #28]
+ 3156 00c6 164B     		ldr	r3, .L567
+ 3157 00c8 2362     		str	r3, [r4, #32]
+ 3158 00ca 4346     		mov	r3, r8
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 54
+
+
+ 3159 00cc 1BB9     		cbnz	r3, .L550
+ 3160 00ce 236A     		ldr	r3, [r4, #32]
+ 3161 00d0 43F00103 		orr	r3, r3, #1
+ 3162 00d4 2362     		str	r3, [r4, #32]
+ 3163              	.L550:
+ 3164 00d6 4B46     		mov	r3, r9
+ 3165 00d8 CBB9     		cbnz	r3, .L539
+ 3166 00da 236A     		ldr	r3, [r4, #32]
+ 3167 00dc 43F00203 		orr	r3, r3, #2
+ 3168 00e0 2362     		str	r3, [r4, #32]
+ 3169 00e2 14E0     		b	.L539
+ 3170              	.L561:
+ 3171 00e4 0123     		movs	r3, #1
+ 3172 00e6 9946     		mov	r9, r3
+ 3173 00e8 CEE7     		b	.L545
+ 3174              	.L554:
+ 3175 00ea 9346     		mov	fp, r2
+ 3176 00ec 9146     		mov	r9, r2
+ 3177 00ee 9046     		mov	r8, r2
+ 3178 00f0 CCE7     		b	.L541
+ 3179              	.L566:
+ 3180 00f2 5046     		mov	r0, r10
+ 3181 00f4 FFF7FEFF 		bl	pvPortMalloc
+ 3182 00f8 A060     		str	r0, [r4, #8]
+ 3183 00fa D9E7     		b	.L548
+ 3184              	.L547:
+ 3185 00fc 4346     		mov	r3, r8
+ 3186 00fe 6BB9     		cbnz	r3, .L562
+ 3187 0100 2CB1     		cbz	r4, .L539
+ 3188 0102 2046     		mov	r0, r4
+ 3189 0104 FFF7FEFF 		bl	vPortFree
+ 3190 0108 0024     		movs	r4, #0
+ 3191 010a 00E0     		b	.L539
+ 3192              	.L551:
+ 3193 010c 0024     		movs	r4, #0
+ 3194              	.L539:
+ 3195 010e 2046     		mov	r0, r4
+ 3196 0110 BDE8F88F 		pop	{r3, r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 3197              	.L552:
+ 3198 0114 0446     		mov	r4, r0
+ 3199 0116 FAE7     		b	.L539
+ 3200              	.L553:
+ 3201 0118 0C46     		mov	r4, r1
+ 3202 011a F8E7     		b	.L539
+ 3203              	.L562:
+ 3204 011c 0024     		movs	r4, #0
+ 3205 011e F6E7     		b	.L539
+ 3206              	.L568:
+ 3207              		.align	2
+ 3208              	.L567:
+ 3209 0120 0000ED5E 		.word	1592590336
+ 3211              		.section	.text.osMemoryPoolGetName,"ax",%progbits
+ 3212              		.align	1
+ 3213              		.global	osMemoryPoolGetName
+ 3214              		.syntax unified
+ 3215              		.thumb
+ 3216              		.thumb_func
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 55
+
+
+ 3218              	osMemoryPoolGetName:
+ 3219              		@ args = 0, pretend = 0, frame = 0
+ 3220              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3221              		@ link register save eliminated.
+ 3222              		.syntax unified
+ 3223              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 3224 0000 EFF30583 		MRS r3, ipsr
+ 3225              	@ 0 "" 2
+ 3226              		.thumb
+ 3227              		.syntax unified
+ 3228 0004 13B9     		cbnz	r3, .L571
+ 3229 0006 10B1     		cbz	r0, .L569
+ 3230 0008 0069     		ldr	r0, [r0, #16]
+ 3231 000a 7047     		bx	lr
+ 3232              	.L571:
+ 3233 000c 0020     		movs	r0, #0
+ 3234              	.L569:
+ 3235 000e 7047     		bx	lr
+ 3237              		.section	.text.osMemoryPoolAlloc,"ax",%progbits
+ 3238              		.align	1
+ 3239              		.global	osMemoryPoolAlloc
+ 3240              		.syntax unified
+ 3241              		.thumb
+ 3242              		.thumb_func
+ 3244              	osMemoryPoolAlloc:
+ 3245              		@ args = 0, pretend = 0, frame = 0
+ 3246              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3247 0000 70B5     		push	{r4, r5, r6, lr}
+ 3248 0002 0546     		mov	r5, r0
+ 3249 0004 0028     		cmp	r0, #0
+ 3250 0006 48D0     		beq	.L578
+ 3251 0008 026A     		ldr	r2, [r0, #32]
+ 3252 000a 2B4B     		ldr	r3, .L590
+ 3253 000c 9343     		bics	r3, r3, r2
+ 3254 000e 46D1     		bne	.L579
+ 3255              		.syntax unified
+ 3256              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 3257 0010 EFF30583 		MRS r3, ipsr
+ 3258              	@ 0 "" 2
+ 3259              		.thumb
+ 3260              		.syntax unified
+ 3261 0014 33B3     		cbz	r3, .L575
+ 3262 0016 0029     		cmp	r1, #0
+ 3263 0018 45D1     		bne	.L580
+ 3264 001a 0A46     		mov	r2, r1
+ 3265 001c 4068     		ldr	r0, [r0, #4]
+ 3266 001e FFF7FEFF 		bl	xQueueReceiveFromISR
+ 3267 0022 0128     		cmp	r0, #1
+ 3268 0024 42D1     		bne	.L581
+ 3269 0026 2A6A     		ldr	r2, [r5, #32]
+ 3270 0028 234B     		ldr	r3, .L590
+ 3271 002a 9343     		bics	r3, r3, r2
+ 3272 002c 02D0     		beq	.L586
+ 3273 002e 0023     		movs	r3, #0
+ 3274 0030 1C46     		mov	r4, r3
+ 3275 0032 36E0     		b	.L573
+ 3276              	.L586:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 56
+
+
+ 3277              		.syntax unified
+ 3278              	@ 211 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3279 0034 EFF31183 			mrs r3, basepri											
+ 3280 0038 4FF05002 		mov r2, #80												
+ 3281 003c 82F31188 		msr basepri, r2											
+ 3282 0040 BFF36F8F 		isb														
+ 3283 0044 BFF34F8F 		dsb														
+ 3284              	
+ 3285              	@ 0 "" 2
+ 3286              		.thumb
+ 3287              		.syntax unified
+ 3288 0048 1E46     		mov	r6, r3
+ 3289 004a 2846     		mov	r0, r5
+ 3290 004c FFF7FEFF 		bl	AllocBlock
+ 3291 0050 0446     		mov	r4, r0
+ 3292 0052 10B1     		cbz	r0, .L587
+ 3293              	.L576:
+ 3294              		.syntax unified
+ 3295              	@ 229 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3296 0054 86F31188 			msr basepri, r6	
+ 3297              	@ 0 "" 2
+ 3298              		.thumb
+ 3299              		.syntax unified
+ 3300 0058 23E0     		b	.L573
+ 3301              	.L587:
+ 3302 005a 2846     		mov	r0, r5
+ 3303 005c FFF7FEFF 		bl	CreateBlock
+ 3304 0060 0446     		mov	r4, r0
+ 3305 0062 F7E7     		b	.L576
+ 3306              	.L575:
+ 3307 0064 4068     		ldr	r0, [r0, #4]
+ 3308 0066 FFF7FEFF 		bl	xQueueSemaphoreTake
+ 3309 006a 0128     		cmp	r0, #1
+ 3310 006c 21D1     		bne	.L583
+ 3311 006e 2A6A     		ldr	r2, [r5, #32]
+ 3312 0070 114B     		ldr	r3, .L590
+ 3313 0072 9343     		bics	r3, r3, r2
+ 3314 0074 02D0     		beq	.L588
+ 3315 0076 0023     		movs	r3, #0
+ 3316 0078 1C46     		mov	r4, r3
+ 3317 007a 12E0     		b	.L573
+ 3318              	.L588:
+ 3319 007c FFF7FEFF 		bl	vPortEnterCritical
+ 3320 0080 2846     		mov	r0, r5
+ 3321 0082 FFF7FEFF 		bl	AllocBlock
+ 3322 0086 0446     		mov	r4, r0
+ 3323 0088 10B1     		cbz	r0, .L589
+ 3324              	.L577:
+ 3325 008a FFF7FEFF 		bl	vPortExitCritical
+ 3326 008e 08E0     		b	.L573
+ 3327              	.L589:
+ 3328 0090 2846     		mov	r0, r5
+ 3329 0092 FFF7FEFF 		bl	CreateBlock
+ 3330 0096 0446     		mov	r4, r0
+ 3331 0098 F7E7     		b	.L577
+ 3332              	.L578:
+ 3333 009a 0446     		mov	r4, r0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 57
+
+
+ 3334 009c 01E0     		b	.L573
+ 3335              	.L579:
+ 3336 009e 0023     		movs	r3, #0
+ 3337 00a0 1C46     		mov	r4, r3
+ 3338              	.L573:
+ 3339 00a2 2046     		mov	r0, r4
+ 3340 00a4 70BD     		pop	{r4, r5, r6, pc}
+ 3341              	.L580:
+ 3342 00a6 0023     		movs	r3, #0
+ 3343 00a8 1C46     		mov	r4, r3
+ 3344 00aa FAE7     		b	.L573
+ 3345              	.L581:
+ 3346 00ac 0023     		movs	r3, #0
+ 3347 00ae 1C46     		mov	r4, r3
+ 3348 00b0 F7E7     		b	.L573
+ 3349              	.L583:
+ 3350 00b2 0023     		movs	r3, #0
+ 3351 00b4 1C46     		mov	r4, r3
+ 3352 00b6 F4E7     		b	.L573
+ 3353              	.L591:
+ 3354              		.align	2
+ 3355              	.L590:
+ 3356 00b8 0000ED5E 		.word	1592590336
+ 3358              		.section	.text.osMemoryPoolFree,"ax",%progbits
+ 3359              		.align	1
+ 3360              		.global	osMemoryPoolFree
+ 3361              		.syntax unified
+ 3362              		.thumb
+ 3363              		.thumb_func
+ 3365              	osMemoryPoolFree:
+ 3366              		@ args = 0, pretend = 0, frame = 8
+ 3367              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3368 0000 0028     		cmp	r0, #0
+ 3369 0002 56D0     		beq	.L595
+ 3370 0004 70B5     		push	{r4, r5, r6, lr}
+ 3371 0006 82B0     		sub	sp, sp, #8
+ 3372 0008 0D46     		mov	r5, r1
+ 3373 000a 0446     		mov	r4, r0
+ 3374 000c 0029     		cmp	r1, #0
+ 3375 000e 53D0     		beq	.L596
+ 3376 0010 026A     		ldr	r2, [r0, #32]
+ 3377 0012 324B     		ldr	r3, .L606
+ 3378 0014 9343     		bics	r3, r3, r2
+ 3379 0016 52D1     		bne	.L597
+ 3380 0018 8368     		ldr	r3, [r0, #8]
+ 3381 001a 8B42     		cmp	r3, r1
+ 3382 001c 52D8     		bhi	.L598
+ 3383 001e C268     		ldr	r2, [r0, #12]
+ 3384 0020 013A     		subs	r2, r2, #1
+ 3385 0022 1344     		add	r3, r3, r2
+ 3386 0024 8B42     		cmp	r3, r1
+ 3387 0026 50D3     		bcc	.L599
+ 3388              		.syntax unified
+ 3389              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 3390 0028 EFF30583 		MRS r3, ipsr
+ 3391              	@ 0 "" 2
+ 3392              		.thumb
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 58
+
+
+ 3393              		.syntax unified
+ 3394 002c 53B3     		cbz	r3, .L594
+ 3395 002e 4068     		ldr	r0, [r0, #4]
+ 3396 0030 FFF7FEFF 		bl	uxQueueMessagesWaitingFromISR
+ 3397 0034 A369     		ldr	r3, [r4, #24]
+ 3398 0036 9842     		cmp	r0, r3
+ 3399 0038 4AD0     		beq	.L600
+ 3400              		.syntax unified
+ 3401              	@ 211 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3402 003a EFF31182 			mrs r2, basepri											
+ 3403 003e 4FF05003 		mov r3, #80												
+ 3404 0042 83F31188 		msr basepri, r3											
+ 3405 0046 BFF36F8F 		isb														
+ 3406 004a BFF34F8F 		dsb														
+ 3407              	
+ 3408              	@ 0 "" 2
+ 3409              		.thumb
+ 3410              		.syntax unified
+ 3411 004e 1646     		mov	r6, r2
+ 3412 0050 2946     		mov	r1, r5
+ 3413 0052 2046     		mov	r0, r4
+ 3414 0054 FFF7FEFF 		bl	FreeBlock
+ 3415              		.syntax unified
+ 3416              	@ 229 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3417 0058 86F31188 			msr basepri, r6	
+ 3418              	@ 0 "" 2
+ 3419              		.thumb
+ 3420              		.syntax unified
+ 3421 005c 0023     		movs	r3, #0
+ 3422 005e 0193     		str	r3, [sp, #4]
+ 3423 0060 01A9     		add	r1, sp, #4
+ 3424 0062 6068     		ldr	r0, [r4, #4]
+ 3425 0064 FFF7FEFF 		bl	xQueueGiveFromISR
+ 3426 0068 0198     		ldr	r0, [sp, #4]
+ 3427 006a 00B3     		cbz	r0, .L592
+ 3428 006c 4FF0E023 		mov	r3, #-536813568
+ 3429 0070 4FF08052 		mov	r2, #268435456
+ 3430 0074 C3F8042D 		str	r2, [r3, #3332]
+ 3431              		.syntax unified
+ 3432              	@ 2181 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c" 1
+ 3433 0078 BFF34F8F 		dsb
+ 3434              	@ 0 "" 2
+ 3435              	@ 2181 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c" 1
+ 3436 007c BFF36F8F 		isb
+ 3437              	@ 0 "" 2
+ 3438              		.thumb
+ 3439              		.syntax unified
+ 3440 0080 0020     		movs	r0, #0
+ 3441 0082 14E0     		b	.L592
+ 3442              	.L594:
+ 3443 0084 4068     		ldr	r0, [r0, #4]
+ 3444 0086 FFF7FEFF 		bl	uxQueueMessagesWaiting
+ 3445 008a A369     		ldr	r3, [r4, #24]
+ 3446 008c 9842     		cmp	r0, r3
+ 3447 008e 22D0     		beq	.L601
+ 3448 0090 FFF7FEFF 		bl	vPortEnterCritical
+ 3449 0094 2946     		mov	r1, r5
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 59
+
+
+ 3450 0096 2046     		mov	r0, r4
+ 3451 0098 FFF7FEFF 		bl	FreeBlock
+ 3452 009c FFF7FEFF 		bl	vPortExitCritical
+ 3453 00a0 0023     		movs	r3, #0
+ 3454 00a2 1A46     		mov	r2, r3
+ 3455 00a4 1946     		mov	r1, r3
+ 3456 00a6 6068     		ldr	r0, [r4, #4]
+ 3457 00a8 FFF7FEFF 		bl	xQueueGenericSend
+ 3458 00ac 0020     		movs	r0, #0
+ 3459              	.L592:
+ 3460 00ae 02B0     		add	sp, sp, #8
+ 3461              		@ sp needed
+ 3462 00b0 70BD     		pop	{r4, r5, r6, pc}
+ 3463              	.L595:
+ 3464 00b2 6FF00300 		mvn	r0, #3
+ 3465 00b6 7047     		bx	lr
+ 3466              	.L596:
+ 3467 00b8 6FF00300 		mvn	r0, #3
+ 3468 00bc F7E7     		b	.L592
+ 3469              	.L597:
+ 3470 00be 6FF00200 		mvn	r0, #2
+ 3471 00c2 F4E7     		b	.L592
+ 3472              	.L598:
+ 3473 00c4 6FF00300 		mvn	r0, #3
+ 3474 00c8 F1E7     		b	.L592
+ 3475              	.L599:
+ 3476 00ca 6FF00300 		mvn	r0, #3
+ 3477 00ce EEE7     		b	.L592
+ 3478              	.L600:
+ 3479 00d0 6FF00200 		mvn	r0, #2
+ 3480 00d4 EBE7     		b	.L592
+ 3481              	.L601:
+ 3482 00d6 6FF00200 		mvn	r0, #2
+ 3483 00da E8E7     		b	.L592
+ 3484              	.L607:
+ 3485              		.align	2
+ 3486              	.L606:
+ 3487 00dc 0000ED5E 		.word	1592590336
+ 3489              		.section	.text.osMemoryPoolGetCapacity,"ax",%progbits
+ 3490              		.align	1
+ 3491              		.global	osMemoryPoolGetCapacity
+ 3492              		.syntax unified
+ 3493              		.thumb
+ 3494              		.thumb_func
+ 3496              	osMemoryPoolGetCapacity:
+ 3497              		@ args = 0, pretend = 0, frame = 0
+ 3498              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3499              		@ link register save eliminated.
+ 3500 0000 20B1     		cbz	r0, .L608
+ 3501 0002 016A     		ldr	r1, [r0, #32]
+ 3502 0004 034B     		ldr	r3, .L613
+ 3503 0006 8B43     		bics	r3, r3, r1
+ 3504 0008 01D0     		beq	.L612
+ 3505 000a 0020     		movs	r0, #0
+ 3506              	.L608:
+ 3507 000c 7047     		bx	lr
+ 3508              	.L612:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 60
+
+
+ 3509 000e 8069     		ldr	r0, [r0, #24]
+ 3510 0010 7047     		bx	lr
+ 3511              	.L614:
+ 3512 0012 00BF     		.align	2
+ 3513              	.L613:
+ 3514 0014 0000ED5E 		.word	1592590336
+ 3516              		.section	.text.osMemoryPoolGetBlockSize,"ax",%progbits
+ 3517              		.align	1
+ 3518              		.global	osMemoryPoolGetBlockSize
+ 3519              		.syntax unified
+ 3520              		.thumb
+ 3521              		.thumb_func
+ 3523              	osMemoryPoolGetBlockSize:
+ 3524              		@ args = 0, pretend = 0, frame = 0
+ 3525              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3526              		@ link register save eliminated.
+ 3527 0000 20B1     		cbz	r0, .L615
+ 3528 0002 016A     		ldr	r1, [r0, #32]
+ 3529 0004 034B     		ldr	r3, .L620
+ 3530 0006 8B43     		bics	r3, r3, r1
+ 3531 0008 01D0     		beq	.L619
+ 3532 000a 0020     		movs	r0, #0
+ 3533              	.L615:
+ 3534 000c 7047     		bx	lr
+ 3535              	.L619:
+ 3536 000e 4069     		ldr	r0, [r0, #20]
+ 3537 0010 7047     		bx	lr
+ 3538              	.L621:
+ 3539 0012 00BF     		.align	2
+ 3540              	.L620:
+ 3541 0014 0000ED5E 		.word	1592590336
+ 3543              		.section	.text.osMemoryPoolGetCount,"ax",%progbits
+ 3544              		.align	1
+ 3545              		.global	osMemoryPoolGetCount
+ 3546              		.syntax unified
+ 3547              		.thumb
+ 3548              		.thumb_func
+ 3550              	osMemoryPoolGetCount:
+ 3551              		@ args = 0, pretend = 0, frame = 0
+ 3552              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3553 0000 A0B1     		cbz	r0, .L629
+ 3554 0002 10B5     		push	{r4, lr}
+ 3555 0004 0446     		mov	r4, r0
+ 3556 0006 026A     		ldr	r2, [r0, #32]
+ 3557 0008 094B     		ldr	r3, .L633
+ 3558 000a 9343     		bics	r3, r3, r2
+ 3559 000c 01D0     		beq	.L632
+ 3560 000e 0020     		movs	r0, #0
+ 3561              	.L622:
+ 3562 0010 10BD     		pop	{r4, pc}
+ 3563              	.L632:
+ 3564              		.syntax unified
+ 3565              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 3566 0012 EFF30583 		MRS r3, ipsr
+ 3567              	@ 0 "" 2
+ 3568              		.thumb
+ 3569              		.syntax unified
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 61
+
+
+ 3570 0016 2BB1     		cbz	r3, .L624
+ 3571 0018 4068     		ldr	r0, [r0, #4]
+ 3572 001a FFF7FEFF 		bl	uxQueueMessagesWaitingFromISR
+ 3573              	.L625:
+ 3574 001e A369     		ldr	r3, [r4, #24]
+ 3575 0020 181A     		subs	r0, r3, r0
+ 3576 0022 F5E7     		b	.L622
+ 3577              	.L624:
+ 3578 0024 4068     		ldr	r0, [r0, #4]
+ 3579 0026 FFF7FEFF 		bl	uxQueueMessagesWaiting
+ 3580 002a F8E7     		b	.L625
+ 3581              	.L629:
+ 3582 002c 7047     		bx	lr
+ 3583              	.L634:
+ 3584 002e 00BF     		.align	2
+ 3585              	.L633:
+ 3586 0030 0000ED5E 		.word	1592590336
+ 3588              		.section	.text.osMemoryPoolGetSpace,"ax",%progbits
+ 3589              		.align	1
+ 3590              		.global	osMemoryPoolGetSpace
+ 3591              		.syntax unified
+ 3592              		.thumb
+ 3593              		.thumb_func
+ 3595              	osMemoryPoolGetSpace:
+ 3596              		@ args = 0, pretend = 0, frame = 0
+ 3597              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3598 0000 88B1     		cbz	r0, .L641
+ 3599 0002 08B5     		push	{r3, lr}
+ 3600 0004 016A     		ldr	r1, [r0, #32]
+ 3601 0006 084B     		ldr	r3, .L645
+ 3602 0008 8B43     		bics	r3, r3, r1
+ 3603 000a 01D0     		beq	.L644
+ 3604 000c 0020     		movs	r0, #0
+ 3605              	.L635:
+ 3606 000e 08BD     		pop	{r3, pc}
+ 3607              	.L644:
+ 3608              		.syntax unified
+ 3609              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 3610 0010 EFF30583 		MRS r3, ipsr
+ 3611              	@ 0 "" 2
+ 3612              		.thumb
+ 3613              		.syntax unified
+ 3614 0014 1BB1     		cbz	r3, .L637
+ 3615 0016 4068     		ldr	r0, [r0, #4]
+ 3616 0018 FFF7FEFF 		bl	uxQueueMessagesWaitingFromISR
+ 3617 001c F7E7     		b	.L635
+ 3618              	.L637:
+ 3619 001e 4068     		ldr	r0, [r0, #4]
+ 3620 0020 FFF7FEFF 		bl	uxQueueMessagesWaiting
+ 3621 0024 F3E7     		b	.L635
+ 3622              	.L641:
+ 3623 0026 7047     		bx	lr
+ 3624              	.L646:
+ 3625              		.align	2
+ 3626              	.L645:
+ 3627 0028 0000ED5E 		.word	1592590336
+ 3629              		.section	.text.osMemoryPoolDelete,"ax",%progbits
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 62
+
+
+ 3630              		.align	1
+ 3631              		.global	osMemoryPoolDelete
+ 3632              		.syntax unified
+ 3633              		.thumb
+ 3634              		.thumb_func
+ 3636              	osMemoryPoolDelete:
+ 3637              		@ args = 0, pretend = 0, frame = 0
+ 3638              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3639 0000 50B3     		cbz	r0, .L652
+ 3640 0002 10B5     		push	{r4, lr}
+ 3641 0004 0446     		mov	r4, r0
+ 3642              		.syntax unified
+ 3643              	@ 1031 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 3644 0006 EFF30583 		MRS r3, ipsr
+ 3645              	@ 0 "" 2
+ 3646              		.thumb
+ 3647              		.syntax unified
+ 3648 000a 43BB     		cbnz	r3, .L653
+ 3649 000c FFF7FEFF 		bl	vPortEnterCritical
+ 3650 0010 236A     		ldr	r3, [r4, #32]
+ 3651 0012 03F00303 		and	r3, r3, #3
+ 3652 0016 2362     		str	r3, [r4, #32]
+ 3653              	.L649:
+ 3654 0018 0023     		movs	r3, #0
+ 3655 001a 1A46     		mov	r2, r3
+ 3656 001c 1946     		mov	r1, r3
+ 3657 001e 6068     		ldr	r0, [r4, #4]
+ 3658 0020 FFF7FEFF 		bl	xQueueGenericSend
+ 3659 0024 0128     		cmp	r0, #1
+ 3660 0026 F7D0     		beq	.L649
+ 3661 0028 0023     		movs	r3, #0
+ 3662 002a 2360     		str	r3, [r4]
+ 3663 002c 6361     		str	r3, [r4, #20]
+ 3664 002e A361     		str	r3, [r4, #24]
+ 3665 0030 236A     		ldr	r3, [r4, #32]
+ 3666 0032 13F0020F 		tst	r3, #2
+ 3667 0036 07D1     		bne	.L658
+ 3668              	.L650:
+ 3669 0038 236A     		ldr	r3, [r4, #32]
+ 3670 003a 13F0010F 		tst	r3, #1
+ 3671 003e 07D1     		bne	.L659
+ 3672              	.L651:
+ 3673 0040 FFF7FEFF 		bl	vPortExitCritical
+ 3674 0044 0020     		movs	r0, #0
+ 3675              	.L647:
+ 3676 0046 10BD     		pop	{r4, pc}
+ 3677              	.L658:
+ 3678 0048 A068     		ldr	r0, [r4, #8]
+ 3679 004a FFF7FEFF 		bl	vPortFree
+ 3680 004e F3E7     		b	.L650
+ 3681              	.L659:
+ 3682 0050 2046     		mov	r0, r4
+ 3683 0052 FFF7FEFF 		bl	vPortFree
+ 3684 0056 F3E7     		b	.L651
+ 3685              	.L652:
+ 3686 0058 6FF00300 		mvn	r0, #3
+ 3687 005c 7047     		bx	lr
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 63
+
+
+ 3688              	.L653:
+ 3689 005e 6FF00500 		mvn	r0, #5
+ 3690 0062 F0E7     		b	.L647
+ 3692              		.section	.text.vApplicationGetIdleTaskMemory,"ax",%progbits
+ 3693              		.align	1
+ 3694              		.weak	vApplicationGetIdleTaskMemory
+ 3695              		.syntax unified
+ 3696              		.thumb
+ 3697              		.thumb_func
+ 3699              	vApplicationGetIdleTaskMemory:
+ 3700              		@ args = 0, pretend = 0, frame = 0
+ 3701              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3702              		@ link register save eliminated.
+ 3703 0000 034B     		ldr	r3, .L661
+ 3704 0002 0360     		str	r3, [r0]
+ 3705 0004 034B     		ldr	r3, .L661+4
+ 3706 0006 0B60     		str	r3, [r1]
+ 3707 0008 8023     		movs	r3, #128
+ 3708 000a 1360     		str	r3, [r2]
+ 3709 000c 7047     		bx	lr
+ 3710              	.L662:
+ 3711 000e 00BF     		.align	2
+ 3712              	.L661:
+ 3713 0010 00000000 		.word	Idle_TCB.3
+ 3714 0014 00000000 		.word	Idle_Stack.2
+ 3716              		.section	.text.vApplicationGetTimerTaskMemory,"ax",%progbits
+ 3717              		.align	1
+ 3718              		.weak	vApplicationGetTimerTaskMemory
+ 3719              		.syntax unified
+ 3720              		.thumb
+ 3721              		.thumb_func
+ 3723              	vApplicationGetTimerTaskMemory:
+ 3724              		@ args = 0, pretend = 0, frame = 0
+ 3725              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3726              		@ link register save eliminated.
+ 3727 0000 034B     		ldr	r3, .L664
+ 3728 0002 0360     		str	r3, [r0]
+ 3729 0004 034B     		ldr	r3, .L664+4
+ 3730 0006 0B60     		str	r3, [r1]
+ 3731 0008 4FF48073 		mov	r3, #256
+ 3732 000c 1360     		str	r3, [r2]
+ 3733 000e 7047     		bx	lr
+ 3734              	.L665:
+ 3735              		.align	2
+ 3736              	.L664:
+ 3737 0010 00000000 		.word	Timer_TCB.1
+ 3738 0014 00000000 		.word	Timer_Stack.0
+ 3740              		.section	.bss.Timer_Stack.0,"aw",%nobits
+ 3741              		.align	2
+ 3744              	Timer_Stack.0:
+ 3745 0000 00000000 		.space	1024
+ 3745      00000000 
+ 3745      00000000 
+ 3745      00000000 
+ 3745      00000000 
+ 3746              		.section	.bss.Timer_TCB.1,"aw",%nobits
+ 3747              		.align	2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 64
+
+
+ 3750              	Timer_TCB.1:
+ 3751 0000 00000000 		.space	92
+ 3751      00000000 
+ 3751      00000000 
+ 3751      00000000 
+ 3751      00000000 
+ 3752              		.section	.bss.Idle_Stack.2,"aw",%nobits
+ 3753              		.align	2
+ 3756              	Idle_Stack.2:
+ 3757 0000 00000000 		.space	512
+ 3757      00000000 
+ 3757      00000000 
+ 3757      00000000 
+ 3757      00000000 
+ 3758              		.section	.bss.Idle_TCB.3,"aw",%nobits
+ 3759              		.align	2
+ 3762              	Idle_TCB.3:
+ 3763 0000 00000000 		.space	92
+ 3763      00000000 
+ 3763      00000000 
+ 3763      00000000 
+ 3763      00000000 
+ 3764              		.section	.bss.KernelState,"aw",%nobits
+ 3765              		.align	2
+ 3768              	KernelState:
+ 3769 0000 00000000 		.space	4
+ 3770              		.ident	"GCC: (xPack GNU Arm Embedded GCC x86_64) 15.2.1 20251203"
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 65
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 cmsis_os2.c
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:18     .text.OS_Tick_GetCount:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:23     .text.OS_Tick_GetCount:00000000 OS_Tick_GetCount
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:34     .text.OS_Tick_GetOverflow:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:39     .text.OS_Tick_GetOverflow:00000000 OS_Tick_GetOverflow
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:49     .text.OS_Tick_GetInterval:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:54     .text.OS_Tick_GetInterval:00000000 OS_Tick_GetInterval
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:64     .text.CreateBlock:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:69     .text.CreateBlock:00000000 CreateBlock
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:89     .text.AllocBlock:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:94     .text.AllocBlock:00000000 AllocBlock
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:107    .text.FreeBlock:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:112    .text.FreeBlock:00000000 FreeBlock
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:122    .text.TimerCallback:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:127    .text.TimerCallback:00000000 TimerCallback
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:140    .text.SysTick_Handler:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:146    .text.SysTick_Handler:00000000 SysTick_Handler
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:162    .text.osKernelInitialize:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:168    .text.osKernelInitialize:00000000 osKernelInitialize
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:194    .text.osKernelInitialize:00000020 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3768   .bss.KernelState:00000000 KernelState
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:197    .rodata.osKernelGetInfo.str1.4:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:201    .text.osKernelGetInfo:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:207    .text.osKernelGetInfo:00000000 osKernelGetInfo
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:233    .text.osKernelGetInfo:00000024 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:237    .text.osKernelGetState:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:243    .text.osKernelGetState:00000000 osKernelGetState
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:266    .text.osKernelGetState:00000020 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:269    .text.osKernelStart:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:275    .text.osKernelStart:00000000 osKernelStart
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:309    .text.osKernelStart:00000034 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:313    .text.osKernelLock:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:319    .text.osKernelLock:00000000 osKernelLock
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:349    .text.osKernelUnlock:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:355    .text.osKernelUnlock:00000000 osKernelUnlock
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:392    .text.osKernelRestoreLock:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:398    .text.osKernelRestoreLock:00000000 osKernelRestoreLock
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:444    .text.osKernelGetTickCount:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:450    .text.osKernelGetTickCount:00000000 osKernelGetTickCount
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:469    .text.osKernelGetTickFreq:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:475    .text.osKernelGetTickFreq:00000000 osKernelGetTickFreq
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:483    .text.osKernelGetSysTimerCount:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:489    .text.osKernelGetSysTimerCount:00000000 osKernelGetSysTimerCount
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:550    .text.osKernelGetSysTimerFreq:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:556    .text.osKernelGetSysTimerFreq:00000000 osKernelGetSysTimerFreq
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:566    .text.osKernelGetSysTimerFreq:00000008 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:569    .text.osThreadNew:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:575    .text.osThreadNew:00000000 osThreadNew
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:685    .text.osThreadGetName:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:691    .text.osThreadGetName:00000000 osThreadGetName
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:711    .text.osThreadGetId:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:717    .text.osThreadGetId:00000000 osThreadGetId
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:725    .text.osThreadGetState:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:731    .text.osThreadGetState:00000000 osThreadGetState
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:775    .text.osThreadGetStackSpace:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:781    .text.osThreadGetStackSpace:00000000 osThreadGetStackSpace
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 66
+
+
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:804    .text.osThreadSetPriority:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:810    .text.osThreadSetPriority:00000000 osThreadSetPriority
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:844    .text.osThreadGetPriority:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:850    .text.osThreadGetPriority:00000000 osThreadGetPriority
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:873    .text.osThreadYield:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:879    .text.osThreadYield:00000000 osThreadYield
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:909    .text.osThreadSuspend:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:915    .text.osThreadSuspend:00000000 osThreadSuspend
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:939    .text.osThreadResume:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:945    .text.osThreadResume:00000000 osThreadResume
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:969    .text.osThreadExit:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:975    .text.osThreadExit:00000000 osThreadExit
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:986    .text.osThreadTerminate:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:992    .text.osThreadTerminate:00000000 osThreadTerminate
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1024   .text.osThreadGetCount:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1030   .text.osThreadGetCount:00000000 osThreadGetCount
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1049   .text.osThreadEnumerate:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1055   .text.osThreadEnumerate:00000000 osThreadEnumerate
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1110   .text.osThreadFlagsSet:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1116   .text.osThreadFlagsSet:00000000 osThreadFlagsSet
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1181   .text.osThreadFlagsClear:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1187   .text.osThreadFlagsClear:00000000 osThreadFlagsClear
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1241   .text.osThreadFlagsGet:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1247   .text.osThreadFlagsGet:00000000 osThreadFlagsGet
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1279   .text.osThreadFlagsWait:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1285   .text.osThreadFlagsWait:00000000 osThreadFlagsWait
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1375   .text.osDelay:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1381   .text.osDelay:00000000 osDelay
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1404   .text.osDelayUntil:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1410   .text.osDelayUntil:00000000 osDelayUntil
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1443   .text.osTimerNew:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1449   .text.osTimerNew:00000000 osTimerNew
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1544   .text.osTimerNew:000000a8 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1547   .text.osTimerGetName:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1553   .text.osTimerGetName:00000000 osTimerGetName
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1573   .text.osTimerStart:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1579   .text.osTimerStart:00000000 osTimerStart
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1614   .text.osTimerStop:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1620   .text.osTimerStop:00000000 osTimerStop
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1663   .text.osTimerIsRunning:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1669   .text.osTimerIsRunning:00000000 osTimerIsRunning
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1691   .text.osTimerDelete:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1697   .text.osTimerDelete:00000000 osTimerDelete
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1739   .text.osEventFlagsNew:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1745   .text.osEventFlagsNew:00000000 osEventFlagsNew
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1791   .text.osEventFlagsSet:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1797   .text.osEventFlagsSet:00000000 osEventFlagsSet
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1854   .text.osEventFlagsClear:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1860   .text.osEventFlagsClear:00000000 osEventFlagsClear
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1901   .text.osEventFlagsGet:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1907   .text.osEventFlagsGet:00000000 osEventFlagsGet
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1930   .text.osEventFlagsWait:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:1936   .text.osEventFlagsWait:00000000 osEventFlagsWait
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2006   .text.osEventFlagsDelete:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2012   .text.osEventFlagsDelete:00000000 osEventFlagsDelete
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2036   .text.osMutexNew:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2042   .text.osMutexNew:00000000 osMutexNew
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 67
+
+
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2128   .text.osMutexAcquire:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2134   .text.osMutexAcquire:00000000 osMutexAcquire
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2188   .text.osMutexRelease:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2194   .text.osMutexRelease:00000000 osMutexRelease
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2239   .text.osMutexGetOwner:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2245   .text.osMutexGetOwner:00000000 osMutexGetOwner
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2271   .text.osMutexDelete:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2277   .text.osMutexDelete:00000000 osMutexDelete
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2306   .text.osSemaphoreNew:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2312   .text.osSemaphoreNew:00000000 osSemaphoreNew
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2418   .text.osSemaphoreAcquire:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2424   .text.osSemaphoreAcquire:00000000 osSemaphoreAcquire
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2487   .text.osSemaphoreRelease:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2493   .text.osSemaphoreRelease:00000000 osSemaphoreRelease
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2550   .text.osSemaphoreGetCount:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2556   .text.osSemaphoreGetCount:00000000 osSemaphoreGetCount
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2578   .text.osSemaphoreDelete:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2584   .text.osSemaphoreDelete:00000000 osSemaphoreDelete
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2611   .text.osMessageQueueNew:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2617   .text.osMessageQueueNew:00000000 osMessageQueueNew
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2709   .text.osMessageQueuePut:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2715   .text.osMessageQueuePut:00000000 osMessageQueuePut
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2792   .text.osMessageQueueGet:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2798   .text.osMessageQueueGet:00000000 osMessageQueueGet
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2874   .text.osMessageQueueGetCapacity:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2880   .text.osMessageQueueGetCapacity:00000000 osMessageQueueGetCapacity
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2890   .text.osMessageQueueGetMsgSize:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2896   .text.osMessageQueueGetMsgSize:00000000 osMessageQueueGetMsgSize
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2906   .text.osMessageQueueGetCount:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2912   .text.osMessageQueueGetCount:00000000 osMessageQueueGetCount
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2934   .text.osMessageQueueGetSpace:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2940   .text.osMessageQueueGetSpace:00000000 osMessageQueueGetSpace
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2981   .text.osMessageQueueReset:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:2987   .text.osMessageQueueReset:00000000 osMessageQueueReset
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3012   .text.osMessageQueueDelete:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3018   .text.osMessageQueueDelete:00000000 osMessageQueueDelete
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3045   .text.osMemoryPoolNew:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3051   .text.osMemoryPoolNew:00000000 osMemoryPoolNew
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3209   .text.osMemoryPoolNew:00000120 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3212   .text.osMemoryPoolGetName:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3218   .text.osMemoryPoolGetName:00000000 osMemoryPoolGetName
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3238   .text.osMemoryPoolAlloc:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3244   .text.osMemoryPoolAlloc:00000000 osMemoryPoolAlloc
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3356   .text.osMemoryPoolAlloc:000000b8 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3359   .text.osMemoryPoolFree:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3365   .text.osMemoryPoolFree:00000000 osMemoryPoolFree
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3487   .text.osMemoryPoolFree:000000dc $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3490   .text.osMemoryPoolGetCapacity:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3496   .text.osMemoryPoolGetCapacity:00000000 osMemoryPoolGetCapacity
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3514   .text.osMemoryPoolGetCapacity:00000014 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3517   .text.osMemoryPoolGetBlockSize:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3523   .text.osMemoryPoolGetBlockSize:00000000 osMemoryPoolGetBlockSize
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3541   .text.osMemoryPoolGetBlockSize:00000014 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3544   .text.osMemoryPoolGetCount:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3550   .text.osMemoryPoolGetCount:00000000 osMemoryPoolGetCount
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3586   .text.osMemoryPoolGetCount:00000030 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3589   .text.osMemoryPoolGetSpace:00000000 $t
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 68
+
+
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3595   .text.osMemoryPoolGetSpace:00000000 osMemoryPoolGetSpace
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3627   .text.osMemoryPoolGetSpace:00000028 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3630   .text.osMemoryPoolDelete:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3636   .text.osMemoryPoolDelete:00000000 osMemoryPoolDelete
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3693   .text.vApplicationGetIdleTaskMemory:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3699   .text.vApplicationGetIdleTaskMemory:00000000 vApplicationGetIdleTaskMemory
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3713   .text.vApplicationGetIdleTaskMemory:00000010 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3762   .bss.Idle_TCB.3:00000000 Idle_TCB.3
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3756   .bss.Idle_Stack.2:00000000 Idle_Stack.2
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3717   .text.vApplicationGetTimerTaskMemory:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3723   .text.vApplicationGetTimerTaskMemory:00000000 vApplicationGetTimerTaskMemory
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3737   .text.vApplicationGetTimerTaskMemory:00000010 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3750   .bss.Timer_TCB.1:00000000 Timer_TCB.1
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3744   .bss.Timer_Stack.0:00000000 Timer_Stack.0
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3741   .bss.Timer_Stack.0:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3747   .bss.Timer_TCB.1:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3753   .bss.Idle_Stack.2:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3759   .bss.Idle_TCB.3:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s:3765   .bss.KernelState:00000000 $d
+
+UNDEFINED SYMBOLS
+pvTimerGetTimerID
+xTaskGetSchedulerState
+xPortSysTickHandler
+memcpy
+vTaskStartScheduler
+vTaskSuspendAll
+xTaskResumeAll
+xTaskGetTickCountFromISR
+xTaskGetTickCount
+SystemCoreClock
+xTaskCreateStatic
+xTaskCreate
+pcTaskGetName
+xTaskGetCurrentTaskHandle
+eTaskGetState
+uxTaskGetStackHighWaterMark
+vTaskPrioritySet
+uxTaskPriorityGet
+vTaskSuspend
+vTaskResume
+vTaskDelete
+uxTaskGetNumberOfTasks
+pvPortMalloc
+uxTaskGetSystemState
+vPortFree
+xTaskGenericNotifyFromISR
+xTaskGenericNotify
+xTaskNotifyWait
+vTaskDelay
+vTaskDelayUntil
+xTimerCreateStatic
+xTimerCreate
+pcTimerGetName
+xTimerGenericCommand
+xTimerIsTimerActive
+xEventGroupCreate
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccVE6pzg.s 			page 69
+
+
+xEventGroupCreateStatic
+xEventGroupSetBitsFromISR
+xEventGroupSetBits
+xEventGroupGetBitsFromISR
+xEventGroupClearBitsFromISR
+xEventGroupClearBits
+xEventGroupWaitBits
+vEventGroupDelete
+xQueueCreateMutex
+vQueueAddToRegistry
+xQueueCreateMutexStatic
+xQueueTakeMutexRecursive
+xQueueSemaphoreTake
+xQueueGiveMutexRecursive
+xQueueGenericSend
+xQueueGetMutexHolder
+vQueueUnregisterQueue
+vQueueDelete
+xQueueCreateCountingSemaphore
+xQueueGenericCreate
+xQueueGenericCreateStatic
+xQueueCreateCountingSemaphoreStatic
+xQueueReceiveFromISR
+xQueueGiveFromISR
+uxQueueMessagesWaitingFromISR
+uxQueueMessagesWaiting
+xQueueGenericSendFromISR
+xQueueReceive
+uxQueueSpacesAvailable
+xQueueGenericReset
+vPortEnterCritical
+vPortExitCritical

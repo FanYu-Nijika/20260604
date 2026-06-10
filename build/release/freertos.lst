@@ -1,0 +1,422 @@
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cc6J62cd.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"freertos.c"
+  16              		.text
+  17              		.section	.text.StartKeyTask,"ax",%progbits
+  18              		.align	1
+  19              		.global	StartKeyTask
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  24              	StartKeyTask:
+  25              		@ args = 0, pretend = 0, frame = 0
+  26              		@ frame_needed = 0, uses_anonymous_args = 0
+  27 0000 10B5     		push	{r4, lr}
+  28 0002 0024     		movs	r4, #0
+  29 0004 16E0     		b	.L6
+  30              	.L3:
+  31 0006 12F0020F 		tst	r2, #2
+  32 000a 0BD1     		bne	.L8
+  33 000c 12F0040F 		tst	r2, #4
+  34 0010 28D1     		bne	.L9
+  35 0012 12F0080F 		tst	r2, #8
+  36 0016 0AD0     		beq	.L2
+  37 0018 0821     		movs	r1, #8
+  38 001a 154B     		ldr	r3, .L10
+  39 001c 1868     		ldr	r0, [r3]
+  40 001e FFF7FEFF 		bl	osThreadFlagsSet
+  41 0022 04E0     		b	.L2
+  42              	.L8:
+  43 0024 0221     		movs	r1, #2
+  44 0026 124B     		ldr	r3, .L10
+  45 0028 1868     		ldr	r0, [r3]
+  46 002a FFF7FEFF 		bl	osThreadFlagsSet
+  47              	.L2:
+  48 002e 0120     		movs	r0, #1
+  49 0030 FFF7FEFF 		bl	osDelay
+  50              	.L6:
+  51 0034 0221     		movs	r1, #2
+  52 0036 0F48     		ldr	r0, .L10+4
+  53 0038 FFF7FEFF 		bl	HAL_GPIO_ReadPin
+  54 003c 6300     		lsls	r3, r4, #1
+  55 003e 0028     		cmp	r0, #0
+  56 0040 08BF     		it	eq
+  57 0042 43F00103 		orreq	r3, r3, #1
+  58 0046 1AB2     		sxth	r2, r3
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cc6J62cd.s 			page 2
+
+
+  59 0048 9CB2     		uxth	r4, r3
+  60 004a 03F00303 		and	r3, r3, #3
+  61 004e 012B     		cmp	r3, #1
+  62 0050 EDD1     		bne	.L2
+  63 0052 12F0010F 		tst	r2, #1
+  64 0056 D6D0     		beq	.L3
+  65 0058 0121     		movs	r1, #1
+  66 005a 054B     		ldr	r3, .L10
+  67 005c 1868     		ldr	r0, [r3]
+  68 005e FFF7FEFF 		bl	osThreadFlagsSet
+  69 0062 E4E7     		b	.L2
+  70              	.L9:
+  71 0064 0421     		movs	r1, #4
+  72 0066 024B     		ldr	r3, .L10
+  73 0068 1868     		ldr	r0, [r3]
+  74 006a FFF7FEFF 		bl	osThreadFlagsSet
+  75 006e DEE7     		b	.L2
+  76              	.L11:
+  77              		.align	2
+  78              	.L10:
+  79 0070 00000000 		.word	defaultTaskHandle
+  80 0074 00100240 		.word	1073876992
+  82              		.section	.text.StartGUITask,"ax",%progbits
+  83              		.align	1
+  84              		.global	StartGUITask
+  85              		.syntax unified
+  86              		.thumb
+  87              		.thumb_func
+  89              	StartGUITask:
+  90              		@ Volatile: function does not return.
+  91              		@ args = 0, pretend = 0, frame = 0
+  92              		@ frame_needed = 0, uses_anonymous_args = 0
+  93 0000 08B5     		push	{r3, lr}
+  94              	.L13:
+  95 0002 0120     		movs	r0, #1
+  96 0004 FFF7FEFF 		bl	osDelay
+  97 0008 FBE7     		b	.L13
+  99              		.section	.rodata.Servo_SetSpeed.str1.4,"aMS",%progbits,1
+ 100              		.align	2
+ 101              	.LC0:
+ 102 0000 6469723A 		.ascii	"dir:%d, speed:%.1f, pw:%.1f\012\000"
+ 102      25642C20 
+ 102      73706565 
+ 102      643A252E 
+ 102      31662C20 
+ 103              		.section	.text.Servo_SetSpeed,"ax",%progbits
+ 104              		.align	1
+ 105              		.global	Servo_SetSpeed
+ 106              		.syntax unified
+ 107              		.thumb
+ 108              		.thumb_func
+ 110              	Servo_SetSpeed:
+ 111              		@ args = 0, pretend = 0, frame = 0
+ 112              		@ frame_needed = 0, uses_anonymous_args = 0
+ 113 0000 70B5     		push	{r4, r5, r6, lr}
+ 114 0002 2DED028B 		vpush.64	{d8}
+ 115 0006 82B0     		sub	sp, sp, #8
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cc6J62cd.s 			page 3
+
+
+ 116 0008 0646     		mov	r6, r0
+ 117 000a 07EE900A 		vmov	s15, r0	@ int
+ 118 000e B8EEE78A 		vcvt.f32.s32	s16, s15
+ 119 0012 28EE008A 		vmul.f32	s16, s16, s0
+ 120 0016 DFED1C7A 		vldr.32	s15, .L20
+ 121 001a 28EE278A 		vmul.f32	s16, s16, s15
+ 122 001e DFED1B7A 		vldr.32	s15, .L20+4
+ 123 0022 38EE278A 		vadd.f32	s16, s16, s15
+ 124 0026 DFED1A7A 		vldr.32	s15, .L20+8
+ 125 002a B4EEE78A 		vcmpe.f32	s16, s15
+ 126 002e F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 127 0032 09DC     		bgt	.L17
+ 128 0034 DFED177A 		vldr.32	s15, .L20+12
+ 129 0038 B4EEE78A 		vcmpe.f32	s16, s15
+ 130 003c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 131 0040 04D5     		bpl	.L16
+ 132 0042 9FED148A 		vldr.32	s16, .L20+12
+ 133 0046 01E0     		b	.L16
+ 134              	.L17:
+ 135 0048 9FED118A 		vldr.32	s16, .L20+8
+ 136              	.L16:
+ 137 004c 124B     		ldr	r3, .L20+16
+ 138 004e 1A68     		ldr	r2, [r3]
+ 139 0050 FCEEC87A 		vcvt.u32.f32	s15, s16
+ 140 0054 17EE903A 		vmov	r3, s15	@ int
+ 141 0058 9BB2     		uxth	r3, r3
+ 142 005a 1364     		str	r3, [r2, #64]
+ 143 005c 10EE100A 		vmov	r0, s0
+ 144 0060 FFF7FEFF 		bl	__aeabi_f2d
+ 145 0064 0446     		mov	r4, r0
+ 146 0066 0D46     		mov	r5, r1
+ 147 0068 18EE100A 		vmov	r0, s16
+ 148 006c FFF7FEFF 		bl	__aeabi_f2d
+ 149 0070 CDE90001 		strd	r0, [sp]
+ 150 0074 2246     		mov	r2, r4
+ 151 0076 2B46     		mov	r3, r5
+ 152 0078 3146     		mov	r1, r6
+ 153 007a 0848     		ldr	r0, .L20+20
+ 154 007c FFF7FEFF 		bl	printf
+ 155 0080 02B0     		add	sp, sp, #8
+ 156              		@ sp needed
+ 157 0082 BDEC028B 		vldm	sp!, {d8}
+ 158 0086 70BD     		pop	{r4, r5, r6, pc}
+ 159              	.L21:
+ 160              		.align	2
+ 161              	.L20:
+ 162 0088 00007A44 		.word	1148846080
+ 163 008c 0080BB44 		.word	1153138688
+ 164 0090 00401C45 		.word	1159479296
+ 165 0094 0000FA43 		.word	1140457472
+ 166 0098 00000000 		.word	htim1
+ 167 009c 00000000 		.word	.LC0
+ 169              		.section	.text.StartDefaultTask,"ax",%progbits
+ 170              		.align	1
+ 171              		.global	StartDefaultTask
+ 172              		.syntax unified
+ 173              		.thumb
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cc6J62cd.s 			page 4
+
+
+ 174              		.thumb_func
+ 176              	StartDefaultTask:
+ 177              		@ args = 0, pretend = 0, frame = 0
+ 178              		@ frame_needed = 0, uses_anonymous_args = 0
+ 179 0000 38B5     		push	{r3, r4, r5, lr}
+ 180 0002 2DED028B 		vpush.64	{d8}
+ 181 0006 264C     		ldr	r4, .L34
+ 182 0008 0C21     		movs	r1, #12
+ 183 000a 2046     		mov	r0, r4
+ 184 000c FFF7FEFF 		bl	HAL_TIM_PWM_Start
+ 185 0010 2368     		ldr	r3, [r4]
+ 186 0012 40F2DC52 		movw	r2, #1500
+ 187 0016 1A64     		str	r2, [r3, #64]
+ 188 0018 FFF7FEFF 		bl	osKernelGetTickCount
+ 189 001c 0446     		mov	r4, r0
+ 190 001e 9FED218A 		vldr.32	s16, .L34+4
+ 191 0022 0025     		movs	r5, #0
+ 192 0024 1CE0     		b	.L27
+ 193              	.L28:
+ 194 0026 0125     		movs	r5, #1
+ 195 0028 26E0     		b	.L23
+ 196              	.L24:
+ 197 002a 10F0040F 		tst	r0, #4
+ 198 002e 08D0     		beq	.L25
+ 199 0030 DFED1D7A 		vldr.32	s15, .L34+8
+ 200 0034 38EE678A 		vsub.f32	s16, s16, s15
+ 201 0038 B5EEC08A 		vcmpe.f32	s16, #0
+ 202 003c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 203 0040 2BD4     		bmi	.L33
+ 204              	.L25:
+ 205 0042 10F0080F 		tst	r0, #8
+ 206 0046 02D0     		beq	.L26
+ 207 0048 9FED168A 		vldr.32	s16, .L34+4
+ 208 004c 0025     		movs	r5, #0
+ 209              	.L26:
+ 210 004e B0EE480A 		vmov.f32	s0, s16
+ 211 0052 2846     		mov	r0, r5
+ 212 0054 FFF7FEFF 		bl	Servo_SetSpeed
+ 213 0058 3234     		adds	r4, r4, #50
+ 214 005a 2046     		mov	r0, r4
+ 215 005c FFF7FEFF 		bl	osDelayUntil
+ 216              	.L27:
+ 217 0060 0022     		movs	r2, #0
+ 218 0062 1146     		mov	r1, r2
+ 219 0064 0F20     		movs	r0, #15
+ 220 0066 FFF7FEFF 		bl	osThreadFlagsWait
+ 221 006a 10F0010F 		tst	r0, #1
+ 222 006e 03D0     		beq	.L23
+ 223 0070 002D     		cmp	r5, #0
+ 224 0072 D8DD     		ble	.L28
+ 225 0074 4FF0FF35 		mov	r5, #-1
+ 226              	.L23:
+ 227 0078 10F0020F 		tst	r0, #2
+ 228 007c D5D0     		beq	.L24
+ 229 007e DFED0A7A 		vldr.32	s15, .L34+8
+ 230 0082 38EE278A 		vadd.f32	s16, s16, s15
+ 231 0086 F7EE007A 		vmov.f32	s15, #1.0e+0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cc6J62cd.s 			page 5
+
+
+ 232 008a B4EEE78A 		vcmpe.f32	s16, s15
+ 233 008e F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 234 0092 CADD     		ble	.L24
+ 235 0094 B0EE678A 		vmov.f32	s16, s15
+ 236 0098 C7E7     		b	.L24
+ 237              	.L33:
+ 238 009a 9FED028A 		vldr.32	s16, .L34+4
+ 239 009e D0E7     		b	.L25
+ 240              	.L35:
+ 241              		.align	2
+ 242              	.L34:
+ 243 00a0 00000000 		.word	htim1
+ 244 00a4 00000000 		.word	0
+ 245 00a8 CDCCCC3D 		.word	1036831949
+ 247              		.section	.text.MX_FREERTOS_Init,"ax",%progbits
+ 248              		.align	1
+ 249              		.global	MX_FREERTOS_Init
+ 250              		.syntax unified
+ 251              		.thumb
+ 252              		.thumb_func
+ 254              	MX_FREERTOS_Init:
+ 255              		@ args = 0, pretend = 0, frame = 0
+ 256              		@ frame_needed = 0, uses_anonymous_args = 0
+ 257 0000 08B5     		push	{r3, lr}
+ 258 0002 0B4A     		ldr	r2, .L38
+ 259 0004 0021     		movs	r1, #0
+ 260 0006 0B48     		ldr	r0, .L38+4
+ 261 0008 FFF7FEFF 		bl	osThreadNew
+ 262 000c 0A4B     		ldr	r3, .L38+8
+ 263 000e 1860     		str	r0, [r3]
+ 264 0010 0A4A     		ldr	r2, .L38+12
+ 265 0012 0021     		movs	r1, #0
+ 266 0014 0A48     		ldr	r0, .L38+16
+ 267 0016 FFF7FEFF 		bl	osThreadNew
+ 268 001a 0A4B     		ldr	r3, .L38+20
+ 269 001c 1860     		str	r0, [r3]
+ 270 001e 0A4A     		ldr	r2, .L38+24
+ 271 0020 0021     		movs	r1, #0
+ 272 0022 0A48     		ldr	r0, .L38+28
+ 273 0024 FFF7FEFF 		bl	osThreadNew
+ 274 0028 094B     		ldr	r3, .L38+32
+ 275 002a 1860     		str	r0, [r3]
+ 276 002c 08BD     		pop	{r3, pc}
+ 277              	.L39:
+ 278 002e 00BF     		.align	2
+ 279              	.L38:
+ 280 0030 00000000 		.word	defaultTask_attributes
+ 281 0034 00000000 		.word	StartDefaultTask
+ 282 0038 00000000 		.word	defaultTaskHandle
+ 283 003c 00000000 		.word	keyTask_attributes
+ 284 0040 00000000 		.word	StartKeyTask
+ 285 0044 00000000 		.word	keyTaskHandle
+ 286 0048 00000000 		.word	guiTask_attributes
+ 287 004c 00000000 		.word	StartGUITask
+ 288 0050 00000000 		.word	guiTaskHandle
+ 290              		.global	guiTask_attributes
+ 291              		.section	.rodata.str1.4,"aMS",%progbits,1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cc6J62cd.s 			page 6
+
+
+ 292              		.align	2
+ 293              	.LC1:
+ 294 0000 67756954 		.ascii	"guiTask\000"
+ 294      61736B00 
+ 295              		.section	.rodata.guiTask_attributes,"a"
+ 296              		.align	2
+ 299              	guiTask_attributes:
+ 300 0000 00000000 		.word	.LC1
+ 301 0004 00000000 		.space	16
+ 301      00000000 
+ 301      00000000 
+ 301      00000000 
+ 302 0014 00020000 		.word	512
+ 303 0018 08000000 		.word	8
+ 304 001c 00000000 		.space	8
+ 304      00000000 
+ 305              		.global	guiTaskHandle
+ 306              		.section	.bss.guiTaskHandle,"aw",%nobits
+ 307              		.align	2
+ 310              	guiTaskHandle:
+ 311 0000 00000000 		.space	4
+ 312              		.global	keyTask_attributes
+ 313              		.section	.rodata.str1.4
+ 314              		.align	2
+ 315              	.LC2:
+ 316 0008 6B657954 		.ascii	"keyTask\000"
+ 316      61736B00 
+ 317              		.section	.rodata.keyTask_attributes,"a"
+ 318              		.align	2
+ 321              	keyTask_attributes:
+ 322 0000 08000000 		.word	.LC2
+ 323 0004 00000000 		.space	16
+ 323      00000000 
+ 323      00000000 
+ 323      00000000 
+ 324 0014 00040000 		.word	1024
+ 325 0018 08000000 		.word	8
+ 326 001c 00000000 		.space	8
+ 326      00000000 
+ 327              		.global	keyTaskHandle
+ 328              		.section	.bss.keyTaskHandle,"aw",%nobits
+ 329              		.align	2
+ 332              	keyTaskHandle:
+ 333 0000 00000000 		.space	4
+ 334              		.global	defaultTask_attributes
+ 335              		.section	.rodata.str1.4
+ 336              		.align	2
+ 337              	.LC3:
+ 338 0010 64656661 		.ascii	"defaultTask\000"
+ 338      756C7454 
+ 338      61736B00 
+ 339              		.section	.rodata.defaultTask_attributes,"a"
+ 340              		.align	2
+ 343              	defaultTask_attributes:
+ 344 0000 10000000 		.word	.LC3
+ 345 0004 00000000 		.space	16
+ 345      00000000 
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cc6J62cd.s 			page 7
+
+
+ 345      00000000 
+ 345      00000000 
+ 346 0014 00020000 		.word	512
+ 347 0018 28000000 		.word	40
+ 348 001c 00000000 		.space	8
+ 348      00000000 
+ 349              		.global	defaultTaskHandle
+ 350              		.section	.bss.defaultTaskHandle,"aw",%nobits
+ 351              		.align	2
+ 354              	defaultTaskHandle:
+ 355 0000 00000000 		.space	4
+ 356              		.global	__aeabi_f2d
+ 357              		.ident	"GCC: (xPack GNU Arm Embedded GCC x86_64) 15.2.1 20251203"
+ARM GAS  C:\Users\34494\AppData\Local\Temp\cc6J62cd.s 			page 8
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 freertos.c
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:18     .text.StartKeyTask:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:24     .text.StartKeyTask:00000000 StartKeyTask
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:79     .text.StartKeyTask:00000070 $d
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:354    .bss.defaultTaskHandle:00000000 defaultTaskHandle
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:83     .text.StartGUITask:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:89     .text.StartGUITask:00000000 StartGUITask
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:100    .rodata.Servo_SetSpeed.str1.4:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:104    .text.Servo_SetSpeed:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:110    .text.Servo_SetSpeed:00000000 Servo_SetSpeed
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:162    .text.Servo_SetSpeed:00000088 $d
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:170    .text.StartDefaultTask:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:176    .text.StartDefaultTask:00000000 StartDefaultTask
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:243    .text.StartDefaultTask:000000a0 $d
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:248    .text.MX_FREERTOS_Init:00000000 $t
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:254    .text.MX_FREERTOS_Init:00000000 MX_FREERTOS_Init
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:280    .text.MX_FREERTOS_Init:00000030 $d
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:343    .rodata.defaultTask_attributes:00000000 defaultTask_attributes
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:321    .rodata.keyTask_attributes:00000000 keyTask_attributes
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:332    .bss.keyTaskHandle:00000000 keyTaskHandle
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:299    .rodata.guiTask_attributes:00000000 guiTask_attributes
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:310    .bss.guiTaskHandle:00000000 guiTaskHandle
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:292    .rodata.str1.4:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:296    .rodata.guiTask_attributes:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:307    .bss.guiTaskHandle:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:318    .rodata.keyTask_attributes:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:329    .bss.keyTaskHandle:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:340    .rodata.defaultTask_attributes:00000000 $d
+C:\Users\34494\AppData\Local\Temp\cc6J62cd.s:351    .bss.defaultTaskHandle:00000000 $d
+
+UNDEFINED SYMBOLS
+osThreadFlagsSet
+osDelay
+HAL_GPIO_ReadPin
+__aeabi_f2d
+printf
+htim1
+HAL_TIM_PWM_Start
+osKernelGetTickCount
+osDelayUntil
+osThreadFlagsWait
+osThreadNew

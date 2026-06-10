@@ -1,0 +1,99 @@
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccFHbEkr.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"retarget.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Core/Src/retarget.c"
+  20              		.section	.text._write,"ax",%progbits
+  21              		.align	1
+  22              		.global	_write
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_write:
+  28              	.LVL0:
+  29              	.LFB137:
+   1:Core/Src/retarget.c **** #include "main.h"
+   2:Core/Src/retarget.c **** #include "usart.h"
+   3:Core/Src/retarget.c **** #include <stdio.h>
+   4:Core/Src/retarget.c **** #include <sys/unistd.h>
+   5:Core/Src/retarget.c **** 
+   6:Core/Src/retarget.c **** extern UART_HandleTypeDef huart1;
+   7:Core/Src/retarget.c **** 
+   8:Core/Src/retarget.c **** int _write(int file, char *ptr, int len)
+   9:Core/Src/retarget.c **** {
+  30              		.loc 1 9 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		.loc 1 9 1 is_stmt 0 view .LVU1
+  35 0000 10B5     		push	{r4, lr}
+  36              		.cfi_def_cfa_offset 8
+  37              		.cfi_offset 4, -8
+  38              		.cfi_offset 14, -4
+  39 0002 1446     		mov	r4, r2
+  10:Core/Src/retarget.c ****     HAL_UART_Transmit(&huart1, (uint8_t *)ptr, len, HAL_MAX_DELAY);
+  40              		.loc 1 10 5 is_stmt 1 view .LVU2
+  41 0004 4FF0FF33 		mov	r3, #-1
+  42 0008 92B2     		uxth	r2, r2
+  43              	.LVL1:
+  44              		.loc 1 10 5 is_stmt 0 view .LVU3
+  45 000a 0248     		ldr	r0, .L3
+  46              	.LVL2:
+  47              		.loc 1 10 5 view .LVU4
+  48 000c FFF7FEFF 		bl	HAL_UART_Transmit
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccFHbEkr.s 			page 2
+
+
+  49              	.LVL3:
+  11:Core/Src/retarget.c ****     return len;
+  50              		.loc 1 11 5 is_stmt 1 view .LVU5
+  12:Core/Src/retarget.c **** }...
+  51              		.loc 1 12 1 is_stmt 0 view .LVU6
+  52 0010 2046     		mov	r0, r4
+  53 0012 10BD     		pop	{r4, pc}
+  54              	.LVL4:
+  55              	.L4:
+  56              		.loc 1 12 1 view .LVU7
+  57              		.align	2
+  58              	.L3:
+  59 0014 00000000 		.word	huart1
+  60              		.cfi_endproc
+  61              	.LFE137:
+  63              		.text
+  64              	.Letext0:
+  65              		.file 2 "C:/Users/34494/AppData/Roaming/Code/User/globalStorage/bmd.stm32-for-vscode/@xpack-dev-to
+  66              		.file 3 "C:/Users/34494/AppData/Roaming/Code/User/globalStorage/bmd.stm32-for-vscode/@xpack-dev-to
+  67              		.file 4 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h"
+  68              		.file 5 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+  69              		.file 6 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h"
+  70              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h"
+  71              		.file 8 "Core/Inc/usart.h"
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccFHbEkr.s 			page 3
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 retarget.c
+C:\Users\34494\AppData\Local\Temp\ccFHbEkr.s:21     .text._write:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccFHbEkr.s:27     .text._write:00000000 _write
+C:\Users\34494\AppData\Local\Temp\ccFHbEkr.s:59     .text._write:00000014 $d
+
+UNDEFINED SYMBOLS
+HAL_UART_Transmit
+huart1

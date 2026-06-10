@@ -1,0 +1,792 @@
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccYj8bea.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"event_groups.c"
+  16              		.text
+  17              		.section	.text.prvTestWaitCondition,"ax",%progbits
+  18              		.align	1
+  19              		.syntax unified
+  20              		.thumb
+  21              		.thumb_func
+  23              	prvTestWaitCondition:
+  24              		@ args = 0, pretend = 0, frame = 0
+  25              		@ frame_needed = 0, uses_anonymous_args = 0
+  26              		@ link register save eliminated.
+  27 0000 1AB9     		cbnz	r2, .L2
+  28 0002 0842     		tst	r0, r1
+  29 0004 05D1     		bne	.L4
+  30 0006 1046     		mov	r0, r2
+  31 0008 7047     		bx	lr
+  32              	.L2:
+  33 000a 8143     		bics	r1, r1, r0
+  34 000c 03D0     		beq	.L5
+  35 000e 0020     		movs	r0, #0
+  36 0010 7047     		bx	lr
+  37              	.L4:
+  38 0012 0120     		movs	r0, #1
+  39 0014 7047     		bx	lr
+  40              	.L5:
+  41 0016 0120     		movs	r0, #1
+  42 0018 7047     		bx	lr
+  44              		.section	.text.xEventGroupCreateStatic,"ax",%progbits
+  45              		.align	1
+  46              		.global	xEventGroupCreateStatic
+  47              		.syntax unified
+  48              		.thumb
+  49              		.thumb_func
+  51              	xEventGroupCreateStatic:
+  52              		@ args = 0, pretend = 0, frame = 8
+  53              		@ frame_needed = 0, uses_anonymous_args = 0
+  54 0000 78B1     		cbz	r0, .L13
+  55 0002 10B5     		push	{r4, lr}
+  56 0004 82B0     		sub	sp, sp, #8
+  57 0006 2023     		movs	r3, #32
+  58 0008 0193     		str	r3, [sp, #4]
+  59 000a 019B     		ldr	r3, [sp, #4]
+  60 000c 202B     		cmp	r3, #32
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccYj8bea.s 			page 2
+
+
+  61 000e 11D0     		beq	.L9
+  62              		.syntax unified
+  63              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+  64 0010 4FF05003 			mov r3, #80												
+  65 0014 83F31188 		msr basepri, r3											
+  66 0018 BFF36F8F 		isb														
+  67 001c BFF34F8F 		dsb														
+  68              	
+  69              	@ 0 "" 2
+  70              		.thumb
+  71              		.syntax unified
+  72              	.L10:
+  73 0020 FEE7     		b	.L10
+  74              	.L13:
+  75              		.syntax unified
+  76              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+  77 0022 4FF05003 			mov r3, #80												
+  78 0026 83F31188 		msr basepri, r3											
+  79 002a BFF36F8F 		isb														
+  80 002e BFF34F8F 		dsb														
+  81              	
+  82              	@ 0 "" 2
+  83              		.thumb
+  84              		.syntax unified
+  85              	.L8:
+  86 0032 FEE7     		b	.L8
+  87              	.L9:
+  88 0034 0446     		mov	r4, r0
+  89 0036 0023     		movs	r3, #0
+  90 0038 40F8043B 		str	r3, [r0], #4
+  91 003c FFF7FEFF 		bl	vListInitialise
+  92 0040 0123     		movs	r3, #1
+  93 0042 2377     		strb	r3, [r4, #28]
+  94 0044 2046     		mov	r0, r4
+  95 0046 02B0     		add	sp, sp, #8
+  96              		@ sp needed
+  97 0048 10BD     		pop	{r4, pc}
+  99              		.section	.text.xEventGroupCreate,"ax",%progbits
+ 100              		.align	1
+ 101              		.global	xEventGroupCreate
+ 102              		.syntax unified
+ 103              		.thumb
+ 104              		.thumb_func
+ 106              	xEventGroupCreate:
+ 107              		@ args = 0, pretend = 0, frame = 0
+ 108              		@ frame_needed = 0, uses_anonymous_args = 0
+ 109 0000 10B5     		push	{r4, lr}
+ 110 0002 2020     		movs	r0, #32
+ 111 0004 FFF7FEFF 		bl	pvPortMalloc
+ 112 0008 0446     		mov	r4, r0
+ 113 000a 38B1     		cbz	r0, .L14
+ 114 000c 0023     		movs	r3, #0
+ 115 000e 40F8043B 		str	r3, [r0], #4
+ 116 0012 FFF7FEFF 		bl	vListInitialise
+ 117 0016 4FF00002 		mov	r2, #0
+ 118 001a 2277     		strb	r2, [r4, #28]
+ 119              	.L14:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccYj8bea.s 			page 3
+
+
+ 120 001c 2046     		mov	r0, r4
+ 121 001e 10BD     		pop	{r4, pc}
+ 123              		.section	.text.xEventGroupWaitBits,"ax",%progbits
+ 124              		.align	1
+ 125              		.global	xEventGroupWaitBits
+ 126              		.syntax unified
+ 127              		.thumb
+ 128              		.thumb_func
+ 130              	xEventGroupWaitBits:
+ 131              		@ args = 4, pretend = 0, frame = 0
+ 132              		@ frame_needed = 0, uses_anonymous_args = 0
+ 133 0000 88B1     		cbz	r0, .L38
+ 134 0002 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 135 0006 0C46     		mov	r4, r1
+ 136 0008 9046     		mov	r8, r2
+ 137 000a 1F46     		mov	r7, r3
+ 138 000c 0546     		mov	r5, r0
+ 139 000e B1F1807F 		cmp	r1, #16777216
+ 140 0012 11D3     		bcc	.L20
+ 141              		.syntax unified
+ 142              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 143 0014 4FF05003 			mov r3, #80												
+ 144 0018 83F31188 		msr basepri, r3											
+ 145 001c BFF36F8F 		isb														
+ 146 0020 BFF34F8F 		dsb														
+ 147              	
+ 148              	@ 0 "" 2
+ 149              		.thumb
+ 150              		.syntax unified
+ 151              	.L21:
+ 152 0024 FEE7     		b	.L21
+ 153              	.L38:
+ 154              		.syntax unified
+ 155              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 156 0026 4FF05003 			mov r3, #80												
+ 157 002a 83F31188 		msr basepri, r3											
+ 158 002e BFF36F8F 		isb														
+ 159 0032 BFF34F8F 		dsb														
+ 160              	
+ 161              	@ 0 "" 2
+ 162              		.thumb
+ 163              		.syntax unified
+ 164              	.L19:
+ 165 0036 FEE7     		b	.L19
+ 166              	.L20:
+ 167 0038 41B9     		cbnz	r1, .L22
+ 168              		.syntax unified
+ 169              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 170 003a 4FF05003 			mov r3, #80												
+ 171 003e 83F31188 		msr basepri, r3											
+ 172 0042 BFF36F8F 		isb														
+ 173 0046 BFF34F8F 		dsb														
+ 174              	
+ 175              	@ 0 "" 2
+ 176              		.thumb
+ 177              		.syntax unified
+ 178              	.L23:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccYj8bea.s 			page 4
+
+
+ 179 004a FEE7     		b	.L23
+ 180              	.L22:
+ 181 004c FFF7FEFF 		bl	xTaskGetSchedulerState
+ 182 0050 50B9     		cbnz	r0, .L24
+ 183 0052 069B     		ldr	r3, [sp, #24]
+ 184 0054 43B1     		cbz	r3, .L24
+ 185              		.syntax unified
+ 186              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 187 0056 4FF05003 			mov r3, #80												
+ 188 005a 83F31188 		msr basepri, r3											
+ 189 005e BFF36F8F 		isb														
+ 190 0062 BFF34F8F 		dsb														
+ 191              	
+ 192              	@ 0 "" 2
+ 193              		.thumb
+ 194              		.syntax unified
+ 195              	.L25:
+ 196 0066 FEE7     		b	.L25
+ 197              	.L24:
+ 198 0068 FFF7FEFF 		bl	vTaskSuspendAll
+ 199 006c 2B68     		ldr	r3, [r5]
+ 200 006e 1E46     		mov	r6, r3
+ 201 0070 3A46     		mov	r2, r7
+ 202 0072 2146     		mov	r1, r4
+ 203 0074 1846     		mov	r0, r3
+ 204 0076 FFF7FEFF 		bl	prvTestWaitCondition
+ 205 007a 08B3     		cbz	r0, .L26
+ 206 007c 4246     		mov	r2, r8
+ 207 007e 9AB3     		cbz	r2, .L34
+ 208 0080 26EA0403 		bic	r3, r6, r4
+ 209 0084 2B60     		str	r3, [r5]
+ 210 0086 0023     		movs	r3, #0
+ 211 0088 0693     		str	r3, [sp, #24]
+ 212              	.L27:
+ 213 008a FFF7FEFF 		bl	xTaskResumeAll
+ 214 008e 069B     		ldr	r3, [sp, #24]
+ 215 0090 9BB1     		cbz	r3, .L17
+ 216 0092 48B9     		cbnz	r0, .L31
+ 217 0094 4FF0E023 		mov	r3, #-536813568
+ 218 0098 4FF08052 		mov	r2, #268435456
+ 219 009c C3F8042D 		str	r2, [r3, #3332]
+ 220              		.syntax unified
+ 221              	@ 403 "Middlewares/Third_Party/FreeRTOS/Source/event_groups.c" 1
+ 222 00a0 BFF34F8F 		dsb
+ 223              	@ 0 "" 2
+ 224              	@ 403 "Middlewares/Third_Party/FreeRTOS/Source/event_groups.c" 1
+ 225 00a4 BFF36F8F 		isb
+ 226              	@ 0 "" 2
+ 227              		.thumb
+ 228              		.syntax unified
+ 229              	.L31:
+ 230 00a8 FFF7FEFF 		bl	uxTaskResetEventItemValue
+ 231 00ac 0646     		mov	r6, r0
+ 232 00ae 10F0007F 		tst	r0, #33554432
+ 233 00b2 1CD0     		beq	.L39
+ 234              	.L32:
+ 235 00b4 26F07F43 		bic	r3, r6, #-16777216
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccYj8bea.s 			page 5
+
+
+ 236 00b8 1E46     		mov	r6, r3
+ 237              	.L17:
+ 238 00ba 3046     		mov	r0, r6
+ 239 00bc BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 240              	.L26:
+ 241 00c0 069B     		ldr	r3, [sp, #24]
+ 242 00c2 002B     		cmp	r3, #0
+ 243 00c4 E1D0     		beq	.L27
+ 244 00c6 4346     		mov	r3, r8
+ 245 00c8 5BB9     		cbnz	r3, .L35
+ 246 00ca 4146     		mov	r1, r8
+ 247              	.L28:
+ 248 00cc 0FB1     		cbz	r7, .L29
+ 249 00ce 41F08061 		orr	r1, r1, #67108864
+ 250              	.L29:
+ 251 00d2 069A     		ldr	r2, [sp, #24]
+ 252 00d4 2143     		orrs	r1, r1, r4
+ 253 00d6 281D     		adds	r0, r5, #4
+ 254 00d8 FFF7FEFF 		bl	vTaskPlaceOnUnorderedEventList
+ 255 00dc 0023     		movs	r3, #0
+ 256 00de 1E46     		mov	r6, r3
+ 257 00e0 D3E7     		b	.L27
+ 258              	.L35:
+ 259 00e2 4FF08071 		mov	r1, #16777216
+ 260 00e6 F1E7     		b	.L28
+ 261              	.L34:
+ 262 00e8 CDF81880 		str	r8, [sp, #24]
+ 263 00ec CDE7     		b	.L27
+ 264              	.L39:
+ 265 00ee FFF7FEFF 		bl	vPortEnterCritical
+ 266 00f2 2B68     		ldr	r3, [r5]
+ 267 00f4 1E46     		mov	r6, r3
+ 268 00f6 3A46     		mov	r2, r7
+ 269 00f8 2146     		mov	r1, r4
+ 270 00fa 1846     		mov	r0, r3
+ 271 00fc FFF7FEFF 		bl	prvTestWaitCondition
+ 272 0100 20B1     		cbz	r0, .L33
+ 273 0102 4246     		mov	r2, r8
+ 274 0104 12B1     		cbz	r2, .L33
+ 275 0106 26EA0404 		bic	r4, r6, r4
+ 276 010a 2C60     		str	r4, [r5]
+ 277              	.L33:
+ 278 010c FFF7FEFF 		bl	vPortExitCritical
+ 279 0110 D0E7     		b	.L32
+ 281              		.section	.text.xEventGroupClearBits,"ax",%progbits
+ 282              		.align	1
+ 283              		.global	xEventGroupClearBits
+ 284              		.syntax unified
+ 285              		.thumb
+ 286              		.thumb_func
+ 288              	xEventGroupClearBits:
+ 289              		@ args = 0, pretend = 0, frame = 0
+ 290              		@ frame_needed = 0, uses_anonymous_args = 0
+ 291 0000 38B5     		push	{r3, r4, r5, lr}
+ 292 0002 68B1     		cbz	r0, .L46
+ 293 0004 0D46     		mov	r5, r1
+ 294 0006 0446     		mov	r4, r0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccYj8bea.s 			page 6
+
+
+ 295 0008 B1F1807F 		cmp	r1, #16777216
+ 296 000c 11D3     		bcc	.L43
+ 297              		.syntax unified
+ 298              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 299 000e 4FF05003 			mov r3, #80												
+ 300 0012 83F31188 		msr basepri, r3											
+ 301 0016 BFF36F8F 		isb														
+ 302 001a BFF34F8F 		dsb														
+ 303              	
+ 304              	@ 0 "" 2
+ 305              		.thumb
+ 306              		.syntax unified
+ 307              	.L44:
+ 308 001e FEE7     		b	.L44
+ 309              	.L46:
+ 310              		.syntax unified
+ 311              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 312 0020 4FF05003 			mov r3, #80												
+ 313 0024 83F31188 		msr basepri, r3											
+ 314 0028 BFF36F8F 		isb														
+ 315 002c BFF34F8F 		dsb														
+ 316              	
+ 317              	@ 0 "" 2
+ 318              		.thumb
+ 319              		.syntax unified
+ 320              	.L42:
+ 321 0030 FEE7     		b	.L42
+ 322              	.L43:
+ 323 0032 FFF7FEFF 		bl	vPortEnterCritical
+ 324 0036 2346     		mov	r3, r4
+ 325 0038 2468     		ldr	r4, [r4]
+ 326 003a 24EA0501 		bic	r1, r4, r5
+ 327 003e 1960     		str	r1, [r3]
+ 328 0040 FFF7FEFF 		bl	vPortExitCritical
+ 329 0044 2046     		mov	r0, r4
+ 330 0046 38BD     		pop	{r3, r4, r5, pc}
+ 332              		.section	.text.vEventGroupClearBitsCallback,"ax",%progbits
+ 333              		.align	1
+ 334              		.global	vEventGroupClearBitsCallback
+ 335              		.syntax unified
+ 336              		.thumb
+ 337              		.thumb_func
+ 339              	vEventGroupClearBitsCallback:
+ 340              		@ args = 0, pretend = 0, frame = 0
+ 341              		@ frame_needed = 0, uses_anonymous_args = 0
+ 342 0000 08B5     		push	{r3, lr}
+ 343 0002 FFF7FEFF 		bl	xEventGroupClearBits
+ 344 0006 08BD     		pop	{r3, pc}
+ 346              		.section	.text.xEventGroupClearBitsFromISR,"ax",%progbits
+ 347              		.align	1
+ 348              		.global	xEventGroupClearBitsFromISR
+ 349              		.syntax unified
+ 350              		.thumb
+ 351              		.thumb_func
+ 353              	xEventGroupClearBitsFromISR:
+ 354              		@ args = 0, pretend = 0, frame = 0
+ 355              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccYj8bea.s 			page 7
+
+
+ 356 0000 08B5     		push	{r3, lr}
+ 357 0002 0A46     		mov	r2, r1
+ 358 0004 0023     		movs	r3, #0
+ 359 0006 0146     		mov	r1, r0
+ 360 0008 0148     		ldr	r0, .L51
+ 361 000a FFF7FEFF 		bl	xTimerPendFunctionCallFromISR
+ 362 000e 08BD     		pop	{r3, pc}
+ 363              	.L52:
+ 364              		.align	2
+ 365              	.L51:
+ 366 0010 00000000 		.word	vEventGroupClearBitsCallback
+ 368              		.section	.text.xEventGroupGetBitsFromISR,"ax",%progbits
+ 369              		.align	1
+ 370              		.global	xEventGroupGetBitsFromISR
+ 371              		.syntax unified
+ 372              		.thumb
+ 373              		.thumb_func
+ 375              	xEventGroupGetBitsFromISR:
+ 376              		@ args = 0, pretend = 0, frame = 0
+ 377              		@ frame_needed = 0, uses_anonymous_args = 0
+ 378              		@ link register save eliminated.
+ 379              		.syntax unified
+ 380              	@ 211 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 381 0000 EFF31183 			mrs r3, basepri											
+ 382 0004 4FF05002 		mov r2, #80												
+ 383 0008 82F31188 		msr basepri, r2											
+ 384 000c BFF36F8F 		isb														
+ 385 0010 BFF34F8F 		dsb														
+ 386              	
+ 387              	@ 0 "" 2
+ 388              		.thumb
+ 389              		.syntax unified
+ 390 0014 0068     		ldr	r0, [r0]
+ 391              		.syntax unified
+ 392              	@ 229 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 393 0016 83F31188 			msr basepri, r3	
+ 394              	@ 0 "" 2
+ 395              		.thumb
+ 396              		.syntax unified
+ 397 001a 7047     		bx	lr
+ 399              		.section	.text.xEventGroupSetBits,"ax",%progbits
+ 400              		.align	1
+ 401              		.global	xEventGroupSetBits
+ 402              		.syntax unified
+ 403              		.thumb
+ 404              		.thumb_func
+ 406              	xEventGroupSetBits:
+ 407              		@ args = 0, pretend = 0, frame = 0
+ 408              		@ frame_needed = 0, uses_anonymous_args = 0
+ 409 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 410 0002 68B1     		cbz	r0, .L66
+ 411 0004 0D46     		mov	r5, r1
+ 412 0006 0446     		mov	r4, r0
+ 413 0008 B1F1807F 		cmp	r1, #16777216
+ 414 000c 11D3     		bcc	.L57
+ 415              		.syntax unified
+ 416              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccYj8bea.s 			page 8
+
+
+ 417 000e 4FF05003 			mov r3, #80												
+ 418 0012 83F31188 		msr basepri, r3											
+ 419 0016 BFF36F8F 		isb														
+ 420 001a BFF34F8F 		dsb														
+ 421              	
+ 422              	@ 0 "" 2
+ 423              		.thumb
+ 424              		.syntax unified
+ 425              	.L58:
+ 426 001e FEE7     		b	.L58
+ 427              	.L66:
+ 428              		.syntax unified
+ 429              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 430 0020 4FF05003 			mov r3, #80												
+ 431 0024 83F31188 		msr basepri, r3											
+ 432 0028 BFF36F8F 		isb														
+ 433 002c BFF34F8F 		dsb														
+ 434              	
+ 435              	@ 0 "" 2
+ 436              		.thumb
+ 437              		.syntax unified
+ 438              	.L56:
+ 439 0030 FEE7     		b	.L56
+ 440              	.L57:
+ 441 0032 00F10C06 		add	r6, r0, #12
+ 442 0036 FFF7FEFF 		bl	vTaskSuspendAll
+ 443 003a 2069     		ldr	r0, [r4, #16]
+ 444 003c 2368     		ldr	r3, [r4]
+ 445 003e 2B43     		orrs	r3, r3, r5
+ 446 0040 2360     		str	r3, [r4]
+ 447 0042 0023     		movs	r3, #0
+ 448 0044 1F46     		mov	r7, r3
+ 449 0046 0AE0     		b	.L59
+ 450              	.L60:
+ 451 0048 2168     		ldr	r1, [r4]
+ 452 004a 32EA0101 		bics	r1, r2, r1
+ 453 004e 05D1     		bne	.L62
+ 454 0050 11E0     		b	.L61
+ 455              	.L63:
+ 456 0052 2168     		ldr	r1, [r4]
+ 457 0054 41F00071 		orr	r1, r1, #33554432
+ 458 0058 FFF7FEFF 		bl	vTaskRemoveFromUnorderedEventList
+ 459              	.L62:
+ 460 005c 2846     		mov	r0, r5
+ 461              	.L59:
+ 462 005e B042     		cmp	r0, r6
+ 463 0060 10D0     		beq	.L67
+ 464 0062 4568     		ldr	r5, [r0, #4]
+ 465 0064 0368     		ldr	r3, [r0]
+ 466 0066 23F07F42 		bic	r2, r3, #-16777216
+ 467 006a 13F0806F 		tst	r3, #67108864
+ 468 006e EBD1     		bne	.L60
+ 469 0070 2168     		ldr	r1, [r4]
+ 470 0072 1142     		tst	r1, r2
+ 471 0074 F2D0     		beq	.L62
+ 472              	.L61:
+ 473 0076 13F0807F 		tst	r3, #16777216
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccYj8bea.s 			page 9
+
+
+ 474 007a EAD0     		beq	.L63
+ 475 007c 3B46     		mov	r3, r7
+ 476 007e 1343     		orrs	r3, r3, r2
+ 477 0080 1F46     		mov	r7, r3
+ 478 0082 E6E7     		b	.L63
+ 479              	.L67:
+ 480 0084 2368     		ldr	r3, [r4]
+ 481 0086 23EA0703 		bic	r3, r3, r7
+ 482 008a 2360     		str	r3, [r4]
+ 483 008c FFF7FEFF 		bl	xTaskResumeAll
+ 484 0090 2068     		ldr	r0, [r4]
+ 485 0092 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 487              		.section	.text.xEventGroupSync,"ax",%progbits
+ 488              		.align	1
+ 489              		.global	xEventGroupSync
+ 490              		.syntax unified
+ 491              		.thumb
+ 492              		.thumb_func
+ 494              	xEventGroupSync:
+ 495              		@ args = 0, pretend = 0, frame = 0
+ 496              		@ frame_needed = 0, uses_anonymous_args = 0
+ 497 0000 B2F1807F 		cmp	r2, #16777216
+ 498 0004 08D3     		bcc	.L69
+ 499              		.syntax unified
+ 500              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 501 0006 4FF05003 			mov r3, #80												
+ 502 000a 83F31188 		msr basepri, r3											
+ 503 000e BFF36F8F 		isb														
+ 504 0012 BFF34F8F 		dsb														
+ 505              	
+ 506              	@ 0 "" 2
+ 507              		.thumb
+ 508              		.syntax unified
+ 509              	.L70:
+ 510 0016 FEE7     		b	.L70
+ 511              	.L69:
+ 512 0018 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 513 001c 0746     		mov	r7, r0
+ 514 001e 0E46     		mov	r6, r1
+ 515 0020 1446     		mov	r4, r2
+ 516 0022 9846     		mov	r8, r3
+ 517 0024 42B9     		cbnz	r2, .L71
+ 518              		.syntax unified
+ 519              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 520 0026 4FF05003 			mov r3, #80												
+ 521 002a 83F31188 		msr basepri, r3											
+ 522 002e BFF36F8F 		isb														
+ 523 0032 BFF34F8F 		dsb														
+ 524              	
+ 525              	@ 0 "" 2
+ 526              		.thumb
+ 527              		.syntax unified
+ 528              	.L72:
+ 529 0036 FEE7     		b	.L72
+ 530              	.L71:
+ 531 0038 FFF7FEFF 		bl	xTaskGetSchedulerState
+ 532 003c 50B9     		cbnz	r0, .L73
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccYj8bea.s 			page 10
+
+
+ 533 003e 4346     		mov	r3, r8
+ 534 0040 43B1     		cbz	r3, .L73
+ 535              		.syntax unified
+ 536              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 537 0042 4FF05003 			mov r3, #80												
+ 538 0046 83F31188 		msr basepri, r3											
+ 539 004a BFF36F8F 		isb														
+ 540 004e BFF34F8F 		dsb														
+ 541              	
+ 542              	@ 0 "" 2
+ 543              		.thumb
+ 544              		.syntax unified
+ 545              	.L74:
+ 546 0052 FEE7     		b	.L74
+ 547              	.L73:
+ 548 0054 FFF7FEFF 		bl	vTaskSuspendAll
+ 549 0058 3846     		mov	r0, r7
+ 550 005a 3D68     		ldr	r5, [r7]
+ 551 005c 3146     		mov	r1, r6
+ 552 005e FFF7FEFF 		bl	xEventGroupSetBits
+ 553 0062 3346     		mov	r3, r6
+ 554 0064 2B43     		orrs	r3, r3, r5
+ 555 0066 1D46     		mov	r5, r3
+ 556 0068 34EA0303 		bics	r3, r4, r3
+ 557 006c 1ED0     		beq	.L84
+ 558 006e 4346     		mov	r3, r8
+ 559 0070 1BBB     		cbnz	r3, .L85
+ 560 0072 3B68     		ldr	r3, [r7]
+ 561 0074 1D46     		mov	r5, r3
+ 562              	.L76:
+ 563 0076 FFF7FEFF 		bl	xTaskResumeAll
+ 564 007a 4346     		mov	r3, r8
+ 565 007c 9BB1     		cbz	r3, .L68
+ 566 007e 48B9     		cbnz	r0, .L79
+ 567 0080 4FF0E023 		mov	r3, #-536813568
+ 568 0084 4FF08052 		mov	r2, #268435456
+ 569 0088 C3F8042D 		str	r2, [r3, #3332]
+ 570              		.syntax unified
+ 571              	@ 255 "Middlewares/Third_Party/FreeRTOS/Source/event_groups.c" 1
+ 572 008c BFF34F8F 		dsb
+ 573              	@ 0 "" 2
+ 574              	@ 255 "Middlewares/Third_Party/FreeRTOS/Source/event_groups.c" 1
+ 575 0090 BFF36F8F 		isb
+ 576              	@ 0 "" 2
+ 577              		.thumb
+ 578              		.syntax unified
+ 579              	.L79:
+ 580 0094 FFF7FEFF 		bl	uxTaskResetEventItemValue
+ 581 0098 0546     		mov	r5, r0
+ 582 009a 10F0007F 		tst	r0, #33554432
+ 583 009e 15D0     		beq	.L86
+ 584              	.L80:
+ 585 00a0 25F07F43 		bic	r3, r5, #-16777216
+ 586 00a4 1D46     		mov	r5, r3
+ 587              	.L68:
+ 588 00a6 2846     		mov	r0, r5
+ 589 00a8 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccYj8bea.s 			page 11
+
+
+ 590              	.L84:
+ 591 00ac 3B68     		ldr	r3, [r7]
+ 592 00ae 23EA0403 		bic	r3, r3, r4
+ 593 00b2 3B60     		str	r3, [r7]
+ 594 00b4 0023     		movs	r3, #0
+ 595 00b6 9846     		mov	r8, r3
+ 596 00b8 DDE7     		b	.L76
+ 597              	.L85:
+ 598 00ba 4246     		mov	r2, r8
+ 599 00bc 44F0A061 		orr	r1, r4, #83886080
+ 600 00c0 381D     		adds	r0, r7, #4
+ 601 00c2 FFF7FEFF 		bl	vTaskPlaceOnUnorderedEventList
+ 602 00c6 0023     		movs	r3, #0
+ 603 00c8 1D46     		mov	r5, r3
+ 604 00ca D4E7     		b	.L76
+ 605              	.L86:
+ 606 00cc FFF7FEFF 		bl	vPortEnterCritical
+ 607 00d0 3B68     		ldr	r3, [r7]
+ 608 00d2 1D46     		mov	r5, r3
+ 609 00d4 34EA0303 		bics	r3, r4, r3
+ 610 00d8 02D0     		beq	.L87
+ 611              	.L81:
+ 612 00da FFF7FEFF 		bl	vPortExitCritical
+ 613 00de DFE7     		b	.L80
+ 614              	.L87:
+ 615 00e0 25EA0404 		bic	r4, r5, r4
+ 616 00e4 3C60     		str	r4, [r7]
+ 617 00e6 F8E7     		b	.L81
+ 619              		.section	.text.vEventGroupSetBitsCallback,"ax",%progbits
+ 620              		.align	1
+ 621              		.global	vEventGroupSetBitsCallback
+ 622              		.syntax unified
+ 623              		.thumb
+ 624              		.thumb_func
+ 626              	vEventGroupSetBitsCallback:
+ 627              		@ args = 0, pretend = 0, frame = 0
+ 628              		@ frame_needed = 0, uses_anonymous_args = 0
+ 629 0000 08B5     		push	{r3, lr}
+ 630 0002 FFF7FEFF 		bl	xEventGroupSetBits
+ 631 0006 08BD     		pop	{r3, pc}
+ 633              		.section	.text.vEventGroupDelete,"ax",%progbits
+ 634              		.align	1
+ 635              		.global	vEventGroupDelete
+ 636              		.syntax unified
+ 637              		.thumb
+ 638              		.thumb_func
+ 640              	vEventGroupDelete:
+ 641              		@ args = 0, pretend = 0, frame = 0
+ 642              		@ frame_needed = 0, uses_anonymous_args = 0
+ 643 0000 10B5     		push	{r4, lr}
+ 644 0002 0446     		mov	r4, r0
+ 645 0004 FFF7FEFF 		bl	vTaskSuspendAll
+ 646              	.L91:
+ 647 0008 6368     		ldr	r3, [r4, #4]
+ 648 000a 93B1     		cbz	r3, .L97
+ 649 000c 2069     		ldr	r0, [r4, #16]
+ 650 000e 04F10C03 		add	r3, r4, #12
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccYj8bea.s 			page 12
+
+
+ 651 0012 9842     		cmp	r0, r3
+ 652 0014 04D0     		beq	.L98
+ 653 0016 4FF00071 		mov	r1, #33554432
+ 654 001a FFF7FEFF 		bl	vTaskRemoveFromUnorderedEventList
+ 655 001e F3E7     		b	.L91
+ 656              	.L98:
+ 657              		.syntax unified
+ 658              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 659 0020 4FF05003 			mov r3, #80												
+ 660 0024 83F31188 		msr basepri, r3											
+ 661 0028 BFF36F8F 		isb														
+ 662 002c BFF34F8F 		dsb														
+ 663              	
+ 664              	@ 0 "" 2
+ 665              		.thumb
+ 666              		.syntax unified
+ 667              	.L93:
+ 668 0030 FEE7     		b	.L93
+ 669              	.L97:
+ 670 0032 237F     		ldrb	r3, [r4, #28]	@ zero_extendqisi2
+ 671 0034 13B1     		cbz	r3, .L99
+ 672              	.L95:
+ 673 0036 FFF7FEFF 		bl	xTaskResumeAll
+ 674 003a 10BD     		pop	{r4, pc}
+ 675              	.L99:
+ 676 003c 2046     		mov	r0, r4
+ 677 003e FFF7FEFF 		bl	vPortFree
+ 678 0042 F8E7     		b	.L95
+ 680              		.section	.text.xEventGroupSetBitsFromISR,"ax",%progbits
+ 681              		.align	1
+ 682              		.global	xEventGroupSetBitsFromISR
+ 683              		.syntax unified
+ 684              		.thumb
+ 685              		.thumb_func
+ 687              	xEventGroupSetBitsFromISR:
+ 688              		@ args = 0, pretend = 0, frame = 0
+ 689              		@ frame_needed = 0, uses_anonymous_args = 0
+ 690 0000 08B5     		push	{r3, lr}
+ 691 0002 1346     		mov	r3, r2
+ 692 0004 0A46     		mov	r2, r1
+ 693 0006 0146     		mov	r1, r0
+ 694 0008 0148     		ldr	r0, .L102
+ 695 000a FFF7FEFF 		bl	xTimerPendFunctionCallFromISR
+ 696 000e 08BD     		pop	{r3, pc}
+ 697              	.L103:
+ 698              		.align	2
+ 699              	.L102:
+ 700 0010 00000000 		.word	vEventGroupSetBitsCallback
+ 702              		.section	.text.uxEventGroupGetNumber,"ax",%progbits
+ 703              		.align	1
+ 704              		.global	uxEventGroupGetNumber
+ 705              		.syntax unified
+ 706              		.thumb
+ 707              		.thumb_func
+ 709              	uxEventGroupGetNumber:
+ 710              		@ args = 0, pretend = 0, frame = 0
+ 711              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccYj8bea.s 			page 13
+
+
+ 712              		@ link register save eliminated.
+ 713 0000 00B1     		cbz	r0, .L104
+ 714 0002 8069     		ldr	r0, [r0, #24]
+ 715              	.L104:
+ 716 0004 7047     		bx	lr
+ 718              		.section	.text.vEventGroupSetNumber,"ax",%progbits
+ 719              		.align	1
+ 720              		.global	vEventGroupSetNumber
+ 721              		.syntax unified
+ 722              		.thumb
+ 723              		.thumb_func
+ 725              	vEventGroupSetNumber:
+ 726              		@ args = 0, pretend = 0, frame = 0
+ 727              		@ frame_needed = 0, uses_anonymous_args = 0
+ 728              		@ link register save eliminated.
+ 729 0000 8161     		str	r1, [r0, #24]
+ 730 0002 7047     		bx	lr
+ 732              		.ident	"GCC: (xPack GNU Arm Embedded GCC x86_64) 15.2.1 20251203"
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccYj8bea.s 			page 14
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 event_groups.c
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:18     .text.prvTestWaitCondition:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:23     .text.prvTestWaitCondition:00000000 prvTestWaitCondition
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:45     .text.xEventGroupCreateStatic:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:51     .text.xEventGroupCreateStatic:00000000 xEventGroupCreateStatic
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:100    .text.xEventGroupCreate:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:106    .text.xEventGroupCreate:00000000 xEventGroupCreate
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:124    .text.xEventGroupWaitBits:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:130    .text.xEventGroupWaitBits:00000000 xEventGroupWaitBits
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:282    .text.xEventGroupClearBits:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:288    .text.xEventGroupClearBits:00000000 xEventGroupClearBits
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:333    .text.vEventGroupClearBitsCallback:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:339    .text.vEventGroupClearBitsCallback:00000000 vEventGroupClearBitsCallback
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:347    .text.xEventGroupClearBitsFromISR:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:353    .text.xEventGroupClearBitsFromISR:00000000 xEventGroupClearBitsFromISR
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:366    .text.xEventGroupClearBitsFromISR:00000010 $d
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:369    .text.xEventGroupGetBitsFromISR:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:375    .text.xEventGroupGetBitsFromISR:00000000 xEventGroupGetBitsFromISR
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:400    .text.xEventGroupSetBits:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:406    .text.xEventGroupSetBits:00000000 xEventGroupSetBits
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:488    .text.xEventGroupSync:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:494    .text.xEventGroupSync:00000000 xEventGroupSync
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:620    .text.vEventGroupSetBitsCallback:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:626    .text.vEventGroupSetBitsCallback:00000000 vEventGroupSetBitsCallback
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:634    .text.vEventGroupDelete:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:640    .text.vEventGroupDelete:00000000 vEventGroupDelete
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:681    .text.xEventGroupSetBitsFromISR:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:687    .text.xEventGroupSetBitsFromISR:00000000 xEventGroupSetBitsFromISR
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:700    .text.xEventGroupSetBitsFromISR:00000010 $d
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:703    .text.uxEventGroupGetNumber:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:709    .text.uxEventGroupGetNumber:00000000 uxEventGroupGetNumber
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:719    .text.vEventGroupSetNumber:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccYj8bea.s:725    .text.vEventGroupSetNumber:00000000 vEventGroupSetNumber
+
+UNDEFINED SYMBOLS
+vListInitialise
+pvPortMalloc
+xTaskGetSchedulerState
+vTaskSuspendAll
+xTaskResumeAll
+uxTaskResetEventItemValue
+vTaskPlaceOnUnorderedEventList
+vPortEnterCritical
+vPortExitCritical
+xTimerPendFunctionCallFromISR
+vTaskRemoveFromUnorderedEventList
+vPortFree

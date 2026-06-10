@@ -1,0 +1,209 @@
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccgC17rG.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"gpio.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Core/Src/gpio.c"
+  20              		.section	.text.MX_GPIO_Init,"ax",%progbits
+  21              		.align	1
+  22              		.global	MX_GPIO_Init
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	MX_GPIO_Init:
+  28              	.LFB134:
+   1:Core/Src/gpio.c **** /* USER CODE BEGIN Header */
+   2:Core/Src/gpio.c **** /**
+   3:Core/Src/gpio.c ****   ******************************************************************************
+   4:Core/Src/gpio.c ****   * @file    gpio.c
+   5:Core/Src/gpio.c ****   * @brief   This file provides code for the configuration
+   6:Core/Src/gpio.c ****   *          of all used GPIO pins.
+   7:Core/Src/gpio.c ****   ******************************************************************************
+   8:Core/Src/gpio.c ****   * @attention
+   9:Core/Src/gpio.c ****   *
+  10:Core/Src/gpio.c ****   * Copyright (c) 2026 STMicroelectronics.
+  11:Core/Src/gpio.c ****   * All rights reserved.
+  12:Core/Src/gpio.c ****   *
+  13:Core/Src/gpio.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  14:Core/Src/gpio.c ****   * in the root directory of this software component.
+  15:Core/Src/gpio.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  16:Core/Src/gpio.c ****   *
+  17:Core/Src/gpio.c ****   ******************************************************************************
+  18:Core/Src/gpio.c ****   */
+  19:Core/Src/gpio.c **** /* USER CODE END Header */
+  20:Core/Src/gpio.c **** 
+  21:Core/Src/gpio.c **** /* Includes ------------------------------------------------------------------*/
+  22:Core/Src/gpio.c **** #include "gpio.h"
+  23:Core/Src/gpio.c **** 
+  24:Core/Src/gpio.c **** /* USER CODE BEGIN 0 */
+  25:Core/Src/gpio.c **** 
+  26:Core/Src/gpio.c **** /* USER CODE END 0 */
+  27:Core/Src/gpio.c **** 
+  28:Core/Src/gpio.c **** /*----------------------------------------------------------------------------*/
+  29:Core/Src/gpio.c **** /* Configure GPIO                                                             */
+  30:Core/Src/gpio.c **** /*----------------------------------------------------------------------------*/
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccgC17rG.s 			page 2
+
+
+  31:Core/Src/gpio.c **** /* USER CODE BEGIN 1 */
+  32:Core/Src/gpio.c **** 
+  33:Core/Src/gpio.c **** /* USER CODE END 1 */
+  34:Core/Src/gpio.c **** 
+  35:Core/Src/gpio.c **** /** Configure pins as
+  36:Core/Src/gpio.c ****         * Analog
+  37:Core/Src/gpio.c ****         * Input
+  38:Core/Src/gpio.c ****         * Output
+  39:Core/Src/gpio.c ****         * EVENT_OUT
+  40:Core/Src/gpio.c ****         * EXTI
+  41:Core/Src/gpio.c **** */
+  42:Core/Src/gpio.c **** void MX_GPIO_Init(void)
+  43:Core/Src/gpio.c **** {
+  29              		.loc 1 43 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 32
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33 0000 00B5     		push	{lr}
+  34              	.LCFI0:
+  35              		.cfi_def_cfa_offset 4
+  36              		.cfi_offset 14, -4
+  37 0002 89B0     		sub	sp, sp, #36
+  38              	.LCFI1:
+  39              		.cfi_def_cfa_offset 40
+  44:Core/Src/gpio.c **** 
+  45:Core/Src/gpio.c ****   GPIO_InitTypeDef GPIO_InitStruct = {0};
+  40              		.loc 1 45 3 view .LVU1
+  41              		.loc 1 45 20 is_stmt 0 view .LVU2
+  42 0004 03A9     		add	r1, sp, #12
+  43 0006 0022     		movs	r2, #0
+  44 0008 0392     		str	r2, [sp, #12]
+  45 000a 4A60     		str	r2, [r1, #4]
+  46 000c 8A60     		str	r2, [r1, #8]
+  47 000e CA60     		str	r2, [r1, #12]
+  48 0010 0A61     		str	r2, [r1, #16]
+  46:Core/Src/gpio.c **** 
+  47:Core/Src/gpio.c ****   /* GPIO Ports Clock Enable */
+  48:Core/Src/gpio.c ****   __HAL_RCC_GPIOE_CLK_ENABLE();
+  49              		.loc 1 48 3 is_stmt 1 view .LVU3
+  50              	.LBB2:
+  51              		.loc 1 48 3 view .LVU4
+  52 0012 0092     		str	r2, [sp]
+  53              		.loc 1 48 3 view .LVU5
+  54 0014 134B     		ldr	r3, .L3
+  55 0016 186B     		ldr	r0, [r3, #48]
+  56 0018 40F01000 		orr	r0, r0, #16
+  57 001c 1863     		str	r0, [r3, #48]
+  58              		.loc 1 48 3 view .LVU6
+  59 001e 186B     		ldr	r0, [r3, #48]
+  60 0020 00F01000 		and	r0, r0, #16
+  61 0024 0090     		str	r0, [sp]
+  62              		.loc 1 48 3 view .LVU7
+  63 0026 0098     		ldr	r0, [sp]
+  64              	.LBE2:
+  65              		.loc 1 48 3 view .LVU8
+  49:Core/Src/gpio.c ****   __HAL_RCC_GPIOH_CLK_ENABLE();
+  66              		.loc 1 49 3 view .LVU9
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccgC17rG.s 			page 3
+
+
+  67              	.LBB3:
+  68              		.loc 1 49 3 view .LVU10
+  69 0028 0192     		str	r2, [sp, #4]
+  70              		.loc 1 49 3 view .LVU11
+  71 002a 186B     		ldr	r0, [r3, #48]
+  72 002c 40F08000 		orr	r0, r0, #128
+  73 0030 1863     		str	r0, [r3, #48]
+  74              		.loc 1 49 3 view .LVU12
+  75 0032 186B     		ldr	r0, [r3, #48]
+  76 0034 00F08000 		and	r0, r0, #128
+  77 0038 0190     		str	r0, [sp, #4]
+  78              		.loc 1 49 3 view .LVU13
+  79 003a 0198     		ldr	r0, [sp, #4]
+  80              	.LBE3:
+  81              		.loc 1 49 3 view .LVU14
+  50:Core/Src/gpio.c ****   __HAL_RCC_GPIOA_CLK_ENABLE();
+  82              		.loc 1 50 3 view .LVU15
+  83              	.LBB4:
+  84              		.loc 1 50 3 view .LVU16
+  85 003c 0292     		str	r2, [sp, #8]
+  86              		.loc 1 50 3 view .LVU17
+  87 003e 1A6B     		ldr	r2, [r3, #48]
+  88 0040 42F00102 		orr	r2, r2, #1
+  89 0044 1A63     		str	r2, [r3, #48]
+  90              		.loc 1 50 3 view .LVU18
+  91 0046 1B6B     		ldr	r3, [r3, #48]
+  92 0048 03F00103 		and	r3, r3, #1
+  93 004c 0293     		str	r3, [sp, #8]
+  94              		.loc 1 50 3 view .LVU19
+  95 004e 029B     		ldr	r3, [sp, #8]
+  96              	.LBE4:
+  97              		.loc 1 50 3 view .LVU20
+  51:Core/Src/gpio.c **** 
+  52:Core/Src/gpio.c ****   /*Configure GPIO pins : K2_Pin K3_Pin K4_Pin K1_Pin */
+  53:Core/Src/gpio.c ****   GPIO_InitStruct.Pin = K2_Pin|K3_Pin|K4_Pin|K1_Pin;
+  98              		.loc 1 53 3 view .LVU21
+  99              		.loc 1 53 23 is_stmt 0 view .LVU22
+ 100 0050 1E23     		movs	r3, #30
+ 101 0052 0393     		str	r3, [sp, #12]
+  54:Core/Src/gpio.c ****   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+ 102              		.loc 1 54 3 is_stmt 1 view .LVU23
+  55:Core/Src/gpio.c ****   GPIO_InitStruct.Pull = GPIO_PULLUP;
+ 103              		.loc 1 55 3 view .LVU24
+ 104              		.loc 1 55 24 is_stmt 0 view .LVU25
+ 105 0054 0123     		movs	r3, #1
+ 106 0056 0593     		str	r3, [sp, #20]
+  56:Core/Src/gpio.c ****   HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
+ 107              		.loc 1 56 3 is_stmt 1 view .LVU26
+ 108 0058 0348     		ldr	r0, .L3+4
+ 109 005a FFF7FEFF 		bl	HAL_GPIO_Init
+ 110              	.LVL0:
+  57:Core/Src/gpio.c **** 
+  58:Core/Src/gpio.c **** }
+ 111              		.loc 1 58 1 is_stmt 0 view .LVU27
+ 112 005e 09B0     		add	sp, sp, #36
+ 113              	.LCFI2:
+ 114              		.cfi_def_cfa_offset 4
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccgC17rG.s 			page 4
+
+
+ 115              		@ sp needed
+ 116 0060 00BD     		pop	{pc}
+ 117              	.L4:
+ 118 0062 00BF     		.align	2
+ 119              	.L3:
+ 120 0064 00380240 		.word	1073887232
+ 121 0068 00100240 		.word	1073876992
+ 122              		.cfi_endproc
+ 123              	.LFE134:
+ 125              		.text
+ 126              	.Letext0:
+ 127              		.file 2 "C:/Users/34494/AppData/Roaming/Code/User/globalStorage/bmd.stm32-for-vscode/@xpack-dev-to
+ 128              		.file 3 "C:/Users/34494/AppData/Roaming/Code/User/globalStorage/bmd.stm32-for-vscode/@xpack-dev-to
+ 129              		.file 4 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h"
+ 130              		.file 5 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h"
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccgC17rG.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 gpio.c
+C:\Users\34494\AppData\Local\Temp\ccgC17rG.s:21     .text.MX_GPIO_Init:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccgC17rG.s:27     .text.MX_GPIO_Init:00000000 MX_GPIO_Init
+C:\Users\34494\AppData\Local\Temp\ccgC17rG.s:120    .text.MX_GPIO_Init:00000064 $d
+
+UNDEFINED SYMBOLS
+HAL_GPIO_Init

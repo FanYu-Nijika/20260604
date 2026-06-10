@@ -1,0 +1,1640 @@
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"MPU6050.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Core/Src/MPU6050.c"
+  20              		.section	.text.inv_row_2_scale,"ax",%progbits
+  21              		.align	1
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	inv_row_2_scale:
+  27              	.LVL0:
+  28              	.LFB137:
+   1:Core/Src/MPU6050.c **** #include <stdio.h>
+   2:Core/Src/MPU6050.c **** #include <math.h>
+   3:Core/Src/MPU6050.c **** #include "MPU6050.h"
+   4:Core/Src/MPU6050.c **** 
+   5:Core/Src/MPU6050.c **** /* Starting sampling rate. */
+   6:Core/Src/MPU6050.c **** #define DEFAULT_MPU_HZ  (50)
+   7:Core/Src/MPU6050.c **** #define q30  1073741824.0f
+   8:Core/Src/MPU6050.c **** float q0=1.0f,q1=0.0f,q2=0.0f,q3=0.0f;
+   9:Core/Src/MPU6050.c **** __IO float fAX = 0.0f, fAY = 0.0f, fAZ = 0.0f;
+  10:Core/Src/MPU6050.c **** __IO short ax, ay, az, gx, gy, gz;
+  11:Core/Src/MPU6050.c **** 
+  12:Core/Src/MPU6050.c **** /* The sensors can be mounted onto the board in any orientation. The mounting
+  13:Core/Src/MPU6050.c ****  * matrix seen below tells the MPL how to rotate the raw data from thei
+  14:Core/Src/MPU6050.c ****  * driver(s).
+  15:Core/Src/MPU6050.c ****  * TODO: The following matrices refer to the configuration on an internal test
+  16:Core/Src/MPU6050.c ****  * board at Invensense. If needed, please modify the matrices to match the
+  17:Core/Src/MPU6050.c ****  * chip-to-body matrix for your particular set up.
+  18:Core/Src/MPU6050.c ****  */
+  19:Core/Src/MPU6050.c **** static signed char gyro_orientation[9] = {-1, 0, 0,
+  20:Core/Src/MPU6050.c ****                                            0,-1, 0,
+  21:Core/Src/MPU6050.c ****                                            0, 0, 1};
+  22:Core/Src/MPU6050.c **** 
+  23:Core/Src/MPU6050.c **** enum packet_type_e {
+  24:Core/Src/MPU6050.c ****     PACKET_TYPE_ACCEL,
+  25:Core/Src/MPU6050.c ****     PACKET_TYPE_GYRO,
+  26:Core/Src/MPU6050.c ****     PACKET_TYPE_QUAT,
+  27:Core/Src/MPU6050.c ****     PACKET_TYPE_TAP,
+  28:Core/Src/MPU6050.c ****     PACKET_TYPE_ANDROID_ORIENT,
+  29:Core/Src/MPU6050.c ****     PACKET_TYPE_PEDO,
+  30:Core/Src/MPU6050.c ****     PACKET_TYPE_MISC
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 2
+
+
+  31:Core/Src/MPU6050.c **** };
+  32:Core/Src/MPU6050.c **** 
+  33:Core/Src/MPU6050.c **** /* These next two functions converts the orientation matrix (see
+  34:Core/Src/MPU6050.c ****  * gyro_orientation) to a scalar representation for use by the DMP.
+  35:Core/Src/MPU6050.c ****  * NOTE: These functions are borrowed from Invensense's MPL.
+  36:Core/Src/MPU6050.c ****  */
+  37:Core/Src/MPU6050.c **** static  unsigned short inv_row_2_scale(const signed char *row)
+  38:Core/Src/MPU6050.c **** {
+  29              		.loc 1 38 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  39:Core/Src/MPU6050.c ****     unsigned short b;
+  34              		.loc 1 39 5 view .LVU1
+  40:Core/Src/MPU6050.c **** 
+  41:Core/Src/MPU6050.c ****     if (row[0] > 0)
+  35              		.loc 1 41 5 view .LVU2
+  36              		.loc 1 41 12 is_stmt 0 view .LVU3
+  37 0000 90F90030 		ldrsb	r3, [r0]
+  38              		.loc 1 41 8 view .LVU4
+  39 0004 002B     		cmp	r3, #0
+  40 0006 01DD     		ble	.L9
+  42:Core/Src/MPU6050.c ****         b = 0;
+  41              		.loc 1 42 11 view .LVU5
+  42 0008 0020     		movs	r0, #0
+  43              	.LVL1:
+  44              		.loc 1 42 11 view .LVU6
+  45 000a 7047     		bx	lr
+  46              	.LVL2:
+  47              	.L9:
+  43:Core/Src/MPU6050.c ****     else if (row[0] < 0)
+  48              		.loc 1 43 10 is_stmt 1 view .LVU7
+  49              		.loc 1 43 13 is_stmt 0 view .LVU8
+  50 000c 0FDB     		blt	.L4
+  44:Core/Src/MPU6050.c ****         b = 4;
+  45:Core/Src/MPU6050.c ****     else if (row[1] > 0)
+  51              		.loc 1 45 10 is_stmt 1 view .LVU9
+  52              		.loc 1 45 17 is_stmt 0 view .LVU10
+  53 000e 90F90130 		ldrsb	r3, [r0, #1]
+  54              		.loc 1 45 13 view .LVU11
+  55 0012 002B     		cmp	r3, #0
+  56 0014 01DD     		ble	.L10
+  46:Core/Src/MPU6050.c ****         b = 1;
+  57              		.loc 1 46 11 view .LVU12
+  58 0016 0120     		movs	r0, #1
+  59              	.LVL3:
+  60              		.loc 1 46 11 view .LVU13
+  61 0018 7047     		bx	lr
+  62              	.LVL4:
+  63              	.L10:
+  47:Core/Src/MPU6050.c ****     else if (row[1] < 0)
+  64              		.loc 1 47 10 is_stmt 1 view .LVU14
+  65              		.loc 1 47 13 is_stmt 0 view .LVU15
+  66 001a 0ADB     		blt	.L6
+  48:Core/Src/MPU6050.c ****         b = 5;
+  49:Core/Src/MPU6050.c ****     else if (row[2] > 0)
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 3
+
+
+  67              		.loc 1 49 10 is_stmt 1 view .LVU16
+  68              		.loc 1 49 17 is_stmt 0 view .LVU17
+  69 001c 90F90230 		ldrsb	r3, [r0, #2]
+  70              		.loc 1 49 13 view .LVU18
+  71 0020 002B     		cmp	r3, #0
+  72 0022 08DC     		bgt	.L7
+  50:Core/Src/MPU6050.c ****         b = 2;
+  51:Core/Src/MPU6050.c ****     else if (row[2] < 0)
+  73              		.loc 1 51 10 is_stmt 1 view .LVU19
+  74              		.loc 1 51 13 is_stmt 0 view .LVU20
+  75 0024 01DB     		blt	.L11
+  52:Core/Src/MPU6050.c ****         b = 6;
+  53:Core/Src/MPU6050.c ****     else
+  54:Core/Src/MPU6050.c ****         b = 7;      // error
+  76              		.loc 1 54 11 view .LVU21
+  77 0026 0720     		movs	r0, #7
+  78              	.LVL5:
+  55:Core/Src/MPU6050.c ****     return b;
+  79              		.loc 1 55 5 is_stmt 1 view .LVU22
+  56:Core/Src/MPU6050.c **** }
+  80              		.loc 1 56 1 is_stmt 0 view .LVU23
+  81 0028 7047     		bx	lr
+  82              	.LVL6:
+  83              	.L11:
+  52:Core/Src/MPU6050.c ****         b = 6;
+  84              		.loc 1 52 11 view .LVU24
+  85 002a 0620     		movs	r0, #6
+  86              	.LVL7:
+  52:Core/Src/MPU6050.c ****         b = 6;
+  87              		.loc 1 52 11 view .LVU25
+  88 002c 7047     		bx	lr
+  89              	.LVL8:
+  90              	.L4:
+  44:Core/Src/MPU6050.c ****     else if (row[1] > 0)
+  91              		.loc 1 44 11 view .LVU26
+  92 002e 0420     		movs	r0, #4
+  93              	.LVL9:
+  44:Core/Src/MPU6050.c ****     else if (row[1] > 0)
+  94              		.loc 1 44 11 view .LVU27
+  95 0030 7047     		bx	lr
+  96              	.LVL10:
+  97              	.L6:
+  48:Core/Src/MPU6050.c ****     else if (row[2] > 0)
+  98              		.loc 1 48 11 view .LVU28
+  99 0032 0520     		movs	r0, #5
+ 100              	.LVL11:
+  48:Core/Src/MPU6050.c ****     else if (row[2] > 0)
+ 101              		.loc 1 48 11 view .LVU29
+ 102 0034 7047     		bx	lr
+ 103              	.LVL12:
+ 104              	.L7:
+  50:Core/Src/MPU6050.c ****     else if (row[2] < 0)
+ 105              		.loc 1 50 11 view .LVU30
+ 106 0036 0220     		movs	r0, #2
+ 107              	.LVL13:
+  50:Core/Src/MPU6050.c ****     else if (row[2] < 0)
+ 108              		.loc 1 50 11 view .LVU31
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 4
+
+
+ 109 0038 7047     		bx	lr
+ 110              		.cfi_endproc
+ 111              	.LFE137:
+ 113              		.section	.text.inv_orientation_matrix_to_scalar,"ax",%progbits
+ 114              		.align	1
+ 115              		.syntax unified
+ 116              		.thumb
+ 117              		.thumb_func
+ 119              	inv_orientation_matrix_to_scalar:
+ 120              	.LVL14:
+ 121              	.LFB138:
+  57:Core/Src/MPU6050.c **** 
+  58:Core/Src/MPU6050.c **** static  unsigned short inv_orientation_matrix_to_scalar(
+  59:Core/Src/MPU6050.c ****     const signed char *mtx)
+  60:Core/Src/MPU6050.c **** {
+ 122              		.loc 1 60 1 is_stmt 1 view -0
+ 123              		.cfi_startproc
+ 124              		@ args = 0, pretend = 0, frame = 0
+ 125              		@ frame_needed = 0, uses_anonymous_args = 0
+ 126              		.loc 1 60 1 is_stmt 0 view .LVU33
+ 127 0000 38B5     		push	{r3, r4, r5, lr}
+ 128              		.cfi_def_cfa_offset 16
+ 129              		.cfi_offset 3, -16
+ 130              		.cfi_offset 4, -12
+ 131              		.cfi_offset 5, -8
+ 132              		.cfi_offset 14, -4
+ 133 0002 0546     		mov	r5, r0
+  61:Core/Src/MPU6050.c ****     unsigned short scalar;
+ 134              		.loc 1 61 5 is_stmt 1 view .LVU34
+  62:Core/Src/MPU6050.c **** 
+  63:Core/Src/MPU6050.c ****     /*
+  64:Core/Src/MPU6050.c ****        XYZ  010_001_000 Identity Matrix
+  65:Core/Src/MPU6050.c ****        XZY  001_010_000
+  66:Core/Src/MPU6050.c ****        YXZ  010_000_001
+  67:Core/Src/MPU6050.c ****        YZX  000_010_001
+  68:Core/Src/MPU6050.c ****        ZXY  001_000_010
+  69:Core/Src/MPU6050.c ****        ZYX  000_001_010
+  70:Core/Src/MPU6050.c ****      */
+  71:Core/Src/MPU6050.c **** 
+  72:Core/Src/MPU6050.c ****     scalar = inv_row_2_scale(mtx);
+ 135              		.loc 1 72 5 view .LVU35
+ 136              		.loc 1 72 14 is_stmt 0 view .LVU36
+ 137 0004 FFF7FEFF 		bl	inv_row_2_scale
+ 138              	.LVL15:
+ 139              		.loc 1 72 14 view .LVU37
+ 140 0008 0446     		mov	r4, r0
+ 141              	.LVL16:
+  73:Core/Src/MPU6050.c ****     scalar |= inv_row_2_scale(mtx + 3) << 3;
+ 142              		.loc 1 73 5 is_stmt 1 view .LVU38
+ 143              		.loc 1 73 15 is_stmt 0 view .LVU39
+ 144 000a E81C     		adds	r0, r5, #3
+ 145 000c FFF7FEFF 		bl	inv_row_2_scale
+ 146              	.LVL17:
+ 147              		.loc 1 73 12 discriminator 1 view .LVU40
+ 148 0010 44EAC004 		orr	r4, r4, r0, lsl #3
+ 149              	.LVL18:
+ 150              		.loc 1 73 12 discriminator 1 view .LVU41
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 5
+
+
+ 151 0014 24B2     		sxth	r4, r4
+ 152              	.LVL19:
+  74:Core/Src/MPU6050.c ****     scalar |= inv_row_2_scale(mtx + 6) << 6;
+ 153              		.loc 1 74 5 is_stmt 1 view .LVU42
+ 154              		.loc 1 74 15 is_stmt 0 view .LVU43
+ 155 0016 A81D     		adds	r0, r5, #6
+ 156 0018 FFF7FEFF 		bl	inv_row_2_scale
+ 157              	.LVL20:
+ 158              		.loc 1 74 12 discriminator 1 view .LVU44
+ 159 001c 44EA8010 		orr	r0, r4, r0, lsl #6
+ 160              	.LVL21:
+  75:Core/Src/MPU6050.c **** 
+  76:Core/Src/MPU6050.c **** 
+  77:Core/Src/MPU6050.c ****     return scalar;
+ 161              		.loc 1 77 5 is_stmt 1 view .LVU45
+  78:Core/Src/MPU6050.c **** }
+ 162              		.loc 1 78 1 is_stmt 0 view .LVU46
+ 163 0020 80B2     		uxth	r0, r0
+ 164              		.loc 1 78 1 view .LVU47
+ 165 0022 38BD     		pop	{r3, r4, r5, pc}
+ 166              		.loc 1 78 1 view .LVU48
+ 167              		.cfi_endproc
+ 168              	.LFE138:
+ 170              		.section	.rodata.run_self_test.str1.4,"aMS",%progbits,1
+ 171              		.align	2
+ 172              	.LC0:
+ 173 0000 73657474 		.ascii	"setting bias succesfully ......\000"
+ 173      696E6720 
+ 173      62696173 
+ 173      20737563 
+ 173      63657366 
+ 174              		.align	2
+ 175              	.LC1:
+ 176 0020 62696173 		.ascii	"bias has not been modified ......\000"
+ 176      20686173 
+ 176      206E6F74 
+ 176      20626565 
+ 176      6E206D6F 
+ 177              		.section	.text.run_self_test,"ax",%progbits
+ 178              		.align	1
+ 179              		.syntax unified
+ 180              		.thumb
+ 181              		.thumb_func
+ 183              	run_self_test:
+ 184              	.LFB139:
+  79:Core/Src/MPU6050.c **** 
+  80:Core/Src/MPU6050.c **** /* Handle sensor on/off combinations. */
+  81:Core/Src/MPU6050.c **** 
+  82:Core/Src/MPU6050.c **** static void run_self_test(void)
+  83:Core/Src/MPU6050.c **** {
+ 185              		.loc 1 83 1 is_stmt 1 view -0
+ 186              		.cfi_startproc
+ 187              		@ args = 0, pretend = 0, frame = 32
+ 188              		@ frame_needed = 0, uses_anonymous_args = 0
+ 189 0000 00B5     		push	{lr}
+ 190              		.cfi_def_cfa_offset 4
+ 191              		.cfi_offset 14, -4
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 6
+
+
+ 192 0002 89B0     		sub	sp, sp, #36
+ 193              		.cfi_def_cfa_offset 40
+  84:Core/Src/MPU6050.c ****     int result;
+ 194              		.loc 1 84 5 view .LVU50
+  85:Core/Src/MPU6050.c **** //    char test_packet[4] = {0};
+  86:Core/Src/MPU6050.c ****     long gyro[3], accel[3];
+ 195              		.loc 1 86 5 view .LVU51
+  87:Core/Src/MPU6050.c **** 
+  88:Core/Src/MPU6050.c ****     result = mpu_run_self_test(gyro, accel);
+ 196              		.loc 1 88 5 view .LVU52
+ 197              		.loc 1 88 14 is_stmt 0 view .LVU53
+ 198 0004 02A9     		add	r1, sp, #8
+ 199 0006 05A8     		add	r0, sp, #20
+ 200 0008 FFF7FEFF 		bl	mpu_run_self_test
+ 201              	.LVL22:
+  89:Core/Src/MPU6050.c ****     if (result == 0x7) {
+ 202              		.loc 1 89 5 is_stmt 1 view .LVU54
+ 203              		.loc 1 89 8 is_stmt 0 view .LVU55
+ 204 000c 0728     		cmp	r0, #7
+ 205 000e 04D0     		beq	.L18
+  90:Core/Src/MPU6050.c ****         /* Test passed. We can trust the gyro data here, so let's push it down
+  91:Core/Src/MPU6050.c ****          * to the DMP.
+  92:Core/Src/MPU6050.c ****          */
+  93:Core/Src/MPU6050.c ****         float sens;
+  94:Core/Src/MPU6050.c ****         unsigned short accel_sens;
+  95:Core/Src/MPU6050.c ****         mpu_get_gyro_sens(&sens);
+  96:Core/Src/MPU6050.c ****         gyro[0] = (long)(gyro[0] * sens);
+  97:Core/Src/MPU6050.c ****         gyro[1] = (long)(gyro[1] * sens);
+  98:Core/Src/MPU6050.c ****         gyro[2] = (long)(gyro[2] * sens);
+  99:Core/Src/MPU6050.c ****         dmp_set_gyro_bias(gyro);
+ 100:Core/Src/MPU6050.c ****         mpu_get_accel_sens(&accel_sens);
+ 101:Core/Src/MPU6050.c ****         accel[0] *= accel_sens;
+ 102:Core/Src/MPU6050.c ****         accel[1] *= accel_sens;
+ 103:Core/Src/MPU6050.c ****         accel[2] *= accel_sens;
+ 104:Core/Src/MPU6050.c ****         dmp_set_accel_bias(accel);
+ 105:Core/Src/MPU6050.c **** 		printf("setting bias succesfully ......\n");
+ 106:Core/Src/MPU6050.c ****     }
+ 107:Core/Src/MPU6050.c **** 	else
+ 108:Core/Src/MPU6050.c **** 	{
+ 109:Core/Src/MPU6050.c **** 		printf("bias has not been modified ......\n");
+ 206              		.loc 1 109 3 is_stmt 1 view .LVU56
+ 207 0010 2148     		ldr	r0, .L19
+ 208              	.LVL23:
+ 209              		.loc 1 109 3 is_stmt 0 view .LVU57
+ 210 0012 FFF7FEFF 		bl	puts
+ 211              	.LVL24:
+ 212              	.L14:
+ 110:Core/Src/MPU6050.c **** 	}
+ 111:Core/Src/MPU6050.c **** 
+ 112:Core/Src/MPU6050.c ****     /* Report results. */
+ 113:Core/Src/MPU6050.c **** }
+ 213              		.loc 1 113 1 view .LVU58
+ 214 0016 09B0     		add	sp, sp, #36
+ 215              		.cfi_remember_state
+ 216              		.cfi_def_cfa_offset 4
+ 217              		@ sp needed
+ 218 0018 00BD     		pop	{pc}
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 7
+
+
+ 219              	.LVL25:
+ 220              	.L18:
+ 221              		.cfi_restore_state
+ 222              	.LBB2:
+  93:Core/Src/MPU6050.c ****         unsigned short accel_sens;
+ 223              		.loc 1 93 9 is_stmt 1 view .LVU59
+  94:Core/Src/MPU6050.c ****         mpu_get_gyro_sens(&sens);
+ 224              		.loc 1 94 9 view .LVU60
+  95:Core/Src/MPU6050.c ****         gyro[0] = (long)(gyro[0] * sens);
+ 225              		.loc 1 95 9 view .LVU61
+ 226 001a 01A8     		add	r0, sp, #4
+ 227              	.LVL26:
+  95:Core/Src/MPU6050.c ****         gyro[0] = (long)(gyro[0] * sens);
+ 228              		.loc 1 95 9 is_stmt 0 view .LVU62
+ 229 001c FFF7FEFF 		bl	mpu_get_gyro_sens
+ 230              	.LVL27:
+  96:Core/Src/MPU6050.c ****         gyro[1] = (long)(gyro[1] * sens);
+ 231              		.loc 1 96 9 is_stmt 1 view .LVU63
+  96:Core/Src/MPU6050.c ****         gyro[1] = (long)(gyro[1] * sens);
+ 232              		.loc 1 96 34 is_stmt 0 view .LVU64
+ 233 0020 9DED017A 		vldr.32	s14, [sp, #4]
+ 234 0024 DDED057A 		vldr.32	s15, [sp, #20]	@ int
+ 235 0028 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 236 002c 67EE877A 		vmul.f32	s15, s15, s14
+  96:Core/Src/MPU6050.c ****         gyro[1] = (long)(gyro[1] * sens);
+ 237              		.loc 1 96 19 view .LVU65
+ 238 0030 FDEEE77A 		vcvt.s32.f32	s15, s15
+  96:Core/Src/MPU6050.c ****         gyro[1] = (long)(gyro[1] * sens);
+ 239              		.loc 1 96 17 view .LVU66
+ 240 0034 CDED057A 		vstr.32	s15, [sp, #20]	@ int
+  97:Core/Src/MPU6050.c ****         gyro[2] = (long)(gyro[2] * sens);
+ 241              		.loc 1 97 9 is_stmt 1 view .LVU67
+  97:Core/Src/MPU6050.c ****         gyro[2] = (long)(gyro[2] * sens);
+ 242              		.loc 1 97 34 is_stmt 0 view .LVU68
+ 243 0038 DDED067A 		vldr.32	s15, [sp, #24]	@ int
+ 244 003c F8EEE77A 		vcvt.f32.s32	s15, s15
+ 245 0040 67EE877A 		vmul.f32	s15, s15, s14
+  97:Core/Src/MPU6050.c ****         gyro[2] = (long)(gyro[2] * sens);
+ 246              		.loc 1 97 19 view .LVU69
+ 247 0044 FDEEE77A 		vcvt.s32.f32	s15, s15
+  97:Core/Src/MPU6050.c ****         gyro[2] = (long)(gyro[2] * sens);
+ 248              		.loc 1 97 17 view .LVU70
+ 249 0048 CDED067A 		vstr.32	s15, [sp, #24]	@ int
+  98:Core/Src/MPU6050.c ****         dmp_set_gyro_bias(gyro);
+ 250              		.loc 1 98 9 is_stmt 1 view .LVU71
+  98:Core/Src/MPU6050.c ****         dmp_set_gyro_bias(gyro);
+ 251              		.loc 1 98 34 is_stmt 0 view .LVU72
+ 252 004c DDED077A 		vldr.32	s15, [sp, #28]	@ int
+ 253 0050 F8EEE77A 		vcvt.f32.s32	s15, s15
+ 254 0054 67EE877A 		vmul.f32	s15, s15, s14
+  98:Core/Src/MPU6050.c ****         dmp_set_gyro_bias(gyro);
+ 255              		.loc 1 98 19 view .LVU73
+ 256 0058 FDEEE77A 		vcvt.s32.f32	s15, s15
+  98:Core/Src/MPU6050.c ****         dmp_set_gyro_bias(gyro);
+ 257              		.loc 1 98 17 view .LVU74
+ 258 005c CDED077A 		vstr.32	s15, [sp, #28]	@ int
+  99:Core/Src/MPU6050.c ****         mpu_get_accel_sens(&accel_sens);
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 8
+
+
+ 259              		.loc 1 99 9 is_stmt 1 view .LVU75
+ 260 0060 05A8     		add	r0, sp, #20
+ 261 0062 FFF7FEFF 		bl	dmp_set_gyro_bias
+ 262              	.LVL28:
+ 100:Core/Src/MPU6050.c ****         accel[0] *= accel_sens;
+ 263              		.loc 1 100 9 view .LVU76
+ 264 0066 0DF10200 		add	r0, sp, #2
+ 265 006a FFF7FEFF 		bl	mpu_get_accel_sens
+ 266              	.LVL29:
+ 101:Core/Src/MPU6050.c ****         accel[1] *= accel_sens;
+ 267              		.loc 1 101 9 view .LVU77
+ 101:Core/Src/MPU6050.c ****         accel[1] *= accel_sens;
+ 268              		.loc 1 101 18 is_stmt 0 view .LVU78
+ 269 006e BDF80230 		ldrh	r3, [sp, #2]
+ 270 0072 029A     		ldr	r2, [sp, #8]
+ 271 0074 03FB02F2 		mul	r2, r3, r2
+ 272 0078 0292     		str	r2, [sp, #8]
+ 102:Core/Src/MPU6050.c ****         accel[2] *= accel_sens;
+ 273              		.loc 1 102 9 is_stmt 1 view .LVU79
+ 102:Core/Src/MPU6050.c ****         accel[2] *= accel_sens;
+ 274              		.loc 1 102 14 is_stmt 0 view .LVU80
+ 275 007a 039A     		ldr	r2, [sp, #12]
+ 102:Core/Src/MPU6050.c ****         accel[2] *= accel_sens;
+ 276              		.loc 1 102 18 view .LVU81
+ 277 007c 03FB02F2 		mul	r2, r3, r2
+ 278 0080 0392     		str	r2, [sp, #12]
+ 103:Core/Src/MPU6050.c ****         dmp_set_accel_bias(accel);
+ 279              		.loc 1 103 9 is_stmt 1 view .LVU82
+ 103:Core/Src/MPU6050.c ****         dmp_set_accel_bias(accel);
+ 280              		.loc 1 103 14 is_stmt 0 view .LVU83
+ 281 0082 049A     		ldr	r2, [sp, #16]
+ 103:Core/Src/MPU6050.c ****         dmp_set_accel_bias(accel);
+ 282              		.loc 1 103 18 view .LVU84
+ 283 0084 02FB03F3 		mul	r3, r2, r3
+ 284 0088 0493     		str	r3, [sp, #16]
+ 104:Core/Src/MPU6050.c **** 		printf("setting bias succesfully ......\n");
+ 285              		.loc 1 104 9 is_stmt 1 view .LVU85
+ 286 008a 02A8     		add	r0, sp, #8
+ 287 008c FFF7FEFF 		bl	dmp_set_accel_bias
+ 288              	.LVL30:
+ 105:Core/Src/MPU6050.c ****     }
+ 289              		.loc 1 105 3 view .LVU86
+ 290 0090 0248     		ldr	r0, .L19+4
+ 291 0092 FFF7FEFF 		bl	puts
+ 292              	.LVL31:
+ 293              	.LBE2:
+ 294 0096 BEE7     		b	.L14
+ 295              	.L20:
+ 296              		.align	2
+ 297              	.L19:
+ 298 0098 20000000 		.word	.LC1
+ 299 009c 00000000 		.word	.LC0
+ 300              		.cfi_endproc
+ 301              	.LFE139:
+ 303              		.section	.rodata.MPU_init.str1.4,"aMS",%progbits,1
+ 304              		.align	2
+ 305              	.LC2:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 9
+
+
+ 306 0000 6D707520 		.ascii	"mpu initialization complete......\000"
+ 306      696E6974 
+ 306      69616C69 
+ 306      7A617469 
+ 306      6F6E2063 
+ 307 0022 0000     		.align	2
+ 308              	.LC3:
+ 309 0024 6D70755F 		.ascii	"mpu_set_sensor complete ......\000"
+ 309      7365745F 
+ 309      73656E73 
+ 309      6F722063 
+ 309      6F6D706C 
+ 310 0043 00       		.align	2
+ 311              	.LC4:
+ 312 0044 6D70755F 		.ascii	"mpu_set_sensor come across error ......\000"
+ 312      7365745F 
+ 312      73656E73 
+ 312      6F722063 
+ 312      6F6D6520 
+ 313              		.align	2
+ 314              	.LC5:
+ 315 006c 6D70755F 		.ascii	"mpu_configure_fifo complete ......\000"
+ 315      636F6E66 
+ 315      69677572 
+ 315      655F6669 
+ 315      666F2063 
+ 316 008f 00       		.align	2
+ 317              	.LC6:
+ 318 0090 6D70755F 		.ascii	"mpu_configure_fifo come across error ......\000"
+ 318      636F6E66 
+ 318      69677572 
+ 318      655F6669 
+ 318      666F2063 
+ 319              		.align	2
+ 320              	.LC7:
+ 321 00bc 6D70755F 		.ascii	"mpu_set_sample_rate complete ......\000"
+ 321      7365745F 
+ 321      73616D70 
+ 321      6C655F72 
+ 321      61746520 
+ 322              		.align	2
+ 323              	.LC8:
+ 324 00e0 6D70755F 		.ascii	"mpu_set_sample_rate error ......\000"
+ 324      7365745F 
+ 324      73616D70 
+ 324      6C655F72 
+ 324      61746520 
+ 325 0101 000000   		.align	2
+ 326              	.LC9:
+ 327 0104 646D705F 		.ascii	"dmp_load_motion_driver_firmware complete ......\000"
+ 327      6C6F6164 
+ 327      5F6D6F74 
+ 327      696F6E5F 
+ 327      64726976 
+ 328              		.align	2
+ 329              	.LC10:
+ 330 0134 646D705F 		.ascii	"dmp_load_motion_driver_firmware come across error ."
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 10
+
+
+ 330      6C6F6164 
+ 330      5F6D6F74 
+ 330      696F6E5F 
+ 330      64726976 
+ 331 0167 2E2E2E2E 		.ascii	".....\000"
+ 331      2E00
+ 332 016d 000000   		.align	2
+ 333              	.LC11:
+ 334 0170 646D705F 		.ascii	"dmp_set_orientation complete ......\000"
+ 334      7365745F 
+ 334      6F726965 
+ 334      6E746174 
+ 334      696F6E20 
+ 335              		.align	2
+ 336              	.LC12:
+ 337 0194 646D705F 		.ascii	"dmp_set_orientation come across error ......\000"
+ 337      7365745F 
+ 337      6F726965 
+ 337      6E746174 
+ 337      696F6E20 
+ 338 01c1 000000   		.align	2
+ 339              	.LC13:
+ 340 01c4 646D705F 		.ascii	"dmp_enable_feature complete ......\000"
+ 340      656E6162 
+ 340      6C655F66 
+ 340      65617475 
+ 340      72652063 
+ 341 01e7 00       		.align	2
+ 342              	.LC14:
+ 343 01e8 646D705F 		.ascii	"dmp_enable_feature come across error ......\000"
+ 343      656E6162 
+ 343      6C655F66 
+ 343      65617475 
+ 343      72652063 
+ 344              		.align	2
+ 345              	.LC15:
+ 346 0214 646D705F 		.ascii	"dmp_set_fifo_rate complete ......\000"
+ 346      7365745F 
+ 346      6669666F 
+ 346      5F726174 
+ 346      6520636F 
+ 347 0236 0000     		.align	2
+ 348              	.LC16:
+ 349 0238 646D705F 		.ascii	"dmp_set_fifo_rate come across error ......\000"
+ 349      7365745F 
+ 349      6669666F 
+ 349      5F726174 
+ 349      6520636F 
+ 350 0263 00       		.align	2
+ 351              	.LC17:
+ 352 0264 6D70755F 		.ascii	"mpu_set_dmp_state complete ......\000"
+ 352      7365745F 
+ 352      646D705F 
+ 352      73746174 
+ 352      6520636F 
+ 353 0286 0000     		.align	2
+ 354              	.LC18:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 11
+
+
+ 355 0288 6D70755F 		.ascii	"mpu_set_dmp_state come across error ......\000"
+ 355      7365745F 
+ 355      646D705F 
+ 355      73746174 
+ 355      6520636F 
+ 356              		.section	.text.MPU_init,"ax",%progbits
+ 357              		.align	1
+ 358              		.global	MPU_init
+ 359              		.syntax unified
+ 360              		.thumb
+ 361              		.thumb_func
+ 363              	MPU_init:
+ 364              	.LFB140:
+ 114:Core/Src/MPU6050.c **** 
+ 115:Core/Src/MPU6050.c **** int MPU_init(void)
+ 116:Core/Src/MPU6050.c **** {
+ 365              		.loc 1 116 1 view -0
+ 366              		.cfi_startproc
+ 367              		@ args = 0, pretend = 0, frame = 0
+ 368              		@ frame_needed = 0, uses_anonymous_args = 0
+ 369 0000 38B5     		push	{r3, r4, r5, lr}
+ 370              		.cfi_def_cfa_offset 16
+ 371              		.cfi_offset 3, -16
+ 372              		.cfi_offset 4, -12
+ 373              		.cfi_offset 5, -8
+ 374              		.cfi_offset 14, -4
+ 117:Core/Src/MPU6050.c **** 	if (mpu_init() != 0)
+ 375              		.loc 1 117 2 view .LVU88
+ 376              		.loc 1 117 6 is_stmt 0 view .LVU89
+ 377 0002 FFF7FEFF 		bl	mpu_init
+ 378              	.LVL32:
+ 379              		.loc 1 117 5 discriminator 1 view .LVU90
+ 380 0006 18B1     		cbz	r0, .L47
+ 118:Core/Src/MPU6050.c **** 		return 0;
+ 381              		.loc 1 118 10 view .LVU91
+ 382 0008 0023     		movs	r3, #0
+ 383 000a 1C46     		mov	r4, r3
+ 384              	.L21:
+ 119:Core/Src/MPU6050.c **** 	printf("mpu initialization complete......\n");
+ 120:Core/Src/MPU6050.c **** 	//mpu_set_sensor
+ 121:Core/Src/MPU6050.c **** 	if(!mpu_set_sensors(INV_XYZ_GYRO | INV_XYZ_ACCEL))
+ 122:Core/Src/MPU6050.c **** 		printf("mpu_set_sensor complete ......\n");
+ 123:Core/Src/MPU6050.c **** 	else
+ 124:Core/Src/MPU6050.c **** 	{
+ 125:Core/Src/MPU6050.c **** 		printf("mpu_set_sensor come across error ......\n");
+ 126:Core/Src/MPU6050.c **** 		return 0;
+ 127:Core/Src/MPU6050.c **** 	}
+ 128:Core/Src/MPU6050.c **** 	//mpu_configure_fifo
+ 129:Core/Src/MPU6050.c **** 	if(!mpu_configure_fifo(INV_XYZ_GYRO | INV_XYZ_ACCEL))
+ 130:Core/Src/MPU6050.c **** 	{
+ 131:Core/Src/MPU6050.c **** 		printf("mpu_configure_fifo complete ......\n");
+ 132:Core/Src/MPU6050.c **** 	}
+ 133:Core/Src/MPU6050.c **** 	else
+ 134:Core/Src/MPU6050.c **** 	{
+ 135:Core/Src/MPU6050.c **** 		printf("mpu_configure_fifo come across error ......\n");
+ 136:Core/Src/MPU6050.c **** 		return 0;
+ 137:Core/Src/MPU6050.c **** 	}
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 12
+
+
+ 138:Core/Src/MPU6050.c **** 	//mpu_set_sample_rate
+ 139:Core/Src/MPU6050.c **** 	if(!mpu_set_sample_rate(DEFAULT_MPU_HZ))
+ 140:Core/Src/MPU6050.c **** 	{
+ 141:Core/Src/MPU6050.c **** 		printf("mpu_set_sample_rate complete ......\n");
+ 142:Core/Src/MPU6050.c **** 	}
+ 143:Core/Src/MPU6050.c **** 	else
+ 144:Core/Src/MPU6050.c **** 	{
+ 145:Core/Src/MPU6050.c **** 		printf("mpu_set_sample_rate error ......\n");
+ 146:Core/Src/MPU6050.c **** 		return 0;
+ 147:Core/Src/MPU6050.c **** 	}
+ 148:Core/Src/MPU6050.c **** 	//dmp_load_motion_driver_firmvare
+ 149:Core/Src/MPU6050.c **** 	if(!dmp_load_motion_driver_firmware())
+ 150:Core/Src/MPU6050.c **** 	{
+ 151:Core/Src/MPU6050.c **** 		printf("dmp_load_motion_driver_firmware complete ......\n");
+ 152:Core/Src/MPU6050.c **** 	}
+ 153:Core/Src/MPU6050.c **** 	else
+ 154:Core/Src/MPU6050.c **** 	{
+ 155:Core/Src/MPU6050.c **** 		printf("dmp_load_motion_driver_firmware come across error ......\n");
+ 156:Core/Src/MPU6050.c **** 		return 0;
+ 157:Core/Src/MPU6050.c **** 	}
+ 158:Core/Src/MPU6050.c **** 	//dmp_set_orientation
+ 159:Core/Src/MPU6050.c **** 	if(!dmp_set_orientation(inv_orientation_matrix_to_scalar(gyro_orientation)))
+ 160:Core/Src/MPU6050.c **** 	{
+ 161:Core/Src/MPU6050.c **** 		printf("dmp_set_orientation complete ......\n");
+ 162:Core/Src/MPU6050.c **** 	}
+ 163:Core/Src/MPU6050.c **** 	else
+ 164:Core/Src/MPU6050.c **** 	{
+ 165:Core/Src/MPU6050.c **** 		printf("dmp_set_orientation come across error ......\n");
+ 166:Core/Src/MPU6050.c **** 		return 0;
+ 167:Core/Src/MPU6050.c **** 	}
+ 168:Core/Src/MPU6050.c **** 	//dmp_enable_feature
+ 169:Core/Src/MPU6050.c **** 	if(!dmp_enable_feature(DMP_FEATURE_6X_LP_QUAT | DMP_FEATURE_TAP |
+ 170:Core/Src/MPU6050.c **** 				DMP_FEATURE_ANDROID_ORIENT | DMP_FEATURE_SEND_RAW_ACCEL | DMP_FEATURE_SEND_CAL_GYRO |
+ 171:Core/Src/MPU6050.c **** 				DMP_FEATURE_GYRO_CAL))
+ 172:Core/Src/MPU6050.c **** 	{
+ 173:Core/Src/MPU6050.c **** 		printf("dmp_enable_feature complete ......\n");
+ 174:Core/Src/MPU6050.c **** 	}
+ 175:Core/Src/MPU6050.c **** 	else
+ 176:Core/Src/MPU6050.c **** 	{
+ 177:Core/Src/MPU6050.c **** 		printf("dmp_enable_feature come across error ......\n");
+ 178:Core/Src/MPU6050.c **** 		return 0;
+ 179:Core/Src/MPU6050.c **** 	}
+ 180:Core/Src/MPU6050.c **** 	//dmp_set_fifo_rate
+ 181:Core/Src/MPU6050.c **** 	if(!dmp_set_fifo_rate(DEFAULT_MPU_HZ))
+ 182:Core/Src/MPU6050.c **** 	{
+ 183:Core/Src/MPU6050.c **** 		printf("dmp_set_fifo_rate complete ......\n");
+ 184:Core/Src/MPU6050.c **** 	}
+ 185:Core/Src/MPU6050.c **** 	else
+ 186:Core/Src/MPU6050.c **** 	{
+ 187:Core/Src/MPU6050.c **** 		printf("dmp_set_fifo_rate come across error ......\n");
+ 188:Core/Src/MPU6050.c **** 		return 0;
+ 189:Core/Src/MPU6050.c **** 	}
+ 190:Core/Src/MPU6050.c **** 	run_self_test();
+ 191:Core/Src/MPU6050.c **** 	if(!mpu_set_dmp_state(1))
+ 192:Core/Src/MPU6050.c **** 	{
+ 193:Core/Src/MPU6050.c **** 		printf("mpu_set_dmp_state complete ......\n");
+ 194:Core/Src/MPU6050.c **** 	}
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 13
+
+
+ 195:Core/Src/MPU6050.c **** 	else
+ 196:Core/Src/MPU6050.c **** 	{
+ 197:Core/Src/MPU6050.c **** 		printf("mpu_set_dmp_state come across error ......\n");
+ 198:Core/Src/MPU6050.c **** 		return 0;
+ 199:Core/Src/MPU6050.c **** 	}
+ 200:Core/Src/MPU6050.c **** 	
+ 201:Core/Src/MPU6050.c **** 	return 1;
+ 202:Core/Src/MPU6050.c **** }
+ 385              		.loc 1 202 1 view .LVU92
+ 386 000c 2046     		mov	r0, r4
+ 387 000e 38BD     		pop	{r3, r4, r5, pc}
+ 388              	.L47:
+ 389 0010 0446     		mov	r4, r0
+ 119:Core/Src/MPU6050.c **** 	printf("mpu initialization complete......\n");
+ 390              		.loc 1 119 2 is_stmt 1 view .LVU93
+ 391 0012 3848     		ldr	r0, .L55
+ 392 0014 FFF7FEFF 		bl	puts
+ 393              	.LVL33:
+ 121:Core/Src/MPU6050.c **** 		printf("mpu_set_sensor complete ......\n");
+ 394              		.loc 1 121 2 view .LVU94
+ 121:Core/Src/MPU6050.c **** 		printf("mpu_set_sensor complete ......\n");
+ 395              		.loc 1 121 6 is_stmt 0 view .LVU95
+ 396 0018 7820     		movs	r0, #120
+ 397 001a FFF7FEFF 		bl	mpu_set_sensors
+ 398              	.LVL34:
+ 121:Core/Src/MPU6050.c **** 		printf("mpu_set_sensor complete ......\n");
+ 399              		.loc 1 121 4 discriminator 1 view .LVU96
+ 400 001e 0546     		mov	r5, r0
+ 401 0020 0028     		cmp	r0, #0
+ 402 0022 42D1     		bne	.L23
+ 122:Core/Src/MPU6050.c **** 	else
+ 403              		.loc 1 122 3 is_stmt 1 view .LVU97
+ 404 0024 3448     		ldr	r0, .L55+4
+ 405 0026 FFF7FEFF 		bl	puts
+ 406              	.LVL35:
+ 129:Core/Src/MPU6050.c **** 	{
+ 407              		.loc 1 129 2 view .LVU98
+ 129:Core/Src/MPU6050.c **** 	{
+ 408              		.loc 1 129 6 is_stmt 0 view .LVU99
+ 409 002a 7820     		movs	r0, #120
+ 410 002c FFF7FEFF 		bl	mpu_configure_fifo
+ 411              	.LVL36:
+ 129:Core/Src/MPU6050.c **** 	{
+ 412              		.loc 1 129 4 discriminator 1 view .LVU100
+ 413 0030 0446     		mov	r4, r0
+ 414 0032 0028     		cmp	r0, #0
+ 415 0034 3DD1     		bne	.L48
+ 131:Core/Src/MPU6050.c **** 	}
+ 416              		.loc 1 131 3 is_stmt 1 view .LVU101
+ 417 0036 3148     		ldr	r0, .L55+8
+ 418 0038 FFF7FEFF 		bl	puts
+ 419              	.LVL37:
+ 139:Core/Src/MPU6050.c **** 	{
+ 420              		.loc 1 139 2 view .LVU102
+ 139:Core/Src/MPU6050.c **** 	{
+ 421              		.loc 1 139 6 is_stmt 0 view .LVU103
+ 422 003c 3220     		movs	r0, #50
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 14
+
+
+ 423 003e FFF7FEFF 		bl	mpu_set_sample_rate
+ 424              	.LVL38:
+ 139:Core/Src/MPU6050.c **** 	{
+ 425              		.loc 1 139 4 discriminator 1 view .LVU104
+ 426 0042 0546     		mov	r5, r0
+ 427 0044 0028     		cmp	r0, #0
+ 428 0046 39D1     		bne	.L49
+ 141:Core/Src/MPU6050.c **** 	}
+ 429              		.loc 1 141 3 is_stmt 1 view .LVU105
+ 430 0048 2D48     		ldr	r0, .L55+12
+ 431 004a FFF7FEFF 		bl	puts
+ 432              	.LVL39:
+ 149:Core/Src/MPU6050.c **** 	{
+ 433              		.loc 1 149 2 view .LVU106
+ 149:Core/Src/MPU6050.c **** 	{
+ 434              		.loc 1 149 6 is_stmt 0 view .LVU107
+ 435 004e FFF7FEFF 		bl	dmp_load_motion_driver_firmware
+ 436              	.LVL40:
+ 149:Core/Src/MPU6050.c **** 	{
+ 437              		.loc 1 149 4 discriminator 1 view .LVU108
+ 438 0052 0446     		mov	r4, r0
+ 439 0054 B0BB     		cbnz	r0, .L50
+ 151:Core/Src/MPU6050.c **** 	}
+ 440              		.loc 1 151 3 is_stmt 1 view .LVU109
+ 441 0056 2B48     		ldr	r0, .L55+16
+ 442 0058 FFF7FEFF 		bl	puts
+ 443              	.LVL41:
+ 159:Core/Src/MPU6050.c **** 	{
+ 444              		.loc 1 159 2 view .LVU110
+ 159:Core/Src/MPU6050.c **** 	{
+ 445              		.loc 1 159 6 is_stmt 0 view .LVU111
+ 446 005c 2A48     		ldr	r0, .L55+20
+ 447 005e FFF7FEFF 		bl	inv_orientation_matrix_to_scalar
+ 448              	.LVL42:
+ 159:Core/Src/MPU6050.c **** 	{
+ 449              		.loc 1 159 6 discriminator 1 view .LVU112
+ 450 0062 FFF7FEFF 		bl	dmp_set_orientation
+ 451              	.LVL43:
+ 159:Core/Src/MPU6050.c **** 	{
+ 452              		.loc 1 159 4 discriminator 2 view .LVU113
+ 453 0066 0546     		mov	r5, r0
+ 454 0068 88BB     		cbnz	r0, .L51
+ 161:Core/Src/MPU6050.c **** 	}
+ 455              		.loc 1 161 3 is_stmt 1 view .LVU114
+ 456 006a 2848     		ldr	r0, .L55+24
+ 457 006c FFF7FEFF 		bl	puts
+ 458              	.LVL44:
+ 169:Core/Src/MPU6050.c **** 				DMP_FEATURE_ANDROID_ORIENT | DMP_FEATURE_SEND_RAW_ACCEL | DMP_FEATURE_SEND_CAL_GYRO |
+ 459              		.loc 1 169 2 view .LVU115
+ 169:Core/Src/MPU6050.c **** 				DMP_FEATURE_ANDROID_ORIENT | DMP_FEATURE_SEND_RAW_ACCEL | DMP_FEATURE_SEND_CAL_GYRO |
+ 460              		.loc 1 169 6 is_stmt 0 view .LVU116
+ 461 0070 40F27310 		movw	r0, #371
+ 462 0074 FFF7FEFF 		bl	dmp_enable_feature
+ 463              	.LVL45:
+ 169:Core/Src/MPU6050.c **** 				DMP_FEATURE_ANDROID_ORIENT | DMP_FEATURE_SEND_RAW_ACCEL | DMP_FEATURE_SEND_CAL_GYRO |
+ 464              		.loc 1 169 4 discriminator 1 view .LVU117
+ 465 0078 0446     		mov	r4, r0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 15
+
+
+ 466 007a 60BB     		cbnz	r0, .L52
+ 173:Core/Src/MPU6050.c **** 	}
+ 467              		.loc 1 173 3 is_stmt 1 view .LVU118
+ 468 007c 2448     		ldr	r0, .L55+28
+ 469 007e FFF7FEFF 		bl	puts
+ 470              	.LVL46:
+ 181:Core/Src/MPU6050.c **** 	{
+ 471              		.loc 1 181 2 view .LVU119
+ 181:Core/Src/MPU6050.c **** 	{
+ 472              		.loc 1 181 6 is_stmt 0 view .LVU120
+ 473 0082 3220     		movs	r0, #50
+ 474 0084 FFF7FEFF 		bl	dmp_set_fifo_rate
+ 475              	.LVL47:
+ 181:Core/Src/MPU6050.c **** 	{
+ 476              		.loc 1 181 4 discriminator 1 view .LVU121
+ 477 0088 0546     		mov	r5, r0
+ 478 008a 48BB     		cbnz	r0, .L53
+ 183:Core/Src/MPU6050.c **** 	}
+ 479              		.loc 1 183 3 is_stmt 1 view .LVU122
+ 480 008c 2148     		ldr	r0, .L55+32
+ 481 008e FFF7FEFF 		bl	puts
+ 482              	.LVL48:
+ 190:Core/Src/MPU6050.c **** 	if(!mpu_set_dmp_state(1))
+ 483              		.loc 1 190 2 view .LVU123
+ 484 0092 FFF7FEFF 		bl	run_self_test
+ 485              	.LVL49:
+ 191:Core/Src/MPU6050.c **** 	{
+ 486              		.loc 1 191 2 view .LVU124
+ 191:Core/Src/MPU6050.c **** 	{
+ 487              		.loc 1 191 6 is_stmt 0 view .LVU125
+ 488 0096 0120     		movs	r0, #1
+ 489 0098 FFF7FEFF 		bl	mpu_set_dmp_state
+ 490              	.LVL50:
+ 191:Core/Src/MPU6050.c **** 	{
+ 491              		.loc 1 191 4 discriminator 1 view .LVU126
+ 492 009c 20BB     		cbnz	r0, .L54
+ 193:Core/Src/MPU6050.c **** 	}
+ 493              		.loc 1 193 3 is_stmt 1 view .LVU127
+ 494 009e 1E48     		ldr	r0, .L55+36
+ 495 00a0 FFF7FEFF 		bl	puts
+ 496              	.LVL51:
+ 201:Core/Src/MPU6050.c **** }
+ 497              		.loc 1 201 2 view .LVU128
+ 201:Core/Src/MPU6050.c **** }
+ 498              		.loc 1 201 9 is_stmt 0 view .LVU129
+ 499 00a4 0123     		movs	r3, #1
+ 500 00a6 1C46     		mov	r4, r3
+ 501 00a8 B0E7     		b	.L21
+ 502              	.L23:
+ 125:Core/Src/MPU6050.c **** 		return 0;
+ 503              		.loc 1 125 3 is_stmt 1 view .LVU130
+ 504 00aa 1C48     		ldr	r0, .L55+40
+ 505 00ac FFF7FEFF 		bl	puts
+ 506              	.LVL52:
+ 126:Core/Src/MPU6050.c **** 	}
+ 507              		.loc 1 126 3 view .LVU131
+ 126:Core/Src/MPU6050.c **** 	}
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 16
+
+
+ 508              		.loc 1 126 10 is_stmt 0 view .LVU132
+ 509 00b0 ACE7     		b	.L21
+ 510              	.L48:
+ 135:Core/Src/MPU6050.c **** 		return 0;
+ 511              		.loc 1 135 3 is_stmt 1 view .LVU133
+ 512 00b2 1B48     		ldr	r0, .L55+44
+ 513 00b4 FFF7FEFF 		bl	puts
+ 514              	.LVL53:
+ 136:Core/Src/MPU6050.c **** 	}
+ 515              		.loc 1 136 3 view .LVU134
+ 136:Core/Src/MPU6050.c **** 	}
+ 516              		.loc 1 136 10 is_stmt 0 view .LVU135
+ 517 00b8 2C46     		mov	r4, r5
+ 518 00ba A7E7     		b	.L21
+ 519              	.L49:
+ 145:Core/Src/MPU6050.c **** 		return 0;
+ 520              		.loc 1 145 3 is_stmt 1 view .LVU136
+ 521 00bc 1948     		ldr	r0, .L55+48
+ 522 00be FFF7FEFF 		bl	puts
+ 523              	.LVL54:
+ 146:Core/Src/MPU6050.c **** 	}
+ 524              		.loc 1 146 3 view .LVU137
+ 146:Core/Src/MPU6050.c **** 	}
+ 525              		.loc 1 146 10 is_stmt 0 view .LVU138
+ 526 00c2 A3E7     		b	.L21
+ 527              	.L50:
+ 155:Core/Src/MPU6050.c **** 		return 0;
+ 528              		.loc 1 155 3 is_stmt 1 view .LVU139
+ 529 00c4 1848     		ldr	r0, .L55+52
+ 530 00c6 FFF7FEFF 		bl	puts
+ 531              	.LVL55:
+ 156:Core/Src/MPU6050.c **** 	}
+ 532              		.loc 1 156 3 view .LVU140
+ 156:Core/Src/MPU6050.c **** 	}
+ 533              		.loc 1 156 10 is_stmt 0 view .LVU141
+ 534 00ca 2C46     		mov	r4, r5
+ 535 00cc 9EE7     		b	.L21
+ 536              	.L51:
+ 165:Core/Src/MPU6050.c **** 		return 0;
+ 537              		.loc 1 165 3 is_stmt 1 view .LVU142
+ 538 00ce 1748     		ldr	r0, .L55+56
+ 539 00d0 FFF7FEFF 		bl	puts
+ 540              	.LVL56:
+ 166:Core/Src/MPU6050.c **** 	}
+ 541              		.loc 1 166 3 view .LVU143
+ 166:Core/Src/MPU6050.c **** 	}
+ 542              		.loc 1 166 10 is_stmt 0 view .LVU144
+ 543 00d4 9AE7     		b	.L21
+ 544              	.L52:
+ 177:Core/Src/MPU6050.c **** 		return 0;
+ 545              		.loc 1 177 3 is_stmt 1 view .LVU145
+ 546 00d6 1648     		ldr	r0, .L55+60
+ 547 00d8 FFF7FEFF 		bl	puts
+ 548              	.LVL57:
+ 178:Core/Src/MPU6050.c **** 	}
+ 549              		.loc 1 178 3 view .LVU146
+ 178:Core/Src/MPU6050.c **** 	}
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 17
+
+
+ 550              		.loc 1 178 10 is_stmt 0 view .LVU147
+ 551 00dc 2C46     		mov	r4, r5
+ 552 00de 95E7     		b	.L21
+ 553              	.L53:
+ 187:Core/Src/MPU6050.c **** 		return 0;
+ 554              		.loc 1 187 3 is_stmt 1 view .LVU148
+ 555 00e0 1448     		ldr	r0, .L55+64
+ 556 00e2 FFF7FEFF 		bl	puts
+ 557              	.LVL58:
+ 188:Core/Src/MPU6050.c **** 	}
+ 558              		.loc 1 188 3 view .LVU149
+ 188:Core/Src/MPU6050.c **** 	}
+ 559              		.loc 1 188 10 is_stmt 0 view .LVU150
+ 560 00e6 91E7     		b	.L21
+ 561              	.L54:
+ 197:Core/Src/MPU6050.c **** 		return 0;
+ 562              		.loc 1 197 3 is_stmt 1 view .LVU151
+ 563 00e8 1348     		ldr	r0, .L55+68
+ 564 00ea FFF7FEFF 		bl	puts
+ 565              	.LVL59:
+ 198:Core/Src/MPU6050.c **** 	}
+ 566              		.loc 1 198 3 view .LVU152
+ 198:Core/Src/MPU6050.c **** 	}
+ 567              		.loc 1 198 10 is_stmt 0 view .LVU153
+ 568 00ee 2C46     		mov	r4, r5
+ 569 00f0 8CE7     		b	.L21
+ 570              	.L56:
+ 571 00f2 00BF     		.align	2
+ 572              	.L55:
+ 573 00f4 00000000 		.word	.LC2
+ 574 00f8 24000000 		.word	.LC3
+ 575 00fc 6C000000 		.word	.LC5
+ 576 0100 BC000000 		.word	.LC7
+ 577 0104 04010000 		.word	.LC9
+ 578 0108 00000000 		.word	gyro_orientation
+ 579 010c 70010000 		.word	.LC11
+ 580 0110 C4010000 		.word	.LC13
+ 581 0114 14020000 		.word	.LC15
+ 582 0118 64020000 		.word	.LC17
+ 583 011c 44000000 		.word	.LC4
+ 584 0120 90000000 		.word	.LC6
+ 585 0124 E0000000 		.word	.LC8
+ 586 0128 34010000 		.word	.LC10
+ 587 012c 94010000 		.word	.LC12
+ 588 0130 E8010000 		.word	.LC14
+ 589 0134 38020000 		.word	.LC16
+ 590 0138 88020000 		.word	.LC18
+ 591              		.cfi_endproc
+ 592              	.LFE140:
+ 594              		.section	.text.MPU_getdata,"ax",%progbits
+ 595              		.align	1
+ 596              		.global	MPU_getdata
+ 597              		.syntax unified
+ 598              		.thumb
+ 599              		.thumb_func
+ 601              	MPU_getdata:
+ 602              	.LFB141:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 18
+
+
+ 203:Core/Src/MPU6050.c **** 
+ 204:Core/Src/MPU6050.c **** void MPU_getdata(void)
+ 205:Core/Src/MPU6050.c **** {
+ 603              		.loc 1 205 1 is_stmt 1 view -0
+ 604              		.cfi_startproc
+ 605              		@ args = 0, pretend = 0, frame = 40
+ 606              		@ frame_needed = 0, uses_anonymous_args = 0
+ 607 0000 10B5     		push	{r4, lr}
+ 608              		.cfi_def_cfa_offset 8
+ 609              		.cfi_offset 4, -8
+ 610              		.cfi_offset 14, -4
+ 611 0002 2DED088B 		vpush.64	{d8, d9, d10, d11}
+ 612              		.cfi_def_cfa_offset 40
+ 613              		.cfi_offset 80, -40
+ 614              		.cfi_offset 81, -36
+ 615              		.cfi_offset 82, -32
+ 616              		.cfi_offset 83, -28
+ 617              		.cfi_offset 84, -24
+ 618              		.cfi_offset 85, -20
+ 619              		.cfi_offset 86, -16
+ 620              		.cfi_offset 87, -12
+ 621 0006 8CB0     		sub	sp, sp, #48
+ 622              		.cfi_def_cfa_offset 88
+ 206:Core/Src/MPU6050.c **** 	unsigned long sensor_timestamp;
+ 623              		.loc 1 206 2 view .LVU155
+ 207:Core/Src/MPU6050.c **** 	short gyro[3], accel[3], sensors;
+ 624              		.loc 1 207 2 view .LVU156
+ 208:Core/Src/MPU6050.c **** 	unsigned char more;
+ 625              		.loc 1 208 2 view .LVU157
+ 209:Core/Src/MPU6050.c **** 	long quat[4];
+ 626              		.loc 1 209 2 view .LVU158
+ 210:Core/Src/MPU6050.c **** 
+ 211:Core/Src/MPU6050.c **** 	dmp_read_fifo(gyro, accel, quat, &sensor_timestamp, &sensors, &more);	 
+ 627              		.loc 1 211 2 view .LVU159
+ 628 0008 0DF11903 		add	r3, sp, #25
+ 629 000c 0193     		str	r3, [sp, #4]
+ 630 000e 0DF11A03 		add	r3, sp, #26
+ 631 0012 0093     		str	r3, [sp]
+ 632 0014 0BAB     		add	r3, sp, #44
+ 633 0016 02AA     		add	r2, sp, #8
+ 634 0018 07A9     		add	r1, sp, #28
+ 635 001a 09A8     		add	r0, sp, #36
+ 636 001c FFF7FEFF 		bl	dmp_read_fifo
+ 637              	.LVL60:
+ 212:Core/Src/MPU6050.c **** 	if (sensors & INV_WXYZ_QUAT )
+ 638              		.loc 1 212 2 view .LVU160
+ 639              		.loc 1 212 14 is_stmt 0 view .LVU161
+ 640 0020 BDF91A40 		ldrsh	r4, [sp, #26]
+ 641              		.loc 1 212 5 view .LVU162
+ 642 0024 14F4807F 		tst	r4, #256
+ 643 0028 21D1     		bne	.L62
+ 644              	.L58:
+ 213:Core/Src/MPU6050.c **** 	{
+ 214:Core/Src/MPU6050.c **** 		// 四元数融合算法，计算三个姿态角，其中fAZ偏航角与之前的参考示例计算的angz夹角不同
+ 215:Core/Src/MPU6050.c **** 	 	 q0 = quat[0] / q30;
+ 216:Core/Src/MPU6050.c **** 		 q1 = quat[1] / q30;
+ 217:Core/Src/MPU6050.c **** 		 q2 = quat[2] / q30;
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 19
+
+
+ 218:Core/Src/MPU6050.c **** 		 q3 = quat[3] / q30;
+ 219:Core/Src/MPU6050.c **** 		 fAX = asin(-2 * q1 * q3 + 2 * q0* q2)* 57.3; // pitch
+ 220:Core/Src/MPU6050.c **** 		 fAY = atan2(2 * q2 * q3 + 2 * q0 * q1, -2 * q1 * q1 - 2 * q2* q2 + 1)* 57.3; // roll
+ 221:Core/Src/MPU6050.c **** 		 fAZ = atan2(2*(q1*q2 + q0*q3),q0*q0+q1*q1-q2*q2-q3*q3) * 57.3;
+ 222:Core/Src/MPU6050.c **** 	 }
+ 223:Core/Src/MPU6050.c **** 	 if(sensors & INV_XYZ_GYRO)
+ 645              		.loc 1 223 3 is_stmt 1 view .LVU163
+ 646              		.loc 1 223 5 is_stmt 0 view .LVU164
+ 647 002a 14F0700F 		tst	r4, #112
+ 648 002e 0BD0     		beq	.L59
+ 224:Core/Src/MPU6050.c **** 	 {
+ 225:Core/Src/MPU6050.c **** 		 gx = gyro[0];
+ 649              		.loc 1 225 4 is_stmt 1 view .LVU165
+ 650              		.loc 1 225 13 is_stmt 0 view .LVU166
+ 651 0030 BDF92420 		ldrsh	r2, [sp, #36]
+ 652              		.loc 1 225 7 view .LVU167
+ 653 0034 644B     		ldr	r3, .L63+8
+ 654 0036 1A80     		strh	r2, [r3]	@ movhi
+ 226:Core/Src/MPU6050.c **** 		 gy = gyro[1];
+ 655              		.loc 1 226 4 is_stmt 1 view .LVU168
+ 656              		.loc 1 226 13 is_stmt 0 view .LVU169
+ 657 0038 BDF92620 		ldrsh	r2, [sp, #38]
+ 658              		.loc 1 226 7 view .LVU170
+ 659 003c 634B     		ldr	r3, .L63+12
+ 660 003e 1A80     		strh	r2, [r3]	@ movhi
+ 227:Core/Src/MPU6050.c **** 		 gz = gyro[2];
+ 661              		.loc 1 227 4 is_stmt 1 view .LVU171
+ 662              		.loc 1 227 13 is_stmt 0 view .LVU172
+ 663 0040 BDF92820 		ldrsh	r2, [sp, #40]
+ 664              		.loc 1 227 7 view .LVU173
+ 665 0044 624B     		ldr	r3, .L63+16
+ 666 0046 1A80     		strh	r2, [r3]	@ movhi
+ 667              	.L59:
+ 228:Core/Src/MPU6050.c **** 	 }
+ 229:Core/Src/MPU6050.c **** 	 if(sensors & INV_XYZ_ACCEL)
+ 668              		.loc 1 229 3 is_stmt 1 view .LVU174
+ 669              		.loc 1 229 5 is_stmt 0 view .LVU175
+ 670 0048 14F0080F 		tst	r4, #8
+ 671 004c 0BD0     		beq	.L57
+ 230:Core/Src/MPU6050.c **** 	 {
+ 231:Core/Src/MPU6050.c **** 		 ax = accel[0];
+ 672              		.loc 1 231 4 is_stmt 1 view .LVU176
+ 673              		.loc 1 231 14 is_stmt 0 view .LVU177
+ 674 004e BDF91C20 		ldrsh	r2, [sp, #28]
+ 675              		.loc 1 231 7 view .LVU178
+ 676 0052 604B     		ldr	r3, .L63+20
+ 677 0054 1A80     		strh	r2, [r3]	@ movhi
+ 232:Core/Src/MPU6050.c **** 		 ay = accel[1];
+ 678              		.loc 1 232 4 is_stmt 1 view .LVU179
+ 679              		.loc 1 232 14 is_stmt 0 view .LVU180
+ 680 0056 BDF91E20 		ldrsh	r2, [sp, #30]
+ 681              		.loc 1 232 7 view .LVU181
+ 682 005a 5F4B     		ldr	r3, .L63+24
+ 683 005c 1A80     		strh	r2, [r3]	@ movhi
+ 233:Core/Src/MPU6050.c **** 		 az = accel[2];
+ 684              		.loc 1 233 4 is_stmt 1 view .LVU182
+ 685              		.loc 1 233 14 is_stmt 0 view .LVU183
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 20
+
+
+ 686 005e BDF92020 		ldrsh	r2, [sp, #32]
+ 687              		.loc 1 233 7 view .LVU184
+ 688 0062 5E4B     		ldr	r3, .L63+28
+ 689 0064 1A80     		strh	r2, [r3]	@ movhi
+ 690              	.L57:
+ 234:Core/Src/MPU6050.c **** 	 }
+ 235:Core/Src/MPU6050.c **** }
+ 691              		.loc 1 235 1 view .LVU185
+ 692 0066 0CB0     		add	sp, sp, #48
+ 693              		.cfi_remember_state
+ 694              		.cfi_def_cfa_offset 40
+ 695              		@ sp needed
+ 696 0068 BDEC088B 		vldm	sp!, {d8-d11}
+ 697              		.cfi_restore 86
+ 698              		.cfi_restore 87
+ 699              		.cfi_restore 84
+ 700              		.cfi_restore 85
+ 701              		.cfi_restore 82
+ 702              		.cfi_restore 83
+ 703              		.cfi_restore 80
+ 704              		.cfi_restore 81
+ 705              		.cfi_def_cfa_offset 8
+ 706 006c 10BD     		pop	{r4, pc}
+ 707              	.L62:
+ 708              		.cfi_restore_state
+ 215:Core/Src/MPU6050.c **** 		 q1 = quat[1] / q30;
+ 709              		.loc 1 215 5 is_stmt 1 view .LVU186
+ 215:Core/Src/MPU6050.c **** 		 q1 = quat[1] / q30;
+ 710              		.loc 1 215 18 is_stmt 0 view .LVU187
+ 711 006e DDED027A 		vldr.32	s15, [sp, #8]	@ int
+ 712 0072 B8EEE78A 		vcvt.f32.s32	s16, s15
+ 713 0076 DFED5A7A 		vldr.32	s15, .L63+32
+ 714 007a 28EE278A 		vmul.f32	s16, s16, s15
+ 215:Core/Src/MPU6050.c **** 		 q1 = quat[1] / q30;
+ 715              		.loc 1 215 8 view .LVU188
+ 716 007e 594B     		ldr	r3, .L63+36
+ 717 0080 83ED008A 		vstr.32	s16, [r3]
+ 216:Core/Src/MPU6050.c **** 		 q2 = quat[2] / q30;
+ 718              		.loc 1 216 4 is_stmt 1 view .LVU189
+ 216:Core/Src/MPU6050.c **** 		 q2 = quat[2] / q30;
+ 719              		.loc 1 216 17 is_stmt 0 view .LVU190
+ 720 0084 9DED037A 		vldr.32	s14, [sp, #12]	@ int
+ 721 0088 B8EEC79A 		vcvt.f32.s32	s18, s14
+ 722 008c 29EE279A 		vmul.f32	s18, s18, s15
+ 216:Core/Src/MPU6050.c **** 		 q2 = quat[2] / q30;
+ 723              		.loc 1 216 7 view .LVU191
+ 724 0090 554B     		ldr	r3, .L63+40
+ 725 0092 83ED009A 		vstr.32	s18, [r3]
+ 217:Core/Src/MPU6050.c **** 		 q3 = quat[3] / q30;
+ 726              		.loc 1 217 4 is_stmt 1 view .LVU192
+ 217:Core/Src/MPU6050.c **** 		 q3 = quat[3] / q30;
+ 727              		.loc 1 217 17 is_stmt 0 view .LVU193
+ 728 0096 9DED047A 		vldr.32	s14, [sp, #16]	@ int
+ 729 009a F8EEC78A 		vcvt.f32.s32	s17, s14
+ 730 009e 68EEA78A 		vmul.f32	s17, s17, s15
+ 217:Core/Src/MPU6050.c **** 		 q3 = quat[3] / q30;
+ 731              		.loc 1 217 7 view .LVU194
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 21
+
+
+ 732 00a2 524B     		ldr	r3, .L63+44
+ 733 00a4 C3ED008A 		vstr.32	s17, [r3]
+ 218:Core/Src/MPU6050.c **** 		 fAX = asin(-2 * q1 * q3 + 2 * q0* q2)* 57.3; // pitch
+ 734              		.loc 1 218 4 is_stmt 1 view .LVU195
+ 218:Core/Src/MPU6050.c **** 		 fAX = asin(-2 * q1 * q3 + 2 * q0* q2)* 57.3; // pitch
+ 735              		.loc 1 218 17 is_stmt 0 view .LVU196
+ 736 00a8 9DED057A 		vldr.32	s14, [sp, #20]	@ int
+ 737 00ac F8EEC79A 		vcvt.f32.s32	s19, s14
+ 738 00b0 69EEA79A 		vmul.f32	s19, s19, s15
+ 218:Core/Src/MPU6050.c **** 		 fAX = asin(-2 * q1 * q3 + 2 * q0* q2)* 57.3; // pitch
+ 739              		.loc 1 218 7 view .LVU197
+ 740 00b4 4E4B     		ldr	r3, .L63+48
+ 741 00b6 C3ED009A 		vstr.32	s19, [r3]
+ 219:Core/Src/MPU6050.c **** 		 fAY = atan2(2 * q2 * q3 + 2 * q0 * q1, -2 * q1 * q1 - 2 * q2* q2 + 1)* 57.3; // roll
+ 742              		.loc 1 219 4 is_stmt 1 view .LVU198
+ 219:Core/Src/MPU6050.c **** 		 fAY = atan2(2 * q2 * q3 + 2 * q0 * q1, -2 * q1 * q1 - 2 * q2* q2 + 1)* 57.3; // roll
+ 743              		.loc 1 219 18 is_stmt 0 view .LVU199
+ 744 00ba F8EE007A 		vmov.f32	s15, #-2.0e+0
+ 745 00be 29EE27AA 		vmul.f32	s20, s18, s15
+ 219:Core/Src/MPU6050.c **** 		 fAY = atan2(2 * q2 * q3 + 2 * q0 * q1, -2 * q1 * q1 - 2 * q2* q2 + 1)* 57.3; // roll
+ 746              		.loc 1 219 23 view .LVU200
+ 747 00c2 29EE8A7A 		vmul.f32	s14, s19, s20
+ 219:Core/Src/MPU6050.c **** 		 fAY = atan2(2 * q2 * q3 + 2 * q0 * q1, -2 * q1 * q1 - 2 * q2* q2 + 1)* 57.3; // roll
+ 748              		.loc 1 219 32 view .LVU201
+ 749 00c6 78EE08AA 		vadd.f32	s21, s16, s16
+ 219:Core/Src/MPU6050.c **** 		 fAY = atan2(2 * q2 * q3 + 2 * q0 * q1, -2 * q1 * q1 - 2 * q2* q2 + 1)* 57.3; // roll
+ 750              		.loc 1 219 36 view .LVU202
+ 751 00ca 68EEAA7A 		vmul.f32	s15, s17, s21
+ 219:Core/Src/MPU6050.c **** 		 fAY = atan2(2 * q2 * q3 + 2 * q0 * q1, -2 * q1 * q1 - 2 * q2* q2 + 1)* 57.3; // roll
+ 752              		.loc 1 219 10 view .LVU203
+ 753 00ce 77EE277A 		vadd.f32	s15, s14, s15
+ 754 00d2 17EE900A 		vmov	r0, s15
+ 755 00d6 FFF7FEFF 		bl	__aeabi_f2d
+ 756              	.LVL61:
+ 757 00da 41EC100B 		vmov	d0, r0, r1
+ 758 00de FFF7FEFF 		bl	asin
+ 759              	.LVL62:
+ 760 00e2 51EC100B 		vmov	r0, r1, d0
+ 219:Core/Src/MPU6050.c **** 		 fAY = atan2(2 * q2 * q3 + 2 * q0 * q1, -2 * q1 * q1 - 2 * q2* q2 + 1)* 57.3; // roll
+ 761              		.loc 1 219 41 discriminator 1 view .LVU204
+ 762 00e6 36A3     		adr	r3, .L63
+ 763 00e8 D3E90023 		ldrd	r2, [r3]
+ 764 00ec FFF7FEFF 		bl	__aeabi_dmul
+ 765              	.LVL63:
+ 766 00f0 FFF7FEFF 		bl	__aeabi_d2f
+ 767              	.LVL64:
+ 219:Core/Src/MPU6050.c **** 		 fAY = atan2(2 * q2 * q3 + 2 * q0 * q1, -2 * q1 * q1 - 2 * q2* q2 + 1)* 57.3; // roll
+ 768              		.loc 1 219 8 discriminator 1 view .LVU205
+ 769 00f4 3F4B     		ldr	r3, .L63+52
+ 770 00f6 1860     		str	r0, [r3]	@ float
+ 220:Core/Src/MPU6050.c **** 		 fAZ = atan2(2*(q1*q2 + q0*q3),q0*q0+q1*q1-q2*q2-q3*q3) * 57.3;
+ 771              		.loc 1 220 4 is_stmt 1 view .LVU206
+ 220:Core/Src/MPU6050.c **** 		 fAZ = atan2(2*(q1*q2 + q0*q3),q0*q0+q1*q1-q2*q2-q3*q3) * 57.3;
+ 772              		.loc 1 220 18 is_stmt 0 view .LVU207
+ 773 00f8 38EEA87A 		vadd.f32	s14, s17, s17
+ 220:Core/Src/MPU6050.c **** 		 fAZ = atan2(2*(q1*q2 + q0*q3),q0*q0+q1*q1-q2*q2-q3*q3) * 57.3;
+ 774              		.loc 1 220 23 view .LVU208
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 22
+
+
+ 775 00fc 69EE876A 		vmul.f32	s13, s19, s14
+ 220:Core/Src/MPU6050.c **** 		 fAZ = atan2(2*(q1*q2 + q0*q3),q0*q0+q1*q1-q2*q2-q3*q3) * 57.3;
+ 776              		.loc 1 220 37 view .LVU209
+ 777 0100 69EE2A7A 		vmul.f32	s15, s18, s21
+ 220:Core/Src/MPU6050.c **** 		 fAZ = atan2(2*(q1*q2 + q0*q3),q0*q0+q1*q1-q2*q2-q3*q3) * 57.3;
+ 778              		.loc 1 220 28 view .LVU210
+ 779 0104 36EEA7BA 		vadd.f32	s22, s13, s15
+ 220:Core/Src/MPU6050.c **** 		 fAZ = atan2(2*(q1*q2 + q0*q3),q0*q0+q1*q1-q2*q2-q3*q3) * 57.3;
+ 780              		.loc 1 220 51 view .LVU211
+ 781 0108 69EE0A7A 		vmul.f32	s15, s18, s20
+ 220:Core/Src/MPU6050.c **** 		 fAZ = atan2(2*(q1*q2 + q0*q3),q0*q0+q1*q1-q2*q2-q3*q3) * 57.3;
+ 782              		.loc 1 220 64 view .LVU212
+ 783 010c 28EE877A 		vmul.f32	s14, s17, s14
+ 220:Core/Src/MPU6050.c **** 		 fAZ = atan2(2*(q1*q2 + q0*q3),q0*q0+q1*q1-q2*q2-q3*q3) * 57.3;
+ 784              		.loc 1 220 56 view .LVU213
+ 785 0110 77EEC77A 		vsub.f32	s15, s15, s14
+ 220:Core/Src/MPU6050.c **** 		 fAZ = atan2(2*(q1*q2 + q0*q3),q0*q0+q1*q1-q2*q2-q3*q3) * 57.3;
+ 786              		.loc 1 220 10 view .LVU214
+ 787 0114 B7EE007A 		vmov.f32	s14, #1.0e+0
+ 788 0118 77EE877A 		vadd.f32	s15, s15, s14
+ 789 011c 17EE900A 		vmov	r0, s15
+ 790 0120 FFF7FEFF 		bl	__aeabi_f2d
+ 791              	.LVL65:
+ 792 0124 41EC1A0B 		vmov	d10, r0, r1
+ 793 0128 1BEE100A 		vmov	r0, s22
+ 794 012c FFF7FEFF 		bl	__aeabi_f2d
+ 795              	.LVL66:
+ 796 0130 B0EE4A1A 		vmov.f32	s2, s20
+ 797 0134 F0EE6A1A 		vmov.f32	s3, s21
+ 798 0138 41EC100B 		vmov	d0, r0, r1
+ 799 013c FFF7FEFF 		bl	atan2
+ 800              	.LVL67:
+ 801 0140 51EC100B 		vmov	r0, r1, d0
+ 220:Core/Src/MPU6050.c **** 		 fAZ = atan2(2*(q1*q2 + q0*q3),q0*q0+q1*q1-q2*q2-q3*q3) * 57.3;
+ 802              		.loc 1 220 73 discriminator 1 view .LVU215
+ 803 0144 1EA3     		adr	r3, .L63
+ 804 0146 D3E90023 		ldrd	r2, [r3]
+ 805 014a FFF7FEFF 		bl	__aeabi_dmul
+ 806              	.LVL68:
+ 807 014e FFF7FEFF 		bl	__aeabi_d2f
+ 808              	.LVL69:
+ 220:Core/Src/MPU6050.c **** 		 fAZ = atan2(2*(q1*q2 + q0*q3),q0*q0+q1*q1-q2*q2-q3*q3) * 57.3;
+ 809              		.loc 1 220 8 discriminator 1 view .LVU216
+ 810 0152 294B     		ldr	r3, .L63+56
+ 811 0154 1860     		str	r0, [r3]	@ float
+ 221:Core/Src/MPU6050.c **** 	 }
+ 812              		.loc 1 221 4 is_stmt 1 view .LVU217
+ 221:Core/Src/MPU6050.c **** 	 }
+ 813              		.loc 1 221 21 is_stmt 0 view .LVU218
+ 814 0156 69EE287A 		vmul.f32	s15, s18, s17
+ 221:Core/Src/MPU6050.c **** 	 }
+ 815              		.loc 1 221 29 view .LVU219
+ 816 015a 28EE297A 		vmul.f32	s14, s16, s19
+ 221:Core/Src/MPU6050.c **** 	 }
+ 817              		.loc 1 221 25 view .LVU220
+ 818 015e 77EE877A 		vadd.f32	s15, s15, s14
+ 221:Core/Src/MPU6050.c **** 	 }
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 23
+
+
+ 819              		.loc 1 221 17 view .LVU221
+ 820 0162 37EEA7AA 		vadd.f32	s20, s15, s15
+ 221:Core/Src/MPU6050.c **** 	 }
+ 821              		.loc 1 221 36 view .LVU222
+ 822 0166 28EE088A 		vmul.f32	s16, s16, s16
+ 221:Core/Src/MPU6050.c **** 	 }
+ 823              		.loc 1 221 42 view .LVU223
+ 824 016a 29EE099A 		vmul.f32	s18, s18, s18
+ 221:Core/Src/MPU6050.c **** 	 }
+ 825              		.loc 1 221 39 view .LVU224
+ 826 016e 38EE098A 		vadd.f32	s16, s16, s18
+ 221:Core/Src/MPU6050.c **** 	 }
+ 827              		.loc 1 221 48 view .LVU225
+ 828 0172 68EEA88A 		vmul.f32	s17, s17, s17
+ 221:Core/Src/MPU6050.c **** 	 }
+ 829              		.loc 1 221 45 view .LVU226
+ 830 0176 38EE688A 		vsub.f32	s16, s16, s17
+ 221:Core/Src/MPU6050.c **** 	 }
+ 831              		.loc 1 221 54 view .LVU227
+ 832 017a 69EEA99A 		vmul.f32	s19, s19, s19
+ 221:Core/Src/MPU6050.c **** 	 }
+ 833              		.loc 1 221 10 view .LVU228
+ 834 017e 78EE697A 		vsub.f32	s15, s16, s19
+ 835 0182 17EE900A 		vmov	r0, s15
+ 836 0186 FFF7FEFF 		bl	__aeabi_f2d
+ 837              	.LVL70:
+ 838 018a 41EC180B 		vmov	d8, r0, r1
+ 839 018e 1AEE100A 		vmov	r0, s20
+ 840 0192 FFF7FEFF 		bl	__aeabi_f2d
+ 841              	.LVL71:
+ 842 0196 B0EE481A 		vmov.f32	s2, s16
+ 843 019a F0EE681A 		vmov.f32	s3, s17
+ 844 019e 41EC100B 		vmov	d0, r0, r1
+ 845 01a2 FFF7FEFF 		bl	atan2
+ 846              	.LVL72:
+ 847 01a6 51EC100B 		vmov	r0, r1, d0
+ 221:Core/Src/MPU6050.c **** 	 }
+ 848              		.loc 1 221 59 discriminator 1 view .LVU229
+ 849 01aa 05A3     		adr	r3, .L63
+ 850 01ac D3E90023 		ldrd	r2, [r3]
+ 851 01b0 FFF7FEFF 		bl	__aeabi_dmul
+ 852              	.LVL73:
+ 853 01b4 FFF7FEFF 		bl	__aeabi_d2f
+ 854              	.LVL74:
+ 221:Core/Src/MPU6050.c **** 	 }
+ 855              		.loc 1 221 8 discriminator 1 view .LVU230
+ 856 01b8 104B     		ldr	r3, .L63+60
+ 857 01ba 1860     		str	r0, [r3]	@ float
+ 858 01bc 35E7     		b	.L58
+ 859              	.L64:
+ 860 01be 00BF     		.align	3
+ 861              	.L63:
+ 862 01c0 66666666 		.word	1717986918
+ 863 01c4 66A64C40 		.word	1078765158
+ 864 01c8 00000000 		.word	gx
+ 865 01cc 00000000 		.word	gy
+ 866 01d0 00000000 		.word	gz
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 24
+
+
+ 867 01d4 00000000 		.word	ax
+ 868 01d8 00000000 		.word	ay
+ 869 01dc 00000000 		.word	az
+ 870 01e0 00008030 		.word	813694976
+ 871 01e4 00000000 		.word	q0
+ 872 01e8 00000000 		.word	q1
+ 873 01ec 00000000 		.word	q2
+ 874 01f0 00000000 		.word	q3
+ 875 01f4 00000000 		.word	fAX
+ 876 01f8 00000000 		.word	fAY
+ 877 01fc 00000000 		.word	fAZ
+ 878              		.cfi_endproc
+ 879              	.LFE141:
+ 881              		.section	.text.MPU6050_ReturnTemp,"ax",%progbits
+ 882              		.align	1
+ 883              		.global	MPU6050_ReturnTemp
+ 884              		.syntax unified
+ 885              		.thumb
+ 886              		.thumb_func
+ 888              	MPU6050_ReturnTemp:
+ 889              	.LVL75:
+ 890              	.LFB142:
+ 236:Core/Src/MPU6050.c **** 
+ 237:Core/Src/MPU6050.c **** void MPU6050_ReturnTemp(float*Temperature)
+ 238:Core/Src/MPU6050.c **** {
+ 891              		.loc 1 238 1 is_stmt 1 view -0
+ 892              		.cfi_startproc
+ 893              		@ args = 0, pretend = 0, frame = 8
+ 894              		@ frame_needed = 0, uses_anonymous_args = 0
+ 895              		.loc 1 238 1 is_stmt 0 view .LVU232
+ 896 0000 10B5     		push	{r4, lr}
+ 897              		.cfi_def_cfa_offset 8
+ 898              		.cfi_offset 4, -8
+ 899              		.cfi_offset 14, -4
+ 900 0002 82B0     		sub	sp, sp, #8
+ 901              		.cfi_def_cfa_offset 16
+ 902 0004 0446     		mov	r4, r0
+ 239:Core/Src/MPU6050.c **** //  short temp3;
+ 240:Core/Src/MPU6050.c **** //  uint8_t buf[2];
+ 241:Core/Src/MPU6050.c **** 
+ 242:Core/Src/MPU6050.c **** //  MPU6050_ReadData(MPU6050_RA_TEMP_OUT_H,buf,2); //读取温度值
+ 243:Core/Src/MPU6050.c **** //  temp3= (buf[0] << 8) | buf[1];
+ 244:Core/Src/MPU6050.c **** //  *Temperature=((double) (temp3 /340.0))+36.53;
+ 245:Core/Src/MPU6050.c ****   short tmp;
+ 903              		.loc 1 245 3 is_stmt 1 view .LVU233
+ 246:Core/Src/MPU6050.c ****   if (0 == mpu_get_temp_reg(&tmp, 0))
+ 904              		.loc 1 246 3 view .LVU234
+ 905              		.loc 1 246 12 is_stmt 0 view .LVU235
+ 906 0006 0021     		movs	r1, #0
+ 907 0008 0DF10600 		add	r0, sp, #6
+ 908              	.LVL76:
+ 909              		.loc 1 246 12 view .LVU236
+ 910 000c FFF7FEFF 		bl	mpu_get_temp_reg
+ 911              	.LVL77:
+ 912              		.loc 1 246 6 discriminator 1 view .LVU237
+ 913 0010 78B9     		cbnz	r0, .L65
+ 247:Core/Src/MPU6050.c ****     *Temperature=((double) (tmp /340.0))+36.53;
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 25
+
+
+ 914              		.loc 1 247 5 is_stmt 1 view .LVU238
+ 915              		.loc 1 247 19 is_stmt 0 view .LVU239
+ 916 0012 BDF90600 		ldrsh	r0, [sp, #6]
+ 917 0016 FFF7FEFF 		bl	__aeabi_i2d
+ 918              	.LVL78:
+ 919 001a 0022     		movs	r2, #0
+ 920 001c 084B     		ldr	r3, .L68+8
+ 921 001e FFF7FEFF 		bl	__aeabi_ddiv
+ 922              	.LVL79:
+ 923              		.loc 1 247 41 view .LVU240
+ 924 0022 05A3     		adr	r3, .L68
+ 925 0024 D3E90023 		ldrd	r2, [r3]
+ 926 0028 FFF7FEFF 		bl	__aeabi_dadd
+ 927              	.LVL80:
+ 928 002c FFF7FEFF 		bl	__aeabi_d2f
+ 929              	.LVL81:
+ 930              		.loc 1 247 17 view .LVU241
+ 931 0030 2060     		str	r0, [r4]	@ float
+ 932              	.L65:
+ 248:Core/Src/MPU6050.c **** } 
+ 933              		.loc 1 248 1 view .LVU242
+ 934 0032 02B0     		add	sp, sp, #8
+ 935              		.cfi_def_cfa_offset 8
+ 936              		@ sp needed
+ 937 0034 10BD     		pop	{r4, pc}
+ 938              	.LVL82:
+ 939              	.L69:
+ 940              		.loc 1 248 1 view .LVU243
+ 941 0036 00BF     		.align	3
+ 942              	.L68:
+ 943 0038 A4703D0A 		.word	171798692
+ 944 003c D7434240 		.word	1078084567
+ 945 0040 00407540 		.word	1081425920
+ 946              		.cfi_endproc
+ 947              	.LFE142:
+ 949              		.section	.data.gyro_orientation,"aw"
+ 950              		.align	2
+ 953              	gyro_orientation:
+ 954 0000 FF000000 		.ascii	"\377\000\000\000\377\000\000\000\001"
+ 954      FF000000 
+ 954      01
+ 955              		.global	gz
+ 956              		.section	.bss.gz,"aw",%nobits
+ 957              		.align	1
+ 960              	gz:
+ 961 0000 0000     		.space	2
+ 962              		.global	gy
+ 963              		.section	.bss.gy,"aw",%nobits
+ 964              		.align	1
+ 967              	gy:
+ 968 0000 0000     		.space	2
+ 969              		.global	gx
+ 970              		.section	.bss.gx,"aw",%nobits
+ 971              		.align	1
+ 974              	gx:
+ 975 0000 0000     		.space	2
+ 976              		.global	az
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 26
+
+
+ 977              		.section	.bss.az,"aw",%nobits
+ 978              		.align	1
+ 981              	az:
+ 982 0000 0000     		.space	2
+ 983              		.global	ay
+ 984              		.section	.bss.ay,"aw",%nobits
+ 985              		.align	1
+ 988              	ay:
+ 989 0000 0000     		.space	2
+ 990              		.global	ax
+ 991              		.section	.bss.ax,"aw",%nobits
+ 992              		.align	1
+ 995              	ax:
+ 996 0000 0000     		.space	2
+ 997              		.global	fAZ
+ 998              		.section	.bss.fAZ,"aw",%nobits
+ 999              		.align	2
+ 1002              	fAZ:
+ 1003 0000 00000000 		.space	4
+ 1004              		.global	fAY
+ 1005              		.section	.bss.fAY,"aw",%nobits
+ 1006              		.align	2
+ 1009              	fAY:
+ 1010 0000 00000000 		.space	4
+ 1011              		.global	fAX
+ 1012              		.section	.bss.fAX,"aw",%nobits
+ 1013              		.align	2
+ 1016              	fAX:
+ 1017 0000 00000000 		.space	4
+ 1018              		.global	q3
+ 1019              		.section	.bss.q3,"aw",%nobits
+ 1020              		.align	2
+ 1023              	q3:
+ 1024 0000 00000000 		.space	4
+ 1025              		.global	q2
+ 1026              		.section	.bss.q2,"aw",%nobits
+ 1027              		.align	2
+ 1030              	q2:
+ 1031 0000 00000000 		.space	4
+ 1032              		.global	q1
+ 1033              		.section	.bss.q1,"aw",%nobits
+ 1034              		.align	2
+ 1037              	q1:
+ 1038 0000 00000000 		.space	4
+ 1039              		.global	q0
+ 1040              		.section	.data.q0,"aw"
+ 1041              		.align	2
+ 1044              	q0:
+ 1045 0000 0000803F 		.word	1065353216
+ 1046              		.text
+ 1047              	.Letext0:
+ 1048              		.file 2 "Core/Inc/MPU6050.h"
+ 1049              		.file 3 "Core/Inc/inv_mpu.h"
+ 1050              		.file 4 "C:/Users/34494/AppData/Roaming/Code/User/globalStorage/bmd.stm32-for-vscode/@xpack-dev-to
+ 1051              		.file 5 "Core/Inc/inv_mpu_dmp_motion_driver.h"
+ 1052              		.file 6 "<built-in>"
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 27
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 MPU6050.c
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:21     .text.inv_row_2_scale:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:26     .text.inv_row_2_scale:00000000 inv_row_2_scale
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:114    .text.inv_orientation_matrix_to_scalar:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:119    .text.inv_orientation_matrix_to_scalar:00000000 inv_orientation_matrix_to_scalar
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:171    .rodata.run_self_test.str1.4:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:178    .text.run_self_test:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:183    .text.run_self_test:00000000 run_self_test
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:298    .text.run_self_test:00000098 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:304    .rodata.MPU_init.str1.4:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:357    .text.MPU_init:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:363    .text.MPU_init:00000000 MPU_init
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:573    .text.MPU_init:000000f4 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:953    .data.gyro_orientation:00000000 gyro_orientation
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:595    .text.MPU_getdata:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:601    .text.MPU_getdata:00000000 MPU_getdata
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:862    .text.MPU_getdata:000001c0 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:974    .bss.gx:00000000 gx
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:967    .bss.gy:00000000 gy
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:960    .bss.gz:00000000 gz
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:995    .bss.ax:00000000 ax
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:988    .bss.ay:00000000 ay
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:981    .bss.az:00000000 az
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:1044   .data.q0:00000000 q0
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:1037   .bss.q1:00000000 q1
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:1030   .bss.q2:00000000 q2
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:1023   .bss.q3:00000000 q3
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:1016   .bss.fAX:00000000 fAX
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:1009   .bss.fAY:00000000 fAY
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:1002   .bss.fAZ:00000000 fAZ
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:882    .text.MPU6050_ReturnTemp:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:888    .text.MPU6050_ReturnTemp:00000000 MPU6050_ReturnTemp
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:943    .text.MPU6050_ReturnTemp:00000038 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:950    .data.gyro_orientation:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:957    .bss.gz:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:964    .bss.gy:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:971    .bss.gx:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:978    .bss.az:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:985    .bss.ay:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:992    .bss.ax:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:999    .bss.fAZ:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:1006   .bss.fAY:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:1013   .bss.fAX:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:1020   .bss.q3:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:1027   .bss.q2:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:1034   .bss.q1:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccKnthIK.s:1041   .data.q0:00000000 $d
+
+UNDEFINED SYMBOLS
+mpu_run_self_test
+puts
+mpu_get_gyro_sens
+dmp_set_gyro_bias
+mpu_get_accel_sens
+dmp_set_accel_bias
+mpu_init
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccKnthIK.s 			page 28
+
+
+mpu_set_sensors
+mpu_configure_fifo
+mpu_set_sample_rate
+dmp_load_motion_driver_firmware
+dmp_set_orientation
+dmp_enable_feature
+dmp_set_fifo_rate
+mpu_set_dmp_state
+dmp_read_fifo
+__aeabi_f2d
+asin
+__aeabi_dmul
+__aeabi_d2f
+atan2
+mpu_get_temp_reg
+__aeabi_i2d
+__aeabi_ddiv
+__aeabi_dadd

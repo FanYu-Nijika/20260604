@@ -1,0 +1,4440 @@
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tasks.c"
+  16              		.text
+  17              		.section	.text.prvTaskIsTaskSuspended,"ax",%progbits
+  18              		.align	1
+  19              		.syntax unified
+  20              		.thumb
+  21              		.thumb_func
+  23              	prvTaskIsTaskSuspended:
+  24              		@ args = 0, pretend = 0, frame = 0
+  25              		@ frame_needed = 0, uses_anonymous_args = 0
+  26              		@ link register save eliminated.
+  27 0000 28B1     		cbz	r0, .L8
+  28 0002 4169     		ldr	r1, [r0, #20]
+  29 0004 0C4A     		ldr	r2, .L10
+  30 0006 9142     		cmp	r1, r2
+  31 0008 0AD0     		beq	.L9
+  32 000a 0020     		movs	r0, #0
+  33 000c 7047     		bx	lr
+  34              	.L8:
+  35              		.syntax unified
+  36              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+  37 000e 4FF05003 			mov r3, #80												
+  38 0012 83F31188 		msr basepri, r3											
+  39 0016 BFF36F8F 		isb														
+  40 001a BFF34F8F 		dsb														
+  41              	
+  42              	@ 0 "" 2
+  43              		.thumb
+  44              		.syntax unified
+  45              	.L3:
+  46 001e FEE7     		b	.L3
+  47              	.L9:
+  48 0020 836A     		ldr	r3, [r0, #40]
+  49 0022 064A     		ldr	r2, .L10+4
+  50 0024 9342     		cmp	r3, r2
+  51 0026 02D0     		beq	.L6
+  52 0028 1BB1     		cbz	r3, .L7
+  53 002a 0020     		movs	r0, #0
+  54 002c 7047     		bx	lr
+  55              	.L6:
+  56 002e 0020     		movs	r0, #0
+  57 0030 7047     		bx	lr
+  58              	.L7:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 2
+
+
+  59 0032 0120     		movs	r0, #1
+  60 0034 7047     		bx	lr
+  61              	.L11:
+  62 0036 00BF     		.align	2
+  63              	.L10:
+  64 0038 00000000 		.word	xSuspendedTaskList
+  65 003c 00000000 		.word	xPendingReadyList
+  67              		.section	.text.prvTaskCheckFreeStackSpace,"ax",%progbits
+  68              		.align	1
+  69              		.syntax unified
+  70              		.thumb
+  71              		.thumb_func
+  73              	prvTaskCheckFreeStackSpace:
+  74              		@ args = 0, pretend = 0, frame = 0
+  75              		@ frame_needed = 0, uses_anonymous_args = 0
+  76              		@ link register save eliminated.
+  77 0000 0023     		movs	r3, #0
+  78 0002 01E0     		b	.L13
+  79              	.L14:
+  80 0004 0130     		adds	r0, r0, #1
+  81 0006 0133     		adds	r3, r3, #1
+  82              	.L13:
+  83 0008 0278     		ldrb	r2, [r0]	@ zero_extendqisi2
+  84 000a A52A     		cmp	r2, #165
+  85 000c FAD0     		beq	.L14
+  86 000e C3F38F00 		ubfx	r0, r3, #2, #16
+  87 0012 7047     		bx	lr
+  89              		.section	.text.prvResetNextTaskUnblockTime,"ax",%progbits
+  90              		.align	1
+  91              		.syntax unified
+  92              		.thumb
+  93              		.thumb_func
+  95              	prvResetNextTaskUnblockTime:
+  96              		@ args = 0, pretend = 0, frame = 0
+  97              		@ frame_needed = 0, uses_anonymous_args = 0
+  98              		@ link register save eliminated.
+  99 0000 084B     		ldr	r3, .L18
+ 100 0002 1B68     		ldr	r3, [r3]
+ 101 0004 1B68     		ldr	r3, [r3]
+ 102 0006 23B9     		cbnz	r3, .L16
+ 103 0008 074B     		ldr	r3, .L18+4
+ 104 000a 4FF0FF32 		mov	r2, #-1
+ 105 000e 1A60     		str	r2, [r3]
+ 106 0010 7047     		bx	lr
+ 107              	.L16:
+ 108 0012 044B     		ldr	r3, .L18
+ 109 0014 1B68     		ldr	r3, [r3]
+ 110 0016 DB68     		ldr	r3, [r3, #12]
+ 111 0018 DB68     		ldr	r3, [r3, #12]
+ 112 001a 5A68     		ldr	r2, [r3, #4]
+ 113 001c 024B     		ldr	r3, .L18+4
+ 114 001e 1A60     		str	r2, [r3]
+ 115 0020 7047     		bx	lr
+ 116              	.L19:
+ 117 0022 00BF     		.align	2
+ 118              	.L18:
+ 119 0024 00000000 		.word	pxDelayedTaskList
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 3
+
+
+ 120 0028 00000000 		.word	xNextTaskUnblockTime
+ 122              		.section	.text.prvInitialiseNewTask,"ax",%progbits
+ 123              		.align	1
+ 124              		.syntax unified
+ 125              		.thumb
+ 126              		.thumb_func
+ 128              	prvInitialiseNewTask:
+ 129              		@ args = 16, pretend = 0, frame = 0
+ 130              		@ frame_needed = 0, uses_anonymous_args = 0
+ 131 0000 2DE9F843 		push	{r3, r4, r5, r6, r7, r8, r9, lr}
+ 132 0004 8046     		mov	r8, r0
+ 133 0006 0D46     		mov	r5, r1
+ 134 0008 1746     		mov	r7, r2
+ 135 000a 9946     		mov	r9, r3
+ 136 000c 089E     		ldr	r6, [sp, #32]
+ 137 000e 0A9C     		ldr	r4, [sp, #40]
+ 138 0010 9200     		lsls	r2, r2, #2
+ 139 0012 A521     		movs	r1, #165
+ 140 0014 206B     		ldr	r0, [r4, #48]
+ 141 0016 FFF7FEFF 		bl	memset
+ 142 001a 236B     		ldr	r3, [r4, #48]
+ 143 001c 07F18042 		add	r2, r7, #1073741824
+ 144 0020 013A     		subs	r2, r2, #1
+ 145 0022 03EB8203 		add	r3, r3, r2, lsl #2
+ 146 0026 23F00707 		bic	r7, r3, #7
+ 147 002a 95B3     		cbz	r5, .L32
+ 148 002c 4FF0000C 		mov	ip, #0
+ 149              	.L21:
+ 150 0030 BCF10F0F 		cmp	ip, #15
+ 151 0034 09D8     		bhi	.L23
+ 152 0036 15F80C30 		ldrb	r3, [r5, ip]	@ zero_extendqisi2
+ 153 003a 04EB0C02 		add	r2, r4, ip
+ 154 003e 82F83430 		strb	r3, [r2, #52]
+ 155 0042 13B1     		cbz	r3, .L23
+ 156 0044 0CF1010C 		add	ip, ip, #1
+ 157 0048 F2E7     		b	.L21
+ 158              	.L23:
+ 159 004a 0023     		movs	r3, #0
+ 160 004c 84F84330 		strb	r3, [r4, #67]
+ 161              	.L25:
+ 162 0050 372E     		cmp	r6, #55
+ 163 0052 00D9     		bls	.L26
+ 164 0054 3726     		movs	r6, #55
+ 165              	.L26:
+ 166 0056 E662     		str	r6, [r4, #44]
+ 167 0058 E664     		str	r6, [r4, #76]
+ 168 005a 0025     		movs	r5, #0
+ 169 005c 2565     		str	r5, [r4, #80]
+ 170 005e 201D     		adds	r0, r4, #4
+ 171 0060 FFF7FEFF 		bl	vListInitialiseItem
+ 172 0064 04F11800 		add	r0, r4, #24
+ 173 0068 FFF7FEFF 		bl	vListInitialiseItem
+ 174 006c 2461     		str	r4, [r4, #16]
+ 175 006e C6F13806 		rsb	r6, r6, #56
+ 176 0072 A661     		str	r6, [r4, #24]
+ 177 0074 6462     		str	r4, [r4, #36]
+ 178 0076 6565     		str	r5, [r4, #84]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 4
+
+
+ 179 0078 84F85850 		strb	r5, [r4, #88]
+ 180 007c 4A46     		mov	r2, r9
+ 181 007e 4146     		mov	r1, r8
+ 182 0080 3846     		mov	r0, r7
+ 183 0082 FFF7FEFF 		bl	pxPortInitialiseStack
+ 184 0086 2060     		str	r0, [r4]
+ 185 0088 099B     		ldr	r3, [sp, #36]
+ 186 008a 03B1     		cbz	r3, .L20
+ 187 008c 1C60     		str	r4, [r3]
+ 188              	.L20:
+ 189 008e BDE8F883 		pop	{r3, r4, r5, r6, r7, r8, r9, pc}
+ 190              	.L32:
+ 191 0092 0023     		movs	r3, #0
+ 192 0094 84F83430 		strb	r3, [r4, #52]
+ 193 0098 DAE7     		b	.L25
+ 195              		.section	.text.prvInitialiseTaskLists,"ax",%progbits
+ 196              		.align	1
+ 197              		.syntax unified
+ 198              		.thumb
+ 199              		.thumb_func
+ 201              	prvInitialiseTaskLists:
+ 202              		@ args = 0, pretend = 0, frame = 0
+ 203              		@ frame_needed = 0, uses_anonymous_args = 0
+ 204 0000 38B5     		push	{r3, r4, r5, lr}
+ 205 0002 0024     		movs	r4, #0
+ 206 0004 07E0     		b	.L34
+ 207              	.L35:
+ 208 0006 04EB8400 		add	r0, r4, r4, lsl #2
+ 209 000a 0F4B     		ldr	r3, .L37
+ 210 000c 03EB8000 		add	r0, r3, r0, lsl #2
+ 211 0010 FFF7FEFF 		bl	vListInitialise
+ 212 0014 0134     		adds	r4, r4, #1
+ 213              	.L34:
+ 214 0016 372C     		cmp	r4, #55
+ 215 0018 F5D9     		bls	.L35
+ 216 001a 0C4D     		ldr	r5, .L37+4
+ 217 001c 2846     		mov	r0, r5
+ 218 001e FFF7FEFF 		bl	vListInitialise
+ 219 0022 0B4C     		ldr	r4, .L37+8
+ 220 0024 2046     		mov	r0, r4
+ 221 0026 FFF7FEFF 		bl	vListInitialise
+ 222 002a 0A48     		ldr	r0, .L37+12
+ 223 002c FFF7FEFF 		bl	vListInitialise
+ 224 0030 0948     		ldr	r0, .L37+16
+ 225 0032 FFF7FEFF 		bl	vListInitialise
+ 226 0036 0948     		ldr	r0, .L37+20
+ 227 0038 FFF7FEFF 		bl	vListInitialise
+ 228 003c 084B     		ldr	r3, .L37+24
+ 229 003e 1D60     		str	r5, [r3]
+ 230 0040 084B     		ldr	r3, .L37+28
+ 231 0042 1C60     		str	r4, [r3]
+ 232 0044 38BD     		pop	{r3, r4, r5, pc}
+ 233              	.L38:
+ 234 0046 00BF     		.align	2
+ 235              	.L37:
+ 236 0048 00000000 		.word	pxReadyTasksLists
+ 237 004c 00000000 		.word	xDelayedTaskList1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 5
+
+
+ 238 0050 00000000 		.word	xDelayedTaskList2
+ 239 0054 00000000 		.word	xPendingReadyList
+ 240 0058 00000000 		.word	xTasksWaitingTermination
+ 241 005c 00000000 		.word	xSuspendedTaskList
+ 242 0060 00000000 		.word	pxDelayedTaskList
+ 243 0064 00000000 		.word	pxOverflowDelayedTaskList
+ 245              		.section	.text.prvAddNewTaskToReadyList,"ax",%progbits
+ 246              		.align	1
+ 247              		.syntax unified
+ 248              		.thumb
+ 249              		.thumb_func
+ 251              	prvAddNewTaskToReadyList:
+ 252              		@ args = 0, pretend = 0, frame = 0
+ 253              		@ frame_needed = 0, uses_anonymous_args = 0
+ 254 0000 10B5     		push	{r4, lr}
+ 255 0002 0446     		mov	r4, r0
+ 256 0004 FFF7FEFF 		bl	vPortEnterCritical
+ 257 0008 224A     		ldr	r2, .L47
+ 258 000a 1368     		ldr	r3, [r2]
+ 259 000c 0133     		adds	r3, r3, #1
+ 260 000e 1360     		str	r3, [r2]
+ 261 0010 214B     		ldr	r3, .L47+4
+ 262 0012 1B68     		ldr	r3, [r3]
+ 263 0014 5BB1     		cbz	r3, .L45
+ 264 0016 214B     		ldr	r3, .L47+8
+ 265 0018 1B68     		ldr	r3, [r3]
+ 266 001a 6BB9     		cbnz	r3, .L41
+ 267 001c 1E4B     		ldr	r3, .L47+4
+ 268 001e 1B68     		ldr	r3, [r3]
+ 269 0020 DA6A     		ldr	r2, [r3, #44]
+ 270 0022 E36A     		ldr	r3, [r4, #44]
+ 271 0024 9A42     		cmp	r2, r3
+ 272 0026 07D8     		bhi	.L41
+ 273 0028 1B4B     		ldr	r3, .L47+4
+ 274 002a 1C60     		str	r4, [r3]
+ 275 002c 04E0     		b	.L41
+ 276              	.L45:
+ 277 002e 1A4B     		ldr	r3, .L47+4
+ 278 0030 1C60     		str	r4, [r3]
+ 279 0032 1368     		ldr	r3, [r2]
+ 280 0034 012B     		cmp	r3, #1
+ 281 0036 29D0     		beq	.L46
+ 282              	.L41:
+ 283 0038 194A     		ldr	r2, .L47+12
+ 284 003a 1368     		ldr	r3, [r2]
+ 285 003c 0133     		adds	r3, r3, #1
+ 286 003e 1360     		str	r3, [r2]
+ 287 0040 6364     		str	r3, [r4, #68]
+ 288 0042 E06A     		ldr	r0, [r4, #44]
+ 289 0044 174B     		ldr	r3, .L47+16
+ 290 0046 1B68     		ldr	r3, [r3]
+ 291 0048 9842     		cmp	r0, r3
+ 292 004a 01D9     		bls	.L42
+ 293 004c 154B     		ldr	r3, .L47+16
+ 294 004e 1860     		str	r0, [r3]
+ 295              	.L42:
+ 296 0050 00EB8000 		add	r0, r0, r0, lsl #2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 6
+
+
+ 297 0054 211D     		adds	r1, r4, #4
+ 298 0056 144B     		ldr	r3, .L47+20
+ 299 0058 03EB8000 		add	r0, r3, r0, lsl #2
+ 300 005c FFF7FEFF 		bl	vListInsertEnd
+ 301 0060 FFF7FEFF 		bl	vPortExitCritical
+ 302 0064 0D4B     		ldr	r3, .L47+8
+ 303 0066 1B68     		ldr	r3, [r3]
+ 304 0068 7BB1     		cbz	r3, .L39
+ 305 006a 0B4B     		ldr	r3, .L47+4
+ 306 006c 1B68     		ldr	r3, [r3]
+ 307 006e DA6A     		ldr	r2, [r3, #44]
+ 308 0070 E36A     		ldr	r3, [r4, #44]
+ 309 0072 9A42     		cmp	r2, r3
+ 310 0074 09D2     		bcs	.L39
+ 311 0076 4FF0E023 		mov	r3, #-536813568
+ 312 007a 4FF08052 		mov	r2, #268435456
+ 313 007e C3F8042D 		str	r2, [r3, #3332]
+ 314              		.syntax unified
+ 315              	@ 1146 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 316 0082 BFF34F8F 		dsb
+ 317              	@ 0 "" 2
+ 318              	@ 1146 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 319 0086 BFF36F8F 		isb
+ 320              	@ 0 "" 2
+ 321              		.thumb
+ 322              		.syntax unified
+ 323              	.L39:
+ 324 008a 10BD     		pop	{r4, pc}
+ 325              	.L46:
+ 326 008c FFF7FEFF 		bl	prvInitialiseTaskLists
+ 327 0090 D2E7     		b	.L41
+ 328              	.L48:
+ 329 0092 00BF     		.align	2
+ 330              	.L47:
+ 331 0094 00000000 		.word	uxCurrentNumberOfTasks
+ 332 0098 00000000 		.word	pxCurrentTCB
+ 333 009c 00000000 		.word	xSchedulerRunning
+ 334 00a0 00000000 		.word	uxTaskNumber
+ 335 00a4 00000000 		.word	uxTopReadyPriority
+ 336 00a8 00000000 		.word	pxReadyTasksLists
+ 338              		.section	.text.prvDeleteTCB,"ax",%progbits
+ 339              		.align	1
+ 340              		.syntax unified
+ 341              		.thumb
+ 342              		.thumb_func
+ 344              	prvDeleteTCB:
+ 345              		@ args = 0, pretend = 0, frame = 0
+ 346              		@ frame_needed = 0, uses_anonymous_args = 0
+ 347 0000 10B5     		push	{r4, lr}
+ 348 0002 0446     		mov	r4, r0
+ 349 0004 90F85930 		ldrb	r3, [r0, #89]	@ zero_extendqisi2
+ 350 0008 63B1     		cbz	r3, .L55
+ 351 000a 012B     		cmp	r3, #1
+ 352 000c 11D0     		beq	.L56
+ 353 000e 022B     		cmp	r3, #2
+ 354 0010 0ED0     		beq	.L49
+ 355              		.syntax unified
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 7
+
+
+ 356              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 357 0012 4FF05003 			mov r3, #80												
+ 358 0016 83F31188 		msr basepri, r3											
+ 359 001a BFF36F8F 		isb														
+ 360 001e BFF34F8F 		dsb														
+ 361              	
+ 362              	@ 0 "" 2
+ 363              		.thumb
+ 364              		.syntax unified
+ 365              	.L53:
+ 366 0022 FEE7     		b	.L53
+ 367              	.L55:
+ 368 0024 006B     		ldr	r0, [r0, #48]
+ 369 0026 FFF7FEFF 		bl	vPortFree
+ 370 002a 2046     		mov	r0, r4
+ 371 002c FFF7FEFF 		bl	vPortFree
+ 372              	.L49:
+ 373 0030 10BD     		pop	{r4, pc}
+ 374              	.L56:
+ 375 0032 FFF7FEFF 		bl	vPortFree
+ 376 0036 FBE7     		b	.L49
+ 378              		.section	.text.prvCheckTasksWaitingTermination,"ax",%progbits
+ 379              		.align	1
+ 380              		.syntax unified
+ 381              		.thumb
+ 382              		.thumb_func
+ 384              	prvCheckTasksWaitingTermination:
+ 385              		@ args = 0, pretend = 0, frame = 0
+ 386              		@ frame_needed = 0, uses_anonymous_args = 0
+ 387 0000 0F4B     		ldr	r3, .L64
+ 388 0002 1B68     		ldr	r3, [r3]
+ 389 0004 D3B1     		cbz	r3, .L63
+ 390 0006 10B5     		push	{r4, lr}
+ 391              	.L59:
+ 392 0008 FFF7FEFF 		bl	vPortEnterCritical
+ 393 000c 0D4B     		ldr	r3, .L64+4
+ 394 000e DB68     		ldr	r3, [r3, #12]
+ 395 0010 DC68     		ldr	r4, [r3, #12]
+ 396 0012 201D     		adds	r0, r4, #4
+ 397 0014 FFF7FEFF 		bl	uxListRemove
+ 398 0018 0B4A     		ldr	r2, .L64+8
+ 399 001a 1368     		ldr	r3, [r2]
+ 400 001c 013B     		subs	r3, r3, #1
+ 401 001e 1360     		str	r3, [r2]
+ 402 0020 074A     		ldr	r2, .L64
+ 403 0022 1368     		ldr	r3, [r2]
+ 404 0024 013B     		subs	r3, r3, #1
+ 405 0026 1360     		str	r3, [r2]
+ 406 0028 FFF7FEFF 		bl	vPortExitCritical
+ 407 002c 2046     		mov	r0, r4
+ 408 002e FFF7FEFF 		bl	prvDeleteTCB
+ 409 0032 034B     		ldr	r3, .L64
+ 410 0034 1B68     		ldr	r3, [r3]
+ 411 0036 002B     		cmp	r3, #0
+ 412 0038 E6D1     		bne	.L59
+ 413 003a 10BD     		pop	{r4, pc}
+ 414              	.L63:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 8
+
+
+ 415 003c 7047     		bx	lr
+ 416              	.L65:
+ 417 003e 00BF     		.align	2
+ 418              	.L64:
+ 419 0040 00000000 		.word	uxDeletedTasksWaitingCleanUp
+ 420 0044 00000000 		.word	xTasksWaitingTermination
+ 421 0048 00000000 		.word	uxCurrentNumberOfTasks
+ 423              		.section	.text.prvIdleTask,"ax",%progbits
+ 424              		.align	1
+ 425              		.syntax unified
+ 426              		.thumb
+ 427              		.thumb_func
+ 429              	prvIdleTask:
+ 430              		@ Volatile: function does not return.
+ 431              		@ args = 0, pretend = 0, frame = 0
+ 432              		@ frame_needed = 0, uses_anonymous_args = 0
+ 433 0000 08B5     		push	{r3, lr}
+ 434              	.L67:
+ 435 0002 FFF7FEFF 		bl	prvCheckTasksWaitingTermination
+ 436 0006 074B     		ldr	r3, .L70
+ 437 0008 1B68     		ldr	r3, [r3]
+ 438 000a 012B     		cmp	r3, #1
+ 439 000c F9D9     		bls	.L67
+ 440 000e 4FF0E023 		mov	r3, #-536813568
+ 441 0012 4FF08052 		mov	r2, #268435456
+ 442 0016 C3F8042D 		str	r2, [r3, #3332]
+ 443              		.syntax unified
+ 444              	@ 3434 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 445 001a BFF34F8F 		dsb
+ 446              	@ 0 "" 2
+ 447              	@ 3434 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 448 001e BFF36F8F 		isb
+ 449              	@ 0 "" 2
+ 450              		.thumb
+ 451              		.syntax unified
+ 452 0022 EEE7     		b	.L67
+ 453              	.L71:
+ 454              		.align	2
+ 455              	.L70:
+ 456 0024 00000000 		.word	pxReadyTasksLists
+ 458              		.section	.text.prvAddCurrentTaskToDelayedList,"ax",%progbits
+ 459              		.align	1
+ 460              		.syntax unified
+ 461              		.thumb
+ 462              		.thumb_func
+ 464              	prvAddCurrentTaskToDelayedList:
+ 465              		@ args = 0, pretend = 0, frame = 0
+ 466              		@ frame_needed = 0, uses_anonymous_args = 0
+ 467 0000 70B5     		push	{r4, r5, r6, lr}
+ 468 0002 0446     		mov	r4, r0
+ 469 0004 0E46     		mov	r6, r1
+ 470 0006 174B     		ldr	r3, .L78
+ 471 0008 1D68     		ldr	r5, [r3]
+ 472 000a 174B     		ldr	r3, .L78+4
+ 473 000c 1868     		ldr	r0, [r3]
+ 474 000e 0430     		adds	r0, r0, #4
+ 475 0010 FFF7FEFF 		bl	uxListRemove
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 9
+
+
+ 476 0014 B4F1FF3F 		cmp	r4, #-1
+ 477 0018 0DD0     		beq	.L77
+ 478              	.L73:
+ 479 001a 2C44     		add	r4, r4, r5
+ 480 001c 124B     		ldr	r3, .L78+4
+ 481 001e 1B68     		ldr	r3, [r3]
+ 482 0020 5C60     		str	r4, [r3, #4]
+ 483 0022 A542     		cmp	r5, r4
+ 484 0024 10D9     		bls	.L75
+ 485 0026 114B     		ldr	r3, .L78+8
+ 486 0028 1868     		ldr	r0, [r3]
+ 487 002a 0F4B     		ldr	r3, .L78+4
+ 488 002c 1968     		ldr	r1, [r3]
+ 489 002e 0431     		adds	r1, r1, #4
+ 490 0030 FFF7FEFF 		bl	vListInsert
+ 491              	.L72:
+ 492 0034 70BD     		pop	{r4, r5, r6, pc}
+ 493              	.L77:
+ 494 0036 002E     		cmp	r6, #0
+ 495 0038 EFD0     		beq	.L73
+ 496 003a 0B4B     		ldr	r3, .L78+4
+ 497 003c 1968     		ldr	r1, [r3]
+ 498 003e 0431     		adds	r1, r1, #4
+ 499 0040 0B48     		ldr	r0, .L78+12
+ 500 0042 FFF7FEFF 		bl	vListInsertEnd
+ 501 0046 F5E7     		b	.L72
+ 502              	.L75:
+ 503 0048 0A4B     		ldr	r3, .L78+16
+ 504 004a 1868     		ldr	r0, [r3]
+ 505 004c 064B     		ldr	r3, .L78+4
+ 506 004e 1968     		ldr	r1, [r3]
+ 507 0050 0431     		adds	r1, r1, #4
+ 508 0052 FFF7FEFF 		bl	vListInsert
+ 509 0056 084B     		ldr	r3, .L78+20
+ 510 0058 1B68     		ldr	r3, [r3]
+ 511 005a A342     		cmp	r3, r4
+ 512 005c EAD9     		bls	.L72
+ 513 005e 064B     		ldr	r3, .L78+20
+ 514 0060 1C60     		str	r4, [r3]
+ 515 0062 E7E7     		b	.L72
+ 516              	.L79:
+ 517              		.align	2
+ 518              	.L78:
+ 519 0064 00000000 		.word	xTickCount
+ 520 0068 00000000 		.word	pxCurrentTCB
+ 521 006c 00000000 		.word	pxOverflowDelayedTaskList
+ 522 0070 00000000 		.word	xSuspendedTaskList
+ 523 0074 00000000 		.word	pxDelayedTaskList
+ 524 0078 00000000 		.word	xNextTaskUnblockTime
+ 526              		.section	.text.xTaskCreateStatic,"ax",%progbits
+ 527              		.align	1
+ 528              		.global	xTaskCreateStatic
+ 529              		.syntax unified
+ 530              		.thumb
+ 531              		.thumb_func
+ 533              	xTaskCreateStatic:
+ 534              		@ args = 12, pretend = 0, frame = 8
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 10
+
+
+ 535              		@ frame_needed = 0, uses_anonymous_args = 0
+ 536 0000 10B5     		push	{r4, lr}
+ 537 0002 86B0     		sub	sp, sp, #24
+ 538 0004 8C46     		mov	ip, r1
+ 539 0006 0999     		ldr	r1, [sp, #36]
+ 540 0008 79B1     		cbz	r1, .L88
+ 541 000a 0A99     		ldr	r1, [sp, #40]
+ 542 000c B1B1     		cbz	r1, .L89
+ 543 000e 5C21     		movs	r1, #92
+ 544 0010 0491     		str	r1, [sp, #16]
+ 545 0012 0499     		ldr	r1, [sp, #16]
+ 546 0014 5C29     		cmp	r1, #92
+ 547 0016 1AD0     		beq	.L85
+ 548              		.syntax unified
+ 549              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 550 0018 4FF05003 			mov r3, #80												
+ 551 001c 83F31188 		msr basepri, r3											
+ 552 0020 BFF36F8F 		isb														
+ 553 0024 BFF34F8F 		dsb														
+ 554              	
+ 555              	@ 0 "" 2
+ 556              		.thumb
+ 557              		.syntax unified
+ 558              	.L86:
+ 559 0028 FEE7     		b	.L86
+ 560              	.L88:
+ 561              		.syntax unified
+ 562              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 563 002a 4FF05003 			mov r3, #80												
+ 564 002e 83F31188 		msr basepri, r3											
+ 565 0032 BFF36F8F 		isb														
+ 566 0036 BFF34F8F 		dsb														
+ 567              	
+ 568              	@ 0 "" 2
+ 569              		.thumb
+ 570              		.syntax unified
+ 571              	.L82:
+ 572 003a FEE7     		b	.L82
+ 573              	.L89:
+ 574              		.syntax unified
+ 575              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 576 003c 4FF05003 			mov r3, #80												
+ 577 0040 83F31188 		msr basepri, r3											
+ 578 0044 BFF36F8F 		isb														
+ 579 0048 BFF34F8F 		dsb														
+ 580              	
+ 581              	@ 0 "" 2
+ 582              		.thumb
+ 583              		.syntax unified
+ 584              	.L84:
+ 585 004c FEE7     		b	.L84
+ 586              	.L85:
+ 587 004e DDF810E0 		ldr	lr, [sp, #16]
+ 588 0052 0A99     		ldr	r1, [sp, #40]
+ 589 0054 099C     		ldr	r4, [sp, #36]
+ 590 0056 0C63     		str	r4, [r1, #48]
+ 591 0058 0221     		movs	r1, #2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 11
+
+
+ 592 005a 0A9C     		ldr	r4, [sp, #40]
+ 593 005c 84F85910 		strb	r1, [r4, #89]
+ 594 0060 0021     		movs	r1, #0
+ 595 0062 0391     		str	r1, [sp, #12]
+ 596 0064 0294     		str	r4, [sp, #8]
+ 597 0066 05A9     		add	r1, sp, #20
+ 598 0068 0191     		str	r1, [sp, #4]
+ 599 006a 0899     		ldr	r1, [sp, #32]
+ 600 006c 0091     		str	r1, [sp]
+ 601 006e 6146     		mov	r1, ip
+ 602 0070 FFF7FEFF 		bl	prvInitialiseNewTask
+ 603 0074 0A98     		ldr	r0, [sp, #40]
+ 604 0076 FFF7FEFF 		bl	prvAddNewTaskToReadyList
+ 605 007a 0598     		ldr	r0, [sp, #20]
+ 606 007c 06B0     		add	sp, sp, #24
+ 607              		@ sp needed
+ 608 007e 10BD     		pop	{r4, pc}
+ 610              		.section	.text.xTaskCreate,"ax",%progbits
+ 611              		.align	1
+ 612              		.global	xTaskCreate
+ 613              		.syntax unified
+ 614              		.thumb
+ 615              		.thumb_func
+ 617              	xTaskCreate:
+ 618              		@ args = 8, pretend = 0, frame = 0
+ 619              		@ frame_needed = 0, uses_anonymous_args = 0
+ 620 0000 2DE9F043 		push	{r4, r5, r6, r7, r8, r9, lr}
+ 621 0004 85B0     		sub	sp, sp, #20
+ 622 0006 8146     		mov	r9, r0
+ 623 0008 8846     		mov	r8, r1
+ 624 000a 1446     		mov	r4, r2
+ 625 000c 1F46     		mov	r7, r3
+ 626 000e 9000     		lsls	r0, r2, #2
+ 627 0010 FFF7FEFF 		bl	pvPortMalloc
+ 628 0014 00B3     		cbz	r0, .L93
+ 629 0016 0646     		mov	r6, r0
+ 630 0018 5C20     		movs	r0, #92
+ 631 001a FFF7FEFF 		bl	pvPortMalloc
+ 632 001e 0546     		mov	r5, r0
+ 633 0020 A0B1     		cbz	r0, .L92
+ 634 0022 2E63     		str	r6, [r5, #48]
+ 635 0024 0023     		movs	r3, #0
+ 636 0026 80F85930 		strb	r3, [r0, #89]
+ 637 002a 0393     		str	r3, [sp, #12]
+ 638 002c 0290     		str	r0, [sp, #8]
+ 639 002e 0D9B     		ldr	r3, [sp, #52]
+ 640 0030 0193     		str	r3, [sp, #4]
+ 641 0032 0C9B     		ldr	r3, [sp, #48]
+ 642 0034 0093     		str	r3, [sp]
+ 643 0036 3B46     		mov	r3, r7
+ 644 0038 2246     		mov	r2, r4
+ 645 003a 4146     		mov	r1, r8
+ 646 003c 4846     		mov	r0, r9
+ 647 003e FFF7FEFF 		bl	prvInitialiseNewTask
+ 648 0042 2846     		mov	r0, r5
+ 649 0044 FFF7FEFF 		bl	prvAddNewTaskToReadyList
+ 650 0048 0120     		movs	r0, #1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 12
+
+
+ 651 004a 07E0     		b	.L90
+ 652              	.L92:
+ 653 004c 3046     		mov	r0, r6
+ 654 004e FFF7FEFF 		bl	vPortFree
+ 655 0052 4FF0FF30 		mov	r0, #-1
+ 656 0056 01E0     		b	.L90
+ 657              	.L93:
+ 658 0058 4FF0FF30 		mov	r0, #-1
+ 659              	.L90:
+ 660 005c 05B0     		add	sp, sp, #20
+ 661              		@ sp needed
+ 662 005e BDE8F083 		pop	{r4, r5, r6, r7, r8, r9, pc}
+ 664              		.section	.text.vTaskDelete,"ax",%progbits
+ 665              		.align	1
+ 666              		.global	vTaskDelete
+ 667              		.syntax unified
+ 668              		.thumb
+ 669              		.thumb_func
+ 671              	vTaskDelete:
+ 672              		@ args = 0, pretend = 0, frame = 0
+ 673              		@ frame_needed = 0, uses_anonymous_args = 0
+ 674 0000 38B5     		push	{r3, r4, r5, lr}
+ 675 0002 0446     		mov	r4, r0
+ 676 0004 FFF7FEFF 		bl	vPortEnterCritical
+ 677 0008 24B3     		cbz	r4, .L104
+ 678              	.L96:
+ 679 000a 251D     		adds	r5, r4, #4
+ 680 000c 2846     		mov	r0, r5
+ 681 000e FFF7FEFF 		bl	uxListRemove
+ 682 0012 A36A     		ldr	r3, [r4, #40]
+ 683 0014 1BB1     		cbz	r3, .L97
+ 684 0016 04F11800 		add	r0, r4, #24
+ 685 001a FFF7FEFF 		bl	uxListRemove
+ 686              	.L97:
+ 687 001e 1F4A     		ldr	r2, .L107
+ 688 0020 1368     		ldr	r3, [r2]
+ 689 0022 0133     		adds	r3, r3, #1
+ 690 0024 1360     		str	r3, [r2]
+ 691 0026 1E4B     		ldr	r3, .L107+4
+ 692 0028 1B68     		ldr	r3, [r3]
+ 693 002a A342     		cmp	r3, r4
+ 694 002c 15D0     		beq	.L105
+ 695 002e 1D4A     		ldr	r2, .L107+8
+ 696 0030 1368     		ldr	r3, [r2]
+ 697 0032 013B     		subs	r3, r3, #1
+ 698 0034 1360     		str	r3, [r2]
+ 699 0036 2046     		mov	r0, r4
+ 700 0038 FFF7FEFF 		bl	prvDeleteTCB
+ 701 003c FFF7FEFF 		bl	prvResetNextTaskUnblockTime
+ 702              	.L99:
+ 703 0040 FFF7FEFF 		bl	vPortExitCritical
+ 704 0044 184B     		ldr	r3, .L107+12
+ 705 0046 1B68     		ldr	r3, [r3]
+ 706 0048 1BB1     		cbz	r3, .L95
+ 707 004a 154B     		ldr	r3, .L107+4
+ 708 004c 1B68     		ldr	r3, [r3]
+ 709 004e A342     		cmp	r3, r4
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 13
+
+
+ 710 0050 0CD0     		beq	.L106
+ 711              	.L95:
+ 712 0052 38BD     		pop	{r3, r4, r5, pc}
+ 713              	.L104:
+ 714 0054 124B     		ldr	r3, .L107+4
+ 715 0056 1C68     		ldr	r4, [r3]
+ 716 0058 D7E7     		b	.L96
+ 717              	.L105:
+ 718 005a 2946     		mov	r1, r5
+ 719 005c 1348     		ldr	r0, .L107+16
+ 720 005e FFF7FEFF 		bl	vListInsertEnd
+ 721 0062 134A     		ldr	r2, .L107+20
+ 722 0064 1368     		ldr	r3, [r2]
+ 723 0066 0133     		adds	r3, r3, #1
+ 724 0068 1360     		str	r3, [r2]
+ 725 006a E9E7     		b	.L99
+ 726              	.L106:
+ 727 006c 114B     		ldr	r3, .L107+24
+ 728 006e 1B68     		ldr	r3, [r3]
+ 729 0070 43B1     		cbz	r3, .L101
+ 730              		.syntax unified
+ 731              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 732 0072 4FF05003 			mov r3, #80												
+ 733 0076 83F31188 		msr basepri, r3											
+ 734 007a BFF36F8F 		isb														
+ 735 007e BFF34F8F 		dsb														
+ 736              	
+ 737              	@ 0 "" 2
+ 738              		.thumb
+ 739              		.syntax unified
+ 740              	.L102:
+ 741 0082 FEE7     		b	.L102
+ 742              	.L101:
+ 743 0084 4FF0E023 		mov	r3, #-536813568
+ 744 0088 4FF08052 		mov	r2, #268435456
+ 745 008c C3F8042D 		str	r2, [r3, #3332]
+ 746              		.syntax unified
+ 747              	@ 1243 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 748 0090 BFF34F8F 		dsb
+ 749              	@ 0 "" 2
+ 750              	@ 1243 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 751 0094 BFF36F8F 		isb
+ 752              	@ 0 "" 2
+ 753              		.thumb
+ 754              		.syntax unified
+ 755 0098 DBE7     		b	.L95
+ 756              	.L108:
+ 757 009a 00BF     		.align	2
+ 758              	.L107:
+ 759 009c 00000000 		.word	uxTaskNumber
+ 760 00a0 00000000 		.word	pxCurrentTCB
+ 761 00a4 00000000 		.word	uxCurrentNumberOfTasks
+ 762 00a8 00000000 		.word	xSchedulerRunning
+ 763 00ac 00000000 		.word	xTasksWaitingTermination
+ 764 00b0 00000000 		.word	uxDeletedTasksWaitingCleanUp
+ 765 00b4 00000000 		.word	uxSchedulerSuspended
+ 767              		.section	.text.eTaskGetState,"ax",%progbits
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 14
+
+
+ 768              		.align	1
+ 769              		.global	eTaskGetState
+ 770              		.syntax unified
+ 771              		.thumb
+ 772              		.thumb_func
+ 774              	eTaskGetState:
+ 775              		@ args = 0, pretend = 0, frame = 0
+ 776              		@ frame_needed = 0, uses_anonymous_args = 0
+ 777 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 778 0002 D0B1     		cbz	r0, .L122
+ 779 0004 0746     		mov	r7, r0
+ 780 0006 1C4B     		ldr	r3, .L127
+ 781 0008 1B68     		ldr	r3, [r3]
+ 782 000a 8342     		cmp	r3, r0
+ 783 000c 2CD0     		beq	.L114
+ 784 000e FFF7FEFF 		bl	vPortEnterCritical
+ 785 0012 7C69     		ldr	r4, [r7, #20]
+ 786 0014 194B     		ldr	r3, .L127+4
+ 787 0016 1D68     		ldr	r5, [r3]
+ 788 0018 194B     		ldr	r3, .L127+8
+ 789 001a 1E68     		ldr	r6, [r3]
+ 790 001c FFF7FEFF 		bl	vPortExitCritical
+ 791 0020 AC42     		cmp	r4, r5
+ 792 0022 23D0     		beq	.L115
+ 793 0024 B442     		cmp	r4, r6
+ 794 0026 23D0     		beq	.L116
+ 795 0028 164B     		ldr	r3, .L127+12
+ 796 002a 9C42     		cmp	r4, r3
+ 797 002c 0ED0     		beq	.L123
+ 798 002e 164B     		ldr	r3, .L127+16
+ 799 0030 9C42     		cmp	r4, r3
+ 800 0032 1FD0     		beq	.L119
+ 801 0034 B4B1     		cbz	r4, .L124
+ 802 0036 0120     		movs	r0, #1
+ 803 0038 17E0     		b	.L112
+ 804              	.L122:
+ 805              		.syntax unified
+ 806              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 807 003a 4FF05003 			mov r3, #80												
+ 808 003e 83F31188 		msr basepri, r3											
+ 809 0042 BFF36F8F 		isb														
+ 810 0046 BFF34F8F 		dsb														
+ 811              	
+ 812              	@ 0 "" 2
+ 813              		.thumb
+ 814              		.syntax unified
+ 815              	.L111:
+ 816 004a FEE7     		b	.L111
+ 817              	.L123:
+ 818 004c BB6A     		ldr	r3, [r7, #40]
+ 819 004e 0BB1     		cbz	r3, .L125
+ 820 0050 0220     		movs	r0, #2
+ 821 0052 0AE0     		b	.L112
+ 822              	.L125:
+ 823 0054 97F85830 		ldrb	r3, [r7, #88]	@ zero_extendqisi2
+ 824 0058 012B     		cmp	r3, #1
+ 825 005a 01D0     		beq	.L126
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 15
+
+
+ 826 005c 0320     		movs	r0, #3
+ 827 005e 04E0     		b	.L112
+ 828              	.L126:
+ 829 0060 0220     		movs	r0, #2
+ 830 0062 02E0     		b	.L112
+ 831              	.L124:
+ 832 0064 0420     		movs	r0, #4
+ 833 0066 00E0     		b	.L112
+ 834              	.L114:
+ 835 0068 0020     		movs	r0, #0
+ 836              	.L112:
+ 837 006a F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 838              	.L115:
+ 839 006c 0220     		movs	r0, #2
+ 840 006e FCE7     		b	.L112
+ 841              	.L116:
+ 842 0070 0220     		movs	r0, #2
+ 843 0072 FAE7     		b	.L112
+ 844              	.L119:
+ 845 0074 0420     		movs	r0, #4
+ 846 0076 F8E7     		b	.L112
+ 847              	.L128:
+ 848              		.align	2
+ 849              	.L127:
+ 850 0078 00000000 		.word	pxCurrentTCB
+ 851 007c 00000000 		.word	pxDelayedTaskList
+ 852 0080 00000000 		.word	pxOverflowDelayedTaskList
+ 853 0084 00000000 		.word	xSuspendedTaskList
+ 854 0088 00000000 		.word	xTasksWaitingTermination
+ 856              		.section	.text.uxTaskPriorityGet,"ax",%progbits
+ 857              		.align	1
+ 858              		.global	uxTaskPriorityGet
+ 859              		.syntax unified
+ 860              		.thumb
+ 861              		.thumb_func
+ 863              	uxTaskPriorityGet:
+ 864              		@ args = 0, pretend = 0, frame = 0
+ 865              		@ frame_needed = 0, uses_anonymous_args = 0
+ 866 0000 10B5     		push	{r4, lr}
+ 867 0002 0446     		mov	r4, r0
+ 868 0004 FFF7FEFF 		bl	vPortEnterCritical
+ 869 0008 24B1     		cbz	r4, .L132
+ 870              	.L130:
+ 871 000a E46A     		ldr	r4, [r4, #44]
+ 872 000c FFF7FEFF 		bl	vPortExitCritical
+ 873 0010 2046     		mov	r0, r4
+ 874 0012 10BD     		pop	{r4, pc}
+ 875              	.L132:
+ 876 0014 014B     		ldr	r3, .L133
+ 877 0016 1C68     		ldr	r4, [r3]
+ 878 0018 F7E7     		b	.L130
+ 879              	.L134:
+ 880 001a 00BF     		.align	2
+ 881              	.L133:
+ 882 001c 00000000 		.word	pxCurrentTCB
+ 884              		.section	.text.uxTaskPriorityGetFromISR,"ax",%progbits
+ 885              		.align	1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 16
+
+
+ 886              		.global	uxTaskPriorityGetFromISR
+ 887              		.syntax unified
+ 888              		.thumb
+ 889              		.thumb_func
+ 891              	uxTaskPriorityGetFromISR:
+ 892              		@ args = 0, pretend = 0, frame = 0
+ 893              		@ frame_needed = 0, uses_anonymous_args = 0
+ 894 0000 10B5     		push	{r4, lr}
+ 895 0002 0446     		mov	r4, r0
+ 896 0004 FFF7FEFF 		bl	vPortValidateInterruptPriority
+ 897              		.syntax unified
+ 898              	@ 211 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 899 0008 EFF31183 			mrs r3, basepri											
+ 900 000c 4FF05002 		mov r2, #80												
+ 901 0010 82F31188 		msr basepri, r2											
+ 902 0014 BFF36F8F 		isb														
+ 903 0018 BFF34F8F 		dsb														
+ 904              	
+ 905              	@ 0 "" 2
+ 906              		.thumb
+ 907              		.syntax unified
+ 908 001c 1CB1     		cbz	r4, .L138
+ 909              	.L136:
+ 910 001e E06A     		ldr	r0, [r4, #44]
+ 911              		.syntax unified
+ 912              	@ 229 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 913 0020 83F31188 			msr basepri, r3	
+ 914              	@ 0 "" 2
+ 915              		.thumb
+ 916              		.syntax unified
+ 917 0024 10BD     		pop	{r4, pc}
+ 918              	.L138:
+ 919 0026 014A     		ldr	r2, .L139
+ 920 0028 1468     		ldr	r4, [r2]
+ 921 002a F8E7     		b	.L136
+ 922              	.L140:
+ 923              		.align	2
+ 924              	.L139:
+ 925 002c 00000000 		.word	pxCurrentTCB
+ 927              		.section	.text.vTaskPrioritySet,"ax",%progbits
+ 928              		.align	1
+ 929              		.global	vTaskPrioritySet
+ 930              		.syntax unified
+ 931              		.thumb
+ 932              		.thumb_func
+ 934              	vTaskPrioritySet:
+ 935              		@ args = 0, pretend = 0, frame = 0
+ 936              		@ frame_needed = 0, uses_anonymous_args = 0
+ 937 0000 3729     		cmp	r1, #55
+ 938 0002 08D9     		bls	.L142
+ 939              		.syntax unified
+ 940              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 941 0004 4FF05003 			mov r3, #80												
+ 942 0008 83F31188 		msr basepri, r3											
+ 943 000c BFF36F8F 		isb														
+ 944 0010 BFF34F8F 		dsb														
+ 945              	
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 17
+
+
+ 946              	@ 0 "" 2
+ 947              		.thumb
+ 948              		.syntax unified
+ 949              	.L143:
+ 950 0014 FEE7     		b	.L143
+ 951              	.L142:
+ 952 0016 70B5     		push	{r4, r5, r6, lr}
+ 953 0018 0546     		mov	r5, r0
+ 954 001a 0C46     		mov	r4, r1
+ 955 001c FFF7FEFF 		bl	vPortEnterCritical
+ 956 0020 7DB1     		cbz	r5, .L157
+ 957              	.L144:
+ 958 0022 EA6C     		ldr	r2, [r5, #76]
+ 959 0024 9442     		cmp	r4, r2
+ 960 0026 32D0     		beq	.L145
+ 961 0028 0ED9     		bls	.L146
+ 962 002a 2A4B     		ldr	r3, .L160
+ 963 002c 1B68     		ldr	r3, [r3]
+ 964 002e AB42     		cmp	r3, r5
+ 965 0030 30D0     		beq	.L152
+ 966 0032 284B     		ldr	r3, .L160
+ 967 0034 1B68     		ldr	r3, [r3]
+ 968 0036 DB6A     		ldr	r3, [r3, #44]
+ 969 0038 A342     		cmp	r3, r4
+ 970 003a 2ED9     		bls	.L153
+ 971 003c 0023     		movs	r3, #0
+ 972 003e 1E46     		mov	r6, r3
+ 973 0040 08E0     		b	.L147
+ 974              	.L157:
+ 975 0042 244B     		ldr	r3, .L160
+ 976 0044 1D68     		ldr	r5, [r3]
+ 977 0046 ECE7     		b	.L144
+ 978              	.L146:
+ 979 0048 224B     		ldr	r3, .L160
+ 980 004a 1B68     		ldr	r3, [r3]
+ 981 004c AB42     		cmp	r3, r5
+ 982 004e 27D0     		beq	.L154
+ 983 0050 0023     		movs	r3, #0
+ 984 0052 1E46     		mov	r6, r3
+ 985              	.L147:
+ 986 0054 EB6A     		ldr	r3, [r5, #44]
+ 987 0056 9A42     		cmp	r2, r3
+ 988 0058 25D0     		beq	.L158
+ 989              	.L148:
+ 990 005a EC64     		str	r4, [r5, #76]
+ 991 005c AA69     		ldr	r2, [r5, #24]
+ 992 005e 002A     		cmp	r2, #0
+ 993 0060 02DB     		blt	.L149
+ 994 0062 C4F13804 		rsb	r4, r4, #56
+ 995 0066 AC61     		str	r4, [r5, #24]
+ 996              	.L149:
+ 997 0068 6969     		ldr	r1, [r5, #20]
+ 998 006a 03EB8303 		add	r3, r3, r3, lsl #2
+ 999 006e 1A4A     		ldr	r2, .L160+4
+ 1000 0070 02EB8303 		add	r3, r2, r3, lsl #2
+ 1001 0074 9942     		cmp	r1, r3
+ 1002 0076 18D0     		beq	.L159
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 18
+
+
+ 1003              	.L150:
+ 1004 0078 4EB1     		cbz	r6, .L145
+ 1005 007a 4FF0E023 		mov	r3, #-536813568
+ 1006 007e 4FF08052 		mov	r2, #268435456
+ 1007 0082 C3F8042D 		str	r2, [r3, #3332]
+ 1008              		.syntax unified
+ 1009              	@ 1684 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 1010 0086 BFF34F8F 		dsb
+ 1011              	@ 0 "" 2
+ 1012              	@ 1684 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 1013 008a BFF36F8F 		isb
+ 1014              	@ 0 "" 2
+ 1015              		.thumb
+ 1016              		.syntax unified
+ 1017              	.L145:
+ 1018 008e FFF7FEFF 		bl	vPortExitCritical
+ 1019 0092 70BD     		pop	{r4, r5, r6, pc}
+ 1020              	.L152:
+ 1021 0094 0023     		movs	r3, #0
+ 1022 0096 1E46     		mov	r6, r3
+ 1023 0098 DCE7     		b	.L147
+ 1024              	.L153:
+ 1025 009a 0123     		movs	r3, #1
+ 1026 009c 1E46     		mov	r6, r3
+ 1027 009e D9E7     		b	.L147
+ 1028              	.L154:
+ 1029 00a0 0123     		movs	r3, #1
+ 1030 00a2 1E46     		mov	r6, r3
+ 1031 00a4 D6E7     		b	.L147
+ 1032              	.L158:
+ 1033 00a6 EC62     		str	r4, [r5, #44]
+ 1034 00a8 D7E7     		b	.L148
+ 1035              	.L159:
+ 1036 00aa 2C1D     		adds	r4, r5, #4
+ 1037 00ac 2046     		mov	r0, r4
+ 1038 00ae FFF7FEFF 		bl	uxListRemove
+ 1039 00b2 E86A     		ldr	r0, [r5, #44]
+ 1040 00b4 094B     		ldr	r3, .L160+8
+ 1041 00b6 1B68     		ldr	r3, [r3]
+ 1042 00b8 9842     		cmp	r0, r3
+ 1043 00ba 01D9     		bls	.L151
+ 1044 00bc 074B     		ldr	r3, .L160+8
+ 1045 00be 1860     		str	r0, [r3]
+ 1046              	.L151:
+ 1047 00c0 00EB8000 		add	r0, r0, r0, lsl #2
+ 1048 00c4 2146     		mov	r1, r4
+ 1049 00c6 044B     		ldr	r3, .L160+4
+ 1050 00c8 03EB8000 		add	r0, r3, r0, lsl #2
+ 1051 00cc FFF7FEFF 		bl	vListInsertEnd
+ 1052 00d0 D2E7     		b	.L150
+ 1053              	.L161:
+ 1054 00d2 00BF     		.align	2
+ 1055              	.L160:
+ 1056 00d4 00000000 		.word	pxCurrentTCB
+ 1057 00d8 00000000 		.word	pxReadyTasksLists
+ 1058 00dc 00000000 		.word	uxTopReadyPriority
+ 1060              		.section	.text.vTaskResume,"ax",%progbits
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 19
+
+
+ 1061              		.align	1
+ 1062              		.global	vTaskResume
+ 1063              		.syntax unified
+ 1064              		.thumb
+ 1065              		.thumb_func
+ 1067              	vTaskResume:
+ 1068              		@ args = 0, pretend = 0, frame = 0
+ 1069              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1070 0000 38B5     		push	{r3, r4, r5, lr}
+ 1071 0002 68B1     		cbz	r0, .L169
+ 1072 0004 0446     		mov	r4, r0
+ 1073 0006 1D4B     		ldr	r3, .L171
+ 1074 0008 1B68     		ldr	r3, [r3]
+ 1075 000a 8342     		cmp	r3, r0
+ 1076 000c 07D0     		beq	.L162
+ 1077 000e FFF7FEFF 		bl	vPortEnterCritical
+ 1078 0012 2046     		mov	r0, r4
+ 1079 0014 FFF7FEFF 		bl	prvTaskIsTaskSuspended
+ 1080 0018 58B9     		cbnz	r0, .L170
+ 1081              	.L166:
+ 1082 001a FFF7FEFF 		bl	vPortExitCritical
+ 1083              	.L162:
+ 1084 001e 38BD     		pop	{r3, r4, r5, pc}
+ 1085              	.L169:
+ 1086              		.syntax unified
+ 1087              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 1088 0020 4FF05003 			mov r3, #80												
+ 1089 0024 83F31188 		msr basepri, r3											
+ 1090 0028 BFF36F8F 		isb														
+ 1091 002c BFF34F8F 		dsb														
+ 1092              	
+ 1093              	@ 0 "" 2
+ 1094              		.thumb
+ 1095              		.syntax unified
+ 1096              	.L164:
+ 1097 0030 FEE7     		b	.L164
+ 1098              	.L170:
+ 1099 0032 231D     		adds	r3, r4, #4
+ 1100 0034 1D46     		mov	r5, r3
+ 1101 0036 1846     		mov	r0, r3
+ 1102 0038 FFF7FEFF 		bl	uxListRemove
+ 1103 003c E06A     		ldr	r0, [r4, #44]
+ 1104 003e 104B     		ldr	r3, .L171+4
+ 1105 0040 1B68     		ldr	r3, [r3]
+ 1106 0042 9842     		cmp	r0, r3
+ 1107 0044 01D9     		bls	.L167
+ 1108 0046 0E4B     		ldr	r3, .L171+4
+ 1109 0048 1860     		str	r0, [r3]
+ 1110              	.L167:
+ 1111 004a 00EB8000 		add	r0, r0, r0, lsl #2
+ 1112 004e 2946     		mov	r1, r5
+ 1113 0050 0C4B     		ldr	r3, .L171+8
+ 1114 0052 03EB8000 		add	r0, r3, r0, lsl #2
+ 1115 0056 FFF7FEFF 		bl	vListInsertEnd
+ 1116 005a E26A     		ldr	r2, [r4, #44]
+ 1117 005c 074B     		ldr	r3, .L171
+ 1118 005e 1B68     		ldr	r3, [r3]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 20
+
+
+ 1119 0060 DB6A     		ldr	r3, [r3, #44]
+ 1120 0062 9A42     		cmp	r2, r3
+ 1121 0064 D9D3     		bcc	.L166
+ 1122 0066 4FF0E023 		mov	r3, #-536813568
+ 1123 006a 4FF08052 		mov	r2, #268435456
+ 1124 006e C3F8042D 		str	r2, [r3, #3332]
+ 1125              		.syntax unified
+ 1126              	@ 1879 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 1127 0072 BFF34F8F 		dsb
+ 1128              	@ 0 "" 2
+ 1129              	@ 1879 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 1130 0076 BFF36F8F 		isb
+ 1131              	@ 0 "" 2
+ 1132              		.thumb
+ 1133              		.syntax unified
+ 1134 007a CEE7     		b	.L166
+ 1135              	.L172:
+ 1136              		.align	2
+ 1137              	.L171:
+ 1138 007c 00000000 		.word	pxCurrentTCB
+ 1139 0080 00000000 		.word	uxTopReadyPriority
+ 1140 0084 00000000 		.word	pxReadyTasksLists
+ 1142              		.section	.text.xTaskResumeFromISR,"ax",%progbits
+ 1143              		.align	1
+ 1144              		.global	xTaskResumeFromISR
+ 1145              		.syntax unified
+ 1146              		.thumb
+ 1147              		.thumb_func
+ 1149              	xTaskResumeFromISR:
+ 1150              		@ args = 0, pretend = 0, frame = 0
+ 1151              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1152 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 1153 0002 0028     		cmp	r0, #0
+ 1154 0004 35D0     		beq	.L182
+ 1155 0006 0446     		mov	r4, r0
+ 1156 0008 FFF7FEFF 		bl	vPortValidateInterruptPriority
+ 1157              		.syntax unified
+ 1158              	@ 211 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 1159 000c EFF31183 			mrs r3, basepri											
+ 1160 0010 4FF05002 		mov r2, #80												
+ 1161 0014 82F31188 		msr basepri, r2											
+ 1162 0018 BFF36F8F 		isb														
+ 1163 001c BFF34F8F 		dsb														
+ 1164              	
+ 1165              	@ 0 "" 2
+ 1166              		.thumb
+ 1167              		.syntax unified
+ 1168 0020 1E46     		mov	r6, r3
+ 1169 0022 2046     		mov	r0, r4
+ 1170 0024 FFF7FEFF 		bl	prvTaskIsTaskSuspended
+ 1171 0028 0546     		mov	r5, r0
+ 1172 002a F0B1     		cbz	r0, .L176
+ 1173 002c 1B4B     		ldr	r3, .L183
+ 1174 002e 1B68     		ldr	r3, [r3]
+ 1175 0030 5BBB     		cbnz	r3, .L177
+ 1176 0032 E26A     		ldr	r2, [r4, #44]
+ 1177 0034 1A4B     		ldr	r3, .L183+4
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 21
+
+
+ 1178 0036 1B68     		ldr	r3, [r3]
+ 1179 0038 DB6A     		ldr	r3, [r3, #44]
+ 1180 003a 9A42     		cmp	r2, r3
+ 1181 003c 22D2     		bcs	.L180
+ 1182 003e 0023     		movs	r3, #0
+ 1183 0040 1D46     		mov	r5, r3
+ 1184              	.L178:
+ 1185 0042 231D     		adds	r3, r4, #4
+ 1186 0044 1F46     		mov	r7, r3
+ 1187 0046 1846     		mov	r0, r3
+ 1188 0048 FFF7FEFF 		bl	uxListRemove
+ 1189 004c E06A     		ldr	r0, [r4, #44]
+ 1190 004e 154B     		ldr	r3, .L183+8
+ 1191 0050 1B68     		ldr	r3, [r3]
+ 1192 0052 9842     		cmp	r0, r3
+ 1193 0054 01D9     		bls	.L179
+ 1194 0056 134B     		ldr	r3, .L183+8
+ 1195 0058 1860     		str	r0, [r3]
+ 1196              	.L179:
+ 1197 005a 00EB8000 		add	r0, r0, r0, lsl #2
+ 1198 005e 3946     		mov	r1, r7
+ 1199 0060 114B     		ldr	r3, .L183+12
+ 1200 0062 03EB8000 		add	r0, r3, r0, lsl #2
+ 1201 0066 FFF7FEFF 		bl	vListInsertEnd
+ 1202              	.L176:
+ 1203              		.syntax unified
+ 1204              	@ 229 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 1205 006a 86F31188 			msr basepri, r6	
+ 1206              	@ 0 "" 2
+ 1207              		.thumb
+ 1208              		.syntax unified
+ 1209 006e 2846     		mov	r0, r5
+ 1210 0070 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 1211              	.L182:
+ 1212              		.syntax unified
+ 1213              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 1214 0072 4FF05003 			mov r3, #80												
+ 1215 0076 83F31188 		msr basepri, r3											
+ 1216 007a BFF36F8F 		isb														
+ 1217 007e BFF34F8F 		dsb														
+ 1218              	
+ 1219              	@ 0 "" 2
+ 1220              		.thumb
+ 1221              		.syntax unified
+ 1222              	.L175:
+ 1223 0082 FEE7     		b	.L175
+ 1224              	.L180:
+ 1225 0084 0123     		movs	r3, #1
+ 1226 0086 1D46     		mov	r5, r3
+ 1227 0088 DBE7     		b	.L178
+ 1228              	.L177:
+ 1229 008a 2146     		mov	r1, r4
+ 1230 008c 1831     		adds	r1, r1, #24
+ 1231 008e 0748     		ldr	r0, .L183+16
+ 1232 0090 FFF7FEFF 		bl	vListInsertEnd
+ 1233 0094 0023     		movs	r3, #0
+ 1234 0096 1D46     		mov	r5, r3
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 22
+
+
+ 1235 0098 E7E7     		b	.L176
+ 1236              	.L184:
+ 1237 009a 00BF     		.align	2
+ 1238              	.L183:
+ 1239 009c 00000000 		.word	uxSchedulerSuspended
+ 1240 00a0 00000000 		.word	pxCurrentTCB
+ 1241 00a4 00000000 		.word	uxTopReadyPriority
+ 1242 00a8 00000000 		.word	pxReadyTasksLists
+ 1243 00ac 00000000 		.word	xPendingReadyList
+ 1245              		.section	.rodata.vTaskStartScheduler.str1.4,"aMS",%progbits,1
+ 1246              		.align	2
+ 1247              	.LC0:
+ 1248 0000 49444C45 		.ascii	"IDLE\000"
+ 1248      00
+ 1249              		.section	.text.vTaskStartScheduler,"ax",%progbits
+ 1250              		.align	1
+ 1251              		.global	vTaskStartScheduler
+ 1252              		.syntax unified
+ 1253              		.thumb
+ 1254              		.thumb_func
+ 1256              	vTaskStartScheduler:
+ 1257              		@ args = 0, pretend = 0, frame = 16
+ 1258              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1259 0000 10B5     		push	{r4, lr}
+ 1260 0002 88B0     		sub	sp, sp, #32
+ 1261 0004 0024     		movs	r4, #0
+ 1262 0006 0594     		str	r4, [sp, #20]
+ 1263 0008 0694     		str	r4, [sp, #24]
+ 1264 000a 07AA     		add	r2, sp, #28
+ 1265 000c 06A9     		add	r1, sp, #24
+ 1266 000e 05A8     		add	r0, sp, #20
+ 1267 0010 FFF7FEFF 		bl	vApplicationGetIdleTaskMemory
+ 1268 0014 059B     		ldr	r3, [sp, #20]
+ 1269 0016 0293     		str	r3, [sp, #8]
+ 1270 0018 069B     		ldr	r3, [sp, #24]
+ 1271 001a 0193     		str	r3, [sp, #4]
+ 1272 001c 0094     		str	r4, [sp]
+ 1273 001e 2346     		mov	r3, r4
+ 1274 0020 079A     		ldr	r2, [sp, #28]
+ 1275 0022 1749     		ldr	r1, .L194
+ 1276 0024 1748     		ldr	r0, .L194+4
+ 1277 0026 FFF7FEFF 		bl	xTaskCreateStatic
+ 1278 002a 174B     		ldr	r3, .L194+8
+ 1279 002c 1860     		str	r0, [r3]
+ 1280 002e 18B1     		cbz	r0, .L188
+ 1281 0030 FFF7FEFF 		bl	xTimerCreateTimerTask
+ 1282 0034 0128     		cmp	r0, #1
+ 1283 0036 04D0     		beq	.L192
+ 1284              	.L188:
+ 1285 0038 B0F1FF3F 		cmp	r0, #-1
+ 1286 003c 16D0     		beq	.L193
+ 1287              	.L185:
+ 1288 003e 08B0     		add	sp, sp, #32
+ 1289              		@ sp needed
+ 1290 0040 10BD     		pop	{r4, pc}
+ 1291              	.L192:
+ 1292              		.syntax unified
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 23
+
+
+ 1293              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 1294 0042 4FF05003 			mov r3, #80												
+ 1295 0046 83F31188 		msr basepri, r3											
+ 1296 004a BFF36F8F 		isb														
+ 1297 004e BFF34F8F 		dsb														
+ 1298              	
+ 1299              	@ 0 "" 2
+ 1300              		.thumb
+ 1301              		.syntax unified
+ 1302 0052 0E4B     		ldr	r3, .L194+12
+ 1303 0054 4FF0FF32 		mov	r2, #-1
+ 1304 0058 1A60     		str	r2, [r3]
+ 1305 005a 0D4B     		ldr	r3, .L194+16
+ 1306 005c 0122     		movs	r2, #1
+ 1307 005e 1A60     		str	r2, [r3]
+ 1308 0060 0C4B     		ldr	r3, .L194+20
+ 1309 0062 0022     		movs	r2, #0
+ 1310 0064 1A60     		str	r2, [r3]
+ 1311 0066 FFF7FEFF 		bl	xPortStartScheduler
+ 1312 006a E8E7     		b	.L185
+ 1313              	.L193:
+ 1314              		.syntax unified
+ 1315              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 1316 006c 4FF05003 			mov r3, #80												
+ 1317 0070 83F31188 		msr basepri, r3											
+ 1318 0074 BFF36F8F 		isb														
+ 1319 0078 BFF34F8F 		dsb														
+ 1320              	
+ 1321              	@ 0 "" 2
+ 1322              		.thumb
+ 1323              		.syntax unified
+ 1324              	.L190:
+ 1325 007c FEE7     		b	.L190
+ 1326              	.L195:
+ 1327 007e 00BF     		.align	2
+ 1328              	.L194:
+ 1329 0080 00000000 		.word	.LC0
+ 1330 0084 00000000 		.word	prvIdleTask
+ 1331 0088 00000000 		.word	xIdleTaskHandle
+ 1332 008c 00000000 		.word	xNextTaskUnblockTime
+ 1333 0090 00000000 		.word	xSchedulerRunning
+ 1334 0094 00000000 		.word	xTickCount
+ 1336              		.section	.text.vTaskEndScheduler,"ax",%progbits
+ 1337              		.align	1
+ 1338              		.global	vTaskEndScheduler
+ 1339              		.syntax unified
+ 1340              		.thumb
+ 1341              		.thumb_func
+ 1343              	vTaskEndScheduler:
+ 1344              		@ args = 0, pretend = 0, frame = 0
+ 1345              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1346 0000 08B5     		push	{r3, lr}
+ 1347              		.syntax unified
+ 1348              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 1349 0002 4FF05003 			mov r3, #80												
+ 1350 0006 83F31188 		msr basepri, r3											
+ 1351 000a BFF36F8F 		isb														
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 24
+
+
+ 1352 000e BFF34F8F 		dsb														
+ 1353              	
+ 1354              	@ 0 "" 2
+ 1355              		.thumb
+ 1356              		.syntax unified
+ 1357 0012 034B     		ldr	r3, .L198
+ 1358 0014 0022     		movs	r2, #0
+ 1359 0016 1A60     		str	r2, [r3]
+ 1360 0018 FFF7FEFF 		bl	vPortEndScheduler
+ 1361 001c 08BD     		pop	{r3, pc}
+ 1362              	.L199:
+ 1363 001e 00BF     		.align	2
+ 1364              	.L198:
+ 1365 0020 00000000 		.word	xSchedulerRunning
+ 1367              		.section	.text.vTaskSuspendAll,"ax",%progbits
+ 1368              		.align	1
+ 1369              		.global	vTaskSuspendAll
+ 1370              		.syntax unified
+ 1371              		.thumb
+ 1372              		.thumb_func
+ 1374              	vTaskSuspendAll:
+ 1375              		@ args = 0, pretend = 0, frame = 0
+ 1376              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1377              		@ link register save eliminated.
+ 1378 0000 024A     		ldr	r2, .L201
+ 1379 0002 1368     		ldr	r3, [r2]
+ 1380 0004 0133     		adds	r3, r3, #1
+ 1381 0006 1360     		str	r3, [r2]
+ 1382 0008 7047     		bx	lr
+ 1383              	.L202:
+ 1384 000a 00BF     		.align	2
+ 1385              	.L201:
+ 1386 000c 00000000 		.word	uxSchedulerSuspended
+ 1388              		.section	.text.xTaskGetTickCount,"ax",%progbits
+ 1389              		.align	1
+ 1390              		.global	xTaskGetTickCount
+ 1391              		.syntax unified
+ 1392              		.thumb
+ 1393              		.thumb_func
+ 1395              	xTaskGetTickCount:
+ 1396              		@ args = 0, pretend = 0, frame = 0
+ 1397              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1398              		@ link register save eliminated.
+ 1399 0000 014B     		ldr	r3, .L204
+ 1400 0002 1868     		ldr	r0, [r3]
+ 1401 0004 7047     		bx	lr
+ 1402              	.L205:
+ 1403 0006 00BF     		.align	2
+ 1404              	.L204:
+ 1405 0008 00000000 		.word	xTickCount
+ 1407              		.section	.text.xTaskGetTickCountFromISR,"ax",%progbits
+ 1408              		.align	1
+ 1409              		.global	xTaskGetTickCountFromISR
+ 1410              		.syntax unified
+ 1411              		.thumb
+ 1412              		.thumb_func
+ 1414              	xTaskGetTickCountFromISR:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 25
+
+
+ 1415              		@ args = 0, pretend = 0, frame = 0
+ 1416              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1417 0000 08B5     		push	{r3, lr}
+ 1418 0002 FFF7FEFF 		bl	vPortValidateInterruptPriority
+ 1419 0006 014B     		ldr	r3, .L208
+ 1420 0008 1868     		ldr	r0, [r3]
+ 1421 000a 08BD     		pop	{r3, pc}
+ 1422              	.L209:
+ 1423              		.align	2
+ 1424              	.L208:
+ 1425 000c 00000000 		.word	xTickCount
+ 1427              		.section	.text.uxTaskGetNumberOfTasks,"ax",%progbits
+ 1428              		.align	1
+ 1429              		.global	uxTaskGetNumberOfTasks
+ 1430              		.syntax unified
+ 1431              		.thumb
+ 1432              		.thumb_func
+ 1434              	uxTaskGetNumberOfTasks:
+ 1435              		@ args = 0, pretend = 0, frame = 0
+ 1436              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1437              		@ link register save eliminated.
+ 1438 0000 014B     		ldr	r3, .L211
+ 1439 0002 1868     		ldr	r0, [r3]
+ 1440 0004 7047     		bx	lr
+ 1441              	.L212:
+ 1442 0006 00BF     		.align	2
+ 1443              	.L211:
+ 1444 0008 00000000 		.word	uxCurrentNumberOfTasks
+ 1446              		.section	.text.pcTaskGetName,"ax",%progbits
+ 1447              		.align	1
+ 1448              		.global	pcTaskGetName
+ 1449              		.syntax unified
+ 1450              		.thumb
+ 1451              		.thumb_func
+ 1453              	pcTaskGetName:
+ 1454              		@ args = 0, pretend = 0, frame = 0
+ 1455              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1456              		@ link register save eliminated.
+ 1457 0000 0346     		mov	r3, r0
+ 1458 0002 10B1     		cbz	r0, .L216
+ 1459              	.L214:
+ 1460 0004 03F13400 		add	r0, r3, #52
+ 1461 0008 7047     		bx	lr
+ 1462              	.L216:
+ 1463 000a 064B     		ldr	r3, .L217
+ 1464 000c 1B68     		ldr	r3, [r3]
+ 1465 000e 002B     		cmp	r3, #0
+ 1466 0010 F8D1     		bne	.L214
+ 1467              		.syntax unified
+ 1468              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 1469 0012 4FF05003 			mov r3, #80												
+ 1470 0016 83F31188 		msr basepri, r3											
+ 1471 001a BFF36F8F 		isb														
+ 1472 001e BFF34F8F 		dsb														
+ 1473              	
+ 1474              	@ 0 "" 2
+ 1475              		.thumb
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 26
+
+
+ 1476              		.syntax unified
+ 1477              	.L215:
+ 1478 0022 FEE7     		b	.L215
+ 1479              	.L218:
+ 1480              		.align	2
+ 1481              	.L217:
+ 1482 0024 00000000 		.word	pxCurrentTCB
+ 1484              		.section	.text.xTaskIncrementTick,"ax",%progbits
+ 1485              		.align	1
+ 1486              		.global	xTaskIncrementTick
+ 1487              		.syntax unified
+ 1488              		.thumb
+ 1489              		.thumb_func
+ 1491              	xTaskIncrementTick:
+ 1492              		@ args = 0, pretend = 0, frame = 0
+ 1493              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1494 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 1495 0002 3D4B     		ldr	r3, .L241
+ 1496 0004 1B68     		ldr	r3, [r3]
+ 1497 0006 002B     		cmp	r3, #0
+ 1498 0008 6ED1     		bne	.L220
+ 1499 000a 3C4B     		ldr	r3, .L241+4
+ 1500 000c 1D68     		ldr	r5, [r3]
+ 1501 000e 0135     		adds	r5, r5, #1
+ 1502 0010 1D60     		str	r5, [r3]
+ 1503 0012 C5B9     		cbnz	r5, .L221
+ 1504 0014 3A4B     		ldr	r3, .L241+8
+ 1505 0016 1B68     		ldr	r3, [r3]
+ 1506 0018 1B68     		ldr	r3, [r3]
+ 1507 001a 43B1     		cbz	r3, .L222
+ 1508              		.syntax unified
+ 1509              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 1510 001c 4FF05003 			mov r3, #80												
+ 1511 0020 83F31188 		msr basepri, r3											
+ 1512 0024 BFF36F8F 		isb														
+ 1513 0028 BFF34F8F 		dsb														
+ 1514              	
+ 1515              	@ 0 "" 2
+ 1516              		.thumb
+ 1517              		.syntax unified
+ 1518              	.L223:
+ 1519 002c FEE7     		b	.L223
+ 1520              	.L222:
+ 1521 002e 344A     		ldr	r2, .L241+8
+ 1522 0030 1168     		ldr	r1, [r2]
+ 1523 0032 344B     		ldr	r3, .L241+12
+ 1524 0034 1868     		ldr	r0, [r3]
+ 1525 0036 1060     		str	r0, [r2]
+ 1526 0038 1960     		str	r1, [r3]
+ 1527 003a 334A     		ldr	r2, .L241+16
+ 1528 003c 1368     		ldr	r3, [r2]
+ 1529 003e 0133     		adds	r3, r3, #1
+ 1530 0040 1360     		str	r3, [r2]
+ 1531 0042 FFF7FEFF 		bl	prvResetNextTaskUnblockTime
+ 1532              	.L221:
+ 1533 0046 314B     		ldr	r3, .L241+20
+ 1534 0048 1B68     		ldr	r3, [r3]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 27
+
+
+ 1535 004a AB42     		cmp	r3, r5
+ 1536 004c 41D9     		bls	.L234
+ 1537 004e 0023     		movs	r3, #0
+ 1538 0050 1F46     		mov	r7, r3
+ 1539              	.L225:
+ 1540 0052 2F4B     		ldr	r3, .L241+24
+ 1541 0054 1B68     		ldr	r3, [r3]
+ 1542 0056 DB6A     		ldr	r3, [r3, #44]
+ 1543 0058 03EB8303 		add	r3, r3, r3, lsl #2
+ 1544 005c 9B00     		lsls	r3, r3, #2
+ 1545 005e 2D4A     		ldr	r2, .L241+28
+ 1546 0060 D358     		ldr	r3, [r2, r3]
+ 1547 0062 012B     		cmp	r3, #1
+ 1548 0064 01D9     		bls	.L232
+ 1549 0066 0123     		movs	r3, #1
+ 1550 0068 1F46     		mov	r7, r3
+ 1551              	.L232:
+ 1552 006a 2B4B     		ldr	r3, .L241+32
+ 1553 006c 1B68     		ldr	r3, [r3]
+ 1554 006e 002B     		cmp	r3, #0
+ 1555 0070 40D0     		beq	.L219
+ 1556 0072 0123     		movs	r3, #1
+ 1557 0074 1F46     		mov	r7, r3
+ 1558 0076 3DE0     		b	.L219
+ 1559              	.L235:
+ 1560 0078 0123     		movs	r3, #1
+ 1561 007a 1F46     		mov	r7, r3
+ 1562              	.L224:
+ 1563 007c 204B     		ldr	r3, .L241+8
+ 1564 007e 1B68     		ldr	r3, [r3]
+ 1565 0080 1B68     		ldr	r3, [r3]
+ 1566 0082 4BB3     		cbz	r3, .L239
+ 1567 0084 1E4B     		ldr	r3, .L241+8
+ 1568 0086 1B68     		ldr	r3, [r3]
+ 1569 0088 DB68     		ldr	r3, [r3, #12]
+ 1570 008a DC68     		ldr	r4, [r3, #12]
+ 1571 008c 6368     		ldr	r3, [r4, #4]
+ 1572 008e 9D42     		cmp	r5, r3
+ 1573 0090 27D3     		bcc	.L240
+ 1574 0092 261D     		adds	r6, r4, #4
+ 1575 0094 3046     		mov	r0, r6
+ 1576 0096 FFF7FEFF 		bl	uxListRemove
+ 1577 009a A36A     		ldr	r3, [r4, #40]
+ 1578 009c 1BB1     		cbz	r3, .L228
+ 1579 009e 04F11800 		add	r0, r4, #24
+ 1580 00a2 FFF7FEFF 		bl	uxListRemove
+ 1581              	.L228:
+ 1582 00a6 E06A     		ldr	r0, [r4, #44]
+ 1583 00a8 1C4B     		ldr	r3, .L241+36
+ 1584 00aa 1B68     		ldr	r3, [r3]
+ 1585 00ac 9842     		cmp	r0, r3
+ 1586 00ae 01D9     		bls	.L229
+ 1587 00b0 1A4B     		ldr	r3, .L241+36
+ 1588 00b2 1860     		str	r0, [r3]
+ 1589              	.L229:
+ 1590 00b4 00EB8000 		add	r0, r0, r0, lsl #2
+ 1591 00b8 3146     		mov	r1, r6
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 28
+
+
+ 1592 00ba 164B     		ldr	r3, .L241+28
+ 1593 00bc 03EB8000 		add	r0, r3, r0, lsl #2
+ 1594 00c0 FFF7FEFF 		bl	vListInsertEnd
+ 1595 00c4 E26A     		ldr	r2, [r4, #44]
+ 1596 00c6 124B     		ldr	r3, .L241+24
+ 1597 00c8 1B68     		ldr	r3, [r3]
+ 1598 00ca DB6A     		ldr	r3, [r3, #44]
+ 1599 00cc 9A42     		cmp	r2, r3
+ 1600 00ce D3D2     		bcs	.L235
+ 1601 00d0 D4E7     		b	.L224
+ 1602              	.L234:
+ 1603 00d2 0023     		movs	r3, #0
+ 1604 00d4 1F46     		mov	r7, r3
+ 1605 00d6 D1E7     		b	.L224
+ 1606              	.L239:
+ 1607 00d8 0C4B     		ldr	r3, .L241+20
+ 1608 00da 4FF0FF32 		mov	r2, #-1
+ 1609 00de 1A60     		str	r2, [r3]
+ 1610 00e0 B7E7     		b	.L225
+ 1611              	.L240:
+ 1612 00e2 0A4A     		ldr	r2, .L241+20
+ 1613 00e4 1360     		str	r3, [r2]
+ 1614 00e6 B4E7     		b	.L225
+ 1615              	.L220:
+ 1616 00e8 0D4A     		ldr	r2, .L241+40
+ 1617 00ea 1368     		ldr	r3, [r2]
+ 1618 00ec 0133     		adds	r3, r3, #1
+ 1619 00ee 1360     		str	r3, [r2]
+ 1620 00f0 0023     		movs	r3, #0
+ 1621 00f2 1F46     		mov	r7, r3
+ 1622              	.L219:
+ 1623 00f4 3846     		mov	r0, r7
+ 1624 00f6 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 1625              	.L242:
+ 1626              		.align	2
+ 1627              	.L241:
+ 1628 00f8 00000000 		.word	uxSchedulerSuspended
+ 1629 00fc 00000000 		.word	xTickCount
+ 1630 0100 00000000 		.word	pxDelayedTaskList
+ 1631 0104 00000000 		.word	pxOverflowDelayedTaskList
+ 1632 0108 00000000 		.word	xNumOfOverflows
+ 1633 010c 00000000 		.word	xNextTaskUnblockTime
+ 1634 0110 00000000 		.word	pxCurrentTCB
+ 1635 0114 00000000 		.word	pxReadyTasksLists
+ 1636 0118 00000000 		.word	xYieldPending
+ 1637 011c 00000000 		.word	uxTopReadyPriority
+ 1638 0120 00000000 		.word	xPendedTicks
+ 1640              		.section	.text.xTaskResumeAll,"ax",%progbits
+ 1641              		.align	1
+ 1642              		.global	xTaskResumeAll
+ 1643              		.syntax unified
+ 1644              		.thumb
+ 1645              		.thumb_func
+ 1647              	xTaskResumeAll:
+ 1648              		@ args = 0, pretend = 0, frame = 0
+ 1649              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1650 0000 38B5     		push	{r3, r4, r5, lr}
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 29
+
+
+ 1651 0002 354B     		ldr	r3, .L260
+ 1652 0004 1B68     		ldr	r3, [r3]
+ 1653 0006 43B9     		cbnz	r3, .L244
+ 1654              		.syntax unified
+ 1655              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 1656 0008 4FF05003 			mov r3, #80												
+ 1657 000c 83F31188 		msr basepri, r3											
+ 1658 0010 BFF36F8F 		isb														
+ 1659 0014 BFF34F8F 		dsb														
+ 1660              	
+ 1661              	@ 0 "" 2
+ 1662              		.thumb
+ 1663              		.syntax unified
+ 1664              	.L245:
+ 1665 0018 FEE7     		b	.L245
+ 1666              	.L244:
+ 1667 001a FFF7FEFF 		bl	vPortEnterCritical
+ 1668 001e 2E4B     		ldr	r3, .L260
+ 1669 0020 1A68     		ldr	r2, [r3]
+ 1670 0022 013A     		subs	r2, r2, #1
+ 1671 0024 1A60     		str	r2, [r3]
+ 1672 0026 1B68     		ldr	r3, [r3]
+ 1673 0028 002B     		cmp	r3, #0
+ 1674 002a 4FD1     		bne	.L255
+ 1675 002c 2B4B     		ldr	r3, .L260+4
+ 1676 002e 1B68     		ldr	r3, [r3]
+ 1677 0030 0BB9     		cbnz	r3, .L256
+ 1678 0032 1C46     		mov	r4, r3
+ 1679 0034 4BE0     		b	.L246
+ 1680              	.L256:
+ 1681 0036 0024     		movs	r4, #0
+ 1682              	.L247:
+ 1683 0038 294B     		ldr	r3, .L260+8
+ 1684 003a 1B68     		ldr	r3, [r3]
+ 1685 003c 1BB3     		cbz	r3, .L258
+ 1686 003e 284B     		ldr	r3, .L260+8
+ 1687 0040 DB68     		ldr	r3, [r3, #12]
+ 1688 0042 DC68     		ldr	r4, [r3, #12]
+ 1689 0044 04F11800 		add	r0, r4, #24
+ 1690 0048 FFF7FEFF 		bl	uxListRemove
+ 1691 004c 251D     		adds	r5, r4, #4
+ 1692 004e 2846     		mov	r0, r5
+ 1693 0050 FFF7FEFF 		bl	uxListRemove
+ 1694 0054 E06A     		ldr	r0, [r4, #44]
+ 1695 0056 234B     		ldr	r3, .L260+12
+ 1696 0058 1B68     		ldr	r3, [r3]
+ 1697 005a 9842     		cmp	r0, r3
+ 1698 005c 01D9     		bls	.L248
+ 1699 005e 214B     		ldr	r3, .L260+12
+ 1700 0060 1860     		str	r0, [r3]
+ 1701              	.L248:
+ 1702 0062 00EB8000 		add	r0, r0, r0, lsl #2
+ 1703 0066 2946     		mov	r1, r5
+ 1704 0068 1F4B     		ldr	r3, .L260+16
+ 1705 006a 03EB8000 		add	r0, r3, r0, lsl #2
+ 1706 006e FFF7FEFF 		bl	vListInsertEnd
+ 1707 0072 E26A     		ldr	r2, [r4, #44]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 30
+
+
+ 1708 0074 1D4B     		ldr	r3, .L260+20
+ 1709 0076 1B68     		ldr	r3, [r3]
+ 1710 0078 DB6A     		ldr	r3, [r3, #44]
+ 1711 007a 9A42     		cmp	r2, r3
+ 1712 007c DCD3     		bcc	.L247
+ 1713 007e 1C4B     		ldr	r3, .L260+24
+ 1714 0080 0122     		movs	r2, #1
+ 1715 0082 1A60     		str	r2, [r3]
+ 1716 0084 D8E7     		b	.L247
+ 1717              	.L258:
+ 1718 0086 0CB1     		cbz	r4, .L251
+ 1719 0088 FFF7FEFF 		bl	prvResetNextTaskUnblockTime
+ 1720              	.L251:
+ 1721 008c 194B     		ldr	r3, .L260+28
+ 1722 008e 1C68     		ldr	r4, [r3]
+ 1723 0090 84B9     		cbnz	r4, .L254
+ 1724              	.L252:
+ 1725 0092 174B     		ldr	r3, .L260+24
+ 1726 0094 1C68     		ldr	r4, [r3]
+ 1727 0096 D4B1     		cbz	r4, .L246
+ 1728 0098 4FF0E023 		mov	r3, #-536813568
+ 1729 009c 4FF08052 		mov	r2, #268435456
+ 1730 00a0 C3F8042D 		str	r2, [r3, #3332]
+ 1731              		.syntax unified
+ 1732              	@ 2285 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 1733 00a4 BFF34F8F 		dsb
+ 1734              	@ 0 "" 2
+ 1735              	@ 2285 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 1736 00a8 BFF36F8F 		isb
+ 1737              	@ 0 "" 2
+ 1738              		.thumb
+ 1739              		.syntax unified
+ 1740 00ac 0124     		movs	r4, #1
+ 1741 00ae 0EE0     		b	.L246
+ 1742              	.L253:
+ 1743 00b0 013C     		subs	r4, r4, #1
+ 1744 00b2 07D0     		beq	.L259
+ 1745              	.L254:
+ 1746 00b4 FFF7FEFF 		bl	xTaskIncrementTick
+ 1747 00b8 0028     		cmp	r0, #0
+ 1748 00ba F9D0     		beq	.L253
+ 1749 00bc 0C4B     		ldr	r3, .L260+24
+ 1750 00be 0122     		movs	r2, #1
+ 1751 00c0 1A60     		str	r2, [r3]
+ 1752 00c2 F5E7     		b	.L253
+ 1753              	.L259:
+ 1754 00c4 0B4B     		ldr	r3, .L260+28
+ 1755 00c6 0022     		movs	r2, #0
+ 1756 00c8 1A60     		str	r2, [r3]
+ 1757 00ca E2E7     		b	.L252
+ 1758              	.L255:
+ 1759 00cc 0024     		movs	r4, #0
+ 1760              	.L246:
+ 1761 00ce FFF7FEFF 		bl	vPortExitCritical
+ 1762 00d2 2046     		mov	r0, r4
+ 1763 00d4 38BD     		pop	{r3, r4, r5, pc}
+ 1764              	.L261:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 31
+
+
+ 1765 00d6 00BF     		.align	2
+ 1766              	.L260:
+ 1767 00d8 00000000 		.word	uxSchedulerSuspended
+ 1768 00dc 00000000 		.word	uxCurrentNumberOfTasks
+ 1769 00e0 00000000 		.word	xPendingReadyList
+ 1770 00e4 00000000 		.word	uxTopReadyPriority
+ 1771 00e8 00000000 		.word	pxReadyTasksLists
+ 1772 00ec 00000000 		.word	pxCurrentTCB
+ 1773 00f0 00000000 		.word	xYieldPending
+ 1774 00f4 00000000 		.word	xPendedTicks
+ 1776              		.section	.text.vTaskDelayUntil,"ax",%progbits
+ 1777              		.align	1
+ 1778              		.global	vTaskDelayUntil
+ 1779              		.syntax unified
+ 1780              		.thumb
+ 1781              		.thumb_func
+ 1783              	vTaskDelayUntil:
+ 1784              		@ args = 0, pretend = 0, frame = 0
+ 1785              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1786 0000 38B5     		push	{r3, r4, r5, lr}
+ 1787 0002 58B1     		cbz	r0, .L278
+ 1788 0004 0C46     		mov	r4, r1
+ 1789 0006 0546     		mov	r5, r0
+ 1790 0008 89B9     		cbnz	r1, .L265
+ 1791              		.syntax unified
+ 1792              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 1793 000a 4FF05003 			mov r3, #80												
+ 1794 000e 83F31188 		msr basepri, r3											
+ 1795 0012 BFF36F8F 		isb														
+ 1796 0016 BFF34F8F 		dsb														
+ 1797              	
+ 1798              	@ 0 "" 2
+ 1799              		.thumb
+ 1800              		.syntax unified
+ 1801              	.L266:
+ 1802 001a FEE7     		b	.L266
+ 1803              	.L278:
+ 1804              		.syntax unified
+ 1805              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 1806 001c 4FF05003 			mov r3, #80												
+ 1807 0020 83F31188 		msr basepri, r3											
+ 1808 0024 BFF36F8F 		isb														
+ 1809 0028 BFF34F8F 		dsb														
+ 1810              	
+ 1811              	@ 0 "" 2
+ 1812              		.thumb
+ 1813              		.syntax unified
+ 1814              	.L264:
+ 1815 002c FEE7     		b	.L264
+ 1816              	.L265:
+ 1817 002e 1C4B     		ldr	r3, .L279
+ 1818 0030 1B68     		ldr	r3, [r3]
+ 1819 0032 43B1     		cbz	r3, .L267
+ 1820              		.syntax unified
+ 1821              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 1822 0034 4FF05003 			mov r3, #80												
+ 1823 0038 83F31188 		msr basepri, r3											
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 32
+
+
+ 1824 003c BFF36F8F 		isb														
+ 1825 0040 BFF34F8F 		dsb														
+ 1826              	
+ 1827              	@ 0 "" 2
+ 1828              		.thumb
+ 1829              		.syntax unified
+ 1830              	.L268:
+ 1831 0044 FEE7     		b	.L268
+ 1832              	.L267:
+ 1833 0046 FFF7FEFF 		bl	vTaskSuspendAll
+ 1834 004a 164B     		ldr	r3, .L279+4
+ 1835 004c 1868     		ldr	r0, [r3]
+ 1836 004e 2A68     		ldr	r2, [r5]
+ 1837 0050 2346     		mov	r3, r4
+ 1838 0052 1344     		add	r3, r3, r2
+ 1839 0054 8242     		cmp	r2, r0
+ 1840 0056 09D9     		bls	.L269
+ 1841 0058 9A42     		cmp	r2, r3
+ 1842 005a 01D8     		bhi	.L270
+ 1843 005c 2B60     		str	r3, [r5]
+ 1844 005e 0EE0     		b	.L271
+ 1845              	.L270:
+ 1846 0060 9842     		cmp	r0, r3
+ 1847 0062 01D3     		bcc	.L272
+ 1848 0064 2B60     		str	r3, [r5]
+ 1849 0066 0AE0     		b	.L271
+ 1850              	.L272:
+ 1851 0068 2B60     		str	r3, [r5]
+ 1852 006a 04E0     		b	.L273
+ 1853              	.L269:
+ 1854 006c 9A42     		cmp	r2, r3
+ 1855 006e 01D8     		bhi	.L274
+ 1856 0070 9842     		cmp	r0, r3
+ 1857 0072 12D2     		bcs	.L275
+ 1858              	.L274:
+ 1859 0074 2B60     		str	r3, [r5]
+ 1860              	.L273:
+ 1861 0076 0021     		movs	r1, #0
+ 1862 0078 181A     		subs	r0, r3, r0
+ 1863 007a FFF7FEFF 		bl	prvAddCurrentTaskToDelayedList
+ 1864              	.L271:
+ 1865 007e FFF7FEFF 		bl	xTaskResumeAll
+ 1866 0082 48B9     		cbnz	r0, .L262
+ 1867 0084 4FF0E023 		mov	r3, #-536813568
+ 1868 0088 4FF08052 		mov	r2, #268435456
+ 1869 008c C3F8042D 		str	r2, [r3, #3332]
+ 1870              		.syntax unified
+ 1871              	@ 1328 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 1872 0090 BFF34F8F 		dsb
+ 1873              	@ 0 "" 2
+ 1874              	@ 1328 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 1875 0094 BFF36F8F 		isb
+ 1876              	@ 0 "" 2
+ 1877              		.thumb
+ 1878              		.syntax unified
+ 1879              	.L262:
+ 1880 0098 38BD     		pop	{r3, r4, r5, pc}
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 33
+
+
+ 1881              	.L275:
+ 1882 009a 2B60     		str	r3, [r5]
+ 1883 009c EFE7     		b	.L271
+ 1884              	.L280:
+ 1885 009e 00BF     		.align	2
+ 1886              	.L279:
+ 1887 00a0 00000000 		.word	uxSchedulerSuspended
+ 1888 00a4 00000000 		.word	xTickCount
+ 1890              		.section	.text.vTaskDelay,"ax",%progbits
+ 1891              		.align	1
+ 1892              		.global	vTaskDelay
+ 1893              		.syntax unified
+ 1894              		.thumb
+ 1895              		.thumb_func
+ 1897              	vTaskDelay:
+ 1898              		@ args = 0, pretend = 0, frame = 0
+ 1899              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1900 0000 10B5     		push	{r4, lr}
+ 1901 0002 A8B1     		cbz	r0, .L282
+ 1902 0004 0446     		mov	r4, r0
+ 1903 0006 104B     		ldr	r3, .L287
+ 1904 0008 1B68     		ldr	r3, [r3]
+ 1905 000a 43B1     		cbz	r3, .L283
+ 1906              		.syntax unified
+ 1907              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 1908 000c 4FF05003 			mov r3, #80												
+ 1909 0010 83F31188 		msr basepri, r3											
+ 1910 0014 BFF36F8F 		isb														
+ 1911 0018 BFF34F8F 		dsb														
+ 1912              	
+ 1913              	@ 0 "" 2
+ 1914              		.thumb
+ 1915              		.syntax unified
+ 1916              	.L284:
+ 1917 001c FEE7     		b	.L284
+ 1918              	.L283:
+ 1919 001e FFF7FEFF 		bl	vTaskSuspendAll
+ 1920 0022 0021     		movs	r1, #0
+ 1921 0024 2046     		mov	r0, r4
+ 1922 0026 FFF7FEFF 		bl	prvAddCurrentTaskToDelayedList
+ 1923 002a FFF7FEFF 		bl	xTaskResumeAll
+ 1924 002e 48B9     		cbnz	r0, .L281
+ 1925              	.L282:
+ 1926 0030 4FF0E023 		mov	r3, #-536813568
+ 1927 0034 4FF08052 		mov	r2, #268435456
+ 1928 0038 C3F8042D 		str	r2, [r3, #3332]
+ 1929              		.syntax unified
+ 1930              	@ 1373 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 1931 003c BFF34F8F 		dsb
+ 1932              	@ 0 "" 2
+ 1933              	@ 1373 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 1934 0040 BFF36F8F 		isb
+ 1935              	@ 0 "" 2
+ 1936              		.thumb
+ 1937              		.syntax unified
+ 1938              	.L281:
+ 1939 0044 10BD     		pop	{r4, pc}
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 34
+
+
+ 1940              	.L288:
+ 1941 0046 00BF     		.align	2
+ 1942              	.L287:
+ 1943 0048 00000000 		.word	uxSchedulerSuspended
+ 1945              		.section	.text.xTaskCatchUpTicks,"ax",%progbits
+ 1946              		.align	1
+ 1947              		.global	xTaskCatchUpTicks
+ 1948              		.syntax unified
+ 1949              		.thumb
+ 1950              		.thumb_func
+ 1952              	xTaskCatchUpTicks:
+ 1953              		@ args = 0, pretend = 0, frame = 0
+ 1954              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1955 0000 0B4B     		ldr	r3, .L294
+ 1956 0002 1B68     		ldr	r3, [r3]
+ 1957 0004 43B1     		cbz	r3, .L290
+ 1958              		.syntax unified
+ 1959              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 1960 0006 4FF05003 			mov r3, #80												
+ 1961 000a 83F31188 		msr basepri, r3											
+ 1962 000e BFF36F8F 		isb														
+ 1963 0012 BFF34F8F 		dsb														
+ 1964              	
+ 1965              	@ 0 "" 2
+ 1966              		.thumb
+ 1967              		.syntax unified
+ 1968              	.L291:
+ 1969 0016 FEE7     		b	.L291
+ 1970              	.L290:
+ 1971 0018 10B5     		push	{r4, lr}
+ 1972 001a 0446     		mov	r4, r0
+ 1973 001c FFF7FEFF 		bl	vTaskSuspendAll
+ 1974 0020 044A     		ldr	r2, .L294+4
+ 1975 0022 1368     		ldr	r3, [r2]
+ 1976 0024 2344     		add	r3, r3, r4
+ 1977 0026 1360     		str	r3, [r2]
+ 1978 0028 FFF7FEFF 		bl	xTaskResumeAll
+ 1979 002c 10BD     		pop	{r4, pc}
+ 1980              	.L295:
+ 1981 002e 00BF     		.align	2
+ 1982              	.L294:
+ 1983 0030 00000000 		.word	uxSchedulerSuspended
+ 1984 0034 00000000 		.word	xPendedTicks
+ 1986              		.section	.text.vTaskSwitchContext,"ax",%progbits
+ 1987              		.align	1
+ 1988              		.global	vTaskSwitchContext
+ 1989              		.syntax unified
+ 1990              		.thumb
+ 1991              		.thumb_func
+ 1993              	vTaskSwitchContext:
+ 1994              		@ args = 0, pretend = 0, frame = 0
+ 1995              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1996              		@ link register save eliminated.
+ 1997 0000 204B     		ldr	r3, .L307
+ 1998 0002 1B68     		ldr	r3, [r3]
+ 1999 0004 1BB1     		cbz	r3, .L297
+ 2000 0006 204B     		ldr	r3, .L307+4
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 35
+
+
+ 2001 0008 0122     		movs	r2, #1
+ 2002 000a 1A60     		str	r2, [r3]
+ 2003 000c 7047     		bx	lr
+ 2004              	.L297:
+ 2005 000e 1E4B     		ldr	r3, .L307+4
+ 2006 0010 0022     		movs	r2, #0
+ 2007 0012 1A60     		str	r2, [r3]
+ 2008 0014 1D4B     		ldr	r3, .L307+8
+ 2009 0016 1B68     		ldr	r3, [r3]
+ 2010              	.L299:
+ 2011 0018 03EB8302 		add	r2, r3, r3, lsl #2
+ 2012 001c 9200     		lsls	r2, r2, #2
+ 2013 001e 1C49     		ldr	r1, .L307+12
+ 2014 0020 8A58     		ldr	r2, [r1, r2]
+ 2015 0022 5AB9     		cbnz	r2, .L304
+ 2016 0024 0BB1     		cbz	r3, .L305
+ 2017 0026 013B     		subs	r3, r3, #1
+ 2018 0028 F6E7     		b	.L299
+ 2019              	.L305:
+ 2020              		.syntax unified
+ 2021              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 2022 002a 4FF05003 			mov r3, #80												
+ 2023 002e 83F31188 		msr basepri, r3											
+ 2024 0032 BFF36F8F 		isb														
+ 2025 0036 BFF34F8F 		dsb														
+ 2026              	
+ 2027              	@ 0 "" 2
+ 2028              		.thumb
+ 2029              		.syntax unified
+ 2030              	.L301:
+ 2031 003a FEE7     		b	.L301
+ 2032              	.L304:
+ 2033 003c 0846     		mov	r0, r1
+ 2034 003e 03EB8302 		add	r2, r3, r3, lsl #2
+ 2035 0042 01EB8202 		add	r2, r1, r2, lsl #2
+ 2036 0046 5168     		ldr	r1, [r2, #4]
+ 2037 0048 4968     		ldr	r1, [r1, #4]
+ 2038 004a 5160     		str	r1, [r2, #4]
+ 2039 004c 03EB8302 		add	r2, r3, r3, lsl #2
+ 2040 0050 9200     		lsls	r2, r2, #2
+ 2041 0052 0832     		adds	r2, r2, #8
+ 2042 0054 0244     		add	r2, r2, r0
+ 2043 0056 9142     		cmp	r1, r2
+ 2044 0058 0BD0     		beq	.L306
+ 2045              	.L303:
+ 2046 005a 03EB8301 		add	r1, r3, r3, lsl #2
+ 2047 005e 0C4A     		ldr	r2, .L307+12
+ 2048 0060 02EB8102 		add	r2, r2, r1, lsl #2
+ 2049 0064 5268     		ldr	r2, [r2, #4]
+ 2050 0066 D168     		ldr	r1, [r2, #12]
+ 2051 0068 0A4A     		ldr	r2, .L307+16
+ 2052 006a 1160     		str	r1, [r2]
+ 2053 006c 074A     		ldr	r2, .L307+8
+ 2054 006e 1360     		str	r3, [r2]
+ 2055 0070 7047     		bx	lr
+ 2056              	.L306:
+ 2057 0072 4868     		ldr	r0, [r1, #4]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 36
+
+
+ 2058 0074 03EB8301 		add	r1, r3, r3, lsl #2
+ 2059 0078 054A     		ldr	r2, .L307+12
+ 2060 007a 02EB8102 		add	r2, r2, r1, lsl #2
+ 2061 007e 5060     		str	r0, [r2, #4]
+ 2062 0080 EBE7     		b	.L303
+ 2063              	.L308:
+ 2064 0082 00BF     		.align	2
+ 2065              	.L307:
+ 2066 0084 00000000 		.word	uxSchedulerSuspended
+ 2067 0088 00000000 		.word	xYieldPending
+ 2068 008c 00000000 		.word	uxTopReadyPriority
+ 2069 0090 00000000 		.word	pxReadyTasksLists
+ 2070 0094 00000000 		.word	pxCurrentTCB
+ 2072              		.section	.text.vTaskSuspend,"ax",%progbits
+ 2073              		.align	1
+ 2074              		.global	vTaskSuspend
+ 2075              		.syntax unified
+ 2076              		.thumb
+ 2077              		.thumb_func
+ 2079              	vTaskSuspend:
+ 2080              		@ args = 0, pretend = 0, frame = 0
+ 2081              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2082 0000 38B5     		push	{r3, r4, r5, lr}
+ 2083 0002 0446     		mov	r4, r0
+ 2084 0004 FFF7FEFF 		bl	vPortEnterCritical
+ 2085 0008 DCB1     		cbz	r4, .L320
+ 2086              	.L310:
+ 2087 000a 251D     		adds	r5, r4, #4
+ 2088 000c 2846     		mov	r0, r5
+ 2089 000e FFF7FEFF 		bl	uxListRemove
+ 2090 0012 A36A     		ldr	r3, [r4, #40]
+ 2091 0014 1BB1     		cbz	r3, .L311
+ 2092 0016 04F11800 		add	r0, r4, #24
+ 2093 001a FFF7FEFF 		bl	uxListRemove
+ 2094              	.L311:
+ 2095 001e 2946     		mov	r1, r5
+ 2096 0020 2248     		ldr	r0, .L324
+ 2097 0022 FFF7FEFF 		bl	vListInsertEnd
+ 2098 0026 94F85830 		ldrb	r3, [r4, #88]	@ zero_extendqisi2
+ 2099 002a 012B     		cmp	r3, #1
+ 2100 002c 0CD0     		beq	.L321
+ 2101              	.L312:
+ 2102 002e FFF7FEFF 		bl	vPortExitCritical
+ 2103 0032 1F4B     		ldr	r3, .L324+4
+ 2104 0034 1B68     		ldr	r3, [r3]
+ 2105 0036 5BB9     		cbnz	r3, .L322
+ 2106              	.L313:
+ 2107 0038 1E4B     		ldr	r3, .L324+8
+ 2108 003a 1B68     		ldr	r3, [r3]
+ 2109 003c A342     		cmp	r3, r4
+ 2110 003e 0ED0     		beq	.L323
+ 2111              	.L309:
+ 2112 0040 38BD     		pop	{r3, r4, r5, pc}
+ 2113              	.L320:
+ 2114 0042 1C4B     		ldr	r3, .L324+8
+ 2115 0044 1C68     		ldr	r4, [r3]
+ 2116 0046 E0E7     		b	.L310
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 37
+
+
+ 2117              	.L321:
+ 2118 0048 0023     		movs	r3, #0
+ 2119 004a 84F85830 		strb	r3, [r4, #88]
+ 2120 004e EEE7     		b	.L312
+ 2121              	.L322:
+ 2122 0050 FFF7FEFF 		bl	vPortEnterCritical
+ 2123 0054 FFF7FEFF 		bl	prvResetNextTaskUnblockTime
+ 2124 0058 FFF7FEFF 		bl	vPortExitCritical
+ 2125 005c ECE7     		b	.L313
+ 2126              	.L323:
+ 2127 005e 144B     		ldr	r3, .L324+4
+ 2128 0060 1B68     		ldr	r3, [r3]
+ 2129 0062 B3B1     		cbz	r3, .L315
+ 2130 0064 144B     		ldr	r3, .L324+12
+ 2131 0066 1B68     		ldr	r3, [r3]
+ 2132 0068 43B1     		cbz	r3, .L316
+ 2133              		.syntax unified
+ 2134              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 2135 006a 4FF05003 			mov r3, #80												
+ 2136 006e 83F31188 		msr basepri, r3											
+ 2137 0072 BFF36F8F 		isb														
+ 2138 0076 BFF34F8F 		dsb														
+ 2139              	
+ 2140              	@ 0 "" 2
+ 2141              		.thumb
+ 2142              		.syntax unified
+ 2143              	.L317:
+ 2144 007a FEE7     		b	.L317
+ 2145              	.L316:
+ 2146 007c 4FF0E023 		mov	r3, #-536813568
+ 2147 0080 4FF08052 		mov	r2, #268435456
+ 2148 0084 C3F8042D 		str	r2, [r3, #3332]
+ 2149              		.syntax unified
+ 2150              	@ 1773 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 2151 0088 BFF34F8F 		dsb
+ 2152              	@ 0 "" 2
+ 2153              	@ 1773 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 2154 008c BFF36F8F 		isb
+ 2155              	@ 0 "" 2
+ 2156              		.thumb
+ 2157              		.syntax unified
+ 2158 0090 D6E7     		b	.L309
+ 2159              	.L315:
+ 2160 0092 064B     		ldr	r3, .L324
+ 2161 0094 1A68     		ldr	r2, [r3]
+ 2162 0096 094B     		ldr	r3, .L324+16
+ 2163 0098 1B68     		ldr	r3, [r3]
+ 2164 009a 9A42     		cmp	r2, r3
+ 2165 009c 03D1     		bne	.L318
+ 2166 009e 054B     		ldr	r3, .L324+8
+ 2167 00a0 0022     		movs	r2, #0
+ 2168 00a2 1A60     		str	r2, [r3]
+ 2169 00a4 CCE7     		b	.L309
+ 2170              	.L318:
+ 2171 00a6 FFF7FEFF 		bl	vTaskSwitchContext
+ 2172 00aa C9E7     		b	.L309
+ 2173              	.L325:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 38
+
+
+ 2174              		.align	2
+ 2175              	.L324:
+ 2176 00ac 00000000 		.word	xSuspendedTaskList
+ 2177 00b0 00000000 		.word	xSchedulerRunning
+ 2178 00b4 00000000 		.word	pxCurrentTCB
+ 2179 00b8 00000000 		.word	uxSchedulerSuspended
+ 2180 00bc 00000000 		.word	uxCurrentNumberOfTasks
+ 2182              		.section	.text.vTaskPlaceOnEventList,"ax",%progbits
+ 2183              		.align	1
+ 2184              		.global	vTaskPlaceOnEventList
+ 2185              		.syntax unified
+ 2186              		.thumb
+ 2187              		.thumb_func
+ 2189              	vTaskPlaceOnEventList:
+ 2190              		@ args = 0, pretend = 0, frame = 0
+ 2191              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2192 0000 58B1     		cbz	r0, .L331
+ 2193 0002 10B5     		push	{r4, lr}
+ 2194 0004 0C46     		mov	r4, r1
+ 2195 0006 094A     		ldr	r2, .L332
+ 2196 0008 1168     		ldr	r1, [r2]
+ 2197 000a 1831     		adds	r1, r1, #24
+ 2198 000c FFF7FEFF 		bl	vListInsert
+ 2199 0010 0121     		movs	r1, #1
+ 2200 0012 2046     		mov	r0, r4
+ 2201 0014 FFF7FEFF 		bl	prvAddCurrentTaskToDelayedList
+ 2202 0018 10BD     		pop	{r4, pc}
+ 2203              	.L331:
+ 2204              		.syntax unified
+ 2205              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 2206 001a 4FF05003 			mov r3, #80												
+ 2207 001e 83F31188 		msr basepri, r3											
+ 2208 0022 BFF36F8F 		isb														
+ 2209 0026 BFF34F8F 		dsb														
+ 2210              	
+ 2211              	@ 0 "" 2
+ 2212              		.thumb
+ 2213              		.syntax unified
+ 2214              	.L328:
+ 2215 002a FEE7     		b	.L328
+ 2216              	.L333:
+ 2217              		.align	2
+ 2218              	.L332:
+ 2219 002c 00000000 		.word	pxCurrentTCB
+ 2221              		.section	.text.vTaskPlaceOnUnorderedEventList,"ax",%progbits
+ 2222              		.align	1
+ 2223              		.global	vTaskPlaceOnUnorderedEventList
+ 2224              		.syntax unified
+ 2225              		.thumb
+ 2226              		.thumb_func
+ 2228              	vTaskPlaceOnUnorderedEventList:
+ 2229              		@ args = 0, pretend = 0, frame = 0
+ 2230              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2231 0000 70B1     		cbz	r0, .L341
+ 2232 0002 10B5     		push	{r4, lr}
+ 2233 0004 1446     		mov	r4, r2
+ 2234 0006 0246     		mov	r2, r0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 39
+
+
+ 2235 0008 114B     		ldr	r3, .L342
+ 2236 000a 1B68     		ldr	r3, [r3]
+ 2237 000c 8BB9     		cbnz	r3, .L337
+ 2238              		.syntax unified
+ 2239              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 2240 000e 4FF05003 			mov r3, #80												
+ 2241 0012 83F31188 		msr basepri, r3											
+ 2242 0016 BFF36F8F 		isb														
+ 2243 001a BFF34F8F 		dsb														
+ 2244              	
+ 2245              	@ 0 "" 2
+ 2246              		.thumb
+ 2247              		.syntax unified
+ 2248              	.L338:
+ 2249 001e FEE7     		b	.L338
+ 2250              	.L341:
+ 2251              		.syntax unified
+ 2252              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 2253 0020 4FF05003 			mov r3, #80												
+ 2254 0024 83F31188 		msr basepri, r3											
+ 2255 0028 BFF36F8F 		isb														
+ 2256 002c BFF34F8F 		dsb														
+ 2257              	
+ 2258              	@ 0 "" 2
+ 2259              		.thumb
+ 2260              		.syntax unified
+ 2261              	.L336:
+ 2262 0030 FEE7     		b	.L336
+ 2263              	.L337:
+ 2264 0032 084B     		ldr	r3, .L342+4
+ 2265 0034 1868     		ldr	r0, [r3]
+ 2266 0036 41F00041 		orr	r1, r1, #-2147483648
+ 2267 003a 8161     		str	r1, [r0, #24]
+ 2268 003c 1968     		ldr	r1, [r3]
+ 2269 003e 1831     		adds	r1, r1, #24
+ 2270 0040 1046     		mov	r0, r2
+ 2271 0042 FFF7FEFF 		bl	vListInsertEnd
+ 2272 0046 0121     		movs	r1, #1
+ 2273 0048 2046     		mov	r0, r4
+ 2274 004a FFF7FEFF 		bl	prvAddCurrentTaskToDelayedList
+ 2275 004e 10BD     		pop	{r4, pc}
+ 2276              	.L343:
+ 2277              		.align	2
+ 2278              	.L342:
+ 2279 0050 00000000 		.word	uxSchedulerSuspended
+ 2280 0054 00000000 		.word	pxCurrentTCB
+ 2282              		.section	.text.vTaskPlaceOnEventListRestricted,"ax",%progbits
+ 2283              		.align	1
+ 2284              		.global	vTaskPlaceOnEventListRestricted
+ 2285              		.syntax unified
+ 2286              		.thumb
+ 2287              		.thumb_func
+ 2289              	vTaskPlaceOnEventListRestricted:
+ 2290              		@ args = 0, pretend = 0, frame = 0
+ 2291              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2292 0000 38B5     		push	{r3, r4, r5, lr}
+ 2293 0002 78B1     		cbz	r0, .L350
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 40
+
+
+ 2294 0004 0D46     		mov	r5, r1
+ 2295 0006 1446     		mov	r4, r2
+ 2296 0008 0B4A     		ldr	r2, .L351
+ 2297 000a 1168     		ldr	r1, [r2]
+ 2298 000c 1831     		adds	r1, r1, #24
+ 2299 000e FFF7FEFF 		bl	vListInsertEnd
+ 2300 0012 14B1     		cbz	r4, .L347
+ 2301 0014 4FF0FF33 		mov	r3, #-1
+ 2302 0018 1D46     		mov	r5, r3
+ 2303              	.L347:
+ 2304 001a 2146     		mov	r1, r4
+ 2305 001c 2846     		mov	r0, r5
+ 2306 001e FFF7FEFF 		bl	prvAddCurrentTaskToDelayedList
+ 2307 0022 38BD     		pop	{r3, r4, r5, pc}
+ 2308              	.L350:
+ 2309              		.syntax unified
+ 2310              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 2311 0024 4FF05003 			mov r3, #80												
+ 2312 0028 83F31188 		msr basepri, r3											
+ 2313 002c BFF36F8F 		isb														
+ 2314 0030 BFF34F8F 		dsb														
+ 2315              	
+ 2316              	@ 0 "" 2
+ 2317              		.thumb
+ 2318              		.syntax unified
+ 2319              	.L346:
+ 2320 0034 FEE7     		b	.L346
+ 2321              	.L352:
+ 2322 0036 00BF     		.align	2
+ 2323              	.L351:
+ 2324 0038 00000000 		.word	pxCurrentTCB
+ 2326              		.section	.text.xTaskRemoveFromEventList,"ax",%progbits
+ 2327              		.align	1
+ 2328              		.global	xTaskRemoveFromEventList
+ 2329              		.syntax unified
+ 2330              		.thumb
+ 2331              		.thumb_func
+ 2333              	xTaskRemoveFromEventList:
+ 2334              		@ args = 0, pretend = 0, frame = 0
+ 2335              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2336 0000 38B5     		push	{r3, r4, r5, lr}
+ 2337 0002 C368     		ldr	r3, [r0, #12]
+ 2338 0004 DC68     		ldr	r4, [r3, #12]
+ 2339 0006 34B3     		cbz	r4, .L362
+ 2340 0008 04F11803 		add	r3, r4, #24
+ 2341 000c 1D46     		mov	r5, r3
+ 2342 000e 1846     		mov	r0, r3
+ 2343 0010 FFF7FEFF 		bl	uxListRemove
+ 2344 0014 184B     		ldr	r3, .L363
+ 2345 0016 1B68     		ldr	r3, [r3]
+ 2346 0018 33BB     		cbnz	r3, .L356
+ 2347 001a 231D     		adds	r3, r4, #4
+ 2348 001c 1D46     		mov	r5, r3
+ 2349 001e 1846     		mov	r0, r3
+ 2350 0020 FFF7FEFF 		bl	uxListRemove
+ 2351 0024 E06A     		ldr	r0, [r4, #44]
+ 2352 0026 154B     		ldr	r3, .L363+4
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 41
+
+
+ 2353 0028 1B68     		ldr	r3, [r3]
+ 2354 002a 9842     		cmp	r0, r3
+ 2355 002c 01D9     		bls	.L357
+ 2356 002e 134B     		ldr	r3, .L363+4
+ 2357 0030 1860     		str	r0, [r3]
+ 2358              	.L357:
+ 2359 0032 00EB8000 		add	r0, r0, r0, lsl #2
+ 2360 0036 2946     		mov	r1, r5
+ 2361 0038 114B     		ldr	r3, .L363+8
+ 2362 003a 03EB8000 		add	r0, r3, r0, lsl #2
+ 2363 003e FFF7FEFF 		bl	vListInsertEnd
+ 2364              	.L358:
+ 2365 0042 E26A     		ldr	r2, [r4, #44]
+ 2366 0044 0F4B     		ldr	r3, .L363+12
+ 2367 0046 1B68     		ldr	r3, [r3]
+ 2368 0048 DB6A     		ldr	r3, [r3, #44]
+ 2369 004a 9A42     		cmp	r2, r3
+ 2370 004c 11D9     		bls	.L360
+ 2371 004e 0120     		movs	r0, #1
+ 2372 0050 0D4B     		ldr	r3, .L363+16
+ 2373 0052 1860     		str	r0, [r3]
+ 2374              	.L353:
+ 2375 0054 38BD     		pop	{r3, r4, r5, pc}
+ 2376              	.L362:
+ 2377              		.syntax unified
+ 2378              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 2379 0056 4FF05003 			mov r3, #80												
+ 2380 005a 83F31188 		msr basepri, r3											
+ 2381 005e BFF36F8F 		isb														
+ 2382 0062 BFF34F8F 		dsb														
+ 2383              	
+ 2384              	@ 0 "" 2
+ 2385              		.thumb
+ 2386              		.syntax unified
+ 2387              	.L355:
+ 2388 0066 FEE7     		b	.L355
+ 2389              	.L356:
+ 2390 0068 2946     		mov	r1, r5
+ 2391 006a 0848     		ldr	r0, .L363+20
+ 2392 006c FFF7FEFF 		bl	vListInsertEnd
+ 2393 0070 E7E7     		b	.L358
+ 2394              	.L360:
+ 2395 0072 0020     		movs	r0, #0
+ 2396 0074 EEE7     		b	.L353
+ 2397              	.L364:
+ 2398 0076 00BF     		.align	2
+ 2399              	.L363:
+ 2400 0078 00000000 		.word	uxSchedulerSuspended
+ 2401 007c 00000000 		.word	uxTopReadyPriority
+ 2402 0080 00000000 		.word	pxReadyTasksLists
+ 2403 0084 00000000 		.word	pxCurrentTCB
+ 2404 0088 00000000 		.word	xYieldPending
+ 2405 008c 00000000 		.word	xPendingReadyList
+ 2407              		.section	.text.vTaskRemoveFromUnorderedEventList,"ax",%progbits
+ 2408              		.align	1
+ 2409              		.global	vTaskRemoveFromUnorderedEventList
+ 2410              		.syntax unified
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 42
+
+
+ 2411              		.thumb
+ 2412              		.thumb_func
+ 2414              	vTaskRemoveFromUnorderedEventList:
+ 2415              		@ args = 0, pretend = 0, frame = 0
+ 2416              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2417 0000 38B5     		push	{r3, r4, r5, lr}
+ 2418 0002 1D4B     		ldr	r3, .L374
+ 2419 0004 1B68     		ldr	r3, [r3]
+ 2420 0006 43B9     		cbnz	r3, .L366
+ 2421              		.syntax unified
+ 2422              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 2423 0008 4FF05003 			mov r3, #80												
+ 2424 000c 83F31188 		msr basepri, r3											
+ 2425 0010 BFF36F8F 		isb														
+ 2426 0014 BFF34F8F 		dsb														
+ 2427              	
+ 2428              	@ 0 "" 2
+ 2429              		.thumb
+ 2430              		.syntax unified
+ 2431              	.L367:
+ 2432 0018 FEE7     		b	.L367
+ 2433              	.L366:
+ 2434 001a 41F00041 		orr	r1, r1, #-2147483648
+ 2435 001e 0160     		str	r1, [r0]
+ 2436 0020 C468     		ldr	r4, [r0, #12]
+ 2437 0022 FCB1     		cbz	r4, .L373
+ 2438 0024 FFF7FEFF 		bl	uxListRemove
+ 2439 0028 231D     		adds	r3, r4, #4
+ 2440 002a 1D46     		mov	r5, r3
+ 2441 002c 1846     		mov	r0, r3
+ 2442 002e FFF7FEFF 		bl	uxListRemove
+ 2443 0032 E06A     		ldr	r0, [r4, #44]
+ 2444 0034 114B     		ldr	r3, .L374+4
+ 2445 0036 1B68     		ldr	r3, [r3]
+ 2446 0038 9842     		cmp	r0, r3
+ 2447 003a 01D9     		bls	.L370
+ 2448 003c 0F4B     		ldr	r3, .L374+4
+ 2449 003e 1860     		str	r0, [r3]
+ 2450              	.L370:
+ 2451 0040 00EB8000 		add	r0, r0, r0, lsl #2
+ 2452 0044 2946     		mov	r1, r5
+ 2453 0046 0E4B     		ldr	r3, .L374+8
+ 2454 0048 03EB8000 		add	r0, r3, r0, lsl #2
+ 2455 004c FFF7FEFF 		bl	vListInsertEnd
+ 2456 0050 E26A     		ldr	r2, [r4, #44]
+ 2457 0052 0C4B     		ldr	r3, .L374+12
+ 2458 0054 1B68     		ldr	r3, [r3]
+ 2459 0056 DB6A     		ldr	r3, [r3, #44]
+ 2460 0058 9A42     		cmp	r2, r3
+ 2461 005a 02D9     		bls	.L365
+ 2462 005c 0A4B     		ldr	r3, .L374+16
+ 2463 005e 0122     		movs	r2, #1
+ 2464 0060 1A60     		str	r2, [r3]
+ 2465              	.L365:
+ 2466 0062 38BD     		pop	{r3, r4, r5, pc}
+ 2467              	.L373:
+ 2468              		.syntax unified
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 43
+
+
+ 2469              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 2470 0064 4FF05003 			mov r3, #80												
+ 2471 0068 83F31188 		msr basepri, r3											
+ 2472 006c BFF36F8F 		isb														
+ 2473 0070 BFF34F8F 		dsb														
+ 2474              	
+ 2475              	@ 0 "" 2
+ 2476              		.thumb
+ 2477              		.syntax unified
+ 2478              	.L369:
+ 2479 0074 FEE7     		b	.L369
+ 2480              	.L375:
+ 2481 0076 00BF     		.align	2
+ 2482              	.L374:
+ 2483 0078 00000000 		.word	uxSchedulerSuspended
+ 2484 007c 00000000 		.word	uxTopReadyPriority
+ 2485 0080 00000000 		.word	pxReadyTasksLists
+ 2486 0084 00000000 		.word	pxCurrentTCB
+ 2487 0088 00000000 		.word	xYieldPending
+ 2489              		.section	.text.vTaskSetTimeOutState,"ax",%progbits
+ 2490              		.align	1
+ 2491              		.global	vTaskSetTimeOutState
+ 2492              		.syntax unified
+ 2493              		.thumb
+ 2494              		.thumb_func
+ 2496              	vTaskSetTimeOutState:
+ 2497              		@ args = 0, pretend = 0, frame = 0
+ 2498              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2499 0000 60B1     		cbz	r0, .L381
+ 2500 0002 10B5     		push	{r4, lr}
+ 2501 0004 0446     		mov	r4, r0
+ 2502 0006 FFF7FEFF 		bl	vPortEnterCritical
+ 2503 000a 094B     		ldr	r3, .L382
+ 2504 000c 1B68     		ldr	r3, [r3]
+ 2505 000e 2360     		str	r3, [r4]
+ 2506 0010 084B     		ldr	r3, .L382+4
+ 2507 0012 1B68     		ldr	r3, [r3]
+ 2508 0014 6360     		str	r3, [r4, #4]
+ 2509 0016 FFF7FEFF 		bl	vPortExitCritical
+ 2510 001a 10BD     		pop	{r4, pc}
+ 2511              	.L381:
+ 2512              		.syntax unified
+ 2513              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 2514 001c 4FF05003 			mov r3, #80												
+ 2515 0020 83F31188 		msr basepri, r3											
+ 2516 0024 BFF36F8F 		isb														
+ 2517 0028 BFF34F8F 		dsb														
+ 2518              	
+ 2519              	@ 0 "" 2
+ 2520              		.thumb
+ 2521              		.syntax unified
+ 2522              	.L378:
+ 2523 002c FEE7     		b	.L378
+ 2524              	.L383:
+ 2525 002e 00BF     		.align	2
+ 2526              	.L382:
+ 2527 0030 00000000 		.word	xNumOfOverflows
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 44
+
+
+ 2528 0034 00000000 		.word	xTickCount
+ 2530              		.section	.text.vTaskInternalSetTimeOutState,"ax",%progbits
+ 2531              		.align	1
+ 2532              		.global	vTaskInternalSetTimeOutState
+ 2533              		.syntax unified
+ 2534              		.thumb
+ 2535              		.thumb_func
+ 2537              	vTaskInternalSetTimeOutState:
+ 2538              		@ args = 0, pretend = 0, frame = 0
+ 2539              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2540              		@ link register save eliminated.
+ 2541 0000 034B     		ldr	r3, .L385
+ 2542 0002 1B68     		ldr	r3, [r3]
+ 2543 0004 0360     		str	r3, [r0]
+ 2544 0006 034B     		ldr	r3, .L385+4
+ 2545 0008 1B68     		ldr	r3, [r3]
+ 2546 000a 4360     		str	r3, [r0, #4]
+ 2547 000c 7047     		bx	lr
+ 2548              	.L386:
+ 2549 000e 00BF     		.align	2
+ 2550              	.L385:
+ 2551 0010 00000000 		.word	xNumOfOverflows
+ 2552 0014 00000000 		.word	xTickCount
+ 2554              		.section	.text.xTaskCheckForTimeOut,"ax",%progbits
+ 2555              		.align	1
+ 2556              		.global	xTaskCheckForTimeOut
+ 2557              		.syntax unified
+ 2558              		.thumb
+ 2559              		.thumb_func
+ 2561              	xTaskCheckForTimeOut:
+ 2562              		@ args = 0, pretend = 0, frame = 0
+ 2563              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2564 0000 E0B1     		cbz	r0, .L399
+ 2565 0002 70B5     		push	{r4, r5, r6, lr}
+ 2566 0004 0C46     		mov	r4, r1
+ 2567 0006 0646     		mov	r6, r0
+ 2568 0008 09B3     		cbz	r1, .L400
+ 2569 000a FFF7FEFF 		bl	vPortEnterCritical
+ 2570 000e 1C4B     		ldr	r3, .L402
+ 2571 0010 1968     		ldr	r1, [r3]
+ 2572 0012 7368     		ldr	r3, [r6, #4]
+ 2573 0014 C81A     		subs	r0, r1, r3
+ 2574 0016 2268     		ldr	r2, [r4]
+ 2575 0018 B2F1FF3F 		cmp	r2, #-1
+ 2576 001c 28D0     		beq	.L395
+ 2577 001e 3568     		ldr	r5, [r6]
+ 2578 0020 DFF860C0 		ldr	ip, .L402+4
+ 2579 0024 DCF800C0 		ldr	ip, [ip]
+ 2580 0028 6545     		cmp	r5, ip
+ 2581 002a 01D0     		beq	.L393
+ 2582 002c 8B42     		cmp	r3, r1
+ 2583 002e 24D9     		bls	.L396
+ 2584              	.L393:
+ 2585 0030 8242     		cmp	r2, r0
+ 2586 0032 15D8     		bhi	.L401
+ 2587 0034 0023     		movs	r3, #0
+ 2588 0036 2360     		str	r3, [r4]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 45
+
+
+ 2589 0038 0124     		movs	r4, #1
+ 2590 003a 1AE0     		b	.L392
+ 2591              	.L399:
+ 2592              		.syntax unified
+ 2593              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 2594 003c 4FF05003 			mov r3, #80												
+ 2595 0040 83F31188 		msr basepri, r3											
+ 2596 0044 BFF36F8F 		isb														
+ 2597 0048 BFF34F8F 		dsb														
+ 2598              	
+ 2599              	@ 0 "" 2
+ 2600              		.thumb
+ 2601              		.syntax unified
+ 2602              	.L389:
+ 2603 004c FEE7     		b	.L389
+ 2604              	.L400:
+ 2605              		.syntax unified
+ 2606              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 2607 004e 4FF05003 			mov r3, #80												
+ 2608 0052 83F31188 		msr basepri, r3											
+ 2609 0056 BFF36F8F 		isb														
+ 2610 005a BFF34F8F 		dsb														
+ 2611              	
+ 2612              	@ 0 "" 2
+ 2613              		.thumb
+ 2614              		.syntax unified
+ 2615              	.L391:
+ 2616 005e FEE7     		b	.L391
+ 2617              	.L401:
+ 2618 0060 5B1A     		subs	r3, r3, r1
+ 2619 0062 1344     		add	r3, r3, r2
+ 2620 0064 2360     		str	r3, [r4]
+ 2621 0066 3046     		mov	r0, r6
+ 2622 0068 FFF7FEFF 		bl	vTaskInternalSetTimeOutState
+ 2623 006c 0024     		movs	r4, #0
+ 2624 006e 00E0     		b	.L392
+ 2625              	.L395:
+ 2626 0070 0024     		movs	r4, #0
+ 2627              	.L392:
+ 2628 0072 FFF7FEFF 		bl	vPortExitCritical
+ 2629 0076 2046     		mov	r0, r4
+ 2630 0078 70BD     		pop	{r4, r5, r6, pc}
+ 2631              	.L396:
+ 2632 007a 0124     		movs	r4, #1
+ 2633 007c F9E7     		b	.L392
+ 2634              	.L403:
+ 2635 007e 00BF     		.align	2
+ 2636              	.L402:
+ 2637 0080 00000000 		.word	xTickCount
+ 2638 0084 00000000 		.word	xNumOfOverflows
+ 2640              		.section	.text.vTaskMissedYield,"ax",%progbits
+ 2641              		.align	1
+ 2642              		.global	vTaskMissedYield
+ 2643              		.syntax unified
+ 2644              		.thumb
+ 2645              		.thumb_func
+ 2647              	vTaskMissedYield:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 46
+
+
+ 2648              		@ args = 0, pretend = 0, frame = 0
+ 2649              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2650              		@ link register save eliminated.
+ 2651 0000 014B     		ldr	r3, .L405
+ 2652 0002 0122     		movs	r2, #1
+ 2653 0004 1A60     		str	r2, [r3]
+ 2654 0006 7047     		bx	lr
+ 2655              	.L406:
+ 2656              		.align	2
+ 2657              	.L405:
+ 2658 0008 00000000 		.word	xYieldPending
+ 2660              		.section	.text.uxTaskGetTaskNumber,"ax",%progbits
+ 2661              		.align	1
+ 2662              		.global	uxTaskGetTaskNumber
+ 2663              		.syntax unified
+ 2664              		.thumb
+ 2665              		.thumb_func
+ 2667              	uxTaskGetTaskNumber:
+ 2668              		@ args = 0, pretend = 0, frame = 0
+ 2669              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2670              		@ link register save eliminated.
+ 2671 0000 00B1     		cbz	r0, .L407
+ 2672 0002 806C     		ldr	r0, [r0, #72]
+ 2673              	.L407:
+ 2674 0004 7047     		bx	lr
+ 2676              		.section	.text.vTaskSetTaskNumber,"ax",%progbits
+ 2677              		.align	1
+ 2678              		.global	vTaskSetTaskNumber
+ 2679              		.syntax unified
+ 2680              		.thumb
+ 2681              		.thumb_func
+ 2683              	vTaskSetTaskNumber:
+ 2684              		@ args = 0, pretend = 0, frame = 0
+ 2685              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2686              		@ link register save eliminated.
+ 2687 0000 00B1     		cbz	r0, .L410
+ 2688 0002 8164     		str	r1, [r0, #72]
+ 2689              	.L410:
+ 2690 0004 7047     		bx	lr
+ 2692              		.section	.text.vTaskGetInfo,"ax",%progbits
+ 2693              		.align	1
+ 2694              		.global	vTaskGetInfo
+ 2695              		.syntax unified
+ 2696              		.thumb
+ 2697              		.thumb_func
+ 2699              	vTaskGetInfo:
+ 2700              		@ args = 0, pretend = 0, frame = 0
+ 2701              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2702 0000 70B5     		push	{r4, r5, r6, lr}
+ 2703 0002 0C46     		mov	r4, r1
+ 2704 0004 1646     		mov	r6, r2
+ 2705 0006 0546     		mov	r5, r0
+ 2706 0008 C8B1     		cbz	r0, .L421
+ 2707              	.L413:
+ 2708 000a 2560     		str	r5, [r4]
+ 2709 000c 05F13402 		add	r2, r5, #52
+ 2710 0010 6260     		str	r2, [r4, #4]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 47
+
+
+ 2711 0012 EA6A     		ldr	r2, [r5, #44]
+ 2712 0014 2261     		str	r2, [r4, #16]
+ 2713 0016 2A6B     		ldr	r2, [r5, #48]
+ 2714 0018 E261     		str	r2, [r4, #28]
+ 2715 001a 6A6C     		ldr	r2, [r5, #68]
+ 2716 001c A260     		str	r2, [r4, #8]
+ 2717 001e EA6C     		ldr	r2, [r5, #76]
+ 2718 0020 6261     		str	r2, [r4, #20]
+ 2719 0022 0022     		movs	r2, #0
+ 2720 0024 A261     		str	r2, [r4, #24]
+ 2721 0026 052B     		cmp	r3, #5
+ 2722 0028 18D0     		beq	.L414
+ 2723 002a 114A     		ldr	r2, .L425
+ 2724 002c 1268     		ldr	r2, [r2]
+ 2725 002e AA42     		cmp	r2, r5
+ 2726 0030 08D0     		beq	.L422
+ 2727 0032 2373     		strb	r3, [r4, #12]
+ 2728 0034 032B     		cmp	r3, #3
+ 2729 0036 08D0     		beq	.L423
+ 2730              	.L416:
+ 2731 0038 AEB9     		cbnz	r6, .L424
+ 2732 003a 2684     		strh	r6, [r4, #32]	@ movhi
+ 2733              	.L412:
+ 2734 003c 70BD     		pop	{r4, r5, r6, pc}
+ 2735              	.L421:
+ 2736 003e 0C4A     		ldr	r2, .L425
+ 2737 0040 1568     		ldr	r5, [r2]
+ 2738 0042 E2E7     		b	.L413
+ 2739              	.L422:
+ 2740 0044 0023     		movs	r3, #0
+ 2741 0046 2373     		strb	r3, [r4, #12]
+ 2742 0048 F6E7     		b	.L416
+ 2743              	.L423:
+ 2744 004a FFF7FEFF 		bl	vTaskSuspendAll
+ 2745 004e AB6A     		ldr	r3, [r5, #40]
+ 2746 0050 0BB1     		cbz	r3, .L417
+ 2747 0052 0223     		movs	r3, #2
+ 2748 0054 2373     		strb	r3, [r4, #12]
+ 2749              	.L417:
+ 2750 0056 FFF7FEFF 		bl	xTaskResumeAll
+ 2751 005a EDE7     		b	.L416
+ 2752              	.L414:
+ 2753 005c 2846     		mov	r0, r5
+ 2754 005e FFF7FEFF 		bl	eTaskGetState
+ 2755 0062 2073     		strb	r0, [r4, #12]
+ 2756 0064 E8E7     		b	.L416
+ 2757              	.L424:
+ 2758 0066 286B     		ldr	r0, [r5, #48]
+ 2759 0068 FFF7FEFF 		bl	prvTaskCheckFreeStackSpace
+ 2760 006c 2084     		strh	r0, [r4, #32]	@ movhi
+ 2761 006e E5E7     		b	.L412
+ 2762              	.L426:
+ 2763              		.align	2
+ 2764              	.L425:
+ 2765 0070 00000000 		.word	pxCurrentTCB
+ 2767              		.section	.text.prvListTasksWithinSingleList,"ax",%progbits
+ 2768              		.align	1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 48
+
+
+ 2769              		.syntax unified
+ 2770              		.thumb
+ 2771              		.thumb_func
+ 2773              	prvListTasksWithinSingleList:
+ 2774              		@ args = 0, pretend = 0, frame = 0
+ 2775              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2776 0000 2DE9F047 		push	{r4, r5, r6, r7, r8, r9, r10, lr}
+ 2777 0004 0C68     		ldr	r4, [r1]
+ 2778 0006 3CB3     		cbz	r4, .L427
+ 2779 0008 0746     		mov	r7, r0
+ 2780 000a 0D46     		mov	r5, r1
+ 2781 000c 9046     		mov	r8, r2
+ 2782 000e 4B68     		ldr	r3, [r1, #4]
+ 2783 0010 5B68     		ldr	r3, [r3, #4]
+ 2784 0012 4B60     		str	r3, [r1, #4]
+ 2785 0014 01F10809 		add	r9, r1, #8
+ 2786 0018 4B45     		cmp	r3, r9
+ 2787 001a 04D0     		beq	.L433
+ 2788              	.L429:
+ 2789 001c 6B68     		ldr	r3, [r5, #4]
+ 2790 001e D3F80CA0 		ldr	r10, [r3, #12]
+ 2791 0022 0024     		movs	r4, #0
+ 2792 0024 10E0     		b	.L431
+ 2793              	.L433:
+ 2794 0026 5B68     		ldr	r3, [r3, #4]
+ 2795 0028 4B60     		str	r3, [r1, #4]
+ 2796 002a F7E7     		b	.L429
+ 2797              	.L430:
+ 2798 002c 6B68     		ldr	r3, [r5, #4]
+ 2799 002e DE68     		ldr	r6, [r3, #12]
+ 2800 0030 04EBC401 		add	r1, r4, r4, lsl #3
+ 2801 0034 4346     		mov	r3, r8
+ 2802 0036 0122     		movs	r2, #1
+ 2803 0038 07EB8101 		add	r1, r7, r1, lsl #2
+ 2804 003c 3046     		mov	r0, r6
+ 2805 003e FFF7FEFF 		bl	vTaskGetInfo
+ 2806 0042 0134     		adds	r4, r4, #1
+ 2807 0044 B245     		cmp	r10, r6
+ 2808 0046 07D0     		beq	.L427
+ 2809              	.L431:
+ 2810 0048 6B68     		ldr	r3, [r5, #4]
+ 2811 004a 5968     		ldr	r1, [r3, #4]
+ 2812 004c 6960     		str	r1, [r5, #4]
+ 2813 004e 8945     		cmp	r9, r1
+ 2814 0050 ECD1     		bne	.L430
+ 2815 0052 4B68     		ldr	r3, [r1, #4]
+ 2816 0054 6B60     		str	r3, [r5, #4]
+ 2817 0056 E9E7     		b	.L430
+ 2818              	.L427:
+ 2819 0058 2046     		mov	r0, r4
+ 2820 005a BDE8F087 		pop	{r4, r5, r6, r7, r8, r9, r10, pc}
+ 2822              		.section	.text.uxTaskGetSystemState,"ax",%progbits
+ 2823              		.align	1
+ 2824              		.global	uxTaskGetSystemState
+ 2825              		.syntax unified
+ 2826              		.thumb
+ 2827              		.thumb_func
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 49
+
+
+ 2829              	uxTaskGetSystemState:
+ 2830              		@ args = 0, pretend = 0, frame = 0
+ 2831              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2832 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 2833 0002 0646     		mov	r6, r0
+ 2834 0004 0C46     		mov	r4, r1
+ 2835 0006 1746     		mov	r7, r2
+ 2836 0008 FFF7FEFF 		bl	vTaskSuspendAll
+ 2837 000c 224B     		ldr	r3, .L439
+ 2838 000e 1B68     		ldr	r3, [r3]
+ 2839 0010 A342     		cmp	r3, r4
+ 2840 0012 3BD8     		bhi	.L437
+ 2841 0014 3824     		movs	r4, #56
+ 2842 0016 0025     		movs	r5, #0
+ 2843              	.L436:
+ 2844 0018 013C     		subs	r4, r4, #1
+ 2845 001a 05EBC500 		add	r0, r5, r5, lsl #3
+ 2846 001e 04EB8401 		add	r1, r4, r4, lsl #2
+ 2847 0022 0122     		movs	r2, #1
+ 2848 0024 1D4B     		ldr	r3, .L439+4
+ 2849 0026 03EB8101 		add	r1, r3, r1, lsl #2
+ 2850 002a 06EB8000 		add	r0, r6, r0, lsl #2
+ 2851 002e FFF7FEFF 		bl	prvListTasksWithinSingleList
+ 2852 0032 0544     		add	r5, r5, r0
+ 2853 0034 002C     		cmp	r4, #0
+ 2854 0036 EFD1     		bne	.L436
+ 2855 0038 05EBC500 		add	r0, r5, r5, lsl #3
+ 2856 003c 184B     		ldr	r3, .L439+8
+ 2857 003e 1968     		ldr	r1, [r3]
+ 2858 0040 0222     		movs	r2, #2
+ 2859 0042 06EB8000 		add	r0, r6, r0, lsl #2
+ 2860 0046 FFF7FEFF 		bl	prvListTasksWithinSingleList
+ 2861 004a 0544     		add	r5, r5, r0
+ 2862 004c 05EBC500 		add	r0, r5, r5, lsl #3
+ 2863 0050 144B     		ldr	r3, .L439+12
+ 2864 0052 1968     		ldr	r1, [r3]
+ 2865 0054 0222     		movs	r2, #2
+ 2866 0056 06EB8000 		add	r0, r6, r0, lsl #2
+ 2867 005a FFF7FEFF 		bl	prvListTasksWithinSingleList
+ 2868 005e 0544     		add	r5, r5, r0
+ 2869 0060 05EBC500 		add	r0, r5, r5, lsl #3
+ 2870 0064 0422     		movs	r2, #4
+ 2871 0066 1049     		ldr	r1, .L439+16
+ 2872 0068 06EB8000 		add	r0, r6, r0, lsl #2
+ 2873 006c FFF7FEFF 		bl	prvListTasksWithinSingleList
+ 2874 0070 2C18     		adds	r4, r5, r0
+ 2875 0072 04EBC400 		add	r0, r4, r4, lsl #3
+ 2876 0076 0322     		movs	r2, #3
+ 2877 0078 0C49     		ldr	r1, .L439+20
+ 2878 007a 06EB8000 		add	r0, r6, r0, lsl #2
+ 2879 007e FFF7FEFF 		bl	prvListTasksWithinSingleList
+ 2880 0082 0444     		add	r4, r4, r0
+ 2881 0084 1FB1     		cbz	r7, .L435
+ 2882 0086 0023     		movs	r3, #0
+ 2883 0088 3B60     		str	r3, [r7]
+ 2884 008a 00E0     		b	.L435
+ 2885              	.L437:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 50
+
+
+ 2886 008c 0024     		movs	r4, #0
+ 2887              	.L435:
+ 2888 008e FFF7FEFF 		bl	xTaskResumeAll
+ 2889 0092 2046     		mov	r0, r4
+ 2890 0094 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 2891              	.L440:
+ 2892 0096 00BF     		.align	2
+ 2893              	.L439:
+ 2894 0098 00000000 		.word	uxCurrentNumberOfTasks
+ 2895 009c 00000000 		.word	pxReadyTasksLists
+ 2896 00a0 00000000 		.word	pxDelayedTaskList
+ 2897 00a4 00000000 		.word	pxOverflowDelayedTaskList
+ 2898 00a8 00000000 		.word	xTasksWaitingTermination
+ 2899 00ac 00000000 		.word	xSuspendedTaskList
+ 2901              		.section	.text.uxTaskGetStackHighWaterMark,"ax",%progbits
+ 2902              		.align	1
+ 2903              		.global	uxTaskGetStackHighWaterMark
+ 2904              		.syntax unified
+ 2905              		.thumb
+ 2906              		.thumb_func
+ 2908              	uxTaskGetStackHighWaterMark:
+ 2909              		@ args = 0, pretend = 0, frame = 0
+ 2910              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2911 0000 08B5     		push	{r3, lr}
+ 2912 0002 0346     		mov	r3, r0
+ 2913 0004 18B1     		cbz	r0, .L444
+ 2914              	.L442:
+ 2915 0006 186B     		ldr	r0, [r3, #48]
+ 2916 0008 FFF7FEFF 		bl	prvTaskCheckFreeStackSpace
+ 2917 000c 08BD     		pop	{r3, pc}
+ 2918              	.L444:
+ 2919 000e 014B     		ldr	r3, .L445
+ 2920 0010 1B68     		ldr	r3, [r3]
+ 2921 0012 F8E7     		b	.L442
+ 2922              	.L446:
+ 2923              		.align	2
+ 2924              	.L445:
+ 2925 0014 00000000 		.word	pxCurrentTCB
+ 2927              		.section	.text.xTaskGetCurrentTaskHandle,"ax",%progbits
+ 2928              		.align	1
+ 2929              		.global	xTaskGetCurrentTaskHandle
+ 2930              		.syntax unified
+ 2931              		.thumb
+ 2932              		.thumb_func
+ 2934              	xTaskGetCurrentTaskHandle:
+ 2935              		@ args = 0, pretend = 0, frame = 0
+ 2936              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2937              		@ link register save eliminated.
+ 2938 0000 014B     		ldr	r3, .L448
+ 2939 0002 1868     		ldr	r0, [r3]
+ 2940 0004 7047     		bx	lr
+ 2941              	.L449:
+ 2942 0006 00BF     		.align	2
+ 2943              	.L448:
+ 2944 0008 00000000 		.word	pxCurrentTCB
+ 2946              		.section	.text.xTaskGetSchedulerState,"ax",%progbits
+ 2947              		.align	1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 51
+
+
+ 2948              		.global	xTaskGetSchedulerState
+ 2949              		.syntax unified
+ 2950              		.thumb
+ 2951              		.thumb_func
+ 2953              	xTaskGetSchedulerState:
+ 2954              		@ args = 0, pretend = 0, frame = 0
+ 2955              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2956              		@ link register save eliminated.
+ 2957 0000 054B     		ldr	r3, .L455
+ 2958 0002 1B68     		ldr	r3, [r3]
+ 2959 0004 33B1     		cbz	r3, .L452
+ 2960 0006 054B     		ldr	r3, .L455+4
+ 2961 0008 1B68     		ldr	r3, [r3]
+ 2962 000a 0BB1     		cbz	r3, .L454
+ 2963 000c 0020     		movs	r0, #0
+ 2964 000e 7047     		bx	lr
+ 2965              	.L454:
+ 2966 0010 0220     		movs	r0, #2
+ 2967 0012 7047     		bx	lr
+ 2968              	.L452:
+ 2969 0014 0120     		movs	r0, #1
+ 2970 0016 7047     		bx	lr
+ 2971              	.L456:
+ 2972              		.align	2
+ 2973              	.L455:
+ 2974 0018 00000000 		.word	xSchedulerRunning
+ 2975 001c 00000000 		.word	uxSchedulerSuspended
+ 2977              		.section	.text.xTaskPriorityInherit,"ax",%progbits
+ 2978              		.align	1
+ 2979              		.global	xTaskPriorityInherit
+ 2980              		.syntax unified
+ 2981              		.thumb
+ 2982              		.thumb_func
+ 2984              	xTaskPriorityInherit:
+ 2985              		@ args = 0, pretend = 0, frame = 0
+ 2986              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2987 0000 0028     		cmp	r0, #0
+ 2988 0002 41D0     		beq	.L466
+ 2989 0004 38B5     		push	{r3, r4, r5, lr}
+ 2990 0006 0446     		mov	r4, r0
+ 2991 0008 C36A     		ldr	r3, [r0, #44]
+ 2992 000a 204A     		ldr	r2, .L470
+ 2993 000c 1268     		ldr	r2, [r2]
+ 2994 000e D26A     		ldr	r2, [r2, #44]
+ 2995 0010 9342     		cmp	r3, r2
+ 2996 0012 2FD2     		bcs	.L459
+ 2997 0014 8269     		ldr	r2, [r0, #24]
+ 2998 0016 002A     		cmp	r2, #0
+ 2999 0018 05DB     		blt	.L460
+ 3000 001a 1C4A     		ldr	r2, .L470
+ 3001 001c 1268     		ldr	r2, [r2]
+ 3002 001e D26A     		ldr	r2, [r2, #44]
+ 3003 0020 C2F13802 		rsb	r2, r2, #56
+ 3004 0024 8261     		str	r2, [r0, #24]
+ 3005              	.L460:
+ 3006 0026 6169     		ldr	r1, [r4, #20]
+ 3007 0028 03EB8303 		add	r3, r3, r3, lsl #2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 52
+
+
+ 3008 002c 184A     		ldr	r2, .L470+4
+ 3009 002e 02EB8303 		add	r3, r2, r3, lsl #2
+ 3010 0032 9942     		cmp	r1, r3
+ 3011 0034 05D0     		beq	.L469
+ 3012 0036 154B     		ldr	r3, .L470
+ 3013 0038 1B68     		ldr	r3, [r3]
+ 3014 003a DB6A     		ldr	r3, [r3, #44]
+ 3015 003c E362     		str	r3, [r4, #44]
+ 3016 003e 0120     		movs	r0, #1
+ 3017              	.L457:
+ 3018 0040 38BD     		pop	{r3, r4, r5, pc}
+ 3019              	.L469:
+ 3020 0042 231D     		adds	r3, r4, #4
+ 3021 0044 1D46     		mov	r5, r3
+ 3022 0046 1846     		mov	r0, r3
+ 3023 0048 FFF7FEFF 		bl	uxListRemove
+ 3024 004c 0F4B     		ldr	r3, .L470
+ 3025 004e 1B68     		ldr	r3, [r3]
+ 3026 0050 D86A     		ldr	r0, [r3, #44]
+ 3027 0052 E062     		str	r0, [r4, #44]
+ 3028 0054 0F4B     		ldr	r3, .L470+8
+ 3029 0056 1B68     		ldr	r3, [r3]
+ 3030 0058 9842     		cmp	r0, r3
+ 3031 005a 01D9     		bls	.L462
+ 3032 005c 0D4B     		ldr	r3, .L470+8
+ 3033 005e 1860     		str	r0, [r3]
+ 3034              	.L462:
+ 3035 0060 00EB8000 		add	r0, r0, r0, lsl #2
+ 3036 0064 2946     		mov	r1, r5
+ 3037 0066 0A4B     		ldr	r3, .L470+4
+ 3038 0068 03EB8000 		add	r0, r3, r0, lsl #2
+ 3039 006c FFF7FEFF 		bl	vListInsertEnd
+ 3040 0070 0120     		movs	r0, #1
+ 3041 0072 E5E7     		b	.L457
+ 3042              	.L459:
+ 3043 0074 C26C     		ldr	r2, [r0, #76]
+ 3044 0076 054B     		ldr	r3, .L470
+ 3045 0078 1B68     		ldr	r3, [r3]
+ 3046 007a DB6A     		ldr	r3, [r3, #44]
+ 3047 007c 9A42     		cmp	r2, r3
+ 3048 007e 01D3     		bcc	.L464
+ 3049 0080 0020     		movs	r0, #0
+ 3050 0082 DDE7     		b	.L457
+ 3051              	.L464:
+ 3052 0084 0120     		movs	r0, #1
+ 3053 0086 DBE7     		b	.L457
+ 3054              	.L466:
+ 3055 0088 7047     		bx	lr
+ 3056              	.L471:
+ 3057 008a 00BF     		.align	2
+ 3058              	.L470:
+ 3059 008c 00000000 		.word	pxCurrentTCB
+ 3060 0090 00000000 		.word	pxReadyTasksLists
+ 3061 0094 00000000 		.word	uxTopReadyPriority
+ 3063              		.section	.text.xTaskPriorityDisinherit,"ax",%progbits
+ 3064              		.align	1
+ 3065              		.global	xTaskPriorityDisinherit
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 53
+
+
+ 3066              		.syntax unified
+ 3067              		.thumb
+ 3068              		.thumb_func
+ 3070              	xTaskPriorityDisinherit:
+ 3071              		@ args = 0, pretend = 0, frame = 0
+ 3072              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3073 0000 0028     		cmp	r0, #0
+ 3074 0002 3ED0     		beq	.L483
+ 3075 0004 38B5     		push	{r3, r4, r5, lr}
+ 3076 0006 0446     		mov	r4, r0
+ 3077 0008 1E4B     		ldr	r3, .L487
+ 3078 000a 1B68     		ldr	r3, [r3]
+ 3079 000c 8342     		cmp	r3, r0
+ 3080 000e 08D0     		beq	.L474
+ 3081              		.syntax unified
+ 3082              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3083 0010 4FF05003 			mov r3, #80												
+ 3084 0014 83F31188 		msr basepri, r3											
+ 3085 0018 BFF36F8F 		isb														
+ 3086 001c BFF34F8F 		dsb														
+ 3087              	
+ 3088              	@ 0 "" 2
+ 3089              		.thumb
+ 3090              		.syntax unified
+ 3091              	.L475:
+ 3092 0020 FEE7     		b	.L475
+ 3093              	.L474:
+ 3094 0022 036D     		ldr	r3, [r0, #80]
+ 3095 0024 43B9     		cbnz	r3, .L476
+ 3096              		.syntax unified
+ 3097              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3098 0026 4FF05003 			mov r3, #80												
+ 3099 002a 83F31188 		msr basepri, r3											
+ 3100 002e BFF36F8F 		isb														
+ 3101 0032 BFF34F8F 		dsb														
+ 3102              	
+ 3103              	@ 0 "" 2
+ 3104              		.thumb
+ 3105              		.syntax unified
+ 3106              	.L477:
+ 3107 0036 FEE7     		b	.L477
+ 3108              	.L476:
+ 3109 0038 013B     		subs	r3, r3, #1
+ 3110 003a 0365     		str	r3, [r0, #80]
+ 3111 003c C16A     		ldr	r1, [r0, #44]
+ 3112 003e C26C     		ldr	r2, [r0, #76]
+ 3113 0040 9142     		cmp	r1, r2
+ 3114 0042 1CD0     		beq	.L480
+ 3115 0044 0BB1     		cbz	r3, .L486
+ 3116 0046 0020     		movs	r0, #0
+ 3117              	.L472:
+ 3118 0048 38BD     		pop	{r3, r4, r5, pc}
+ 3119              	.L486:
+ 3120 004a 031D     		adds	r3, r0, #4
+ 3121 004c 1D46     		mov	r5, r3
+ 3122 004e 1846     		mov	r0, r3
+ 3123 0050 FFF7FEFF 		bl	uxListRemove
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 54
+
+
+ 3124 0054 E06C     		ldr	r0, [r4, #76]
+ 3125 0056 E062     		str	r0, [r4, #44]
+ 3126 0058 C0F13803 		rsb	r3, r0, #56
+ 3127 005c A361     		str	r3, [r4, #24]
+ 3128 005e 0A4B     		ldr	r3, .L487+4
+ 3129 0060 1B68     		ldr	r3, [r3]
+ 3130 0062 9842     		cmp	r0, r3
+ 3131 0064 01D9     		bls	.L478
+ 3132 0066 084B     		ldr	r3, .L487+4
+ 3133 0068 1860     		str	r0, [r3]
+ 3134              	.L478:
+ 3135 006a 00EB8000 		add	r0, r0, r0, lsl #2
+ 3136 006e 2946     		mov	r1, r5
+ 3137 0070 064B     		ldr	r3, .L487+8
+ 3138 0072 03EB8000 		add	r0, r3, r0, lsl #2
+ 3139 0076 FFF7FEFF 		bl	vListInsertEnd
+ 3140 007a 0120     		movs	r0, #1
+ 3141 007c E4E7     		b	.L472
+ 3142              	.L480:
+ 3143 007e 0020     		movs	r0, #0
+ 3144 0080 E2E7     		b	.L472
+ 3145              	.L483:
+ 3146 0082 7047     		bx	lr
+ 3147              	.L488:
+ 3148              		.align	2
+ 3149              	.L487:
+ 3150 0084 00000000 		.word	pxCurrentTCB
+ 3151 0088 00000000 		.word	uxTopReadyPriority
+ 3152 008c 00000000 		.word	pxReadyTasksLists
+ 3154              		.section	.text.vTaskPriorityDisinheritAfterTimeout,"ax",%progbits
+ 3155              		.align	1
+ 3156              		.global	vTaskPriorityDisinheritAfterTimeout
+ 3157              		.syntax unified
+ 3158              		.thumb
+ 3159              		.thumb_func
+ 3161              	vTaskPriorityDisinheritAfterTimeout:
+ 3162              		@ args = 0, pretend = 0, frame = 0
+ 3163              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3164 0000 0028     		cmp	r0, #0
+ 3165 0002 47D0     		beq	.L499
+ 3166 0004 38B5     		push	{r3, r4, r5, lr}
+ 3167 0006 0446     		mov	r4, r0
+ 3168 0008 036D     		ldr	r3, [r0, #80]
+ 3169 000a 43B9     		cbnz	r3, .L491
+ 3170              		.syntax unified
+ 3171              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3172 000c 4FF05003 			mov r3, #80												
+ 3173 0010 83F31188 		msr basepri, r3											
+ 3174 0014 BFF36F8F 		isb														
+ 3175 0018 BFF34F8F 		dsb														
+ 3176              	
+ 3177              	@ 0 "" 2
+ 3178              		.thumb
+ 3179              		.syntax unified
+ 3180              	.L492:
+ 3181 001c FEE7     		b	.L492
+ 3182              	.L491:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 55
+
+
+ 3183 001e C26C     		ldr	r2, [r0, #76]
+ 3184 0020 8A42     		cmp	r2, r1
+ 3185 0022 00D2     		bcs	.L493
+ 3186 0024 0A46     		mov	r2, r1
+ 3187              	.L493:
+ 3188 0026 E16A     		ldr	r1, [r4, #44]
+ 3189 0028 9142     		cmp	r1, r2
+ 3190 002a 01D0     		beq	.L489
+ 3191 002c 012B     		cmp	r3, #1
+ 3192 002e 00D0     		beq	.L502
+ 3193              	.L489:
+ 3194 0030 38BD     		pop	{r3, r4, r5, pc}
+ 3195              	.L502:
+ 3196 0032 194B     		ldr	r3, .L504
+ 3197 0034 1B68     		ldr	r3, [r3]
+ 3198 0036 A342     		cmp	r3, r4
+ 3199 0038 23D0     		beq	.L503
+ 3200 003a E262     		str	r2, [r4, #44]
+ 3201 003c A369     		ldr	r3, [r4, #24]
+ 3202 003e 002B     		cmp	r3, #0
+ 3203 0040 02DB     		blt	.L496
+ 3204 0042 C2F13802 		rsb	r2, r2, #56
+ 3205 0046 A261     		str	r2, [r4, #24]
+ 3206              	.L496:
+ 3207 0048 6269     		ldr	r2, [r4, #20]
+ 3208 004a 01EB8101 		add	r1, r1, r1, lsl #2
+ 3209 004e 134B     		ldr	r3, .L504+4
+ 3210 0050 03EB8103 		add	r3, r3, r1, lsl #2
+ 3211 0054 9A42     		cmp	r2, r3
+ 3212 0056 EBD1     		bne	.L489
+ 3213 0058 231D     		adds	r3, r4, #4
+ 3214 005a 1D46     		mov	r5, r3
+ 3215 005c 1846     		mov	r0, r3
+ 3216 005e FFF7FEFF 		bl	uxListRemove
+ 3217 0062 E06A     		ldr	r0, [r4, #44]
+ 3218 0064 0E4B     		ldr	r3, .L504+8
+ 3219 0066 1B68     		ldr	r3, [r3]
+ 3220 0068 9842     		cmp	r0, r3
+ 3221 006a 01D9     		bls	.L497
+ 3222 006c 0C4B     		ldr	r3, .L504+8
+ 3223 006e 1860     		str	r0, [r3]
+ 3224              	.L497:
+ 3225 0070 00EB8000 		add	r0, r0, r0, lsl #2
+ 3226 0074 2946     		mov	r1, r5
+ 3227 0076 094B     		ldr	r3, .L504+4
+ 3228 0078 03EB8000 		add	r0, r3, r0, lsl #2
+ 3229 007c FFF7FEFF 		bl	vListInsertEnd
+ 3230 0080 D6E7     		b	.L489
+ 3231              	.L503:
+ 3232              		.syntax unified
+ 3233              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3234 0082 4FF05003 			mov r3, #80												
+ 3235 0086 83F31188 		msr basepri, r3											
+ 3236 008a BFF36F8F 		isb														
+ 3237 008e BFF34F8F 		dsb														
+ 3238              	
+ 3239              	@ 0 "" 2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 56
+
+
+ 3240              		.thumb
+ 3241              		.syntax unified
+ 3242              	.L495:
+ 3243 0092 FEE7     		b	.L495
+ 3244              	.L499:
+ 3245 0094 7047     		bx	lr
+ 3246              	.L505:
+ 3247 0096 00BF     		.align	2
+ 3248              	.L504:
+ 3249 0098 00000000 		.word	pxCurrentTCB
+ 3250 009c 00000000 		.word	pxReadyTasksLists
+ 3251 00a0 00000000 		.word	uxTopReadyPriority
+ 3253              		.section	.text.uxTaskResetEventItemValue,"ax",%progbits
+ 3254              		.align	1
+ 3255              		.global	uxTaskResetEventItemValue
+ 3256              		.syntax unified
+ 3257              		.thumb
+ 3258              		.thumb_func
+ 3260              	uxTaskResetEventItemValue:
+ 3261              		@ args = 0, pretend = 0, frame = 0
+ 3262              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3263              		@ link register save eliminated.
+ 3264 0000 044A     		ldr	r2, .L507
+ 3265 0002 1368     		ldr	r3, [r2]
+ 3266 0004 9869     		ldr	r0, [r3, #24]
+ 3267 0006 1368     		ldr	r3, [r2]
+ 3268 0008 DB6A     		ldr	r3, [r3, #44]
+ 3269 000a 1268     		ldr	r2, [r2]
+ 3270 000c C3F13803 		rsb	r3, r3, #56
+ 3271 0010 9361     		str	r3, [r2, #24]
+ 3272 0012 7047     		bx	lr
+ 3273              	.L508:
+ 3274              		.align	2
+ 3275              	.L507:
+ 3276 0014 00000000 		.word	pxCurrentTCB
+ 3278              		.section	.text.pvTaskIncrementMutexHeldCount,"ax",%progbits
+ 3279              		.align	1
+ 3280              		.global	pvTaskIncrementMutexHeldCount
+ 3281              		.syntax unified
+ 3282              		.thumb
+ 3283              		.thumb_func
+ 3285              	pvTaskIncrementMutexHeldCount:
+ 3286              		@ args = 0, pretend = 0, frame = 0
+ 3287              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3288              		@ link register save eliminated.
+ 3289 0000 054B     		ldr	r3, .L511
+ 3290 0002 1B68     		ldr	r3, [r3]
+ 3291 0004 23B1     		cbz	r3, .L510
+ 3292 0006 044B     		ldr	r3, .L511
+ 3293 0008 1A68     		ldr	r2, [r3]
+ 3294 000a 136D     		ldr	r3, [r2, #80]
+ 3295 000c 0133     		adds	r3, r3, #1
+ 3296 000e 1365     		str	r3, [r2, #80]
+ 3297              	.L510:
+ 3298 0010 014B     		ldr	r3, .L511
+ 3299 0012 1868     		ldr	r0, [r3]
+ 3300 0014 7047     		bx	lr
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 57
+
+
+ 3301              	.L512:
+ 3302 0016 00BF     		.align	2
+ 3303              	.L511:
+ 3304 0018 00000000 		.word	pxCurrentTCB
+ 3306              		.section	.text.ulTaskNotifyTake,"ax",%progbits
+ 3307              		.align	1
+ 3308              		.global	ulTaskNotifyTake
+ 3309              		.syntax unified
+ 3310              		.thumb
+ 3311              		.thumb_func
+ 3313              	ulTaskNotifyTake:
+ 3314              		@ args = 0, pretend = 0, frame = 0
+ 3315              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3316 0000 38B5     		push	{r3, r4, r5, lr}
+ 3317 0002 0546     		mov	r5, r0
+ 3318 0004 0C46     		mov	r4, r1
+ 3319 0006 FFF7FEFF 		bl	vPortEnterCritical
+ 3320 000a 1A4B     		ldr	r3, .L519
+ 3321 000c 1B68     		ldr	r3, [r3]
+ 3322 000e 5B6D     		ldr	r3, [r3, #84]
+ 3323 0010 2BB9     		cbnz	r3, .L514
+ 3324 0012 184B     		ldr	r3, .L519
+ 3325 0014 1B68     		ldr	r3, [r3]
+ 3326 0016 0122     		movs	r2, #1
+ 3327 0018 83F85820 		strb	r2, [r3, #88]
+ 3328 001c ACB9     		cbnz	r4, .L518
+ 3329              	.L514:
+ 3330 001e FFF7FEFF 		bl	vPortExitCritical
+ 3331 0022 FFF7FEFF 		bl	vPortEnterCritical
+ 3332 0026 134B     		ldr	r3, .L519
+ 3333 0028 1B68     		ldr	r3, [r3]
+ 3334 002a 5C6D     		ldr	r4, [r3, #84]
+ 3335 002c 24B1     		cbz	r4, .L515
+ 3336 002e DDB1     		cbz	r5, .L516
+ 3337 0030 104B     		ldr	r3, .L519
+ 3338 0032 1B68     		ldr	r3, [r3]
+ 3339 0034 0022     		movs	r2, #0
+ 3340 0036 5A65     		str	r2, [r3, #84]
+ 3341              	.L515:
+ 3342 0038 0E4B     		ldr	r3, .L519
+ 3343 003a 1B68     		ldr	r3, [r3]
+ 3344 003c 0022     		movs	r2, #0
+ 3345 003e 83F85820 		strb	r2, [r3, #88]
+ 3346 0042 FFF7FEFF 		bl	vPortExitCritical
+ 3347 0046 2046     		mov	r0, r4
+ 3348 0048 38BD     		pop	{r3, r4, r5, pc}
+ 3349              	.L518:
+ 3350 004a 1146     		mov	r1, r2
+ 3351 004c 2046     		mov	r0, r4
+ 3352 004e FFF7FEFF 		bl	prvAddCurrentTaskToDelayedList
+ 3353 0052 4FF0E023 		mov	r3, #-536813568
+ 3354 0056 4FF08052 		mov	r2, #268435456
+ 3355 005a C3F8042D 		str	r2, [r3, #3332]
+ 3356              		.syntax unified
+ 3357              	@ 4656 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 3358 005e BFF34F8F 		dsb
+ 3359              	@ 0 "" 2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 58
+
+
+ 3360              	@ 4656 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 3361 0062 BFF36F8F 		isb
+ 3362              	@ 0 "" 2
+ 3363              		.thumb
+ 3364              		.syntax unified
+ 3365 0066 DAE7     		b	.L514
+ 3366              	.L516:
+ 3367 0068 024B     		ldr	r3, .L519
+ 3368 006a 1B68     		ldr	r3, [r3]
+ 3369 006c 621E     		subs	r2, r4, #1
+ 3370 006e 5A65     		str	r2, [r3, #84]
+ 3371 0070 E2E7     		b	.L515
+ 3372              	.L520:
+ 3373 0072 00BF     		.align	2
+ 3374              	.L519:
+ 3375 0074 00000000 		.word	pxCurrentTCB
+ 3377              		.section	.text.xTaskNotifyWait,"ax",%progbits
+ 3378              		.align	1
+ 3379              		.global	xTaskNotifyWait
+ 3380              		.syntax unified
+ 3381              		.thumb
+ 3382              		.thumb_func
+ 3384              	xTaskNotifyWait:
+ 3385              		@ args = 0, pretend = 0, frame = 0
+ 3386              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3387 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 3388 0002 0546     		mov	r5, r0
+ 3389 0004 0F46     		mov	r7, r1
+ 3390 0006 1646     		mov	r6, r2
+ 3391 0008 1C46     		mov	r4, r3
+ 3392 000a FFF7FEFF 		bl	vPortEnterCritical
+ 3393 000e 214B     		ldr	r3, .L529
+ 3394 0010 1B68     		ldr	r3, [r3]
+ 3395 0012 93F85830 		ldrb	r3, [r3, #88]	@ zero_extendqisi2
+ 3396 0016 022B     		cmp	r3, #2
+ 3397 0018 0AD0     		beq	.L522
+ 3398 001a 1E4A     		ldr	r2, .L529
+ 3399 001c 1168     		ldr	r1, [r2]
+ 3400 001e 4B6D     		ldr	r3, [r1, #84]
+ 3401 0020 23EA0503 		bic	r3, r3, r5
+ 3402 0024 4B65     		str	r3, [r1, #84]
+ 3403 0026 1368     		ldr	r3, [r2]
+ 3404 0028 0122     		movs	r2, #1
+ 3405 002a 83F85820 		strb	r2, [r3, #88]
+ 3406 002e CCB9     		cbnz	r4, .L527
+ 3407              	.L522:
+ 3408 0030 FFF7FEFF 		bl	vPortExitCritical
+ 3409 0034 FFF7FEFF 		bl	vPortEnterCritical
+ 3410 0038 1EB1     		cbz	r6, .L523
+ 3411 003a 164B     		ldr	r3, .L529
+ 3412 003c 1B68     		ldr	r3, [r3]
+ 3413 003e 5B6D     		ldr	r3, [r3, #84]
+ 3414 0040 3360     		str	r3, [r6]
+ 3415              	.L523:
+ 3416 0042 144B     		ldr	r3, .L529
+ 3417 0044 1B68     		ldr	r3, [r3]
+ 3418 0046 93F85830 		ldrb	r3, [r3, #88]	@ zero_extendqisi2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 59
+
+
+ 3419 004a 022B     		cmp	r3, #2
+ 3420 004c 19D0     		beq	.L528
+ 3421 004e 0023     		movs	r3, #0
+ 3422 0050 1C46     		mov	r4, r3
+ 3423              	.L524:
+ 3424 0052 104B     		ldr	r3, .L529
+ 3425 0054 1B68     		ldr	r3, [r3]
+ 3426 0056 0022     		movs	r2, #0
+ 3427 0058 83F85820 		strb	r2, [r3, #88]
+ 3428 005c FFF7FEFF 		bl	vPortExitCritical
+ 3429 0060 2046     		mov	r0, r4
+ 3430 0062 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 3431              	.L527:
+ 3432 0064 1146     		mov	r1, r2
+ 3433 0066 2046     		mov	r0, r4
+ 3434 0068 FFF7FEFF 		bl	prvAddCurrentTaskToDelayedList
+ 3435 006c 4FF0E023 		mov	r3, #-536813568
+ 3436 0070 4FF08052 		mov	r2, #268435456
+ 3437 0074 C3F8042D 		str	r2, [r3, #3332]
+ 3438              		.syntax unified
+ 3439              	@ 4729 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 3440 0078 BFF34F8F 		dsb
+ 3441              	@ 0 "" 2
+ 3442              	@ 4729 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 3443 007c BFF36F8F 		isb
+ 3444              	@ 0 "" 2
+ 3445              		.thumb
+ 3446              		.syntax unified
+ 3447 0080 D6E7     		b	.L522
+ 3448              	.L528:
+ 3449 0082 044B     		ldr	r3, .L529
+ 3450 0084 1A68     		ldr	r2, [r3]
+ 3451 0086 536D     		ldr	r3, [r2, #84]
+ 3452 0088 23EA0703 		bic	r3, r3, r7
+ 3453 008c 5365     		str	r3, [r2, #84]
+ 3454 008e 0123     		movs	r3, #1
+ 3455 0090 1C46     		mov	r4, r3
+ 3456 0092 DEE7     		b	.L524
+ 3457              	.L530:
+ 3458              		.align	2
+ 3459              	.L529:
+ 3460 0094 00000000 		.word	pxCurrentTCB
+ 3462              		.section	.text.xTaskGenericNotify,"ax",%progbits
+ 3463              		.align	1
+ 3464              		.global	xTaskGenericNotify
+ 3465              		.syntax unified
+ 3466              		.thumb
+ 3467              		.thumb_func
+ 3469              	xTaskGenericNotify:
+ 3470              		@ args = 0, pretend = 0, frame = 0
+ 3471              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3472 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 3473 0002 F0B1     		cbz	r0, .L551
+ 3474 0004 0F46     		mov	r7, r1
+ 3475 0006 1446     		mov	r4, r2
+ 3476 0008 1E46     		mov	r6, r3
+ 3477 000a 0546     		mov	r5, r0
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 60
+
+
+ 3478 000c FFF7FEFF 		bl	vPortEnterCritical
+ 3479 0010 0EB1     		cbz	r6, .L534
+ 3480 0012 6B6D     		ldr	r3, [r5, #84]
+ 3481 0014 3360     		str	r3, [r6]
+ 3482              	.L534:
+ 3483 0016 95F85830 		ldrb	r3, [r5, #88]	@ zero_extendqisi2
+ 3484 001a DBB2     		uxtb	r3, r3
+ 3485 001c 0222     		movs	r2, #2
+ 3486 001e 85F85820 		strb	r2, [r5, #88]
+ 3487 0022 9442     		cmp	r4, r2
+ 3488 0024 1ED0     		beq	.L535
+ 3489 0026 15D8     		bhi	.L536
+ 3490 0028 24B1     		cbz	r4, .L537
+ 3491 002a 012C     		cmp	r4, #1
+ 3492 002c 20D1     		bne	.L539
+ 3493 002e 6A6D     		ldr	r2, [r5, #84]
+ 3494 0030 3A43     		orrs	r2, r2, r7
+ 3495 0032 6A65     		str	r2, [r5, #84]
+ 3496              	.L537:
+ 3497 0034 012B     		cmp	r3, #1
+ 3498 0036 28D0     		beq	.L552
+ 3499 0038 0124     		movs	r4, #1
+ 3500              	.L542:
+ 3501 003a FFF7FEFF 		bl	vPortExitCritical
+ 3502 003e 2046     		mov	r0, r4
+ 3503 0040 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 3504              	.L551:
+ 3505              		.syntax unified
+ 3506              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3507 0042 4FF05003 			mov r3, #80												
+ 3508 0046 83F31188 		msr basepri, r3											
+ 3509 004a BFF36F8F 		isb														
+ 3510 004e BFF34F8F 		dsb														
+ 3511              	
+ 3512              	@ 0 "" 2
+ 3513              		.thumb
+ 3514              		.syntax unified
+ 3515              	.L533:
+ 3516 0052 FEE7     		b	.L533
+ 3517              	.L536:
+ 3518 0054 032C     		cmp	r4, #3
+ 3519 0056 09D0     		beq	.L540
+ 3520 0058 042C     		cmp	r4, #4
+ 3521 005a 09D1     		bne	.L539
+ 3522 005c 022B     		cmp	r3, #2
+ 3523 005e 44D0     		beq	.L547
+ 3524 0060 6F65     		str	r7, [r5, #84]
+ 3525 0062 E7E7     		b	.L537
+ 3526              	.L535:
+ 3527 0064 6A6D     		ldr	r2, [r5, #84]
+ 3528 0066 0132     		adds	r2, r2, #1
+ 3529 0068 6A65     		str	r2, [r5, #84]
+ 3530 006a E3E7     		b	.L537
+ 3531              	.L540:
+ 3532 006c 6F65     		str	r7, [r5, #84]
+ 3533 006e E1E7     		b	.L537
+ 3534              	.L539:
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 61
+
+
+ 3535 0070 6A6D     		ldr	r2, [r5, #84]
+ 3536 0072 B2F1FF3F 		cmp	r2, #-1
+ 3537 0076 DDD0     		beq	.L537
+ 3538              		.syntax unified
+ 3539              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3540 0078 4FF05003 			mov r3, #80												
+ 3541 007c 83F31188 		msr basepri, r3											
+ 3542 0080 BFF36F8F 		isb														
+ 3543 0084 BFF34F8F 		dsb														
+ 3544              	
+ 3545              	@ 0 "" 2
+ 3546              		.thumb
+ 3547              		.syntax unified
+ 3548              	.L543:
+ 3549 0088 FEE7     		b	.L543
+ 3550              	.L552:
+ 3551 008a 2C1D     		adds	r4, r5, #4
+ 3552 008c 2046     		mov	r0, r4
+ 3553 008e FFF7FEFF 		bl	uxListRemove
+ 3554 0092 E86A     		ldr	r0, [r5, #44]
+ 3555 0094 174B     		ldr	r3, .L553
+ 3556 0096 1B68     		ldr	r3, [r3]
+ 3557 0098 9842     		cmp	r0, r3
+ 3558 009a 01D9     		bls	.L544
+ 3559 009c 154B     		ldr	r3, .L553
+ 3560 009e 1860     		str	r0, [r3]
+ 3561              	.L544:
+ 3562 00a0 00EB8000 		add	r0, r0, r0, lsl #2
+ 3563 00a4 2146     		mov	r1, r4
+ 3564 00a6 144B     		ldr	r3, .L553+4
+ 3565 00a8 03EB8000 		add	r0, r3, r0, lsl #2
+ 3566 00ac FFF7FEFF 		bl	vListInsertEnd
+ 3567 00b0 AB6A     		ldr	r3, [r5, #40]
+ 3568 00b2 43B1     		cbz	r3, .L545
+ 3569              		.syntax unified
+ 3570              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3571 00b4 4FF05003 			mov r3, #80												
+ 3572 00b8 83F31188 		msr basepri, r3											
+ 3573 00bc BFF36F8F 		isb														
+ 3574 00c0 BFF34F8F 		dsb														
+ 3575              	
+ 3576              	@ 0 "" 2
+ 3577              		.thumb
+ 3578              		.syntax unified
+ 3579              	.L546:
+ 3580 00c4 FEE7     		b	.L546
+ 3581              	.L545:
+ 3582 00c6 EA6A     		ldr	r2, [r5, #44]
+ 3583 00c8 0C4B     		ldr	r3, .L553+8
+ 3584 00ca 1B68     		ldr	r3, [r3]
+ 3585 00cc DB6A     		ldr	r3, [r3, #44]
+ 3586 00ce 9A42     		cmp	r2, r3
+ 3587 00d0 0DD9     		bls	.L549
+ 3588 00d2 4FF0E023 		mov	r3, #-536813568
+ 3589 00d6 4FF08052 		mov	r2, #268435456
+ 3590 00da C3F8042D 		str	r2, [r3, #3332]
+ 3591              		.syntax unified
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 62
+
+
+ 3592              	@ 4875 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 3593 00de BFF34F8F 		dsb
+ 3594              	@ 0 "" 2
+ 3595              	@ 4875 "Middlewares/Third_Party/FreeRTOS/Source/tasks.c" 1
+ 3596 00e2 BFF36F8F 		isb
+ 3597              	@ 0 "" 2
+ 3598              		.thumb
+ 3599              		.syntax unified
+ 3600 00e6 0124     		movs	r4, #1
+ 3601 00e8 A7E7     		b	.L542
+ 3602              	.L547:
+ 3603 00ea 0024     		movs	r4, #0
+ 3604 00ec A5E7     		b	.L542
+ 3605              	.L549:
+ 3606 00ee 0124     		movs	r4, #1
+ 3607 00f0 A3E7     		b	.L542
+ 3608              	.L554:
+ 3609 00f2 00BF     		.align	2
+ 3610              	.L553:
+ 3611 00f4 00000000 		.word	uxTopReadyPriority
+ 3612 00f8 00000000 		.word	pxReadyTasksLists
+ 3613 00fc 00000000 		.word	pxCurrentTCB
+ 3615              		.section	.text.xTaskGenericNotifyFromISR,"ax",%progbits
+ 3616              		.align	1
+ 3617              		.global	xTaskGenericNotifyFromISR
+ 3618              		.syntax unified
+ 3619              		.thumb
+ 3620              		.thumb_func
+ 3622              	xTaskGenericNotifyFromISR:
+ 3623              		@ args = 4, pretend = 0, frame = 0
+ 3624              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3625 0000 58B3     		cbz	r0, .L579
+ 3626 0002 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 3627 0006 0F46     		mov	r7, r1
+ 3628 0008 1446     		mov	r4, r2
+ 3629 000a 1E46     		mov	r6, r3
+ 3630 000c 0546     		mov	r5, r0
+ 3631 000e FFF7FEFF 		bl	vPortValidateInterruptPriority
+ 3632              		.syntax unified
+ 3633              	@ 211 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3634 0012 EFF31183 			mrs r3, basepri											
+ 3635 0016 4FF05002 		mov r2, #80												
+ 3636 001a 82F31188 		msr basepri, r2											
+ 3637 001e BFF36F8F 		isb														
+ 3638 0022 BFF34F8F 		dsb														
+ 3639              	
+ 3640              	@ 0 "" 2
+ 3641              		.thumb
+ 3642              		.syntax unified
+ 3643 0026 9846     		mov	r8, r3
+ 3644 0028 0EB1     		cbz	r6, .L558
+ 3645 002a 6B6D     		ldr	r3, [r5, #84]
+ 3646 002c 3360     		str	r3, [r6]
+ 3647              	.L558:
+ 3648 002e 95F85830 		ldrb	r3, [r5, #88]	@ zero_extendqisi2
+ 3649 0032 DBB2     		uxtb	r3, r3
+ 3650 0034 0222     		movs	r2, #2
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 63
+
+
+ 3651 0036 85F85820 		strb	r2, [r5, #88]
+ 3652 003a 9442     		cmp	r4, r2
+ 3653 003c 1ED0     		beq	.L559
+ 3654 003e 15D8     		bhi	.L560
+ 3655 0040 24B1     		cbz	r4, .L561
+ 3656 0042 012C     		cmp	r4, #1
+ 3657 0044 20D1     		bne	.L563
+ 3658 0046 6A6D     		ldr	r2, [r5, #84]
+ 3659 0048 3A43     		orrs	r2, r2, r7
+ 3660 004a 6A65     		str	r2, [r5, #84]
+ 3661              	.L561:
+ 3662 004c 012B     		cmp	r3, #1
+ 3663 004e 28D0     		beq	.L580
+ 3664 0050 0120     		movs	r0, #1
+ 3665              	.L566:
+ 3666              		.syntax unified
+ 3667              	@ 229 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3668 0052 88F31188 			msr basepri, r8	
+ 3669              	@ 0 "" 2
+ 3670              		.thumb
+ 3671              		.syntax unified
+ 3672 0056 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 3673              	.L579:
+ 3674              		.syntax unified
+ 3675              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3676 005a 4FF05003 			mov r3, #80												
+ 3677 005e 83F31188 		msr basepri, r3											
+ 3678 0062 BFF36F8F 		isb														
+ 3679 0066 BFF34F8F 		dsb														
+ 3680              	
+ 3681              	@ 0 "" 2
+ 3682              		.thumb
+ 3683              		.syntax unified
+ 3684              	.L557:
+ 3685 006a FEE7     		b	.L557
+ 3686              	.L560:
+ 3687 006c 032C     		cmp	r4, #3
+ 3688 006e 09D0     		beq	.L564
+ 3689 0070 042C     		cmp	r4, #4
+ 3690 0072 09D1     		bne	.L563
+ 3691 0074 022B     		cmp	r3, #2
+ 3692 0076 4AD0     		beq	.L574
+ 3693 0078 6F65     		str	r7, [r5, #84]
+ 3694 007a E7E7     		b	.L561
+ 3695              	.L559:
+ 3696 007c 6A6D     		ldr	r2, [r5, #84]
+ 3697 007e 0132     		adds	r2, r2, #1
+ 3698 0080 6A65     		str	r2, [r5, #84]
+ 3699 0082 E3E7     		b	.L561
+ 3700              	.L564:
+ 3701 0084 6F65     		str	r7, [r5, #84]
+ 3702 0086 E1E7     		b	.L561
+ 3703              	.L563:
+ 3704 0088 6A6D     		ldr	r2, [r5, #84]
+ 3705 008a B2F1FF3F 		cmp	r2, #-1
+ 3706 008e DDD0     		beq	.L561
+ 3707              		.syntax unified
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 64
+
+
+ 3708              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3709 0090 4FF05003 			mov r3, #80												
+ 3710 0094 83F31188 		msr basepri, r3											
+ 3711 0098 BFF36F8F 		isb														
+ 3712 009c BFF34F8F 		dsb														
+ 3713              	
+ 3714              	@ 0 "" 2
+ 3715              		.thumb
+ 3716              		.syntax unified
+ 3717              	.L567:
+ 3718 00a0 FEE7     		b	.L567
+ 3719              	.L580:
+ 3720 00a2 AB6A     		ldr	r3, [r5, #40]
+ 3721 00a4 43B1     		cbz	r3, .L568
+ 3722              		.syntax unified
+ 3723              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3724 00a6 4FF05003 			mov r3, #80												
+ 3725 00aa 83F31188 		msr basepri, r3											
+ 3726 00ae BFF36F8F 		isb														
+ 3727 00b2 BFF34F8F 		dsb														
+ 3728              	
+ 3729              	@ 0 "" 2
+ 3730              		.thumb
+ 3731              		.syntax unified
+ 3732              	.L569:
+ 3733 00b6 FEE7     		b	.L569
+ 3734              	.L568:
+ 3735 00b8 174B     		ldr	r3, .L581
+ 3736 00ba 1B68     		ldr	r3, [r3]
+ 3737 00bc 0BBB     		cbnz	r3, .L570
+ 3738 00be 2C1D     		adds	r4, r5, #4
+ 3739 00c0 2046     		mov	r0, r4
+ 3740 00c2 FFF7FEFF 		bl	uxListRemove
+ 3741 00c6 E86A     		ldr	r0, [r5, #44]
+ 3742 00c8 144B     		ldr	r3, .L581+4
+ 3743 00ca 1B68     		ldr	r3, [r3]
+ 3744 00cc 9842     		cmp	r0, r3
+ 3745 00ce 01D9     		bls	.L571
+ 3746 00d0 124B     		ldr	r3, .L581+4
+ 3747 00d2 1860     		str	r0, [r3]
+ 3748              	.L571:
+ 3749 00d4 00EB8000 		add	r0, r0, r0, lsl #2
+ 3750 00d8 2146     		mov	r1, r4
+ 3751 00da 114B     		ldr	r3, .L581+8
+ 3752 00dc 03EB8000 		add	r0, r3, r0, lsl #2
+ 3753 00e0 FFF7FEFF 		bl	vListInsertEnd
+ 3754              	.L572:
+ 3755 00e4 EA6A     		ldr	r2, [r5, #44]
+ 3756 00e6 0F4B     		ldr	r3, .L581+12
+ 3757 00e8 1B68     		ldr	r3, [r3]
+ 3758 00ea DB6A     		ldr	r3, [r3, #44]
+ 3759 00ec 9A42     		cmp	r2, r3
+ 3760 00ee 10D9     		bls	.L576
+ 3761 00f0 069B     		ldr	r3, [sp, #24]
+ 3762 00f2 13B1     		cbz	r3, .L573
+ 3763 00f4 0123     		movs	r3, #1
+ 3764 00f6 069A     		ldr	r2, [sp, #24]
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 65
+
+
+ 3765 00f8 1360     		str	r3, [r2]
+ 3766              	.L573:
+ 3767 00fa 0120     		movs	r0, #1
+ 3768 00fc 0A4B     		ldr	r3, .L581+16
+ 3769 00fe 1860     		str	r0, [r3]
+ 3770 0100 A7E7     		b	.L566
+ 3771              	.L570:
+ 3772 0102 05F11801 		add	r1, r5, #24
+ 3773 0106 0948     		ldr	r0, .L581+20
+ 3774 0108 FFF7FEFF 		bl	vListInsertEnd
+ 3775 010c EAE7     		b	.L572
+ 3776              	.L574:
+ 3777 010e 0020     		movs	r0, #0
+ 3778 0110 9FE7     		b	.L566
+ 3779              	.L576:
+ 3780 0112 0120     		movs	r0, #1
+ 3781 0114 9DE7     		b	.L566
+ 3782              	.L582:
+ 3783 0116 00BF     		.align	2
+ 3784              	.L581:
+ 3785 0118 00000000 		.word	uxSchedulerSuspended
+ 3786 011c 00000000 		.word	uxTopReadyPriority
+ 3787 0120 00000000 		.word	pxReadyTasksLists
+ 3788 0124 00000000 		.word	pxCurrentTCB
+ 3789 0128 00000000 		.word	xYieldPending
+ 3790 012c 00000000 		.word	xPendingReadyList
+ 3792              		.section	.text.vTaskNotifyGiveFromISR,"ax",%progbits
+ 3793              		.align	1
+ 3794              		.global	vTaskNotifyGiveFromISR
+ 3795              		.syntax unified
+ 3796              		.thumb
+ 3797              		.thumb_func
+ 3799              	vTaskNotifyGiveFromISR:
+ 3800              		@ args = 0, pretend = 0, frame = 0
+ 3801              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3802 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 3803 0002 D8B1     		cbz	r0, .L594
+ 3804 0004 0D46     		mov	r5, r1
+ 3805 0006 0446     		mov	r4, r0
+ 3806 0008 FFF7FEFF 		bl	vPortValidateInterruptPriority
+ 3807              		.syntax unified
+ 3808              	@ 211 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3809 000c EFF31183 			mrs r3, basepri											
+ 3810 0010 4FF05002 		mov r2, #80												
+ 3811 0014 82F31188 		msr basepri, r2											
+ 3812 0018 BFF36F8F 		isb														
+ 3813 001c BFF34F8F 		dsb														
+ 3814              	
+ 3815              	@ 0 "" 2
+ 3816              		.thumb
+ 3817              		.syntax unified
+ 3818 0020 1E46     		mov	r6, r3
+ 3819 0022 94F85820 		ldrb	r2, [r4, #88]	@ zero_extendqisi2
+ 3820 0026 0223     		movs	r3, #2
+ 3821 0028 84F85830 		strb	r3, [r4, #88]
+ 3822 002c 636D     		ldr	r3, [r4, #84]
+ 3823 002e 0133     		adds	r3, r3, #1
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 66
+
+
+ 3824 0030 6365     		str	r3, [r4, #84]
+ 3825 0032 012A     		cmp	r2, #1
+ 3826 0034 0BD0     		beq	.L595
+ 3827              	.L586:
+ 3828              		.syntax unified
+ 3829              	@ 229 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3830 0036 86F31188 			msr basepri, r6	
+ 3831              	@ 0 "" 2
+ 3832              		.thumb
+ 3833              		.syntax unified
+ 3834 003a F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 3835              	.L594:
+ 3836              		.syntax unified
+ 3837              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3838 003c 4FF05003 			mov r3, #80												
+ 3839 0040 83F31188 		msr basepri, r3											
+ 3840 0044 BFF36F8F 		isb														
+ 3841 0048 BFF34F8F 		dsb														
+ 3842              	
+ 3843              	@ 0 "" 2
+ 3844              		.thumb
+ 3845              		.syntax unified
+ 3846              	.L585:
+ 3847 004c FEE7     		b	.L585
+ 3848              	.L595:
+ 3849 004e A36A     		ldr	r3, [r4, #40]
+ 3850 0050 43B1     		cbz	r3, .L587
+ 3851              		.syntax unified
+ 3852              	@ 195 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h" 1
+ 3853 0052 4FF05003 			mov r3, #80												
+ 3854 0056 83F31188 		msr basepri, r3											
+ 3855 005a BFF36F8F 		isb														
+ 3856 005e BFF34F8F 		dsb														
+ 3857              	
+ 3858              	@ 0 "" 2
+ 3859              		.thumb
+ 3860              		.syntax unified
+ 3861              	.L588:
+ 3862 0062 FEE7     		b	.L588
+ 3863              	.L587:
+ 3864 0064 144B     		ldr	r3, .L596
+ 3865 0066 1B68     		ldr	r3, [r3]
+ 3866 0068 03BB     		cbnz	r3, .L589
+ 3867 006a 231D     		adds	r3, r4, #4
+ 3868 006c 1F46     		mov	r7, r3
+ 3869 006e 1846     		mov	r0, r3
+ 3870 0070 FFF7FEFF 		bl	uxListRemove
+ 3871 0074 E06A     		ldr	r0, [r4, #44]
+ 3872 0076 114B     		ldr	r3, .L596+4
+ 3873 0078 1B68     		ldr	r3, [r3]
+ 3874 007a 9842     		cmp	r0, r3
+ 3875 007c 01D9     		bls	.L590
+ 3876 007e 0F4B     		ldr	r3, .L596+4
+ 3877 0080 1860     		str	r0, [r3]
+ 3878              	.L590:
+ 3879 0082 00EB8000 		add	r0, r0, r0, lsl #2
+ 3880 0086 3946     		mov	r1, r7
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 67
+
+
+ 3881 0088 0D4B     		ldr	r3, .L596+8
+ 3882 008a 03EB8000 		add	r0, r3, r0, lsl #2
+ 3883 008e FFF7FEFF 		bl	vListInsertEnd
+ 3884              	.L591:
+ 3885 0092 E26A     		ldr	r2, [r4, #44]
+ 3886 0094 0B4B     		ldr	r3, .L596+12
+ 3887 0096 1B68     		ldr	r3, [r3]
+ 3888 0098 DB6A     		ldr	r3, [r3, #44]
+ 3889 009a 9A42     		cmp	r2, r3
+ 3890 009c CBD9     		bls	.L586
+ 3891 009e 0DB1     		cbz	r5, .L592
+ 3892 00a0 0123     		movs	r3, #1
+ 3893 00a2 2B60     		str	r3, [r5]
+ 3894              	.L592:
+ 3895 00a4 084B     		ldr	r3, .L596+16
+ 3896 00a6 0122     		movs	r2, #1
+ 3897 00a8 1A60     		str	r2, [r3]
+ 3898 00aa C4E7     		b	.L586
+ 3899              	.L589:
+ 3900 00ac 04F11801 		add	r1, r4, #24
+ 3901 00b0 0648     		ldr	r0, .L596+20
+ 3902 00b2 FFF7FEFF 		bl	vListInsertEnd
+ 3903 00b6 ECE7     		b	.L591
+ 3904              	.L597:
+ 3905              		.align	2
+ 3906              	.L596:
+ 3907 00b8 00000000 		.word	uxSchedulerSuspended
+ 3908 00bc 00000000 		.word	uxTopReadyPriority
+ 3909 00c0 00000000 		.word	pxReadyTasksLists
+ 3910 00c4 00000000 		.word	pxCurrentTCB
+ 3911 00c8 00000000 		.word	xYieldPending
+ 3912 00cc 00000000 		.word	xPendingReadyList
+ 3914              		.section	.text.xTaskNotifyStateClear,"ax",%progbits
+ 3915              		.align	1
+ 3916              		.global	xTaskNotifyStateClear
+ 3917              		.syntax unified
+ 3918              		.thumb
+ 3919              		.thumb_func
+ 3921              	xTaskNotifyStateClear:
+ 3922              		@ args = 0, pretend = 0, frame = 0
+ 3923              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3924 0000 10B5     		push	{r4, lr}
+ 3925 0002 0446     		mov	r4, r0
+ 3926 0004 58B1     		cbz	r0, .L603
+ 3927              	.L599:
+ 3928 0006 FFF7FEFF 		bl	vPortEnterCritical
+ 3929 000a 94F85830 		ldrb	r3, [r4, #88]	@ zero_extendqisi2
+ 3930 000e 022B     		cmp	r3, #2
+ 3931 0010 09D0     		beq	.L604
+ 3932 0012 0023     		movs	r3, #0
+ 3933 0014 1C46     		mov	r4, r3
+ 3934              	.L600:
+ 3935 0016 FFF7FEFF 		bl	vPortExitCritical
+ 3936 001a 2046     		mov	r0, r4
+ 3937 001c 10BD     		pop	{r4, pc}
+ 3938              	.L603:
+ 3939 001e 054B     		ldr	r3, .L605
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 68
+
+
+ 3940 0020 1B68     		ldr	r3, [r3]
+ 3941 0022 1C46     		mov	r4, r3
+ 3942 0024 EFE7     		b	.L599
+ 3943              	.L604:
+ 3944 0026 0023     		movs	r3, #0
+ 3945 0028 84F85830 		strb	r3, [r4, #88]
+ 3946 002c 0123     		movs	r3, #1
+ 3947 002e 1C46     		mov	r4, r3
+ 3948 0030 F1E7     		b	.L600
+ 3949              	.L606:
+ 3950 0032 00BF     		.align	2
+ 3951              	.L605:
+ 3952 0034 00000000 		.word	pxCurrentTCB
+ 3954              		.section	.text.ulTaskNotifyValueClear,"ax",%progbits
+ 3955              		.align	1
+ 3956              		.global	ulTaskNotifyValueClear
+ 3957              		.syntax unified
+ 3958              		.thumb
+ 3959              		.thumb_func
+ 3961              	ulTaskNotifyValueClear:
+ 3962              		@ args = 0, pretend = 0, frame = 0
+ 3963              		@ frame_needed = 0, uses_anonymous_args = 0
+ 3964 0000 70B5     		push	{r4, r5, r6, lr}
+ 3965 0002 0E46     		mov	r6, r1
+ 3966 0004 0446     		mov	r4, r0
+ 3967 0006 60B1     		cbz	r0, .L610
+ 3968              	.L608:
+ 3969 0008 FFF7FEFF 		bl	vPortEnterCritical
+ 3970 000c 064B     		ldr	r3, .L611
+ 3971 000e 1B68     		ldr	r3, [r3]
+ 3972 0010 5D6D     		ldr	r5, [r3, #84]
+ 3973 0012 636D     		ldr	r3, [r4, #84]
+ 3974 0014 23EA0603 		bic	r3, r3, r6
+ 3975 0018 6365     		str	r3, [r4, #84]
+ 3976 001a FFF7FEFF 		bl	vPortExitCritical
+ 3977 001e 2846     		mov	r0, r5
+ 3978 0020 70BD     		pop	{r4, r5, r6, pc}
+ 3979              	.L610:
+ 3980 0022 014B     		ldr	r3, .L611
+ 3981 0024 1C68     		ldr	r4, [r3]
+ 3982 0026 EFE7     		b	.L608
+ 3983              	.L612:
+ 3984              		.align	2
+ 3985              	.L611:
+ 3986 0028 00000000 		.word	pxCurrentTCB
+ 3988              		.section	.bss.uxSchedulerSuspended,"aw",%nobits
+ 3989              		.align	2
+ 3992              	uxSchedulerSuspended:
+ 3993 0000 00000000 		.space	4
+ 3994              		.section	.bss.xIdleTaskHandle,"aw",%nobits
+ 3995              		.align	2
+ 3998              	xIdleTaskHandle:
+ 3999 0000 00000000 		.space	4
+ 4000              		.section	.bss.xNextTaskUnblockTime,"aw",%nobits
+ 4001              		.align	2
+ 4004              	xNextTaskUnblockTime:
+ 4005 0000 00000000 		.space	4
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 69
+
+
+ 4006              		.section	.bss.uxTaskNumber,"aw",%nobits
+ 4007              		.align	2
+ 4010              	uxTaskNumber:
+ 4011 0000 00000000 		.space	4
+ 4012              		.section	.bss.xNumOfOverflows,"aw",%nobits
+ 4013              		.align	2
+ 4016              	xNumOfOverflows:
+ 4017 0000 00000000 		.space	4
+ 4018              		.section	.bss.xYieldPending,"aw",%nobits
+ 4019              		.align	2
+ 4022              	xYieldPending:
+ 4023 0000 00000000 		.space	4
+ 4024              		.section	.bss.xPendedTicks,"aw",%nobits
+ 4025              		.align	2
+ 4028              	xPendedTicks:
+ 4029 0000 00000000 		.space	4
+ 4030              		.section	.bss.xSchedulerRunning,"aw",%nobits
+ 4031              		.align	2
+ 4034              	xSchedulerRunning:
+ 4035 0000 00000000 		.space	4
+ 4036              		.section	.bss.uxTopReadyPriority,"aw",%nobits
+ 4037              		.align	2
+ 4040              	uxTopReadyPriority:
+ 4041 0000 00000000 		.space	4
+ 4042              		.section	.bss.xTickCount,"aw",%nobits
+ 4043              		.align	2
+ 4046              	xTickCount:
+ 4047 0000 00000000 		.space	4
+ 4048              		.section	.bss.uxCurrentNumberOfTasks,"aw",%nobits
+ 4049              		.align	2
+ 4052              	uxCurrentNumberOfTasks:
+ 4053 0000 00000000 		.space	4
+ 4054              		.section	.bss.xSuspendedTaskList,"aw",%nobits
+ 4055              		.align	2
+ 4058              	xSuspendedTaskList:
+ 4059 0000 00000000 		.space	20
+ 4059      00000000 
+ 4059      00000000 
+ 4059      00000000 
+ 4059      00000000 
+ 4060              		.section	.bss.uxDeletedTasksWaitingCleanUp,"aw",%nobits
+ 4061              		.align	2
+ 4064              	uxDeletedTasksWaitingCleanUp:
+ 4065 0000 00000000 		.space	4
+ 4066              		.section	.bss.xTasksWaitingTermination,"aw",%nobits
+ 4067              		.align	2
+ 4070              	xTasksWaitingTermination:
+ 4071 0000 00000000 		.space	20
+ 4071      00000000 
+ 4071      00000000 
+ 4071      00000000 
+ 4071      00000000 
+ 4072              		.section	.bss.xPendingReadyList,"aw",%nobits
+ 4073              		.align	2
+ 4076              	xPendingReadyList:
+ 4077 0000 00000000 		.space	20
+ 4077      00000000 
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 70
+
+
+ 4077      00000000 
+ 4077      00000000 
+ 4077      00000000 
+ 4078              		.section	.bss.pxOverflowDelayedTaskList,"aw",%nobits
+ 4079              		.align	2
+ 4082              	pxOverflowDelayedTaskList:
+ 4083 0000 00000000 		.space	4
+ 4084              		.section	.bss.pxDelayedTaskList,"aw",%nobits
+ 4085              		.align	2
+ 4088              	pxDelayedTaskList:
+ 4089 0000 00000000 		.space	4
+ 4090              		.section	.bss.xDelayedTaskList2,"aw",%nobits
+ 4091              		.align	2
+ 4094              	xDelayedTaskList2:
+ 4095 0000 00000000 		.space	20
+ 4095      00000000 
+ 4095      00000000 
+ 4095      00000000 
+ 4095      00000000 
+ 4096              		.section	.bss.xDelayedTaskList1,"aw",%nobits
+ 4097              		.align	2
+ 4100              	xDelayedTaskList1:
+ 4101 0000 00000000 		.space	20
+ 4101      00000000 
+ 4101      00000000 
+ 4101      00000000 
+ 4101      00000000 
+ 4102              		.section	.bss.pxReadyTasksLists,"aw",%nobits
+ 4103              		.align	2
+ 4106              	pxReadyTasksLists:
+ 4107 0000 00000000 		.space	1120
+ 4107      00000000 
+ 4107      00000000 
+ 4107      00000000 
+ 4107      00000000 
+ 4108              		.global	pxCurrentTCB
+ 4109              		.section	.bss.pxCurrentTCB,"aw",%nobits
+ 4110              		.align	2
+ 4113              	pxCurrentTCB:
+ 4114 0000 00000000 		.space	4
+ 4115              		.ident	"GCC: (xPack GNU Arm Embedded GCC x86_64) 15.2.1 20251203"
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 71
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tasks.c
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:18     .text.prvTaskIsTaskSuspended:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:23     .text.prvTaskIsTaskSuspended:00000000 prvTaskIsTaskSuspended
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:64     .text.prvTaskIsTaskSuspended:00000038 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4058   .bss.xSuspendedTaskList:00000000 xSuspendedTaskList
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4076   .bss.xPendingReadyList:00000000 xPendingReadyList
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:68     .text.prvTaskCheckFreeStackSpace:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:73     .text.prvTaskCheckFreeStackSpace:00000000 prvTaskCheckFreeStackSpace
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:90     .text.prvResetNextTaskUnblockTime:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:95     .text.prvResetNextTaskUnblockTime:00000000 prvResetNextTaskUnblockTime
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:119    .text.prvResetNextTaskUnblockTime:00000024 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4088   .bss.pxDelayedTaskList:00000000 pxDelayedTaskList
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4004   .bss.xNextTaskUnblockTime:00000000 xNextTaskUnblockTime
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:123    .text.prvInitialiseNewTask:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:128    .text.prvInitialiseNewTask:00000000 prvInitialiseNewTask
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:196    .text.prvInitialiseTaskLists:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:201    .text.prvInitialiseTaskLists:00000000 prvInitialiseTaskLists
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:236    .text.prvInitialiseTaskLists:00000048 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4106   .bss.pxReadyTasksLists:00000000 pxReadyTasksLists
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4100   .bss.xDelayedTaskList1:00000000 xDelayedTaskList1
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4094   .bss.xDelayedTaskList2:00000000 xDelayedTaskList2
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4070   .bss.xTasksWaitingTermination:00000000 xTasksWaitingTermination
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4082   .bss.pxOverflowDelayedTaskList:00000000 pxOverflowDelayedTaskList
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:246    .text.prvAddNewTaskToReadyList:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:251    .text.prvAddNewTaskToReadyList:00000000 prvAddNewTaskToReadyList
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:331    .text.prvAddNewTaskToReadyList:00000094 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4052   .bss.uxCurrentNumberOfTasks:00000000 uxCurrentNumberOfTasks
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4113   .bss.pxCurrentTCB:00000000 pxCurrentTCB
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4034   .bss.xSchedulerRunning:00000000 xSchedulerRunning
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4010   .bss.uxTaskNumber:00000000 uxTaskNumber
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4040   .bss.uxTopReadyPriority:00000000 uxTopReadyPriority
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:339    .text.prvDeleteTCB:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:344    .text.prvDeleteTCB:00000000 prvDeleteTCB
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:379    .text.prvCheckTasksWaitingTermination:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:384    .text.prvCheckTasksWaitingTermination:00000000 prvCheckTasksWaitingTermination
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:419    .text.prvCheckTasksWaitingTermination:00000040 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4064   .bss.uxDeletedTasksWaitingCleanUp:00000000 uxDeletedTasksWaitingCleanUp
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:424    .text.prvIdleTask:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:429    .text.prvIdleTask:00000000 prvIdleTask
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:456    .text.prvIdleTask:00000024 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:459    .text.prvAddCurrentTaskToDelayedList:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:464    .text.prvAddCurrentTaskToDelayedList:00000000 prvAddCurrentTaskToDelayedList
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:519    .text.prvAddCurrentTaskToDelayedList:00000064 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4046   .bss.xTickCount:00000000 xTickCount
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:527    .text.xTaskCreateStatic:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:533    .text.xTaskCreateStatic:00000000 xTaskCreateStatic
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:611    .text.xTaskCreate:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:617    .text.xTaskCreate:00000000 xTaskCreate
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:665    .text.vTaskDelete:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:671    .text.vTaskDelete:00000000 vTaskDelete
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:759    .text.vTaskDelete:0000009c $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3992   .bss.uxSchedulerSuspended:00000000 uxSchedulerSuspended
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:768    .text.eTaskGetState:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:774    .text.eTaskGetState:00000000 eTaskGetState
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:850    .text.eTaskGetState:00000078 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:857    .text.uxTaskPriorityGet:00000000 $t
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 72
+
+
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:863    .text.uxTaskPriorityGet:00000000 uxTaskPriorityGet
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:882    .text.uxTaskPriorityGet:0000001c $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:885    .text.uxTaskPriorityGetFromISR:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:891    .text.uxTaskPriorityGetFromISR:00000000 uxTaskPriorityGetFromISR
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:925    .text.uxTaskPriorityGetFromISR:0000002c $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:928    .text.vTaskPrioritySet:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:934    .text.vTaskPrioritySet:00000000 vTaskPrioritySet
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1056   .text.vTaskPrioritySet:000000d4 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1061   .text.vTaskResume:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1067   .text.vTaskResume:00000000 vTaskResume
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1138   .text.vTaskResume:0000007c $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1143   .text.xTaskResumeFromISR:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1149   .text.xTaskResumeFromISR:00000000 xTaskResumeFromISR
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1239   .text.xTaskResumeFromISR:0000009c $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1246   .rodata.vTaskStartScheduler.str1.4:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1250   .text.vTaskStartScheduler:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1256   .text.vTaskStartScheduler:00000000 vTaskStartScheduler
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1329   .text.vTaskStartScheduler:00000080 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3998   .bss.xIdleTaskHandle:00000000 xIdleTaskHandle
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1337   .text.vTaskEndScheduler:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1343   .text.vTaskEndScheduler:00000000 vTaskEndScheduler
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1365   .text.vTaskEndScheduler:00000020 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1368   .text.vTaskSuspendAll:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1374   .text.vTaskSuspendAll:00000000 vTaskSuspendAll
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1386   .text.vTaskSuspendAll:0000000c $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1389   .text.xTaskGetTickCount:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1395   .text.xTaskGetTickCount:00000000 xTaskGetTickCount
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1405   .text.xTaskGetTickCount:00000008 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1408   .text.xTaskGetTickCountFromISR:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1414   .text.xTaskGetTickCountFromISR:00000000 xTaskGetTickCountFromISR
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1425   .text.xTaskGetTickCountFromISR:0000000c $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1428   .text.uxTaskGetNumberOfTasks:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1434   .text.uxTaskGetNumberOfTasks:00000000 uxTaskGetNumberOfTasks
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1444   .text.uxTaskGetNumberOfTasks:00000008 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1447   .text.pcTaskGetName:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1453   .text.pcTaskGetName:00000000 pcTaskGetName
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1482   .text.pcTaskGetName:00000024 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1485   .text.xTaskIncrementTick:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1491   .text.xTaskIncrementTick:00000000 xTaskIncrementTick
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1628   .text.xTaskIncrementTick:000000f8 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4016   .bss.xNumOfOverflows:00000000 xNumOfOverflows
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4022   .bss.xYieldPending:00000000 xYieldPending
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4028   .bss.xPendedTicks:00000000 xPendedTicks
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1641   .text.xTaskResumeAll:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1647   .text.xTaskResumeAll:00000000 xTaskResumeAll
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1767   .text.xTaskResumeAll:000000d8 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1777   .text.vTaskDelayUntil:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1783   .text.vTaskDelayUntil:00000000 vTaskDelayUntil
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1887   .text.vTaskDelayUntil:000000a0 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1891   .text.vTaskDelay:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1897   .text.vTaskDelay:00000000 vTaskDelay
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1943   .text.vTaskDelay:00000048 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1946   .text.xTaskCatchUpTicks:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1952   .text.xTaskCatchUpTicks:00000000 xTaskCatchUpTicks
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1983   .text.xTaskCatchUpTicks:00000030 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1987   .text.vTaskSwitchContext:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:1993   .text.vTaskSwitchContext:00000000 vTaskSwitchContext
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 73
+
+
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2066   .text.vTaskSwitchContext:00000084 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2073   .text.vTaskSuspend:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2079   .text.vTaskSuspend:00000000 vTaskSuspend
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2176   .text.vTaskSuspend:000000ac $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2183   .text.vTaskPlaceOnEventList:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2189   .text.vTaskPlaceOnEventList:00000000 vTaskPlaceOnEventList
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2219   .text.vTaskPlaceOnEventList:0000002c $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2222   .text.vTaskPlaceOnUnorderedEventList:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2228   .text.vTaskPlaceOnUnorderedEventList:00000000 vTaskPlaceOnUnorderedEventList
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2279   .text.vTaskPlaceOnUnorderedEventList:00000050 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2283   .text.vTaskPlaceOnEventListRestricted:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2289   .text.vTaskPlaceOnEventListRestricted:00000000 vTaskPlaceOnEventListRestricted
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2324   .text.vTaskPlaceOnEventListRestricted:00000038 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2327   .text.xTaskRemoveFromEventList:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2333   .text.xTaskRemoveFromEventList:00000000 xTaskRemoveFromEventList
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2400   .text.xTaskRemoveFromEventList:00000078 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2408   .text.vTaskRemoveFromUnorderedEventList:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2414   .text.vTaskRemoveFromUnorderedEventList:00000000 vTaskRemoveFromUnorderedEventList
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2483   .text.vTaskRemoveFromUnorderedEventList:00000078 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2490   .text.vTaskSetTimeOutState:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2496   .text.vTaskSetTimeOutState:00000000 vTaskSetTimeOutState
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2527   .text.vTaskSetTimeOutState:00000030 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2531   .text.vTaskInternalSetTimeOutState:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2537   .text.vTaskInternalSetTimeOutState:00000000 vTaskInternalSetTimeOutState
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2551   .text.vTaskInternalSetTimeOutState:00000010 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2555   .text.xTaskCheckForTimeOut:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2561   .text.xTaskCheckForTimeOut:00000000 xTaskCheckForTimeOut
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2637   .text.xTaskCheckForTimeOut:00000080 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2641   .text.vTaskMissedYield:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2647   .text.vTaskMissedYield:00000000 vTaskMissedYield
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2658   .text.vTaskMissedYield:00000008 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2661   .text.uxTaskGetTaskNumber:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2667   .text.uxTaskGetTaskNumber:00000000 uxTaskGetTaskNumber
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2677   .text.vTaskSetTaskNumber:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2683   .text.vTaskSetTaskNumber:00000000 vTaskSetTaskNumber
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2693   .text.vTaskGetInfo:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2699   .text.vTaskGetInfo:00000000 vTaskGetInfo
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2765   .text.vTaskGetInfo:00000070 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2768   .text.prvListTasksWithinSingleList:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2773   .text.prvListTasksWithinSingleList:00000000 prvListTasksWithinSingleList
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2823   .text.uxTaskGetSystemState:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2829   .text.uxTaskGetSystemState:00000000 uxTaskGetSystemState
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2894   .text.uxTaskGetSystemState:00000098 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2902   .text.uxTaskGetStackHighWaterMark:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2908   .text.uxTaskGetStackHighWaterMark:00000000 uxTaskGetStackHighWaterMark
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2925   .text.uxTaskGetStackHighWaterMark:00000014 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2928   .text.xTaskGetCurrentTaskHandle:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2934   .text.xTaskGetCurrentTaskHandle:00000000 xTaskGetCurrentTaskHandle
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2944   .text.xTaskGetCurrentTaskHandle:00000008 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2947   .text.xTaskGetSchedulerState:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2953   .text.xTaskGetSchedulerState:00000000 xTaskGetSchedulerState
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2974   .text.xTaskGetSchedulerState:00000018 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2978   .text.xTaskPriorityInherit:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:2984   .text.xTaskPriorityInherit:00000000 xTaskPriorityInherit
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3059   .text.xTaskPriorityInherit:0000008c $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3064   .text.xTaskPriorityDisinherit:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3070   .text.xTaskPriorityDisinherit:00000000 xTaskPriorityDisinherit
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 74
+
+
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3150   .text.xTaskPriorityDisinherit:00000084 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3155   .text.vTaskPriorityDisinheritAfterTimeout:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3161   .text.vTaskPriorityDisinheritAfterTimeout:00000000 vTaskPriorityDisinheritAfterTimeout
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3249   .text.vTaskPriorityDisinheritAfterTimeout:00000098 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3254   .text.uxTaskResetEventItemValue:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3260   .text.uxTaskResetEventItemValue:00000000 uxTaskResetEventItemValue
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3276   .text.uxTaskResetEventItemValue:00000014 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3279   .text.pvTaskIncrementMutexHeldCount:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3285   .text.pvTaskIncrementMutexHeldCount:00000000 pvTaskIncrementMutexHeldCount
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3304   .text.pvTaskIncrementMutexHeldCount:00000018 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3307   .text.ulTaskNotifyTake:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3313   .text.ulTaskNotifyTake:00000000 ulTaskNotifyTake
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3375   .text.ulTaskNotifyTake:00000074 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3378   .text.xTaskNotifyWait:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3384   .text.xTaskNotifyWait:00000000 xTaskNotifyWait
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3460   .text.xTaskNotifyWait:00000094 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3463   .text.xTaskGenericNotify:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3469   .text.xTaskGenericNotify:00000000 xTaskGenericNotify
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3611   .text.xTaskGenericNotify:000000f4 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3616   .text.xTaskGenericNotifyFromISR:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3622   .text.xTaskGenericNotifyFromISR:00000000 xTaskGenericNotifyFromISR
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3785   .text.xTaskGenericNotifyFromISR:00000118 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3793   .text.vTaskNotifyGiveFromISR:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3799   .text.vTaskNotifyGiveFromISR:00000000 vTaskNotifyGiveFromISR
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3907   .text.vTaskNotifyGiveFromISR:000000b8 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3915   .text.xTaskNotifyStateClear:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3921   .text.xTaskNotifyStateClear:00000000 xTaskNotifyStateClear
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3952   .text.xTaskNotifyStateClear:00000034 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3955   .text.ulTaskNotifyValueClear:00000000 $t
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3961   .text.ulTaskNotifyValueClear:00000000 ulTaskNotifyValueClear
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3986   .text.ulTaskNotifyValueClear:00000028 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3989   .bss.uxSchedulerSuspended:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:3995   .bss.xIdleTaskHandle:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4001   .bss.xNextTaskUnblockTime:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4007   .bss.uxTaskNumber:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4013   .bss.xNumOfOverflows:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4019   .bss.xYieldPending:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4025   .bss.xPendedTicks:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4031   .bss.xSchedulerRunning:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4037   .bss.uxTopReadyPriority:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4043   .bss.xTickCount:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4049   .bss.uxCurrentNumberOfTasks:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4055   .bss.xSuspendedTaskList:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4061   .bss.uxDeletedTasksWaitingCleanUp:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4067   .bss.xTasksWaitingTermination:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4073   .bss.xPendingReadyList:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4079   .bss.pxOverflowDelayedTaskList:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4085   .bss.pxDelayedTaskList:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4091   .bss.xDelayedTaskList2:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4097   .bss.xDelayedTaskList1:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4103   .bss.pxReadyTasksLists:00000000 $d
+C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s:4110   .bss.pxCurrentTCB:00000000 $d
+
+UNDEFINED SYMBOLS
+memset
+vListInitialiseItem
+pxPortInitialiseStack
+ARM GAS  C:\Users\34494\AppData\Local\Temp\ccn2ISUA.s 			page 75
+
+
+vListInitialise
+vPortEnterCritical
+vListInsertEnd
+vPortExitCritical
+vPortFree
+uxListRemove
+vListInsert
+pvPortMalloc
+vPortValidateInterruptPriority
+vApplicationGetIdleTaskMemory
+xTimerCreateTimerTask
+xPortStartScheduler
+vPortEndScheduler
